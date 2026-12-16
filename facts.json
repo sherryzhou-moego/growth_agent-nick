@@ -1,0 +1,3795 @@
+{
+ "meta": {
+  "shop": "Liberty Dog Spa",
+  "today": "2026-12-14",
+  "simulated_week_1": [
+   "2026-12-15",
+   "2026-12-21"
+  ],
+  "made_by": "liberty-nick/scripts/build_facts.py",
+  "privacy": "Real client names. No phone, email or address. Never commit, publish or send.",
+  "types": {
+   "real": "counted in the data",
+   "derived": "calculated from it",
+   "estimate": "calculated with an assumption"
+  }
+ },
+ "reconciliation": {
+  "finished_visits_past_year": {
+   "readme": 8445,
+   "ours": 8445,
+   "note": "Same."
+  },
+  "net_sales_past_year": {
+   "readme": 718725,
+   "ours": 718725,
+   "note": "Same."
+  },
+  "regulars": {
+   "readme": 1145,
+   "readme_rule_rerun": 1145,
+   "two_pets_same_day_count_once": 1139,
+   "ours": 1137,
+   "note": "We count trips, not appointments, so two appointments on one day count once. Then we leave out 2: 1 all pets passed away, 1 inactive."
+  },
+  "regulars_nothing_booked": {
+   "readme": 926,
+   "readme_rule_rerun": 926,
+   "with_dec15_fixed": 911,
+   "ours": 904,
+   "note": "README misses clients whose only booking was on Dec 15 and was already finished when the data was exported. They did have a booking on Dec 14."
+  },
+  "lapsed": {
+   "readme": 787,
+   "readme_rule_rerun": 787,
+   "with_dec15_fixed": 785,
+   "minus_exclusions": 769,
+   "ours": 745,
+   "note": "We use each client's last 6 gaps for their rhythm, README uses all years."
+  },
+  "excluded_clients": {
+   "deleted": 89,
+   "inactive": 14,
+   "all pets passed away": 43,
+   "no pet on file": 2,
+   "blocked": 1
+  }
+ },
+ "groups": {
+  "rules": {
+   "left_out": "Deleted, inactive and blocked clients, clients with no pet on file, and clients whose pets have all passed away.",
+   "rhythm": "A client's usual gap: the middle value of their last 6 gaps between visits. Tested on 7,059 past visits: half of them landed within 14 days of it.",
+   "regular": "Came at least 3 times in the past 12 months, and at least once in the last 4 months (120 days).",
+   "lapsed": "Nothing booked, and away for more than twice their own usual gap (never less than 90 days). Away for more than 18 months is not counted.",
+   "can_text": "MoeGo's marketing setting includes texts, there is a mobile number, and the client is not unsubscribed, not blocked and never replied STOP without coming back. ",
+   "can_email": "The same, for email.",
+   "consent_warning": "For most clients the setting is MoeGo's default, not a yes the client gave. 'text_with_a_recorded_yes' counts only those with a recorded consent. Check with MoeGo legal before a live launch."
+  },
+  "regulars": {
+   "value": 1137,
+   "type": "derived",
+   "definition": "Regular rule, on Dec 14, 2026",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 491,
+    "email_only": 100,
+    "neither": 546,
+    "can_contact": 591,
+    "text_with_a_recorded_yes": 210
+   }
+  },
+  "regulars_with_a_next_visit": {
+   "value": 233,
+   "type": "derived",
+   "definition": "Regulars with a live booking after Dec 14",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 98,
+    "email_only": 24,
+    "neither": 111,
+    "can_contact": 122,
+    "text_with_a_recorded_yes": 37
+   }
+  },
+  "regulars_nothing_booked": {
+   "value": 904,
+   "type": "derived",
+   "definition": "Regulars with no live booking after Dec 14",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 393,
+    "email_only": 76,
+    "neither": 435,
+    "can_contact": 469,
+    "text_with_a_recorded_yes": 173
+   }
+  },
+  "regulars_share_of_revenue": {
+   "value": 0.8073,
+   "type": "derived",
+   "definition": "Regulars' net sales ÷ all net sales, past year",
+   "source": "04_appointments.csv"
+  },
+  "regulars_rhythm_weeks": {
+   "value": 9.2143,
+   "type": "derived",
+   "definition": "Middle value of the usual gap, in weeks",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "overdue_regulars_nothing_booked": {
+   "value": 135,
+   "type": "derived",
+   "definition": "Regulars past their own usual time on Dec 14, nothing booked",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 53,
+    "email_only": 11,
+    "neither": 71,
+    "can_contact": 64,
+    "text_with_a_recorded_yes": 26
+   }
+  },
+  "due_dec_15_21": {
+   "value": 46,
+   "type": "derived",
+   "definition": "Regulars whose usual time falls on Dec 15–21, nothing booked",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 19,
+    "email_only": 2,
+    "neither": 25,
+    "can_contact": 21,
+    "text_with_a_recorded_yes": 6
+   }
+  },
+  "due_dec_22_28": {
+   "value": 56,
+   "type": "derived",
+   "definition": "Regulars whose usual time falls on Dec 22–28, nothing booked",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 25,
+    "email_only": 4,
+    "neither": 27,
+    "can_contact": 29,
+    "text_with_a_recorded_yes": 13
+   }
+  },
+  "due_dec_15_21_any_client": {
+   "value": 55,
+   "type": "derived",
+   "definition": "Same, for any client with 2 or more visits",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 24,
+    "email_only": 3,
+    "neither": 28,
+    "can_contact": 27,
+    "text_with_a_recorded_yes": 9
+   }
+  },
+  "due_dec_22_28_any_client": {
+   "value": 71,
+   "type": "derived",
+   "definition": "Same, for any client with 2 or more visits",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 34,
+    "email_only": 5,
+    "neither": 32,
+    "can_contact": 39,
+    "text_with_a_recorded_yes": 14
+   }
+  },
+  "lapsed": {
+   "value": 745,
+   "type": "derived",
+   "definition": "Lapsed rule, on Dec 14, 2026",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 367,
+    "email_only": 34,
+    "neither": 344,
+    "can_contact": 401,
+    "text_with_a_recorded_yes": 38
+   }
+  },
+  "lapsed_by_time_away": {
+   "91_to_180_days": {
+    "value": 116,
+    "type": "derived",
+    "definition": "Days since last visit",
+    "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+    "channels": {
+     "text": 22,
+     "email_only": 5,
+     "neither": 89,
+     "can_contact": 27,
+     "text_with_a_recorded_yes": 8
+    }
+   },
+   "181_to_365_days": {
+    "value": 336,
+    "type": "derived",
+    "definition": "Days since last visit",
+    "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+    "channels": {
+     "text": 106,
+     "email_only": 21,
+     "neither": 209,
+     "can_contact": 127,
+     "text_with_a_recorded_yes": 24
+    }
+   },
+   "366_to_540_days": {
+    "value": 293,
+    "type": "derived",
+    "definition": "Days since last visit",
+    "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+    "channels": {
+     "text": 239,
+     "email_only": 8,
+     "neither": 46,
+     "can_contact": 247,
+     "text_with_a_recorded_yes": 6
+    }
+   }
+  },
+  "clockwork_regulars": {
+   "value": 114,
+   "type": "derived",
+   "definition": "Regulars who come at least every 10 weeks, where all but at most one of their last 5–6 gaps were within 7 days of their usual gap",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 53,
+    "email_only": 7,
+    "neither": 54,
+    "can_contact": 60,
+    "text_with_a_recorded_yes": 20
+   }
+  },
+  "clockwork_on_a_schedule": {
+   "value": 4,
+   "type": "real",
+   "definition": "Of those, clients with a future visit from a recurring schedule",
+   "source": "04_appointments.csv"
+  },
+  "clockwork_nothing_booked": {
+   "value": 58,
+   "type": "derived",
+   "definition": "Of those, nothing booked after Dec 14",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv + 02_clients.csv",
+   "channels": {
+    "text": 23,
+    "email_only": 4,
+    "neither": 31,
+    "can_contact": 27,
+    "text_with_a_recorded_yes": 12
+   }
+  },
+  "clockwork_rhythm_weeks": {
+   "value": 6.0,
+   "type": "derived",
+   "definition": "Middle value of their usual gap",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "clockwork_visits_past_year": {
+   "value": 1043,
+   "type": "real",
+   "definition": "Trips they made in the past year",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "clients_on_a_recurring_schedule": {
+   "value": 6,
+   "type": "real",
+   "definition": "Clients with a future visit from a recurring schedule on Dec 14",
+   "source": "04_appointments.csv"
+  }
+ },
+ "baselines": {
+  "regulars_due_nothing_booked": {
+   "cases": {
+    "value": 1566,
+    "type": "real",
+    "definition": "32 past Sundays (Jan 4 – Aug 9, 2026): regulars whose usual time fell in the next 7 days with nothing booked",
+    "source": "raw/r18_visit_history.csv + 04_appointments.csv"
+   },
+   "per_week": {
+    "value": 48.9375,
+    "type": "derived",
+    "definition": "cases ÷ 32",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_2_weeks_of_usual_time": {
+    "value": 0.3167,
+    "type": "derived",
+    "definition": "Had a finished visit by then",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_4_weeks_of_usual_time": {
+    "value": 0.5524,
+    "type": "derived",
+    "definition": "Same",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_8_weeks_of_usual_time": {
+    "value": 0.7529,
+    "type": "derived",
+    "definition": "Same",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "days_late_when_they_came_back": {
+    "value": 20.0,
+    "type": "derived",
+    "definition": "Middle value, for those back within 120 days",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "became_lapsed": {
+    "value": 0.2203,
+    "type": "derived",
+    "definition": "Passed the lapsed line before any visit",
+    "source": "raw/r18_visit_history.csv"
+   }
+  },
+  "regulars_already_overdue": {
+   "cases": {
+    "value": 5206,
+    "type": "real",
+    "definition": "Same Sundays: regulars already past their usual time, nothing booked. One client can count on several Sundays",
+    "source": "raw/r18_visit_history.csv + 04_appointments.csv"
+   },
+   "per_sunday": {
+    "value": 162.6875,
+    "type": "derived",
+    "definition": "cases ÷ 32",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_2_weeks": {
+    "value": 0.1719,
+    "type": "derived",
+    "definition": "Finished visit within 2 weeks of that Sunday",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_4_weeks": {
+    "value": 0.3713,
+    "type": "derived",
+    "definition": "Same, 4 weeks",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_8_weeks": {
+    "value": 0.5682,
+    "type": "derived",
+    "definition": "Same, 8 weeks",
+    "source": "raw/r18_visit_history.csv"
+   }
+  },
+  "left_with_next_visit_booked_or_not": {
+   "warning": "A comparison, not proof of cause. People who book ahead are more committed to begin with.",
+   "definition": "Regulars’ visits from Dec 15, 2025 to Jun 14, 2026. \"Booked\" = a later visit was on the books at the end of that day. Source: 04_appointments.csv + raw/r18_visit_history.csv",
+   "booked": {
+    "visits": 507,
+    "back_by_usual_time_plus_2_weeks": 0.927,
+    "back_by_usual_time_plus_8_weeks": 0.9862,
+    "average_days_late_beyond_2_weeks": 1.31,
+    "average_rhythm_days": 41.6
+   },
+   "not_booked": {
+    "visits": 2654,
+    "back_by_usual_time_plus_2_weeks": 0.6718,
+    "back_by_usual_time_plus_8_weeks": 0.8787,
+    "average_days_late_beyond_2_weeks": 9.73,
+    "average_rhythm_days": 59.6
+   }
+  },
+  "lapsed_clients": {
+   "regulars_who_crossed_the_line": {
+    "value": 309,
+    "type": "real",
+    "definition": "Regulars who became lapsed between Dec 15, 2025 and Jun 14, 2026",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_4_weeks": {
+    "value": 0.1521,
+    "type": "derived",
+    "definition": "After crossing the line",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_8_weeks": {
+    "value": 0.2718,
+    "type": "derived",
+    "definition": "Same",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "back_within_26_weeks": {
+    "value": 0.4693,
+    "type": "derived",
+    "definition": "Same",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "whole_list_back_in_4_weeks": {
+    "value": 0.0416,
+    "type": "derived",
+    "definition": "Everyone on the lapsed list at 11 past dates; middle value",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "whole_list_back_in_8_weeks": {
+    "value": 0.077,
+    "type": "derived",
+    "definition": "Same",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "crossed_in_last_8_weeks": {
+    "value": 97,
+    "type": "real",
+    "definition": "Regulars who became lapsed Oct 19 – Dec 13, 2026",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "crossed_in_last_8_weeks_not_back": {
+    "value": 82,
+    "type": "real",
+    "definition": "Of those, no visit since",
+    "source": "raw/r18_visit_history.csv"
+   }
+  },
+  "regulars_a_year_ago": {
+   "regulars_dec_14_2025": {
+    "value": 1160,
+    "type": "real",
+    "definition": "Regular rule applied to Dec 14, 2025",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "stopped_coming": {
+    "value": 255,
+    "type": "derived",
+    "definition": "Of those, now past the lapsed line with nothing booked. 6 more look stopped but have later visits under a second record with the same name, so they are not counted",
+    "source": "raw/r18_visit_history.csv + 04_appointments.csv"
+   },
+   "still_regular": {
+    "value": 811,
+    "type": "derived",
+    "definition": "Of those, still regular on Dec 14, 2026",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "new_regulars": {
+    "value": 326,
+    "type": "derived",
+    "definition": "Regular now, not a year ago",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "regulars_now": {
+    "value": 1137,
+    "type": "real",
+    "definition": "Regular rule, Dec 14, 2026",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "stopped_visits_the_year_before": {
+    "value": 1358,
+    "type": "real",
+    "definition": "Trips the stopped clients made Dec 15, 2024 – Dec 14, 2025",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "stopped_visits_each": {
+    "value": 5.3255,
+    "type": "derived",
+    "definition": "Average per client",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "stopped_channels": {
+    "text": 130,
+    "email_only": 29,
+    "neither": 96,
+    "can_contact": 159,
+    "text_with_a_recorded_yes": 17
+   },
+   "stopped_got_an_8_week_reminder_since_last_visit": {
+    "value": 151,
+    "type": "real",
+    "definition": "A rebook reminder was sent after their last visit",
+    "source": "06_messages.csv"
+   },
+   "stopped_got_a_staff_text_after_8_weeks": {
+    "value": 22,
+    "type": "real",
+    "definition": "A staff-written text more than 56 days after their last visit",
+    "source": "06_messages.csv"
+   }
+  },
+  "cost_of_no_next_visit": {
+   "replaces": "$247,000 a year (regulars with no next visit)",
+   "steps": [
+    "5,245 regular visits in the past year left with nothing booked",
+    "On average they came back 9.7 days later than \"usual time + 2 weeks\" (counted up to 8 weeks)",
+    "Visits that left with a booking: 1.3 days",
+    "Difference 8.4 days ÷ their usual gap of 60 days = 0.141 of a visit each",
+    "5,245 × 0.141 = about 740 visits a year, × $90"
+   ],
+   "visits_a_year": {
+    "value": 741,
+    "type": "estimate",
+    "definition": "See steps",
+    "source": "raw/r18_visit_history.csv + 04_appointments.csv"
+   },
+   "upper_limit_dollars": {
+    "value": 67000.0,
+    "type": "estimate",
+    "definition": "If clients with no booking behaved exactly like those with one. They will not: treat it as a ceiling",
+    "source": "raw/r18_visit_history.csv"
+   },
+   "conservative_dollars": {
+    "value": 17000.0,
+    "type": "estimate",
+    "definition": "One quarter of the ceiling. The quarter is our assumption",
+    "source": "raw/r18_visit_history.csv"
+   }
+  }
+ },
+ "rebook_reminder": {
+  "clients_set_to_8_weeks": {
+   "value": 5950,
+   "type": "real",
+   "definition": "Clients whose rebook setting is 56 days",
+   "source": "02_clients.csv"
+  },
+  "clients_with_a_setting": {
+   "value": 5957,
+   "type": "real",
+   "definition": "All client rows",
+   "source": "02_clients.csv"
+  },
+  "reminders_sent_past_year": {
+   "value": 3383,
+   "type": "real",
+   "definition": "Texts and emails",
+   "source": "06_messages.csv"
+  },
+  "reminders_that_say_8_weeks": {
+   "value": 3378,
+   "type": "real",
+   "definition": "Text says \"almost 8 Weeks\"",
+   "source": "06_messages.csv"
+  },
+  "regulars_within_a_week_of_8": {
+   "value": 232,
+   "type": "derived",
+   "definition": "Regulars whose usual gap is 7 to 9 weeks",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "regulars_sooner_than_7_weeks": {
+   "value": 323,
+   "type": "derived",
+   "definition": "Reminder comes after their usual time",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "regulars_later_than_9_weeks": {
+   "value": 582,
+   "type": "derived",
+   "definition": "Reminder comes before their usual time, then nothing follows",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "reached_8_weeks_since_april": {
+   "value": 2703,
+   "type": "real",
+   "definition": "Times a client reached 8 weeks with nothing booked, Apr 1 – Dec 13, 2026",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "got_no_reminder_since_april": {
+   "value": 1178,
+   "type": "real",
+   "definition": "Of those, no reminder within 3 days of the date",
+   "source": "06_messages.csv"
+  },
+  "no_reminder_by_channel": {
+   "values": {
+    "neither": 1129,
+    "text": 39,
+    "email only": 10
+   },
+   "note": "Almost all have no marketing channel in MoeGo. That this is the reason is our reading, not confirmed by MoeGo."
+  },
+  "reached_8_weeks_last_8_weeks": {
+   "value": 550,
+   "type": "real",
+   "definition": "Same, Oct 19 – Dec 13",
+   "source": "raw/r18_visit_history.csv"
+  },
+  "got_no_reminder_last_8_weeks": {
+   "value": 241,
+   "type": "real",
+   "definition": "Same",
+   "source": "06_messages.csv"
+  }
+ },
+ "capacity": {
+  "method": "A full day = the busiest quarter of that weekday in the last 13 weeks (75th percentile, rounded down). Open = full day − booked, never below 0. Shifts (minus blocked time) are only used to check that a normal number of people is working.",
+  "reliability": "Good for \"busy or not\", not for exact open slots: MoeGo has no fixed number of dogs per groomer. Say \"about\". December 24 and 25 are closed: no bookings in either year, and nearly every groomer blocked both days.",
+  "days": [
+   {
+    "date": "2026-12-15",
+    "weekday": "Tuesday",
+    "closed": false,
+    "booked": 26,
+    "booked_dollars": 2695,
+    "full_day": 25,
+    "open": 0,
+    "usual_day": 24,
+    "people_on_shift": 7,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-16",
+    "weekday": "Wednesday",
+    "closed": false,
+    "booked": 23,
+    "booked_dollars": 2255,
+    "full_day": 24,
+    "open": 1,
+    "usual_day": 22,
+    "people_on_shift": 9,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-17",
+    "weekday": "Thursday",
+    "closed": false,
+    "booked": 21,
+    "booked_dollars": 2310,
+    "full_day": 25,
+    "open": 4,
+    "usual_day": 22.5,
+    "people_on_shift": 7,
+    "usual_people_on_shift": 7.5
+   },
+   {
+    "date": "2026-12-18",
+    "weekday": "Friday",
+    "closed": false,
+    "booked": 27,
+    "booked_dollars": 2550,
+    "full_day": 27,
+    "open": 0,
+    "usual_day": 25,
+    "people_on_shift": 8,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-19",
+    "weekday": "Saturday",
+    "closed": false,
+    "booked": 30,
+    "booked_dollars": 2840,
+    "full_day": 31,
+    "open": 1,
+    "usual_day": 30,
+    "people_on_shift": 9,
+    "usual_people_on_shift": 8
+   },
+   {
+    "date": "2026-12-20",
+    "weekday": "Sunday",
+    "closed": false,
+    "booked": 21,
+    "booked_dollars": 1835,
+    "full_day": 24,
+    "open": 3,
+    "usual_day": 22,
+    "people_on_shift": 8,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-21",
+    "weekday": "Monday",
+    "closed": false,
+    "booked": 19,
+    "booked_dollars": 1835,
+    "full_day": 25,
+    "open": 6,
+    "usual_day": 23,
+    "people_on_shift": 10,
+    "usual_people_on_shift": 7.0
+   },
+   {
+    "date": "2026-12-22",
+    "weekday": "Tuesday",
+    "closed": false,
+    "booked": 25,
+    "booked_dollars": 2560,
+    "full_day": 25,
+    "open": 0,
+    "usual_day": 24,
+    "people_on_shift": 7,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-23",
+    "weekday": "Wednesday",
+    "closed": false,
+    "booked": 20,
+    "booked_dollars": 1905,
+    "full_day": 24,
+    "open": 4,
+    "usual_day": 22,
+    "people_on_shift": 7,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-24",
+    "weekday": "Thursday",
+    "closed": true,
+    "booked": 0,
+    "booked_dollars": 0,
+    "full_day": null,
+    "open": 0,
+    "usual_day": 22.5,
+    "people_on_shift": 0,
+    "usual_people_on_shift": 7.5
+   },
+   {
+    "date": "2026-12-25",
+    "weekday": "Friday",
+    "closed": true,
+    "booked": 0,
+    "booked_dollars": 0,
+    "full_day": null,
+    "open": 0,
+    "usual_day": 25,
+    "people_on_shift": 0,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-26",
+    "weekday": "Saturday",
+    "closed": false,
+    "booked": 10,
+    "booked_dollars": 965,
+    "full_day": 31,
+    "open": 21,
+    "usual_day": 30,
+    "people_on_shift": 7,
+    "usual_people_on_shift": 8
+   },
+   {
+    "date": "2026-12-27",
+    "weekday": "Sunday",
+    "closed": false,
+    "booked": 8,
+    "booked_dollars": 890,
+    "full_day": 24,
+    "open": 16,
+    "usual_day": 22,
+    "people_on_shift": 8,
+    "usual_people_on_shift": 7
+   },
+   {
+    "date": "2026-12-28",
+    "weekday": "Monday",
+    "closed": false,
+    "booked": 6,
+    "booked_dollars": 540,
+    "full_day": 25,
+    "open": 19,
+    "usual_day": 23,
+    "people_on_shift": 8,
+    "usual_people_on_shift": 7.0
+   }
+  ],
+  "next_7_booked": {
+   "value": 167,
+   "type": "real",
+   "definition": "Live bookings for Dec 15–21 at the end of Dec 14",
+   "source": "04_appointments.csv"
+  },
+  "next_7_dollars": {
+   "value": 16320,
+   "type": "real",
+   "definition": "Their list prices",
+   "source": "04_appointments.csv"
+  },
+  "next_7_open": {
+   "value": 15,
+   "type": "estimate",
+   "definition": "Sum of open, by the method above",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  "next_7_share_booked": {
+   "value": 0.9176,
+   "type": "estimate",
+   "definition": "booked ÷ (booked + open)",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  "dec_22_28_booked": {
+   "value": 69,
+   "type": "real",
+   "definition": "Live bookings",
+   "source": "04_appointments.csv"
+  },
+  "dec_22_28_open": {
+   "value": 60,
+   "type": "estimate",
+   "definition": "By the method above",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  "dec_26_28_booked": {
+   "value": 24,
+   "type": "real",
+   "definition": "Live bookings",
+   "source": "04_appointments.csv"
+  },
+  "dec_26_28_open": {
+   "value": 56,
+   "type": "estimate",
+   "definition": "By the method above",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  "usual_share_booked_by_then": {
+   "values": {
+    "7_days_ahead": 0.593,
+    "12_days_ahead": 0.32,
+    "13_days_ahead": 0.286,
+    "14_days_ahead": 0.258
+   },
+   "note": "Share of a day’s final visits already booked that many days before. Dec 26–28 are filling at the normal pace: never call them empty."
+  },
+  "same_days_last_year": {
+   "2025-12-26": 32,
+   "2025-12-27": 23,
+   "2025-12-28": 16
+  },
+  "days_booked_ahead": {
+   "value": 7,
+   "type": "real",
+   "definition": "Middle value, all finished visits of the year",
+   "source": "04_appointments.csv"
+  },
+  "days_booked_ahead_13w": {
+   "value": 6,
+   "type": "real",
+   "definition": "Same, last 13 weeks",
+   "source": "04_appointments.csv"
+  }
+ },
+ "after_december_28": {
+  "verdict": "Nothing solid to warn about. Do not show a \"quiet January\" card.",
+  "why": [
+   "After New Year last winter, only the weeks of Jan 12 (149 visits) and Jan 19 (133) were below the usual 162, and Jan 23 had no visits at all. Per open day both weeks were close to normal.",
+   "Other winters do not show the same dip: January 2025 was normal, January 2024 was low, January 2023 was high.",
+   "January bookings on hand look low only because clients book about a week ahead.",
+   "315 regulars come due from Jan 4 to Jan 31 with nothing booked, but the same count on 12 past dates was 299 to 328. It is a normal month."
+  ],
+  "instead": "Change the card to the regulars who are already past their usual time (see groups.overdue_regulars_nothing_booked). It is true today and the agent can act on it now.",
+  "winters": {
+   "2022-23": {
+    "usual_week": 128.5,
+    "weeks": [
+     {
+      "week": "2022-12-12",
+      "visits": 153,
+      "open_days": 7,
+      "against_usual": 1.19
+     },
+     {
+      "week": "2022-12-19",
+      "visits": 134,
+      "open_days": 5,
+      "against_usual": 1.04
+     },
+     {
+      "week": "2022-12-26",
+      "visits": 120,
+      "open_days": 6,
+      "against_usual": 0.93
+     },
+     {
+      "week": "2023-01-02",
+      "visits": 166,
+      "open_days": 7,
+      "against_usual": 1.29
+     },
+     {
+      "week": "2023-01-09",
+      "visits": 157,
+      "open_days": 7,
+      "against_usual": 1.22
+     },
+     {
+      "week": "2023-01-16",
+      "visits": 133,
+      "open_days": 7,
+      "against_usual": 1.04
+     },
+     {
+      "week": "2023-01-23",
+      "visits": 123,
+      "open_days": 7,
+      "against_usual": 0.96
+     },
+     {
+      "week": "2023-01-30",
+      "visits": 124,
+      "open_days": 7,
+      "against_usual": 0.96
+     },
+     {
+      "week": "2023-02-06",
+      "visits": 142,
+      "open_days": 7,
+      "against_usual": 1.11
+     },
+     {
+      "week": "2023-02-13",
+      "visits": 143,
+      "open_days": 7,
+      "against_usual": 1.11
+     },
+     {
+      "week": "2023-02-20",
+      "visits": 134,
+      "open_days": 7,
+      "against_usual": 1.04
+     },
+     {
+      "week": "2023-02-27",
+      "visits": 118,
+      "open_days": 7,
+      "against_usual": 0.92
+     },
+     {
+      "week": "2023-03-06",
+      "visits": 140,
+      "open_days": 7,
+      "against_usual": 1.09
+     },
+     {
+      "week": "2023-03-13",
+      "visits": 140,
+      "open_days": 7,
+      "against_usual": 1.09
+     }
+    ]
+   },
+   "2023-24": {
+    "usual_week": 141.0,
+    "weeks": [
+     {
+      "week": "2023-12-11",
+      "visits": 139,
+      "open_days": 7,
+      "against_usual": 0.99
+     },
+     {
+      "week": "2023-12-18",
+      "visits": 171,
+      "open_days": 6,
+      "against_usual": 1.21
+     },
+     {
+      "week": "2023-12-25",
+      "visits": 129,
+      "open_days": 6,
+      "against_usual": 0.91
+     },
+     {
+      "week": "2024-01-01",
+      "visits": 102,
+      "open_days": 6,
+      "against_usual": 0.72
+     },
+     {
+      "week": "2024-01-08",
+      "visits": 96,
+      "open_days": 7,
+      "against_usual": 0.68
+     },
+     {
+      "week": "2024-01-15",
+      "visits": 107,
+      "open_days": 7,
+      "against_usual": 0.76
+     },
+     {
+      "week": "2024-01-22",
+      "visits": 113,
+      "open_days": 7,
+      "against_usual": 0.8
+     },
+     {
+      "week": "2024-01-29",
+      "visits": 133,
+      "open_days": 7,
+      "against_usual": 0.94
+     },
+     {
+      "week": "2024-02-05",
+      "visits": 151,
+      "open_days": 7,
+      "against_usual": 1.07
+     },
+     {
+      "week": "2024-02-12",
+      "visits": 147,
+      "open_days": 7,
+      "against_usual": 1.04
+     },
+     {
+      "week": "2024-02-19",
+      "visits": 145,
+      "open_days": 7,
+      "against_usual": 1.03
+     },
+     {
+      "week": "2024-02-26",
+      "visits": 143,
+      "open_days": 7,
+      "against_usual": 1.01
+     },
+     {
+      "week": "2024-03-04",
+      "visits": 136,
+      "open_days": 7,
+      "against_usual": 0.96
+     },
+     {
+      "week": "2024-03-11",
+      "visits": 139,
+      "open_days": 7,
+      "against_usual": 0.99
+     }
+    ]
+   },
+   "2024-25": {
+    "usual_week": 148.0,
+    "weeks": [
+     {
+      "week": "2024-12-16",
+      "visits": 162,
+      "open_days": 7,
+      "against_usual": 1.09
+     },
+     {
+      "week": "2024-12-23",
+      "visits": 117,
+      "open_days": 5,
+      "against_usual": 0.79
+     },
+     {
+      "week": "2024-12-30",
+      "visits": 144,
+      "open_days": 6,
+      "against_usual": 0.97
+     },
+     {
+      "week": "2025-01-06",
+      "visits": 160,
+      "open_days": 7,
+      "against_usual": 1.08
+     },
+     {
+      "week": "2025-01-13",
+      "visits": 152,
+      "open_days": 7,
+      "against_usual": 1.03
+     },
+     {
+      "week": "2025-01-20",
+      "visits": 160,
+      "open_days": 7,
+      "against_usual": 1.08
+     },
+     {
+      "week": "2025-01-27",
+      "visits": 156,
+      "open_days": 7,
+      "against_usual": 1.05
+     },
+     {
+      "week": "2025-02-03",
+      "visits": 149,
+      "open_days": 7,
+      "against_usual": 1.01
+     },
+     {
+      "week": "2025-02-10",
+      "visits": 137,
+      "open_days": 7,
+      "against_usual": 0.93
+     },
+     {
+      "week": "2025-02-17",
+      "visits": 148,
+      "open_days": 7,
+      "against_usual": 1.0
+     },
+     {
+      "week": "2025-02-24",
+      "visits": 158,
+      "open_days": 7,
+      "against_usual": 1.07
+     },
+     {
+      "week": "2025-03-03",
+      "visits": 172,
+      "open_days": 7,
+      "against_usual": 1.16
+     },
+     {
+      "week": "2025-03-10",
+      "visits": 151,
+      "open_days": 7,
+      "against_usual": 1.02
+     },
+     {
+      "week": "2025-03-17",
+      "visits": 154,
+      "open_days": 7,
+      "against_usual": 1.04
+     }
+    ]
+   },
+   "2025-26": {
+    "usual_week": 162.0,
+    "weeks": [
+     {
+      "week": "2025-12-15",
+      "visits": 191,
+      "open_days": 7,
+      "against_usual": 1.18
+     },
+     {
+      "week": "2025-12-22",
+      "visits": 133,
+      "open_days": 5,
+      "against_usual": 0.82
+     },
+     {
+      "week": "2025-12-29",
+      "visits": 136,
+      "open_days": 6,
+      "against_usual": 0.84
+     },
+     {
+      "week": "2026-01-05",
+      "visits": 182,
+      "open_days": 7,
+      "against_usual": 1.12
+     },
+     {
+      "week": "2026-01-12",
+      "visits": 149,
+      "open_days": 7,
+      "against_usual": 0.92
+     },
+     {
+      "week": "2026-01-19",
+      "visits": 133,
+      "open_days": 6,
+      "against_usual": 0.82
+     },
+     {
+      "week": "2026-01-26",
+      "visits": 198,
+      "open_days": 7,
+      "against_usual": 1.22
+     },
+     {
+      "week": "2026-02-02",
+      "visits": 172,
+      "open_days": 7,
+      "against_usual": 1.06
+     },
+     {
+      "week": "2026-02-09",
+      "visits": 173,
+      "open_days": 7,
+      "against_usual": 1.07
+     },
+     {
+      "week": "2026-02-16",
+      "visits": 182,
+      "open_days": 7,
+      "against_usual": 1.12
+     },
+     {
+      "week": "2026-02-23",
+      "visits": 164,
+      "open_days": 7,
+      "against_usual": 1.01
+     },
+     {
+      "week": "2026-03-02",
+      "visits": 174,
+      "open_days": 7,
+      "against_usual": 1.07
+     },
+     {
+      "week": "2026-03-09",
+      "visits": 173,
+      "open_days": 7,
+      "against_usual": 1.07
+     },
+     {
+      "week": "2026-03-16",
+      "visits": 171,
+      "open_days": 7,
+      "against_usual": 1.06
+     }
+    ]
+   }
+  },
+  "on_hand_now": [
+   {
+    "week": "2026-12-28",
+    "booked": 35,
+    "regulars_due_nothing_booked": 49
+   },
+   {
+    "week": "2027-01-04",
+    "booked": 17,
+    "regulars_due_nothing_booked": 73
+   },
+   {
+    "week": "2027-01-11",
+    "booked": 11,
+    "regulars_due_nothing_booked": 85
+   },
+   {
+    "week": "2027-01-18",
+    "booked": 9,
+    "regulars_due_nothing_booked": 84
+   },
+   {
+    "week": "2027-01-25",
+    "booked": 9,
+    "regulars_due_nothing_booked": 73
+   },
+   {
+    "week": "2027-02-01",
+    "booked": 2,
+    "regulars_due_nothing_booked": 65
+   },
+   {
+    "week": "2027-02-08",
+    "booked": 4,
+    "regulars_due_nothing_booked": 47
+   },
+   {
+    "week": "2027-02-15",
+    "booked": 2,
+    "regulars_due_nothing_booked": 51
+   },
+   {
+    "week": "2027-02-22",
+    "booked": 4,
+    "regulars_due_nothing_booked": 28
+   },
+   {
+    "week": "2027-03-01",
+    "booked": 4,
+    "regulars_due_nothing_booked": 24
+   },
+   {
+    "week": "2027-03-08",
+    "booked": 0,
+    "regulars_due_nothing_booked": 27
+   }
+  ],
+  "usual_share_on_hand_weeks_ahead": {
+   "values": {
+    "1": 0.366,
+    "2": 0.205,
+    "3": 0.141,
+    "4": 0.107,
+    "5": 0.086,
+    "6": 0.064
+   },
+   "definition": "On a Sunday night, share of the week’s final visits already booked: 1 = next week, 2 = the week after, and so on",
+   "source": "04_appointments.csv"
+  }
+ },
+ "online_booking": {
+  "time_step": {
+   "sessions": {
+    "value": 3052,
+    "type": "real",
+    "definition": "Sessions that ended on the \"pick a time\" step",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "episodes": {
+    "value": 2081,
+    "type": "derived",
+    "definition": "One per client per 14 days, Dec 15, 2025 – Nov 30, 2026. The last 2 weeks are left out because their result is not known yet",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "already_had_a_visit_booked": {
+    "value": 359,
+    "type": "real",
+    "definition": "Had another live booking at that moment. Not counted as lost",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "booked_within_a_day": {
+    "value": 621,
+    "type": "real",
+    "definition": "Created a booking within 24 hours",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "did_not_book_in_14_days": {
+    "value": 639,
+    "type": "derived",
+    "definition": "No live booking at that moment, and none created in the next 14 days",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "per_week": {
+    "value": 12.7038,
+    "type": "derived",
+    "definition": "÷ 50.3 weeks",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "of_those_existing_clients": {
+    "value": 522,
+    "type": "real",
+    "definition": "Had visited before",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "of_those_no_visit_in_8_weeks": {
+    "value": 357,
+    "type": "real",
+    "definition": "Of the 567 where 8 weeks have passed (up to Oct 19)",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "of_those_got_the_recovery_text": {
+    "value": 617,
+    "type": "real",
+    "definition": "MoeGo's text asks them to call the shop",
+    "source": "06_messages.csv"
+   },
+   "of_those_outside_9_to_5": {
+    "value": 316,
+    "type": "real",
+    "definition": "Left before 9 AM or after 5 PM",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv"
+   },
+   "correction": "The 998 in the brief also counted clients who already had a visit booked.",
+   "wanted_day_or_hour": "Not in the data: a day was saved in only 31 of 3,052 sessions. Never show which day they wanted.",
+   "why_they_left": "Why they left is not known. Some were only looking.",
+   "last_two_weeks_still_nothing_booked": {
+    "value": 19,
+    "type": "derived",
+    "definition": "Left on the time step Dec 1–14, nothing booked since",
+    "source": "08c_ob_abandoned_sessions.csv + 04_appointments.csv",
+    "channels": {
+     "text": 9,
+     "email_only": 3,
+     "neither": 7,
+     "can_contact": 12,
+     "text_with_a_recorded_yes": 4
+    }
+   },
+   "by_week": [
+    {
+     "week": "2025-12-15",
+     "episodes": 58,
+     "did_not_book": 19
+    },
+    {
+     "week": "2025-12-22",
+     "episodes": 32,
+     "did_not_book": 10
+    },
+    {
+     "week": "2025-12-29",
+     "episodes": 39,
+     "did_not_book": 11
+    },
+    {
+     "week": "2026-01-05",
+     "episodes": 39,
+     "did_not_book": 9
+    },
+    {
+     "week": "2026-01-12",
+     "episodes": 38,
+     "did_not_book": 16
+    },
+    {
+     "week": "2026-01-19",
+     "episodes": 20,
+     "did_not_book": 8
+    },
+    {
+     "week": "2026-01-26",
+     "episodes": 36,
+     "did_not_book": 5
+    },
+    {
+     "week": "2026-02-02",
+     "episodes": 38,
+     "did_not_book": 6
+    },
+    {
+     "week": "2026-02-09",
+     "episodes": 35,
+     "did_not_book": 13
+    },
+    {
+     "week": "2026-02-16",
+     "episodes": 38,
+     "did_not_book": 8
+    },
+    {
+     "week": "2026-02-23",
+     "episodes": 45,
+     "did_not_book": 12
+    },
+    {
+     "week": "2026-03-02",
+     "episodes": 33,
+     "did_not_book": 12
+    },
+    {
+     "week": "2026-03-09",
+     "episodes": 27,
+     "did_not_book": 10
+    },
+    {
+     "week": "2026-03-16",
+     "episodes": 46,
+     "did_not_book": 13
+    },
+    {
+     "week": "2026-03-23",
+     "episodes": 58,
+     "did_not_book": 20
+    },
+    {
+     "week": "2026-03-30",
+     "episodes": 56,
+     "did_not_book": 20
+    },
+    {
+     "week": "2026-04-06",
+     "episodes": 54,
+     "did_not_book": 13
+    },
+    {
+     "week": "2026-04-13",
+     "episodes": 42,
+     "did_not_book": 16
+    },
+    {
+     "week": "2026-04-20",
+     "episodes": 45,
+     "did_not_book": 16
+    },
+    {
+     "week": "2026-04-27",
+     "episodes": 51,
+     "did_not_book": 19
+    },
+    {
+     "week": "2026-05-04",
+     "episodes": 35,
+     "did_not_book": 11
+    },
+    {
+     "week": "2026-05-11",
+     "episodes": 49,
+     "did_not_book": 11
+    },
+    {
+     "week": "2026-05-18",
+     "episodes": 45,
+     "did_not_book": 17
+    },
+    {
+     "week": "2026-05-25",
+     "episodes": 57,
+     "did_not_book": 14
+    },
+    {
+     "week": "2026-06-01",
+     "episodes": 47,
+     "did_not_book": 12
+    },
+    {
+     "week": "2026-06-08",
+     "episodes": 45,
+     "did_not_book": 6
+    },
+    {
+     "week": "2026-06-15",
+     "episodes": 35,
+     "did_not_book": 13
+    },
+    {
+     "week": "2026-06-22",
+     "episodes": 44,
+     "did_not_book": 16
+    },
+    {
+     "week": "2026-06-29",
+     "episodes": 53,
+     "did_not_book": 17
+    },
+    {
+     "week": "2026-07-06",
+     "episodes": 39,
+     "did_not_book": 11
+    },
+    {
+     "week": "2026-07-13",
+     "episodes": 50,
+     "did_not_book": 20
+    },
+    {
+     "week": "2026-07-20",
+     "episodes": 32,
+     "did_not_book": 7
+    },
+    {
+     "week": "2026-07-27",
+     "episodes": 35,
+     "did_not_book": 7
+    },
+    {
+     "week": "2026-08-03",
+     "episodes": 36,
+     "did_not_book": 9
+    },
+    {
+     "week": "2026-08-10",
+     "episodes": 39,
+     "did_not_book": 14
+    },
+    {
+     "week": "2026-08-17",
+     "episodes": 39,
+     "did_not_book": 10
+    },
+    {
+     "week": "2026-08-24",
+     "episodes": 39,
+     "did_not_book": 20
+    },
+    {
+     "week": "2026-08-31",
+     "episodes": 42,
+     "did_not_book": 20
+    },
+    {
+     "week": "2026-09-07",
+     "episodes": 47,
+     "did_not_book": 13
+    },
+    {
+     "week": "2026-09-14",
+     "episodes": 38,
+     "did_not_book": 10
+    },
+    {
+     "week": "2026-09-21",
+     "episodes": 36,
+     "did_not_book": 14
+    },
+    {
+     "week": "2026-09-28",
+     "episodes": 44,
+     "did_not_book": 15
+    },
+    {
+     "week": "2026-10-05",
+     "episodes": 35,
+     "did_not_book": 11
+    },
+    {
+     "week": "2026-10-12",
+     "episodes": 42,
+     "did_not_book": 9
+    },
+    {
+     "week": "2026-10-19",
+     "episodes": 35,
+     "did_not_book": 13
+    },
+    {
+     "week": "2026-10-26",
+     "episodes": 43,
+     "did_not_book": 11
+    },
+    {
+     "week": "2026-11-02",
+     "episodes": 45,
+     "did_not_book": 13
+    },
+    {
+     "week": "2026-11-09",
+     "episodes": 31,
+     "did_not_book": 9
+    },
+    {
+     "week": "2026-11-16",
+     "episodes": 56,
+     "did_not_book": 17
+    },
+    {
+     "week": "2026-11-23",
+     "episodes": 33,
+     "did_not_book": 11
+    }
+   ]
+  },
+  "requests": {
+   "value": 6428,
+   "type": "real",
+   "definition": "Online booking requests, past year",
+   "source": "08b_online_booking_requests.csv"
+  },
+  "requests_outside_9_to_5": {
+   "value": 0.4914,
+   "type": "real",
+   "definition": "Sent before 9 AM or after 5 PM",
+   "source": "08b_online_booking_requests.csv"
+  },
+  "recovery_texts": {
+   "value": 2896,
+   "type": "real",
+   "definition": "Abandoned-booking texts sent",
+   "source": "06_messages.csv"
+  },
+  "recovery_texts_replied": {
+   "value": 30,
+   "type": "real",
+   "definition": "Text replies. Some people book or call instead",
+   "source": "06_messages.csv"
+  }
+ },
+ "leads": {
+  "warning": "Lead records were created in a new way from about July 13, 2026. Before that nearly every record had a booking. Only compare weeks after that date.",
+  "last_8_weeks": {
+   "value": 224,
+   "type": "real",
+   "definition": "New leads Oct 19 – Dec 13, 2026, deleted ones left out",
+   "source": "08a_leads.csv"
+  },
+  "booked": {
+   "value": 127,
+   "type": "real",
+   "definition": "Have an appointment",
+   "source": "08a_leads.csv"
+  },
+  "booked_within_an_hour": {
+   "value": 66,
+   "type": "real",
+   "definition": "First booking made within an hour of the lead, mostly online by themselves",
+   "source": "08a_leads.csv + 04_appointments.csv"
+  },
+  "not_booked": {
+   "value": 97,
+   "type": "real",
+   "definition": "No appointment by Dec 15",
+   "source": "08a_leads.csv"
+  },
+  "not_booked_never_texted_by_staff": {
+   "value": 45,
+   "type": "real",
+   "definition": "No staff-written text. Phone calls are not in the data",
+   "source": "08a_leads.csv"
+  },
+  "not_booked_texted": {
+   "value": 52,
+   "type": "real",
+   "definition": "Got at least one staff-written text",
+   "source": "08a_leads.csv"
+  },
+  "not_booked_hours_to_first_text": {
+   "value": 20.1692,
+   "type": "real",
+   "definition": "Middle value for those who got one",
+   "source": "08a_leads.csv"
+  },
+  "not_booked_got_the_recovery_text": {
+   "value": 41,
+   "type": "real",
+   "definition": "MoeGo's automatic text",
+   "source": "06_messages.csv"
+  },
+  "outside_9_to_5": {
+   "value": 93,
+   "type": "real",
+   "definition": "Created before 9 AM or after 5 PM",
+   "source": "08a_leads.csv"
+  },
+  "before_8am_or_after_6pm": {
+   "value": 65,
+   "type": "real",
+   "definition": "Old page's rule",
+   "source": "08a_leads.csv"
+  },
+  "website_only": {
+   "value": 165,
+   "type": "real",
+   "definition": "Came from online booking",
+   "source": "08a_leads.csv"
+  },
+  "old_claim": "The \"3 days to a first text\" line must go. It mixed in clients who had already booked online and needed no text."
+ },
+ "peers": {
+  "liberty": {
+   "rebooked_at_checkout_rate_median": 0.0675,
+   "return_rate_median": 0.7502,
+   "recurring_share_median": 0.0104,
+   "avg_ticket_median": 85.1066,
+   "businesses": 1
+  },
+  "il_salons_3000_plus_visits": {
+   "rebooked_at_checkout_rate_median": 0.0973,
+   "return_rate_median": 0.7208,
+   "recurring_share_median": 0.008,
+   "avg_ticket_median": 77.8991,
+   "businesses": 32
+  },
+  "il_salons_500_plus_visits": {
+   "rebooked_at_checkout_rate_median": 0.1955,
+   "return_rate_median": 0.7123,
+   "recurring_share_median": 0.0039,
+   "avg_ticket_median": 84.6839,
+   "businesses": 83
+  },
+  "use": "The 32 Illinois salons with 3,000 or more visits a year: they are closest to Liberty (8,445 visits).",
+  "line": "6.8% of visits leave with the next one booked. At Illinois salons of similar size the middle one is at 9.7%.",
+  "warning": "A quarter of those salons are at 6.5% or lower, so Liberty is below the middle, not at the bottom. Do not use 19.6% on the page: it is mostly much smaller salons.",
+  "source": "26_peer_benchmarks_il_salons.csv"
+ },
+ "series": {
+  "weeks_53": {
+   "data": [
+    {
+     "week": "2025-12-15",
+     "visits": 191,
+     "revenue": 14785,
+     "partial": false
+    },
+    {
+     "week": "2025-12-22",
+     "visits": 133,
+     "revenue": 8990,
+     "partial": false
+    },
+    {
+     "week": "2025-12-29",
+     "visits": 136,
+     "revenue": 10500,
+     "partial": false
+    },
+    {
+     "week": "2026-01-05",
+     "visits": 182,
+     "revenue": 12860,
+     "partial": false
+    },
+    {
+     "week": "2026-01-12",
+     "visits": 149,
+     "revenue": 11790,
+     "partial": false
+    },
+    {
+     "week": "2026-01-19",
+     "visits": 133,
+     "revenue": 10490,
+     "partial": false
+    },
+    {
+     "week": "2026-01-26",
+     "visits": 198,
+     "revenue": 14475,
+     "partial": false
+    },
+    {
+     "week": "2026-02-02",
+     "visits": 172,
+     "revenue": 12465,
+     "partial": false
+    },
+    {
+     "week": "2026-02-09",
+     "visits": 173,
+     "revenue": 12370,
+     "partial": false
+    },
+    {
+     "week": "2026-02-16",
+     "visits": 182,
+     "revenue": 14595,
+     "partial": false
+    },
+    {
+     "week": "2026-02-23",
+     "visits": 164,
+     "revenue": 12420,
+     "partial": false
+    },
+    {
+     "week": "2026-03-02",
+     "visits": 174,
+     "revenue": 13460,
+     "partial": false
+    },
+    {
+     "week": "2026-03-09",
+     "visits": 173,
+     "revenue": 12650,
+     "partial": false
+    },
+    {
+     "week": "2026-03-16",
+     "visits": 171,
+     "revenue": 13295,
+     "partial": false
+    },
+    {
+     "week": "2026-03-23",
+     "visits": 163,
+     "revenue": 13875,
+     "partial": false
+    },
+    {
+     "week": "2026-03-30",
+     "visits": 128,
+     "revenue": 10615,
+     "partial": false
+    },
+    {
+     "week": "2026-04-06",
+     "visits": 164,
+     "revenue": 14635,
+     "partial": false
+    },
+    {
+     "week": "2026-04-13",
+     "visits": 163,
+     "revenue": 13815,
+     "partial": false
+    },
+    {
+     "week": "2026-04-20",
+     "visits": 171,
+     "revenue": 14785,
+     "partial": false
+    },
+    {
+     "week": "2026-04-27",
+     "visits": 160,
+     "revenue": 14065,
+     "partial": false
+    },
+    {
+     "week": "2026-05-04",
+     "visits": 170,
+     "revenue": 15320,
+     "partial": false
+    },
+    {
+     "week": "2026-05-11",
+     "visits": 158,
+     "revenue": 13665,
+     "partial": false
+    },
+    {
+     "week": "2026-05-18",
+     "visits": 173,
+     "revenue": 14780,
+     "partial": false
+    },
+    {
+     "week": "2026-05-25",
+     "visits": 141,
+     "revenue": 11860,
+     "partial": false
+    },
+    {
+     "week": "2026-06-01",
+     "visits": 163,
+     "revenue": 15035,
+     "partial": false
+    },
+    {
+     "week": "2026-06-08",
+     "visits": 180,
+     "revenue": 15705,
+     "partial": false
+    },
+    {
+     "week": "2026-06-15",
+     "visits": 164,
+     "revenue": 14650,
+     "partial": false
+    },
+    {
+     "week": "2026-06-22",
+     "visits": 178,
+     "revenue": 15115,
+     "partial": false
+    },
+    {
+     "week": "2026-06-29",
+     "visits": 138,
+     "revenue": 12525,
+     "partial": false
+    },
+    {
+     "week": "2026-07-06",
+     "visits": 153,
+     "revenue": 14210,
+     "partial": false
+    },
+    {
+     "week": "2026-07-13",
+     "visits": 169,
+     "revenue": 15135,
+     "partial": false
+    },
+    {
+     "week": "2026-07-20",
+     "visits": 161,
+     "revenue": 14025,
+     "partial": false
+    },
+    {
+     "week": "2026-07-27",
+     "visits": 150,
+     "revenue": 13270,
+     "partial": false
+    },
+    {
+     "week": "2026-08-03",
+     "visits": 166,
+     "revenue": 14345,
+     "partial": false
+    },
+    {
+     "week": "2026-08-10",
+     "visits": 146,
+     "revenue": 12875,
+     "partial": false
+    },
+    {
+     "week": "2026-08-17",
+     "visits": 145,
+     "revenue": 14130,
+     "partial": false
+    },
+    {
+     "week": "2026-08-24",
+     "visits": 168,
+     "revenue": 14995,
+     "partial": false
+    },
+    {
+     "week": "2026-08-31",
+     "visits": 148,
+     "revenue": 13145,
+     "partial": false
+    },
+    {
+     "week": "2026-09-07",
+     "visits": 151,
+     "revenue": 13615,
+     "partial": false
+    },
+    {
+     "week": "2026-09-14",
+     "visits": 158,
+     "revenue": 14340,
+     "partial": false
+    },
+    {
+     "week": "2026-09-21",
+     "visits": 172,
+     "revenue": 15460,
+     "partial": false
+    },
+    {
+     "week": "2026-09-28",
+     "visits": 140,
+     "revenue": 13660,
+     "partial": false
+    },
+    {
+     "week": "2026-10-05",
+     "visits": 170,
+     "revenue": 15860,
+     "partial": false
+    },
+    {
+     "week": "2026-10-12",
+     "visits": 176,
+     "revenue": 15510,
+     "partial": false
+    },
+    {
+     "week": "2026-10-19",
+     "visits": 151,
+     "revenue": 13995,
+     "partial": false
+    },
+    {
+     "week": "2026-10-26",
+     "visits": 142,
+     "revenue": 12680,
+     "partial": false
+    },
+    {
+     "week": "2026-11-02",
+     "visits": 169,
+     "revenue": 14780,
+     "partial": false
+    },
+    {
+     "week": "2026-11-09",
+     "visits": 154,
+     "revenue": 14055,
+     "partial": false
+    },
+    {
+     "week": "2026-11-16",
+     "visits": 173,
+     "revenue": 15730,
+     "partial": false
+    },
+    {
+     "week": "2026-11-23",
+     "visits": 165,
+     "revenue": 13955,
+     "partial": false
+    },
+    {
+     "week": "2026-11-30",
+     "visits": 159,
+     "revenue": 14865,
+     "partial": false
+    },
+    {
+     "week": "2026-12-07",
+     "visits": 189,
+     "revenue": 16175,
+     "partial": false
+    },
+    {
+     "week": "2026-12-14",
+     "visits": 25,
+     "revenue": 2325,
+     "partial": true
+    }
+   ],
+   "definition": "Finished visits and net sales by Monday-start week. The last week holds only Dec 14",
+   "source": "04_appointments.csv"
+  },
+  "weeks_8": {
+   "data": [
+    {
+     "week": "2026-10-19",
+     "visits": 151,
+     "revenue": 13995,
+     "partial": false
+    },
+    {
+     "week": "2026-10-26",
+     "visits": 142,
+     "revenue": 12680,
+     "partial": false
+    },
+    {
+     "week": "2026-11-02",
+     "visits": 169,
+     "revenue": 14780,
+     "partial": false
+    },
+    {
+     "week": "2026-11-09",
+     "visits": 154,
+     "revenue": 14055,
+     "partial": false
+    },
+    {
+     "week": "2026-11-16",
+     "visits": 173,
+     "revenue": 15730,
+     "partial": false
+    },
+    {
+     "week": "2026-11-23",
+     "visits": 165,
+     "revenue": 13955,
+     "partial": false
+    },
+    {
+     "week": "2026-11-30",
+     "visits": 159,
+     "revenue": 14865,
+     "partial": false
+    },
+    {
+     "week": "2026-12-07",
+     "visits": 189,
+     "revenue": 16175,
+     "partial": false
+    }
+   ],
+   "definition": "Last 8 full weeks",
+   "source": "04_appointments.csv"
+  },
+  "usual_by_weekday": {
+   "data": [
+    {
+     "weekday": "Monday",
+     "visits": 23
+    },
+    {
+     "weekday": "Tuesday",
+     "visits": 24
+    },
+    {
+     "weekday": "Wednesday",
+     "visits": 22
+    },
+    {
+     "weekday": "Thursday",
+     "visits": 22.5
+    },
+    {
+     "weekday": "Friday",
+     "visits": 25
+    },
+    {
+     "weekday": "Saturday",
+     "visits": 30
+    },
+    {
+     "weekday": "Sunday",
+     "visits": 22
+    }
+   ],
+   "definition": "Middle value, last 13 weeks, closed days left out",
+   "source": "04_appointments.csv"
+  },
+  "leads_by_week": {
+   "data": [
+    {
+     "week": "2026-07-13",
+     "leads": 22,
+     "booked": 7
+    },
+    {
+     "week": "2026-07-20",
+     "leads": 15,
+     "booked": 9
+    },
+    {
+     "week": "2026-07-27",
+     "leads": 13,
+     "booked": 8
+    },
+    {
+     "week": "2026-08-03",
+     "leads": 27,
+     "booked": 18
+    },
+    {
+     "week": "2026-08-10",
+     "leads": 20,
+     "booked": 12
+    },
+    {
+     "week": "2026-08-17",
+     "leads": 22,
+     "booked": 19
+    },
+    {
+     "week": "2026-08-24",
+     "leads": 40,
+     "booked": 26
+    },
+    {
+     "week": "2026-08-31",
+     "leads": 26,
+     "booked": 19
+    },
+    {
+     "week": "2026-09-07",
+     "leads": 22,
+     "booked": 11
+    },
+    {
+     "week": "2026-09-14",
+     "leads": 25,
+     "booked": 15
+    },
+    {
+     "week": "2026-09-21",
+     "leads": 21,
+     "booked": 12
+    },
+    {
+     "week": "2026-09-28",
+     "leads": 29,
+     "booked": 11
+    },
+    {
+     "week": "2026-10-05",
+     "leads": 30,
+     "booked": 19
+    },
+    {
+     "week": "2026-10-12",
+     "leads": 25,
+     "booked": 18
+    },
+    {
+     "week": "2026-10-19",
+     "leads": 21,
+     "booked": 10
+    },
+    {
+     "week": "2026-10-26",
+     "leads": 27,
+     "booked": 16
+    },
+    {
+     "week": "2026-11-02",
+     "leads": 27,
+     "booked": 15
+    },
+    {
+     "week": "2026-11-09",
+     "leads": 24,
+     "booked": 10
+    },
+    {
+     "week": "2026-11-16",
+     "leads": 44,
+     "booked": 26
+    },
+    {
+     "week": "2026-11-23",
+     "leads": 23,
+     "booked": 15
+    },
+    {
+     "week": "2026-11-30",
+     "leads": 23,
+     "booked": 18
+    },
+    {
+     "week": "2026-12-07",
+     "leads": 35,
+     "booked": 17
+    }
+   ],
+   "definition": "From Jul 13, 2026, when lead records changed",
+   "source": "08a_leads.csv"
+  },
+  "reviews_by_week": {
+   "data": [
+    {
+     "week": "2026-10-19",
+     "requests": 82,
+     "answered": 24,
+     "five_star": 24
+    },
+    {
+     "week": "2026-10-26",
+     "requests": 71,
+     "answered": 25,
+     "five_star": 24
+    },
+    {
+     "week": "2026-11-02",
+     "requests": 82,
+     "answered": 16,
+     "five_star": 14
+    },
+    {
+     "week": "2026-11-09",
+     "requests": 76,
+     "answered": 25,
+     "five_star": 23
+    },
+    {
+     "week": "2026-11-16",
+     "requests": 77,
+     "answered": 18,
+     "five_star": 18
+    },
+    {
+     "week": "2026-11-23",
+     "requests": 78,
+     "answered": 18,
+     "five_star": 18
+    },
+    {
+     "week": "2026-11-30",
+     "requests": 82,
+     "answered": 20,
+     "five_star": 20
+    },
+    {
+     "week": "2026-12-07",
+     "requests": 92,
+     "answered": 27,
+     "five_star": 25
+    }
+   ],
+   "definition": "Review requests, scores and 5-star scores",
+   "source": "06_messages.csv + 10_reviews.csv"
+  },
+  "review_scores_past_year": {
+   "data": {
+    "5": 1222,
+    "4": 20,
+    "3": 3,
+    "2": 4,
+    "1": 6
+   },
+   "definition": "Scores clients gave by text",
+   "source": "10_reviews.csv"
+  },
+  "next_14_days": {
+   "data": [
+    {
+     "date": "2026-12-15",
+     "weekday": "Tuesday",
+     "closed": false,
+     "booked": 26,
+     "booked_dollars": 2695,
+     "full_day": 25,
+     "open": 0,
+     "usual_day": 24,
+     "people_on_shift": 7,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-16",
+     "weekday": "Wednesday",
+     "closed": false,
+     "booked": 23,
+     "booked_dollars": 2255,
+     "full_day": 24,
+     "open": 1,
+     "usual_day": 22,
+     "people_on_shift": 9,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-17",
+     "weekday": "Thursday",
+     "closed": false,
+     "booked": 21,
+     "booked_dollars": 2310,
+     "full_day": 25,
+     "open": 4,
+     "usual_day": 22.5,
+     "people_on_shift": 7,
+     "usual_people_on_shift": 7.5
+    },
+    {
+     "date": "2026-12-18",
+     "weekday": "Friday",
+     "closed": false,
+     "booked": 27,
+     "booked_dollars": 2550,
+     "full_day": 27,
+     "open": 0,
+     "usual_day": 25,
+     "people_on_shift": 8,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-19",
+     "weekday": "Saturday",
+     "closed": false,
+     "booked": 30,
+     "booked_dollars": 2840,
+     "full_day": 31,
+     "open": 1,
+     "usual_day": 30,
+     "people_on_shift": 9,
+     "usual_people_on_shift": 8
+    },
+    {
+     "date": "2026-12-20",
+     "weekday": "Sunday",
+     "closed": false,
+     "booked": 21,
+     "booked_dollars": 1835,
+     "full_day": 24,
+     "open": 3,
+     "usual_day": 22,
+     "people_on_shift": 8,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-21",
+     "weekday": "Monday",
+     "closed": false,
+     "booked": 19,
+     "booked_dollars": 1835,
+     "full_day": 25,
+     "open": 6,
+     "usual_day": 23,
+     "people_on_shift": 10,
+     "usual_people_on_shift": 7.0
+    },
+    {
+     "date": "2026-12-22",
+     "weekday": "Tuesday",
+     "closed": false,
+     "booked": 25,
+     "booked_dollars": 2560,
+     "full_day": 25,
+     "open": 0,
+     "usual_day": 24,
+     "people_on_shift": 7,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-23",
+     "weekday": "Wednesday",
+     "closed": false,
+     "booked": 20,
+     "booked_dollars": 1905,
+     "full_day": 24,
+     "open": 4,
+     "usual_day": 22,
+     "people_on_shift": 7,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-24",
+     "weekday": "Thursday",
+     "closed": true,
+     "booked": 0,
+     "booked_dollars": 0,
+     "full_day": null,
+     "open": 0,
+     "usual_day": 22.5,
+     "people_on_shift": 0,
+     "usual_people_on_shift": 7.5
+    },
+    {
+     "date": "2026-12-25",
+     "weekday": "Friday",
+     "closed": true,
+     "booked": 0,
+     "booked_dollars": 0,
+     "full_day": null,
+     "open": 0,
+     "usual_day": 25,
+     "people_on_shift": 0,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-26",
+     "weekday": "Saturday",
+     "closed": false,
+     "booked": 10,
+     "booked_dollars": 965,
+     "full_day": 31,
+     "open": 21,
+     "usual_day": 30,
+     "people_on_shift": 7,
+     "usual_people_on_shift": 8
+    },
+    {
+     "date": "2026-12-27",
+     "weekday": "Sunday",
+     "closed": false,
+     "booked": 8,
+     "booked_dollars": 890,
+     "full_day": 24,
+     "open": 16,
+     "usual_day": 22,
+     "people_on_shift": 8,
+     "usual_people_on_shift": 7
+    },
+    {
+     "date": "2026-12-28",
+     "weekday": "Monday",
+     "closed": false,
+     "booked": 6,
+     "booked_dollars": 540,
+     "full_day": 25,
+     "open": 19,
+     "usual_day": 23,
+     "people_on_shift": 8,
+     "usual_people_on_shift": 7.0
+    }
+   ],
+   "definition": "See capacity",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  "recurring_clients": {
+   "value": 6,
+   "type": "real",
+   "definition": "Clients with a future visit from a recurring schedule",
+   "source": "04_appointments.csv"
+  }
+ },
+ "old_page": [
+  {
+   "on_screen": "Average visit",
+   "old": "$90",
+   "new": "$90.11, show $90",
+   "verdict": "same",
+   "definition": "Net sales ÷ finished visits, last 90 days. Whole year: $85.11",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Groomers",
+   "old": "9, and 3 bathers",
+   "new": "12 active people with client work; 9 of them mostly groom",
+   "verdict": "same",
+   "definition": "MoeGo has no groomer or bather role. \"Mostly groom\" = at least half of their service lines since Sep 14 are grooms. Ask Nick",
+   "source": "11_staff.csv + 04b"
+  },
+  {
+   "on_screen": "Client records; clients with a finished visit",
+   "old": "7,101; 5,317",
+   "new": "7,102; 5,708",
+   "verdict": "changed",
+   "definition": "Active customer records; clients with a visit after our exclusions",
+   "source": "01_contacts.csv + raw/r18_visit_history.csv"
+  },
+  {
+   "on_screen": "Clients with a next visit",
+   "old": 284,
+   "new": 285,
+   "verdict": "changed",
+   "definition": "A live booking after Dec 14",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Clients on a recurring schedule",
+   "old": 7,
+   "new": 6,
+   "verdict": "changed",
+   "definition": "A future visit from a recurring schedule",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Regulars",
+   "old": "649, about every 9 weeks",
+   "new": "1,137, about every 9 weeks",
+   "verdict": "better version",
+   "definition": "New rule: 3+ visits in 12 months, one in the last 120 days. By the old rule (3+ in 6 months, no schedule) it is 636",
+   "source": "raw/r18_visit_history.csv"
+  },
+  {
+   "on_screen": "Regulars with nothing booked; with a next visit",
+   "old": "474; 175",
+   "new": "904; 233",
+   "verdict": "better version",
+   "definition": "New regular rule. By the old rule: 462; 174",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv"
+  },
+  {
+   "on_screen": "Due with nothing booked, Dec 15–21; Dec 22–28",
+   "old": "45; 46",
+   "new": "46; 56",
+   "verdict": "changed",
+   "definition": "Regulars only. Any client with 2+ visits: 55; 71",
+   "source": "raw/r18_visit_history.csv + 04_appointments.csv"
+  },
+  {
+   "on_screen": "Lapsed clients",
+   "old": "768 = 184 + 237 + 347",
+   "new": "745 = 116 + 336 + 293",
+   "verdict": "better version",
+   "definition": "Own-rhythm rule; 91–180, 181–365, 366–540 days. By the old 60–365 day band it is 933",
+   "source": "raw/r18_visit_history.csv"
+  },
+  {
+   "on_screen": "How lapsed clients can be reached",
+   "old": "405 texts, 229 email only, 134 neither",
+   "new": "367 texts, 34 email only, 344 neither",
+   "verdict": "changed",
+   "definition": "See rules.can_text. Many more have no channel than before",
+   "source": "02_clients.csv"
+  },
+  {
+   "on_screen": "Passed 90 days in 8 weeks; came back; not back",
+   "old": "293; 112; 181",
+   "new": "97; 15; 82",
+   "verdict": "better version",
+   "definition": "Regulars who crossed their own lapsed line Oct 19 – Dec 13",
+   "source": "raw/r18_visit_history.csv"
+  },
+  {
+   "on_screen": "Rocket and Riggs on \"slipping away\"",
+   "old": "invented owners",
+   "new": "replace with lists.slipping_away",
+   "verdict": "better version",
+   "definition": "Real clients",
+   "source": "raw/r18_visit_history.csv"
+  },
+  {
+   "on_screen": "Rebook reminders that were not sent",
+   "old": "437 texts, 265 clients",
+   "new": "241 of 550 in the last 8 weeks got none",
+   "verdict": "not supported",
+   "definition": "The log holds sent reminders only: 2 of 405 failed. New version: reached 8 weeks with nothing booked and no reminder",
+   "source": "06_messages.csv"
+  },
+  {
+   "on_screen": "Not agreed to marketing texts; no channel; email only",
+   "old": "1,393; 519; 874",
+   "new": "1,627; 1,478; 149",
+   "verdict": "changed",
+   "definition": "All clients with a visit, after exclusions",
+   "source": "02_clients.csv"
+  },
+  {
+   "on_screen": "Built-in reminders; text campaigns; review requests (8 weeks)",
+   "old": "3,803; 1,324 to 1,047 clients; 639",
+   "new": "3,489; 1,329 to 1,052 clients; 640",
+   "verdict": "changed",
+   "definition": "Appointment + rebook reminders; mass texts; review requests",
+   "source": "06_messages.csv"
+  },
+  {
+   "on_screen": "Review requests answered; not answered; 5 stars",
+   "old": "173; 466; 166",
+   "new": "173; 467; 166",
+   "verdict": "same",
+   "definition": "Oct 19 – Dec 13",
+   "source": "10_reviews.csv + 06_messages.csv"
+  },
+  {
+   "on_screen": "Leads, 8 weeks",
+   "old": "115: 40 booked, 43 never texted, 32 texted",
+   "new": "224: 127 booked, 45 never texted, 52 texted",
+   "verdict": "changed",
+   "definition": "All new leads, not only the website form",
+   "source": "08a_leads.csv"
+  },
+  {
+   "on_screen": "Leads before 8 AM or after 6 PM",
+   "old": "39 of 115",
+   "new": "65 of 224",
+   "verdict": "changed",
+   "definition": "Same rule",
+   "source": "08a_leads.csv"
+  },
+  {
+   "on_screen": "Wait for the first text",
+   "old": "about 3 days",
+   "new": "about 20 hours",
+   "verdict": "not supported",
+   "definition": "Leads who did not book and got a staff text. The old figure mixed in people who had already booked",
+   "source": "08a_leads.csv"
+  },
+  {
+   "on_screen": "Leads by week",
+   "old": "13, 14, 15, 12, 22, 11, 9, 19",
+   "new": "21, 27, 27, 24, 44, 23, 23, 35",
+   "verdict": "changed",
+   "definition": "Last 8 full weeks",
+   "source": "08a_leads.csv"
+  },
+  {
+   "on_screen": "Visits by week",
+   "old": "151, 142, 169, 154, 173, 165, 159, 189",
+   "new": "151, 142, 169, 154, 173, 165, 159, 189",
+   "verdict": "same",
+   "definition": "Last 8 full weeks",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Typical week",
+   "old": "163 visits, $14,670",
+   "new": "163 visits, $14,529",
+   "verdict": "changed",
+   "definition": "8-week average; dollars are now real net sales, not visits × $90",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Usual visits by weekday (Mon–Sun)",
+   "old": "23, 24, 22, 23, 25, 30, 22",
+   "new": "23, 24, 22, 22.5, 25, 30, 22",
+   "verdict": "same",
+   "definition": "Middle value, 13 weeks",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Next 7 days",
+   "old": "168 booked, $16,450, 12 openings",
+   "new": "167 booked, $16,320, about 15 openings",
+   "verdict": "changed",
+   "definition": "See capacity",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  {
+   "on_screen": "A full week; share booked",
+   "old": "180; 93%",
+   "new": "182; 92%",
+   "verdict": "changed",
+   "definition": "See capacity",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  {
+   "on_screen": "Dec 22–28",
+   "old": "69 booked, 57 openings",
+   "new": "69 booked, about 60 openings",
+   "verdict": "changed",
+   "definition": "See capacity",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  {
+   "on_screen": "Openings on Dec 26, 27, 28",
+   "old": "21 + 15 + 17 = 53",
+   "new": "21 + 16 + 19 = 56",
+   "verdict": "better version",
+   "definition": "Filling at the normal pace. Say \"still open\", never \"empty\", and put no lost dollars on it",
+   "source": "04_appointments.csv + 11d, 11b, 11c, 11_staff"
+  },
+  {
+   "on_screen": "A full day (Tue to Mon)",
+   "old": "25, 24, 26, 27, 31, 23, 23",
+   "new": "25, 24, 25, 27, 31, 24, 25",
+   "verdict": "changed",
+   "definition": "Busiest quarter of each weekday, 13 weeks",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Dec 24 and 25",
+   "old": "Closed",
+   "new": "Closed",
+   "verdict": "same",
+   "definition": "No bookings in either year; groomers blocked the days",
+   "source": "04_appointments.csv + 11c"
+  },
+  {
+   "on_screen": "How far ahead clients book",
+   "old": "6 days",
+   "new": "7 days (last 13 weeks 6)",
+   "verdict": "same",
+   "definition": "Middle value",
+   "source": "04_appointments.csv"
+  },
+  {
+   "on_screen": "Groomers with the most openings",
+   "old": "Zoe, Alyssa, Vlad",
+   "new": "leave out",
+   "verdict": "not supported",
+   "definition": "Shifts do not say how many dogs each person takes, and it reads as a staff ranking",
+   "source": "11d"
+  },
+  {
+   "on_screen": "Pets that have passed away; tagged Unsubscribed",
+   "old": "42 clients; 1",
+   "new": "43 clients; 373 unsubscribed",
+   "verdict": "changed",
+   "definition": "All pets passed away; unsubscribed flag",
+   "source": "03_pets.csv + 02_clients.csv"
+  },
+  {
+   "on_screen": "Regulars with no next visit, dollars",
+   "old": "$247,000 a year",
+   "new": "at most $67,000; use $17,000",
+   "verdict": "better version",
+   "definition": "See baselines.cost_of_no_next_visit",
+   "source": "raw/r18_visit_history.csv"
+  }
+ ],
+ "lists": {
+  "rules": "Real clients. One or two dogs, both at the last visit, and no pet marked as passed away. A full and unique name, no refund, incident, no-show or low score on record, and a usual groomer only when that person did at least 5 of the last 10 visits and still works there. Everyone can be contacted under rules.can_text / can_email, with two exceptions: people in due_this_week marked \"neither\" belong on the front desk list, and leads show the channel as recorded.",
+  "due_this_week": [
+   {
+    "client_id": "14705757",
+    "name": "Yana Lyushkov",
+    "pet": "Eevee",
+    "breed": "Doodle",
+    "visits_past_year": 6,
+    "visits_all_time": 25,
+    "usual_gap_days": 62.5,
+    "usual_gap_weeks": 8.9,
+    "last_visit": "2026-10-14",
+    "usual_time": "2026-12-15",
+    "days_since_last_visit": 61,
+    "usual_groomer": "Vlad G",
+    "channel": "text",
+    "next_visit": null,
+    "last_gaps_days": [
+     63,
+     61,
+     63,
+     63,
+     49
+    ]
+   },
+   {
+    "client_id": "15502620",
+    "name": "Dan DeRose Jr",
+    "pet": "Scout",
+    "breed": "Australian Labradoodle",
+    "visits_past_year": 9,
+    "visits_all_time": 26,
+    "usual_gap_days": 41.5,
+    "usual_gap_weeks": 5.9,
+    "last_visit": "2026-11-09",
+    "usual_time": "2026-12-21",
+    "days_since_last_visit": 35,
+    "usual_groomer": "Alyssa M",
+    "channel": "text",
+    "next_visit": null,
+    "last_gaps_days": [
+     14,
+     35,
+     42,
+     43,
+     41
+    ]
+   },
+   {
+    "client_id": "14706648",
+    "name": "Mary Jendrycki",
+    "pet": "August",
+    "breed": "Maltipoo",
+    "visits_past_year": 5,
+    "visits_all_time": 18,
+    "usual_gap_days": 66.5,
+    "usual_gap_weeks": 9.5,
+    "last_visit": "2026-10-14",
+    "usual_time": "2026-12-19",
+    "days_since_last_visit": 61,
+    "usual_groomer": "Nicolette T",
+    "channel": "neither",
+    "next_visit": null,
+    "last_gaps_days": [
+     63,
+     62,
+     76,
+     85,
+     69
+    ]
+   },
+   {
+    "client_id": "14704838",
+    "name": "Steven Ladd",
+    "pet": "Myla & Tippy",
+    "breed": "Maltese",
+    "visits_past_year": 4,
+    "visits_all_time": 19,
+    "usual_gap_days": 87.0,
+    "usual_gap_weeks": 12.4,
+    "last_visit": "2026-09-25",
+    "usual_time": "2026-12-21",
+    "days_since_last_visit": 80,
+    "usual_groomer": null,
+    "channel": "neither",
+    "next_visit": null,
+    "last_gaps_days": [
+     87,
+     86,
+     79,
+     93,
+     87
+    ]
+   },
+   {
+    "client_id": "20311194",
+    "name": "Eugene Greer",
+    "pet": "Gracie",
+    "breed": "Golden Doodle Mini",
+    "visits_past_year": 4,
+    "visits_all_time": 7,
+    "usual_gap_days": 82.0,
+    "usual_gap_weeks": 11.7,
+    "last_visit": "2026-09-29",
+    "usual_time": "2026-12-20",
+    "days_since_last_visit": 76,
+    "usual_groomer": "Carlos O",
+    "channel": "neither",
+    "next_visit": null,
+    "last_gaps_days": [
+     58,
+     66,
+     72,
+     98,
+     92
+    ]
+   },
+   {
+    "client_id": "100921761",
+    "name": "Hannah Mueller",
+    "pet": "Fern",
+    "breed": "Mixed Breed - Smooth Coat",
+    "visits_past_year": 7,
+    "visits_all_time": 7,
+    "usual_gap_days": 42.0,
+    "usual_gap_weeks": 6.0,
+    "last_visit": "2026-11-08",
+    "usual_time": "2026-12-20",
+    "days_since_last_visit": 36,
+    "usual_groomer": null,
+    "channel": "neither",
+    "next_visit": null,
+    "last_gaps_days": [
+     56,
+     42,
+     42,
+     28,
+     42
+    ]
+   },
+   {
+    "client_id": "15805870",
+    "name": "Kathleen O'Connor",
+    "pet": "Gideon",
+    "breed": "Golden Retriever",
+    "visits_past_year": 6,
+    "visits_all_time": 17,
+    "usual_gap_days": 50.0,
+    "usual_gap_weeks": 7.1,
+    "last_visit": "2026-10-29",
+    "usual_time": "2026-12-18",
+    "days_since_last_visit": 46,
+    "usual_groomer": "Nicolette T",
+    "channel": "neither",
+    "next_visit": null,
+    "last_gaps_days": [
+     49,
+     49,
+     65,
+     35,
+     76
+    ]
+   },
+   {
+    "client_id": "100609145",
+    "name": "Kaylee Adams",
+    "pet": "Penny",
+    "breed": "Golden Doodle Mini",
+    "visits_past_year": 8,
+    "visits_all_time": 8,
+    "usual_gap_days": 38.5,
+    "usual_gap_weeks": 5.5,
+    "last_visit": "2026-11-09",
+    "usual_time": "2026-12-17",
+    "days_since_last_visit": 35,
+    "usual_groomer": "Nicolette T",
+    "channel": "neither",
+    "next_visit": null,
+    "last_gaps_days": [
+     43,
+     42,
+     21,
+     56,
+     35
+    ]
+   },
+   {
+    "client_id": "104011394",
+    "name": "Mary Yarbrough",
+    "pet": "Maggie",
+    "breed": "Bernedoodle",
+    "visits_past_year": 4,
+    "visits_all_time": 4,
+    "usual_gap_days": 42,
+    "usual_gap_weeks": 6.0,
+    "last_visit": "2026-11-07",
+    "usual_time": "2026-12-19",
+    "days_since_last_visit": 37,
+    "usual_groomer": null,
+    "channel": "neither",
+    "next_visit": null,
+    "last_gaps_days": [
+     25,
+     42,
+     62
+    ]
+   },
+   {
+    "client_id": "14703014",
+    "name": "Lorena Castellanos",
+    "pet": "Eevee & Echo",
+    "breed": "Yorkie poo & Siberian Husky",
+    "visits_past_year": 4,
+    "visits_all_time": 14,
+    "usual_gap_days": 94.0,
+    "usual_gap_weeks": 13.4,
+    "last_visit": "2026-09-14",
+    "usual_time": "2026-12-17",
+    "days_since_last_visit": 91,
+    "usual_groomer": "Lizveth C",
+    "channel": "text",
+    "next_visit": null,
+    "last_gaps_days": [
+     161,
+     245,
+     76,
+     112,
+     67
+    ]
+   },
+   {
+    "client_id": "15884362",
+    "name": "Grigita Leslie",
+    "pet": "Greya",
+    "breed": "Bernedoodle",
+    "visits_past_year": 3,
+    "visits_all_time": 9,
+    "usual_gap_days": 67.5,
+    "usual_gap_weeks": 9.6,
+    "last_visit": "2026-10-13",
+    "usual_time": "2026-12-20",
+    "days_since_last_visit": 62,
+    "usual_groomer": "Vlad G",
+    "channel": "text",
+    "next_visit": null,
+    "last_gaps_days": [
+     44,
+     42,
+     207,
+     113,
+     41
+    ]
+   },
+   {
+    "client_id": "14704329",
+    "name": "Bill Cooley",
+    "pet": "Coco-Chanel",
+    "breed": "Maltese",
+    "visits_past_year": 7,
+    "visits_all_time": 46,
+    "usual_gap_days": 38.0,
+    "usual_gap_weeks": 5.4,
+    "last_visit": "2026-11-08",
+    "usual_time": "2026-12-16",
+    "days_since_last_visit": 36,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "last_gaps_days": [
+     23,
+     34,
+     15,
+     110,
+     98
+    ]
+   }
+  ],
+  "invite_to_recurring": [
+   {
+    "client_id": "14705125",
+    "name": "Mandy Mengyan",
+    "pet": "Max",
+    "breed": "Golden Doodle",
+    "visits_past_year": 7,
+    "visits_all_time": 33,
+    "usual_gap_days": 56.0,
+    "usual_gap_weeks": 8.0,
+    "last_visit": "2026-11-24",
+    "usual_time": "2027-01-19",
+    "days_since_last_visit": 20,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "14706347",
+    "name": "Christine Max",
+    "pet": "Molly",
+    "breed": "Pomeranian",
+    "visits_past_year": 5,
+    "visits_all_time": 18,
+    "usual_gap_days": 61.5,
+    "usual_gap_weeks": 8.8,
+    "last_visit": "2026-09-09",
+    "usual_time": "2026-11-10",
+    "days_since_last_visit": 96,
+    "usual_groomer": "Nicolette T",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "14705757",
+    "name": "Yana Lyushkov",
+    "pet": "Eevee",
+    "breed": "Doodle",
+    "visits_past_year": 6,
+    "visits_all_time": 25,
+    "usual_gap_days": 62.5,
+    "usual_gap_weeks": 8.9,
+    "last_visit": "2026-10-14",
+    "usual_time": "2026-12-15",
+    "days_since_last_visit": 61,
+    "usual_groomer": "Vlad G",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "22055196",
+    "name": "Jenna Meyer",
+    "pet": "Rory",
+    "breed": "Cavapoo",
+    "visits_past_year": 6,
+    "visits_all_time": 7,
+    "usual_gap_days": 67.5,
+    "usual_gap_weeks": 9.6,
+    "last_visit": "2026-12-03",
+    "usual_time": "2027-02-09",
+    "days_since_last_visit": 11,
+    "usual_groomer": "Kaitlin D",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "22604438",
+    "name": "Jean Elie",
+    "pet": "Peppa",
+    "breed": "Soft Coated Wheaten Terrier",
+    "visits_past_year": 6,
+    "visits_all_time": 8,
+    "usual_gap_days": 61.0,
+    "usual_gap_weeks": 8.7,
+    "last_visit": "2026-12-01",
+    "usual_time": "2027-01-31",
+    "days_since_last_visit": 13,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "14704469",
+    "name": "Ryan Knauff",
+    "pet": "Luna",
+    "breed": "Labradoodle",
+    "visits_past_year": 6,
+    "visits_all_time": 34,
+    "usual_gap_days": 59.5,
+    "usual_gap_weeks": 8.5,
+    "last_visit": "2026-11-13",
+    "usual_time": "2027-01-12",
+    "days_since_last_visit": 31,
+    "usual_groomer": "Alyssa M",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "15282394",
+    "name": "Yelena Shapiro",
+    "pet": "Simba",
+    "breed": "Mini Bernedoodle",
+    "visits_past_year": 5,
+    "visits_all_time": 15,
+    "usual_gap_days": 69.5,
+    "usual_gap_weeks": 9.9,
+    "last_visit": "2026-10-26",
+    "usual_time": "2027-01-04",
+    "days_since_last_visit": 49,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "14705083",
+    "name": "Keisha Osgood",
+    "pet": "Pepper",
+    "breed": "Dalmatian",
+    "visits_past_year": 10,
+    "visits_all_time": 38,
+    "usual_gap_days": 38.0,
+    "usual_gap_weeks": 5.4,
+    "last_visit": "2026-12-05",
+    "usual_time": "2027-01-12",
+    "days_since_last_visit": 9,
+    "usual_groomer": "Holly M",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "14706645",
+    "name": "Pamela Sherman",
+    "pet": "Meatball",
+    "breed": "Havanese",
+    "visits_past_year": 8,
+    "visits_all_time": 23,
+    "usual_gap_days": 52.0,
+    "usual_gap_weeks": 7.4,
+    "last_visit": "2026-12-13",
+    "usual_time": "2027-02-03",
+    "days_since_last_visit": 1,
+    "usual_groomer": "Vlad G",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "14706175",
+    "name": "Julie Toomey",
+    "pet": "Cooper",
+    "breed": "Golden Doodle",
+    "visits_past_year": 11,
+    "visits_all_time": 43,
+    "usual_gap_days": 35.0,
+    "usual_gap_weeks": 5.0,
+    "last_visit": "2026-12-14",
+    "usual_time": "2027-01-18",
+    "days_since_last_visit": 0,
+    "usual_groomer": "Carlos O",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "15502620",
+    "name": "Dan DeRose Jr",
+    "pet": "Scout",
+    "breed": "Australian Labradoodle",
+    "visits_past_year": 9,
+    "visits_all_time": 26,
+    "usual_gap_days": 41.5,
+    "usual_gap_weeks": 5.9,
+    "last_visit": "2026-11-09",
+    "usual_time": "2026-12-21",
+    "days_since_last_visit": 35,
+    "usual_groomer": "Alyssa M",
+    "channel": "text",
+    "next_visit": null
+   },
+   {
+    "client_id": "15734510",
+    "name": "Hanna Blockinger",
+    "pet": "Lizzie",
+    "breed": "Poodle Mix",
+    "visits_past_year": 10,
+    "visits_all_time": 24,
+    "usual_gap_days": 37.5,
+    "usual_gap_weeks": 5.4,
+    "last_visit": "2026-12-12",
+    "usual_time": "2027-01-19",
+    "days_since_last_visit": 2,
+    "usual_groomer": "Jenna M",
+    "channel": "text",
+    "next_visit": null
+   }
+  ],
+  "win_back": [
+   {
+    "client_id": "14704646",
+    "name": "Colleen Novak",
+    "pet": "Murphy",
+    "breed": "Golden Doodle",
+    "visits_past_year": 1,
+    "visits_all_time": 40,
+    "usual_gap_days": 41.0,
+    "usual_gap_weeks": 5.9,
+    "last_visit": "2026-01-14",
+    "usual_time": "2026-02-24",
+    "days_since_last_visit": 334,
+    "usual_groomer": "Carlos O",
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 9
+   },
+   {
+    "client_id": "21464207",
+    "name": "Ashley Ancheta",
+    "pet": "Rocky",
+    "breed": "Siberian Husky",
+    "visits_past_year": 7,
+    "visits_all_time": 9,
+    "usual_gap_days": 44.5,
+    "usual_gap_weeks": 6.4,
+    "last_visit": "2026-09-05",
+    "usual_time": "2026-10-19",
+    "days_since_last_visit": 100,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 8
+   },
+   {
+    "client_id": "15701797",
+    "name": "Julie Ruch",
+    "pet": "Chester",
+    "breed": "Golden Retriever",
+    "visits_past_year": 3,
+    "visits_all_time": 17,
+    "usual_gap_days": 42.5,
+    "usual_gap_weeks": 6.1,
+    "last_visit": "2026-04-20",
+    "usual_time": "2026-06-01",
+    "days_since_last_visit": 238,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 8
+   },
+   {
+    "client_id": "17306593",
+    "name": "Lisa Shultz",
+    "pet": "Sophie",
+    "breed": "Mini Poodle Mix",
+    "visits_past_year": 4,
+    "visits_all_time": 12,
+    "usual_gap_days": 55.5,
+    "usual_gap_weeks": 7.9,
+    "last_visit": "2026-08-12",
+    "usual_time": "2026-10-07",
+    "days_since_last_visit": 124,
+    "usual_groomer": "Kaitlin D",
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 7
+   },
+   {
+    "client_id": "16350995",
+    "name": "Mary Culp",
+    "pet": "Charlie",
+    "breed": "Coton De Tulear",
+    "visits_past_year": 1,
+    "visits_all_time": 12,
+    "usual_gap_days": 56.0,
+    "usual_gap_weeks": 8.0,
+    "last_visit": "2026-01-30",
+    "usual_time": "2026-03-27",
+    "days_since_last_visit": 318,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 7
+   },
+   {
+    "client_id": "14704787",
+    "name": "Deanna Panico",
+    "pet": "Henley",
+    "breed": "Mixed Breed - Smooth Coat",
+    "visits_past_year": 3,
+    "visits_all_time": 38,
+    "usual_gap_days": 46.5,
+    "usual_gap_weeks": 6.6,
+    "last_visit": "2026-05-21",
+    "usual_time": "2026-07-06",
+    "days_since_last_visit": 207,
+    "usual_groomer": "Katie R",
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 7
+   },
+   {
+    "client_id": "14706382",
+    "name": "Karen Akaka",
+    "pet": "Maile",
+    "breed": "Golden Retriever",
+    "visits_past_year": 2,
+    "visits_all_time": 43,
+    "usual_gap_days": 31.5,
+    "usual_gap_weeks": 4.5,
+    "last_visit": "2026-07-20",
+    "usual_time": "2026-08-21",
+    "days_since_last_visit": 147,
+    "usual_groomer": "Kaitlin D",
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 7
+   },
+   {
+    "client_id": "14705968",
+    "name": "Lori Lemme",
+    "pet": "Lucy",
+    "breed": "Sheepadoodle",
+    "visits_past_year": 3,
+    "visits_all_time": 24,
+    "usual_gap_days": 63.0,
+    "usual_gap_weeks": 9.0,
+    "last_visit": "2026-06-13",
+    "usual_time": "2026-08-15",
+    "days_since_last_visit": 184,
+    "usual_groomer": "Kaitlin D",
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 6
+   },
+   {
+    "client_id": "16391083",
+    "name": "Megan Gilbertson",
+    "pet": "Max & Cheddar",
+    "breed": "Blue Heeler Mix & Pembroke Welsh Corgi",
+    "visits_past_year": 3,
+    "visits_all_time": 11,
+    "usual_gap_days": 73.0,
+    "usual_gap_weeks": 10.4,
+    "last_visit": "2026-06-15",
+    "usual_time": "2026-08-27",
+    "days_since_last_visit": 182,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 6
+   },
+   {
+    "client_id": "17044488",
+    "name": "Gabrielle Scarpelli",
+    "pet": "Moe",
+    "breed": "Golden Doodle",
+    "visits_past_year": 1,
+    "visits_all_time": 9,
+    "usual_gap_days": 64.0,
+    "usual_gap_weeks": 9.1,
+    "last_visit": "2026-02-20",
+    "usual_time": "2026-04-25",
+    "days_since_last_visit": 297,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 6
+   },
+   {
+    "client_id": "14706131",
+    "name": "Terry Gentile",
+    "pet": "Pixie",
+    "breed": "Maltese/Pomeranian",
+    "visits_past_year": 3,
+    "visits_all_time": 16,
+    "usual_gap_days": 59.5,
+    "usual_gap_weeks": 8.5,
+    "last_visit": "2026-05-30",
+    "usual_time": "2026-07-29",
+    "days_since_last_visit": 198,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 6
+   },
+   {
+    "client_id": "14706255",
+    "name": "Dustin Luptak",
+    "pet": "Loki",
+    "breed": "Pomsky",
+    "visits_past_year": 2,
+    "visits_all_time": 19,
+    "usual_gap_days": 58.5,
+    "usual_gap_weeks": 8.4,
+    "last_visit": "2026-04-11",
+    "usual_time": "2026-06-08",
+    "days_since_last_visit": 247,
+    "usual_groomer": null,
+    "channel": "text",
+    "next_visit": null,
+    "visits_in_the_year_before_last_visit": 6
+   }
+  ],
+  "recent_leads_not_booked": [
+   {
+    "client_id": "107318917",
+    "name": "Jack Marshall",
+    "pet": "Olive",
+    "breed": "Golden Retriever",
+    "created": "2026-12-13 13:39",
+    "stopped_at_step": "service",
+    "service_wanted": null,
+    "staff_texted": true,
+    "channel": "no marketing consent on record"
+   },
+   {
+    "client_id": "107318276",
+    "name": "Hayley Davila",
+    "pet": "Jake",
+    "breed": "Maltese",
+    "created": "2026-12-13 12:35",
+    "stopped_at_step": "time",
+    "service_wanted": "Small Liberty Groom",
+    "staff_texted": true,
+    "channel": "no marketing consent on record"
+   },
+   {
+    "client_id": "107316337",
+    "name": "Shuchi Kapoor",
+    "pet": "Toby",
+    "breed": "Bichon Frise",
+    "created": "2026-12-13 09:15",
+    "stopped_at_step": "groomer",
+    "service_wanted": "Small Liberty Groom",
+    "staff_texted": false,
+    "channel": "text"
+   },
+   {
+    "client_id": "107287338",
+    "name": "Kerria Bruyns",
+    "pet": "Sage",
+    "breed": "American Pitbull Terrier",
+    "created": "2026-12-10 13:12",
+    "stopped_at_step": "groomer",
+    "service_wanted": "Pawdicure",
+    "staff_texted": true,
+    "channel": "text"
+   },
+   {
+    "client_id": "107209906",
+    "name": "Abdiel Bocarando",
+    "pet": "Koda",
+    "breed": "Australian Shepherd",
+    "created": "2026-12-06 16:09",
+    "stopped_at_step": "time",
+    "service_wanted": "Medium Liberty Groom",
+    "staff_texted": false,
+    "channel": "no marketing consent on record"
+   },
+   {
+    "client_id": "107167741",
+    "name": "Klaudia Schimscheiner",
+    "pet": "Teddy",
+    "breed": "Cavapoo",
+    "created": "2026-12-03 13:57",
+    "stopped_at_step": "time",
+    "service_wanted": "Nail Clip or Grind",
+    "staff_texted": true,
+    "channel": "no marketing consent on record"
+   },
+   {
+    "client_id": "107068032",
+    "name": "Sarah Monteith",
+    "pet": "Kona",
+    "breed": "American Pitbull Terrier",
+    "created": "2026-11-24 14:14",
+    "stopped_at_step": "service",
+    "service_wanted": null,
+    "staff_texted": true,
+    "channel": "no marketing consent on record"
+   },
+   {
+    "client_id": "107053435",
+    "name": "Nancy Alvarez",
+    "pet": "Mocha",
+    "breed": "Maltese Mix",
+    "created": "2026-11-23 22:13",
+    "stopped_at_step": "service",
+    "service_wanted": null,
+    "staff_texted": true,
+    "channel": "text"
+   }
+  ],
+  "slipping_away": [
+   {
+    "client_id": "14705968",
+    "name": "Lori Lemme",
+    "pet": "Lucy",
+    "breed": "Sheepadoodle",
+    "visits_past_year": 3,
+    "visits_all_time": 24,
+    "usual_gap_days": 63.0,
+    "usual_gap_weeks": 9.0,
+    "last_visit": "2026-06-13",
+    "usual_time": "2026-08-15",
+    "days_since_last_visit": 184,
+    "usual_groomer": "Kaitlin D",
+    "channel": "text",
+    "next_visit": null,
+    "last_8_gaps_days": [
+     56,
+     49,
+     63,
+     76,
+     63,
+     77,
+     63,
+     63
+    ],
+    "last_9_visits": [
+     "2025-01-19",
+     "2025-03-16",
+     "2025-05-04",
+     "2025-07-06",
+     "2025-09-20",
+     "2025-11-22",
+     "2026-02-07",
+     "2026-04-11",
+     "2026-06-13"
+    ],
+    "eight_week_reminder": "2026-08-08",
+    "days_past_usual_time_today": 121
+   },
+   {
+    "client_id": "14704646",
+    "name": "Colleen Novak",
+    "pet": "Murphy",
+    "breed": "Golden Doodle",
+    "visits_past_year": 1,
+    "visits_all_time": 40,
+    "usual_gap_days": 41.0,
+    "usual_gap_weeks": 5.9,
+    "last_visit": "2026-01-14",
+    "usual_time": "2026-02-24",
+    "days_since_last_visit": 334,
+    "usual_groomer": "Carlos O",
+    "channel": "text",
+    "next_visit": null,
+    "last_8_gaps_days": [
+     45,
+     65,
+     37,
+     40,
+     48,
+     42,
+     46,
+     39
+    ],
+    "last_9_visits": [
+     "2025-01-17",
+     "2025-03-03",
+     "2025-05-07",
+     "2025-06-13",
+     "2025-07-23",
+     "2025-09-09",
+     "2025-10-21",
+     "2025-12-06",
+     "2026-01-14"
+    ],
+    "eight_week_reminder": "2026-03-11",
+    "days_past_usual_time_today": 293
+   },
+   {
+    "client_id": "17306593",
+    "name": "Lisa Shultz",
+    "pet": "Sophie",
+    "breed": "Mini Poodle Mix",
+    "visits_past_year": 4,
+    "visits_all_time": 12,
+    "usual_gap_days": 55.5,
+    "usual_gap_weeks": 7.9,
+    "last_visit": "2026-08-12",
+    "usual_time": "2026-10-07",
+    "days_since_last_visit": 124,
+    "usual_groomer": "Kaitlin D",
+    "channel": "text",
+    "next_visit": null,
+    "last_8_gaps_days": [
+     61,
+     79,
+     48,
+     49,
+     64,
+     55,
+     66,
+     56
+    ],
+    "last_9_visits": [
+     "2025-04-21",
+     "2025-06-21",
+     "2025-09-08",
+     "2025-10-26",
+     "2025-12-14",
+     "2026-02-16",
+     "2026-04-12",
+     "2026-06-17",
+     "2026-08-12"
+    ],
+    "eight_week_reminder": "2026-10-07",
+    "days_past_usual_time_today": 68
+   }
+  ]
+ },
+ "findings": {
+  "candidates_in_rank_order": [
+   {
+    "id": "stopped_regulars",
+    "headline": "255 of last year’s regulars stopped coming",
+    "sentence": "You also gained 326 new regulars, so the total barely moved: 1,160 then, 1,137 now.",
+    "numbers": {
+     "stopped": 255,
+     "new": 326,
+     "regulars_now": 1137
+    },
+    "agent_adds": "MoeGo sends one reminder at 8 weeks, then nothing personal. The agent watches each client’s own rhythm and writes when they fall behind it.",
+    "workflow": "Win back lapsed clients",
+    "estimate_dollars": 5700.0,
+    "estimate_how": "159 we can text or email × 1 in 10 more come back (our assumption; about 8% of the lapsed list comes back by itself in 8 weeks) × 4 visits a year × $90. They made 5.3 visits each the year before.",
+    "weak_point": "Some moved away or lost their dog.",
+    "answer": "True, and we left out the ones whose dogs are marked as passed away. That is why we count only 1 in 10 coming back."
+   },
+   {
+    "id": "same_reminder",
+    "headline": "Your reminder is set at 8 weeks for almost everyone",
+    "sentence": "Only 232 of your 1,137 regulars come every 7 to 9 weeks. 323 come sooner, so the reminder is late. 582 come later.",
+    "numbers": {
+     "close_to_8_weeks": 232,
+     "sooner": 323,
+     "later": 582
+    },
+    "agent_adds": "The agent writes at each dog’s own time, offers real openings, and follows up once. Right now 135 regulars are past their usual time with nothing booked.",
+    "workflow": "Due-for-groom rebooking",
+    "estimate_dollars": 5200.0,
+    "estimate_how": "135 overdue today × 43% who in the past were not back 8 weeks later × $90, one visit each. What is at stake now, not a forecast.",
+    "weak_point": "Most of them come back anyway.",
+    "answer": "Yes: 57% of overdue regulars were back within 8 weeks. The number only counts the rest. Also: only 64 of the 135 can get a text or email today. The front desk has to ask the others."
+   },
+   {
+    "id": "no_time_found",
+    "headline": "639 times, someone looked for a time and left",
+    "sentence": "In the past year they reached the time step online and had booked nothing two weeks later. 522 were existing clients.",
+    "numbers": {
+     "times": 639,
+     "existing_clients": 522,
+     "per_week": 13
+    },
+    "agent_adds": "MoeGo’s text asks them to call the shop. 316 of the 639 left when the shop was closed. The agent texts back with two or three real openings.",
+    "workflow": "Due-for-groom rebooking (existing clients), New lead follow-up (new ones)",
+    "estimate_dollars": 8000.0,
+    "estimate_how": "357 had no visit in the next 8 weeks × 1 in 4 (our assumption) × $90, a year.",
+    "weak_point": "Some were only looking.",
+    "answer": "Yes. We left out everyone who already had a visit booked, and count only 1 in 4 of those who did not come in for 8 weeks."
+   },
+   {
+    "id": "clockwork",
+    "headline": "114 clients come like clockwork. 4 are on a schedule",
+    "sentence": "Their gaps barely change, about every 6 weeks, but 58 of them have nothing booked today.",
+    "numbers": {
+     "clockwork": 114,
+     "on_a_schedule": 4,
+     "nothing_booked": 58
+    },
+    "agent_adds": "MoeGo never invites anyone to a schedule. The agent offers each one a standing spot at their usual gap.",
+    "workflow": "Recurring schedule invite",
+    "estimate_dollars": null,
+    "estimate_how": "No dollar amount: these clients come anyway.",
+    "weak_point": "They come anyway, so why bother?",
+    "answer": "A standing spot keeps them coming and saves booking about 1,043 visits a year one by one. Regulars who left with the next visit booked were back on time 93% of the time, against 67% for the rest. That is a comparison, not proof."
+   },
+   {
+    "id": "leads_not_booked",
+    "headline": "97 new leads did not book in 8 weeks",
+    "sentence": "45 of them never got a text from your team. The others waited about 20 hours (middle value).",
+    "numbers": {
+     "not_booked": 97,
+     "never_texted": 45,
+     "all_leads": 224
+    },
+    "agent_adds": "The automatic text goes only to people who left mid-booking, and asks them to call. The agent answers every lead in minutes, day or night.",
+    "workflow": "New lead follow-up",
+    "estimate_dollars": 5700.0,
+    "estimate_how": "97 ÷ 8 × 52 leads a year × 1 in 10 (our assumption) × $90, first visit only.",
+    "weak_point": "We may have phoned them.",
+    "answer": "Possible: calls from the shop are not in the data. That is worth asking Nick."
+   },
+   {
+    "id": "rebook_at_checkout",
+    "headline": "Few visits leave with the next one booked",
+    "sentence": "6.8% here. At Illinois salons of similar size the middle one is at 9.7%.",
+    "numbers": {
+     "liberty_pct": 6.8,
+     "peers_pct": 9.7
+    },
+    "agent_adds": "Nothing follows until the 8-week reminder. The agent asks when the dog’s own time comes.",
+    "workflow": "Due-for-groom rebooking",
+    "estimate_dollars": null,
+    "estimate_how": "Covered by same_reminder.",
+    "weak_point": "Our clients prefer to book a week ahead.",
+    "answer": "They do (about 7 days). That is why the ask comes at the dog’s own time, not at the desk."
+   },
+   {
+    "id": "no_channel",
+    "headline": "Nearly half your regulars can’t get marketing texts or emails",
+    "sentence": "546 of 1,137 have no channel on file, and since April clients reached 8 weeks 1,178 times with no reminder.",
+    "numbers": {
+     "no_channel": 546,
+     "regulars": 1137,
+     "no_reminder": 1178
+    },
+    "agent_adds": "The agent gives the front desk a short list to ask at drop-off.",
+    "workflow": "Supports Due-for-groom rebooking",
+    "estimate_dollars": null,
+    "estimate_how": "No amount: it is about who can be reached.",
+    "weak_point": "Then the agent can’t reach them either.",
+    "answer": "Right, and we say so. The front desk has to ask first."
+   }
+  ],
+  "recommended": [
+   "stopped_regulars",
+   "same_reminder",
+   "no_time_found",
+   "clockwork",
+   "leads_not_booked"
+  ],
+  "why_this_order": "Open with the result an owner feels (regulars leaving), then the cause he can check in his own settings, then two places where demand is already there, then leads. Each workflow has one finding.",
+  "if_only_four": "Drop leads_not_booked.",
+  "use_elsewhere": "rebook_at_checkout as a small line under clockwork. no_channel as a note on the Clients page.",
+  "warning": "Never add the amounts together: the same clients appear in several findings."
+ }
+}
