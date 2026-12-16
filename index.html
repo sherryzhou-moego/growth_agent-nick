@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoeGo Growth</title>
+<style>
+  :root {
+    --brand-500: #F96B18; --brand-600: #EA661F; --brand-700: #B8440A; --brand-50: #FEF5F0; --brand-100: #FDE7DA;
+    --success-600: #0A7435; --success-50: #EDFDF5;
+    --amber-600: #8F5500; --amber-50: #FFF6E5;
+    --slate-50: #EDF1F6; --slate-700: #46586F;
+    --n-0: #FFFFFF; --n-warm: #FAF9F7; --n-200: #F2F3F5; --n-300: #E3E5E9; --n-400: #C8CBD2;
+    --n-600: #6B7079; --n-700: #4A4C52; --n-800: #333333; --n-900: #1D2124;
+    --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: var(--font); color: var(--n-800); background: var(--n-200); -webkit-font-smoothing: antialiased; }
+  body { overflow: hidden; }
+  p, h1, h2, h3, ul, ol, dl, dd, blockquote, figure { margin: 0; padding: 0; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* stage: every slide is 1600 x 900 and scaled to the window */
+  #stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 0 0; background: var(--n-0); box-shadow: 0 4px 30px rgba(0,0,0,.08); }
+  .slide { position: absolute; inset: 0; width: 1600px; height: 900px; padding: 64px 80px 76px; background: var(--n-0); display: none; flex-direction: column; overflow: hidden; }
+  .slide.on { display: flex; }
+  .kicker { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--brand-700); margin-bottom: 8px; }
+  h1 { font-size: 46px; line-height: 60px; font-weight: 800; letter-spacing: -.01em; color: var(--n-900); max-width: 1400px; text-wrap: balance; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 28px; display: flex; justify-content: space-between; gap: 40px; font-size: 16px; line-height: 22px; color: var(--n-600); }
+  .foot .pg { font-variant-numeric: tabular-nums; font-weight: 700; flex: none; }
+  .body { flex: 1; min-height: 0; margin-top: 36px; }
+
+  .tag { display: inline-block; font-size: 16px; line-height: 24px; font-weight: 700; padding: 1px 10px; border-radius: 6px; white-space: nowrap; }
+  .tag.cust { background: var(--slate-50); color: var(--slate-700); }
+  .tag.res { background: var(--success-50); color: var(--success-600); }
+  .tag.ours { background: var(--brand-50); color: var(--brand-700); }
+
+  /* title */
+  .cover { justify-content: center; background: var(--n-warm); }
+  .cover h1 { font-size: 76px; line-height: 94px; max-width: 1300px; }
+  .cover .msg { font-size: 30px; line-height: 48px; color: var(--n-700); margin-top: 32px; max-width: 1180px; }
+  .cover .base { margin-top: 64px; display: flex; gap: 56px; }
+  .cover .base div { font-size: 20px; line-height: 30px; color: var(--n-700); }
+  .cover .base b { display: block; font-size: 40px; line-height: 50px; color: var(--n-900); font-weight: 800; }
+
+  /* quotes */
+  .voice { display: grid; grid-template-columns: 900px 1fr; gap: 64px; }
+  .qs { display: flex; flex-direction: column; gap: 34px; }
+  .q blockquote { font-size: 27px; line-height: 39px; font-weight: 600; color: var(--n-900); }
+  .q .tr { font-size: 20px; line-height: 31px; color: var(--n-700); margin-top: 8px; }
+  .q .by { font-size: 18px; line-height: 26px; color: var(--n-600); margin-top: 8px; }
+  .q .by b { color: var(--slate-700); }
+  .qs.tight { gap: 24px; }
+  .qs.tight:not(:has(:nth-child(4 of .q))) { gap: 36px; }
+  .qs.tight:not(:has(:nth-child(4 of .q))) blockquote { font-size: 25px; line-height: 36px; }
+  .qs.tight blockquote { font-size: 23px; line-height: 33px; }
+  .qs.tight .tr { font-size: 18px; line-height: 27px; margin-top: 4px; }
+  .qs.tight .by { font-size: 17px; line-height: 24px; margin-top: 4px; }
+  .read { background: var(--n-warm); border-radius: 16px; padding: 32px 34px; display: flex; flex-direction: column; gap: 26px; align-self: start; }
+  .read h3 { font-size: 18px; line-height: 26px; color: var(--n-600); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .read p { font-size: 23px; line-height: 35px; color: var(--n-900); }
+  .dots { display: inline-flex; gap: 8px; vertical-align: middle; margin-right: 14px; }
+  .dots i { width: 22px; height: 22px; border-radius: 50%; background: var(--n-400); }
+  .dots i.f { background: var(--slate-700); }
+
+  /* finding */
+  .find { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 60px; }
+  .find .asked { font-size: 30px; line-height: 46px; color: var(--n-700); }
+  .find .asked b { display: block; font-size: 23px; line-height: 34px; color: var(--n-600); }
+  .find .said { font-size: 72px; line-height: 92px; font-weight: 800; letter-spacing: -.01em; color: var(--brand-600); margin-top: 22px; text-wrap: balance; }
+  .find .so { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; border-top: 1px solid var(--n-300); padding-top: 30px; }
+  .find .so h3 { font-size: 20px; line-height: 28px; color: var(--n-600); margin-bottom: 8px; display: flex; gap: 10px; align-items: center; }
+  .find .so p { font-size: 25px; line-height: 39px; color: var(--n-900); }
+
+  /* research slides */
+  .how th, .more th { font-size: 24px; } .how th:first-child, .more th:first-child { padding-left: 0; }
+  .how td { font-size: 25px; line-height: 37px; padding: 19px 22px; } .how td:first-child { width: 300px; color: var(--n-900); }
+  .how td:last-child { color: var(--n-700); }
+  .fork { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .fork > div { border-radius: 18px; padding: 24px 32px 26px; background: var(--amber-50); }
+  .fork > div + div { background: var(--brand-50); }
+  .fork h2 { font-size: 34px; line-height: 46px; font-weight: 800; color: var(--n-900); }
+  .fork .sig { font-size: 23px; line-height: 35px; color: var(--n-700); }
+  .fork .act { font-size: 25px; line-height: 38px; font-weight: 700; color: var(--n-900); margin-top: 10px; }
+  .more { margin-top: 18px; } .more td { font-size: 23px; line-height: 34px; padding: 14px 22px; } .more td:first-child { width: 300px; color: var(--n-900); }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .why > div { border-top: 3px solid var(--n-900); padding-top: 18px; }
+  .why h2 { font-size: 32px; line-height: 44px; font-weight: 800; color: var(--n-900); margin: 8px 0 6px; }
+  .why p { font-size: 23px; line-height: 36px; color: var(--n-800); }
+  .exp { margin-top: 48px; }
+  .exp h3 { font-size: 23px; line-height: 34px; font-weight: 700; color: var(--n-600); margin-bottom: 12px; }
+  .exp .bar { display: grid; grid-template-columns: 4fr 1.15fr; gap: 10px; }
+  .exp .bar > div { border-radius: 14px; padding: 20px 26px; }
+  .exp .a { background: var(--brand-50); } .exp .b { background: var(--n-200); }
+  .exp .bar b { display: block; font-size: 27px; line-height: 38px; font-weight: 800; color: var(--n-900); white-space: nowrap; }
+  .exp .bar span { font-size: 22px; line-height: 32px; color: var(--n-700); }
+  .exp p { margin-top: 22px; font-size: 32px; line-height: 46px; color: var(--n-900); }
+  .exp p b { color: var(--brand-600); }
+  .top { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+  .top .num { font-size: 84px; line-height: 100px; font-weight: 800; letter-spacing: -.02em; color: var(--brand-600); white-space: nowrap; }
+  .top p { font-size: 25px; line-height: 38px; color: var(--n-800); }
+  .eqh { margin: 30px 0 12px; font-size: 22px; line-height: 32px; font-weight: 700; color: var(--n-600); }
+  .eq { display: flex; align-items: center; gap: 18px; }
+  .eq div { flex: 1; background: var(--n-warm); border-radius: 14px; padding: 16px 20px; }
+  .eq div.out { flex: 1.35; background: var(--slate-50); }
+  .eq b { display: block; font-size: 38px; line-height: 50px; font-weight: 800; color: var(--n-900); white-space: nowrap; }
+  .eq span { display: block; font-size: 20px; line-height: 30px; color: var(--n-700); }
+  .eq i { font-style: normal; font-size: 32px; font-weight: 700; color: var(--n-600); }
+  .eqn { margin: 14px 0 30px; font-size: 23px; line-height: 36px; color: var(--n-900); }
+
+  .bench { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .bench th { font-size: 18px; line-height: 26px; color: var(--n-600); font-weight: 700; padding: 0 10px 10px 0; }
+  .bench td { font-size: 21px; line-height: 30px; padding: 12px 10px 12px 0; vertical-align: middle; height: 62px; color: var(--n-900); }
+  .bench td.m { width: auto; font-weight: 500; color: var(--n-700); }
+  .bench td.cat { width: 96px; font-weight: 800; color: var(--n-900); vertical-align: top; padding-top: 16px; font-size: 20px; line-height: 30px; }
+  .bench td.val { font-weight: 700; }
+  .bench td.rel, .bench th.rel { width: 84px; padding-right: 0; white-space: nowrap; }
+  .bench .rel span { display: inline-block; font-size: 18px; line-height: 26px; font-weight: 700; padding: 1px 10px; border-radius: 6px; background: var(--n-200); color: var(--n-700); }
+  .bench .rel .r3 { background: #E9FBF2; color: #0B6B43; } .bench .rel .r2 { background: var(--slate-50); color: var(--slate-700); }
+
+  .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .loop > div { background: var(--n-warm); border-top: 4px solid var(--brand-500); border-radius: 14px; padding: 20px 22px 22px; display: flex; flex-direction: column; }
+  .loop .n { font-size: 32px; line-height: 40px; font-weight: 800; color: var(--brand-600); }
+  .loop h2 { font-size: 28px; line-height: 40px; font-weight: 800; color: var(--n-900); }
+  .loop .q { font-size: 20px; line-height: 30px; color: var(--n-600); margin-bottom: 10px; }
+  .loop .d { font-size: 21px; line-height: 33px; color: var(--n-900); flex: 1; }
+  .loop .o { font-size: 20px; line-height: 30px; color: var(--brand-700); font-weight: 600; margin-top: 14px; }
+  .back { margin-top: 16px; font-size: 21px; line-height: 32px; color: var(--n-700); }
+  .todo { margin-top: 22px; border-top: 1px solid var(--n-300); padding-top: 20px; display: grid; grid-template-columns: 210px repeat(3, 1fr); gap: 28px; }
+  .todo b { font-size: 22px; line-height: 33px; font-weight: 800; color: var(--n-900); } .todo p { font-size: 21px; line-height: 33px; color: var(--n-800); }
+
+  /* positioning */
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; font-size: 22px; line-height: 33px; padding: 17px 22px; border-bottom: 1px solid var(--n-300); }
+  th { font-size: 23px; color: var(--n-900); font-weight: 800; }
+  th small { display: block; font-size: 17px; line-height: 24px; color: var(--n-600); font-weight: 500; }
+  td:first-child { font-weight: 700; color: var(--n-600); width: 190px; padding-left: 0; }
+  td.us, th.us { background: var(--brand-50); color: var(--n-900); }
+  td.us { font-weight: 600; }
+  .honest { margin-top: 24px; font-size: 22px; line-height: 34px; color: var(--n-900); }
+
+  /* difficulties */
+  .hard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 52px; }
+  .hard h2 { font-size: 27px; line-height: 38px; color: var(--n-900); font-weight: 800; margin-bottom: 8px; }
+  .hard p { font-size: 21px; line-height: 33px; color: var(--n-800); }
+  .hard p.do { margin-top: 10px; color: var(--brand-700); font-weight: 600; }
+  .hard .tag { margin-bottom: 10px; }
+
+  /* next */
+  .next { list-style: none; display: grid; gap: 14px; counter-reset: n; }
+  .next li { counter-increment: n; display: grid; grid-template-columns: 56px 300px 1fr; gap: 20px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--n-300); }
+  .next li::before { content: counter(n); font-size: 34px; line-height: 40px; font-weight: 800; color: var(--brand-600); }
+  .next h2 { font-size: 27px; line-height: 40px; color: var(--n-900); font-weight: 800; }
+  .next p { font-size: 22px; line-height: 34px; }
+  .ask { margin-top: 28px; background: var(--amber-50); border-radius: 14px; padding: 22px 30px; font-size: 22px; line-height: 35px; color: var(--n-900); }
+  .ask b { color: var(--amber-600); }
+
+  /* controls and notes */
+  #bar { position: fixed; right: 18px; top: 16px; z-index: 5; display: flex; gap: 4px; background: rgba(255,255,255,.95); border: 1px solid var(--n-300); border-radius: 999px; padding: 4px; transition: opacity .25s; }
+  #bar button { font-size: 14px; line-height: 20px; font-weight: 700; padding: 6px 12px; border-radius: 999px; color: var(--n-700); }
+  #bar button:hover { background: var(--n-200); }
+  #bar button[aria-pressed="true"] { background: var(--brand-50); color: var(--brand-700); }
+  button:focus-visible { outline: 2px solid var(--brand-500); outline-offset: 2px; }
+  body.idle #bar:not(:focus-within) { opacity: 0; }
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; height: 30vh; z-index: 4; overflow: auto; background: var(--n-0); border-top: 1px solid var(--n-300); padding: 18px 32px; font-size: 16px; line-height: 26px; display: none; }
+  #notes p { max-width: 1100px; margin: 0 auto 8px; }
+  body.notes #notes { display: block; }
+
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #bar, #notes { display: none !important; }
+    #stage { position: static; transform: none !important; width: auto; height: auto; box-shadow: none; }
+    .slide { display: flex; position: relative; inset: auto; break-after: page; break-inside: avoid; }
+    .slide:last-child { break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<nav id="bar"></nav>
+<aside id="notes" aria-live="polite"></aside>
+
+<script>
+/* Text lives here. t(zh, en) picks the language. Quotes stay in English, with a Chinese translation below. */
+let LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+const t = (zh, en) => LANG === 'zh' ? zh : en;
+
+/* People quoted. Descriptions follow merchant-week-agents/index.html */
+const BY = {
+  bt: () => [t('Brian，St. Louis', 'Brian, St. Louis'), t('上门美容，St. Louis 和 Kansas City · 通话，2026 年 12 月初', 'mobile grooming, St. Louis and Kansas City · call, early December 2026')],
+  b2: () => [t('Brian，纽约', 'Brian, New York'), t('上门美容 2 辆车加一家店 · 通话，2026-12-08', 'mobile grooming, 2 vans plus one shop · call, 2026-12-08')],
+  nk: () => [t('Nick', 'Nick'), t('美容店，八成预约来自线上 · 通话，2026 年 12 月', 'grooming shop, 80% of bookings online · call, December 2026')],
+  nw: () => [t('Newson', 'Newson'), t('上门美容，经营 20 年 · 访谈，经 ChatGPT 对话引用', 'mobile grooming, 20 years in business · interview, quoted via a ChatGPT conversation')]
+};
+const Q = {
+  chats: ['bt', "We have 17,000 open chats right now. [...] when they finally get back to it, a client says sorry, you guys took too long, I found somebody else.",
+    '我们现在有 17,000 条没关的聊天。[...] 等他们终于回过去，客人说抱歉，你们太慢了，我找别人了。'],
+  lose: ['b2', "I think we lose a lot of appointments. Because [...] we're not able to reach every customer that reach out to us for services.",
+    '我觉得我们丢了很多预约。因为 [...] 每一位来找我们的客人，我们没法都回到。'],
+  uncat: ['nk', "It cannot just sit here as uncategorized. That doesn't have any value.",
+    '线索不能就这么放在“未分类”里。那样一点价值都没有。'],
+  hang: ['bt', "This is low hanging fruit too that we never had time to do.",
+    '这也是很容易做到的事，我们一直没时间做。', () => t('说的是给快用完的定期预约续排', 'on extending recurring appointments that are running out')],
+  shot: ['b2', "I need to be able to pull that data, because right now, what I do, I just screenshot, I put it into ChatGPT. [...] And then that's when we then send, like, a text message promo. [...] So I want that to be more automatic.",
+    '我得能把数据拉出来，因为现在我只能截图，放进 ChatGPT。[...] 然后我们再发短信促销。[...] 所以我想让它更自动。'],
+  rebook: ['nk', "The rebook rate is down. We need to build an automation into MoeGo.",
+    '再预约率在下降。我们需要在 MoeGo 里做一个自动化。'],
+  spot: ['nw', "It takes a long time to fill one particular spot.",
+    '填一个具体的空档要花很长时间。'],
+  hair: ['b2', "If a dog got groomed 6 months ago, they have 6 months of hair. Compared to a dog that got groomed 6 weeks ago.",
+    '一只狗 6 个月前剪过，就有 6 个月的毛。和 6 周前剪过的狗没法比。', () => t('说的是两只狗现在收一样的价', 'on both dogs being charged the same today')],
+  insane: ['bt', "It's insane the amount of data that you guys have that I've never really had the opportunity to capture. [...] it would take me months to figure that out.",
+    '你们手里的数据多得惊人，我一直没机会用上。[...] 靠我自己得花几个月才能弄明白。'],
+  where: ['nk', "It's taking the data and saying, where is the opportunity?",
+    '它拿着数据告诉我，机会在哪里？', () => t('说的是他自己用 ChatGPT 做的每周分析', 'on the weekly ChatGPT analysis he set up himself')],
+  zips: ['b2', "What I'm trying to do is download all of the clients, [group] them based on zip codes, and depending on the one that has the most [...] I would spend more money on that when it comes to ads.",
+    '我想把所有客户导出来，按邮编分组，看哪个片区客人最多，[...] 广告就多投那里。'],
+  xmas: ['nk', "It's the week after Christmas, search volume is way down. You're gonna be overpaying for new customers, we should be focusing on retriggering.",
+    '现在是圣诞后一周，搜索量大跌。这时候拉新客会花冤枉钱，应该把重点放在叫回老客上。'],
+  social: ['b2', "I need a way to be able to communicate [with] everybody through all these social platforms. [...] I get so populated with questions about services, how to book, and all that.",
+    '我需要一个办法，能在这些社交平台上和所有人沟通。[...] 问服务、问怎么预约的消息多到把我淹了。'],
+  ghl: ['nk', "I would never leave MoeGo. [...] But I would just pay the extra $99 a month and just have Go High Level, and I would just build something.",
+    '我不会离开 MoeGo。[...] 但我会每月多花 99 美元用 Go High Level，自己搭一个。'],
+  upset: ['bt', "Some of my groomers are getting upset, because some of the bots are offering appointments to other clients that are their clients, even though they don't have the tag in there yet.",
+    '有些美容师不高兴，因为有的 bot 把他们的客人也拿去约了，虽然系统里还没打上标签。'],
+  unison: ['nk', "What things can AI agent take care of? What things are a funnel and are just automations, and what things have to have a personal touch? I think all three have to work in unison.",
+    '哪些事 AI agent 能处理？哪些是固定流程，自动化就够？哪些必须有人来做？我觉得三样要一起配合。']
+};
+const quote = k => { const [who, en, zh, ctx] = Q[k], [n, d] = BY[who]();
+  return `<figure class="q" data-q="${k}"><blockquote lang="en">“${en}”</blockquote><p class="tr" lang="zh">${zh}</p><figcaption class="by"><b>${n}</b> · ${d}${ctx ? ' · ' + ctx() : ''}</figcaption></figure>`; };
+const tag = k => `<span class="tag ${k}">${{ cust: t('客户说的', 'Customer'), res: t('调研和数据', 'Research'), ours: t('我们的判断', 'Our view') }[k]}</span>`;
+const voice = (keys, tight, n, need, freq, data, us) => `<div class="body voice"><div class="qs ${tight ? 'tight' : ''}">${keys.map(quote).join('')}</div>
+  <div class="read">
+    <div><h3>${t('多常提到', 'How often')}</h3><p><span class="dots">${[1, 2, 3, 4].map(i => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>${freq}</p></div>
+    <div><h3>${t('真正要的', 'What they need')} ${tag('ours')}</h3><p>${need}</p></div>
+    <div><h3>${t('旁证', 'Supporting data')} ${tag('res')}</h3><p>${data}</p></div>
+    <div><h3>${t('对我们意味着', 'What it means for us')} ${tag('ours')}</h3><p>${us}</p></div>
+  </div></div>`;
+const CALLS = () => t('来源：通话为机器转录，[...] 表示省略，方括号内为整理时补的词。', 'Source: machine-transcribed calls. [...] marks omissions; words in square brackets were added in editing.');
+
+const SLIDES = () => [
+/* 1 */
+{ cls: 'cover', html: `<h1>${t('让每家宠物店都有一位增长负责人', 'A growth lead for every grooming shop')}</h1>
+  <p class="msg">${t('老板看得见机会，但没时间做。Growth Agent 先判断店卡在哪，做掉日常的活，把价格和计划交给老板决定，再如实报告结果。', 'Owners can see the opportunities but have no time to act. Growth Agent finds what holds the shop back, does the daily work, brings price and plans to the owner, and reports the result honestly.')}</p>
+  <div class="base"><div><b>4</b>${t('位老板的通话和访谈原话', 'owners, in their own words')}</div><div><b>6</b>${t('家客户通话的合并总结', 'customer calls, summarized')}</div><div><b>1</b>${t('家真实门店的数据复核', 'real shop’s data, reviewed')}</div></div>`,
+  foot: t('MoeGo Growth · 2026 年 12 月 · 内部资料，含客户原话', 'MoeGo Growth · December 2026 · Internal, contains customer quotes'),
+  notes: [t('这份材料讲三件事：客户怎么说、Growth 的定位、难点和下一步。', 'This deck covers three things: what customers say, the positioning of Growth, and the hard parts and next steps.'),
+    t('页面上用标签区分三种内容：客户说的、调研和数据、我们的判断。', 'Tags separate three kinds of content: what customers said, research and data, and our own view.'),
+    t('样本小：4 位老板的原话，加 6 家销售和上线通话的总结。六家的总结只有转述，没有逐字原话，所以没有当引文用。', 'The sample is small: 4 owners quoted directly, plus a summary of 6 sales and onboarding calls. That summary only paraphrases, so nothing from it is shown as a quote.')] },
+
+/* 2 */
+{ k: t('客户怎么说 1/5', 'What customers say 1/5'), h: t('客人已经找上门，店里回不过来', 'Clients are already asking, and shops can’t keep up'),
+  html: voice(['chats', 'lose', 'uncat'], 0, 3,
+    t('每条咨询都有人回，一直跟到约上或明确不约。', 'Every inquiry answered and followed until it is booked or clearly not.'),
+    t('4 位老板里 3 位', '3 of 4 owners'),
+    t('一家真实门店 8 周里有 45 条线上线索没约上，其中 42 条从没收到员工短信。', 'At one real shop, 45 online leads went unbooked in 8 weeks, and 42 of them never got a text from staff.'),
+    t('先接住已有的需求，再谈拉新。', 'Catch the demand that already exists before buying more.')),
+  foot: CALLS(),
+  notes: [t('St. Louis 的 Brian 说的是积压的聊天；纽约的 Brian 以前有前台，现在没有，自己回所有平台的消息；Nick 说的是线索管理。', 'Brian in St. Louis is describing a backlog of chats. Brian in New York used to have a receptionist and now answers every platform himself. Nick is talking about lead management.'),
+    t('六家通话总结里也有旁证（转述）：波士顿五店机构和 Pete 的度假村对“弃单捕获和自动跟进”反应最强。', 'The six-call summary adds support (paraphrase): the Boston five-location group and Pete’s resort reacted most strongly to abandoned-booking capture and follow-up.'),
+    t('真实门店数据：线上线索 67 条，约上 22 条（33%）；42% 的线上线索在下班后进来。数据只用汇总，不含客户信息。', 'Real-shop data: 67 online leads, 22 booked (33%); 42% of online leads came after hours. Aggregates only, no client data.'),
+    t('出处：merchant-week-agents/index.html，事件“有人来问”；docs/research 的真实数据复核 §1.6。', 'Sources: merchant-week-agents/index.html, event “Someone reaches out”; real-data review in docs/research, §1.6.')] },
+
+/* 3 */
+{ k: t('客户怎么说 2/5', 'What customers say 2/5'), h: t('老客该回来了、空档该填了，老板知道，但没时间做', 'Owners know who is due and what is empty, but have no time to act'),
+  html: voice(['shot', 'hang', 'rebook', 'spot'], 1, 4,
+    t('到期的客人自动被请回来，不用导数据、截图。', 'Due clients invited back automatically, with no exports or screenshots.'),
+    t('4 位老板都提到', 'All 4 owners'),
+    t('一家真实门店的 172 位常客里，129 位没有下一次预约。', 'At one real shop, 129 of 172 regulars had no next appointment.'),
+    t('这件事最适合交给 Autopilot：天天重复，数据在 MoeGo 里，结果能算到预约。', 'The best fit for Autopilot: it repeats daily, the data is in MoeGo, and results trace to bookings.')),
+  foot: CALLS(),
+  notes: [t('纽约的 Brian 现在的做法：截图，放进 ChatGPT，再发短信促销。', 'Brian in New York today: screenshot, paste into ChatGPT, then send a text promo.'),
+    t('St. Louis 的 Brian 那句说的是夜里让 bot 给快用完的定期预约续排。', 'Brian in St. Louis is describing a bot that extends recurring appointments at night.'),
+    t('Nick 想要结账后 24 小时内自动问客人要不要约下一次。', 'Nick wants an automatic message within 24 hours of checkout asking to book the next visit.'),
+    t('Newson 的话来自一段 ChatGPT 对话对访谈笔记的引用，访谈笔记本身我们没有读到。', 'Newson’s words come from a ChatGPT conversation that cites the interview notes. We have not read the notes themselves.'),
+    t('调研也指向同一处：最便宜、证据最厚的增长来自店里已有的客人。出处：docs/research C；真实数据复核 §1.5。', 'Research agrees: the cheapest, best-evidenced growth comes from existing clients. Sources: docs/research C; real-data review §1.5.')] },
+
+/* 4 */
+{ k: t('客户怎么说 3/5', 'What customers say 3/5'), h: t('广告和社媒，难在投哪里、什么时候投、来了谁接', 'Ads and social: where to spend, when, and who answers?'),
+  html: voice(['zips', 'xmas', 'social'], 0, 3,
+    t('知道钱该投到哪个片区、哪一周，来问的人马上有人回。', 'Know which area and which week to spend on, and get every question answered.'),
+    t('4 位老板里 3 位', '3 of 4 owners'),
+    t('一家宠物用品连锁说，Google 和 Meta 的获客成本涨了 60%。', 'One pet supply chain says acquisition costs on Google and Meta rose 60%.'),
+    t('先帮老板判断要不要投、投哪里，确认约得上再引流。自动投放和发帖往后放。', 'First help decide whether and where to spend, and check there are open slots. Automated ads and posting come later.')),
+  foot: t('来源：通话为机器转录，[...] 表示省略，方括号内为整理时补的词。60% 出自 Klaviyo 的客户案例（Petstop），为厂商说法。', 'Source: machine-transcribed calls; [...] marks omissions, square brackets were added in editing. The 60% is from a Klaviyo case study (Petstop), vendor-reported.'),
+  notes: [t('纽约的 Brian 想按邮编看客户密度，把广告投到客人最密的片区，车少跑路。他也说过所有平台的消息都是他自己回。', 'Brian in New York wants to see client density by zip code and advertise where clients are densest, so the vans drive less. He also answers every platform himself.'),
+    t('Nick 每周决定这周该拉新还是叫回老客：搜索量高就加广告预算，搜索量低就做老客。他还想单独为指甲修剪投 Google 广告，但线上只显示一个时段，来的人约不上。', 'Each week Nick decides between new clients and existing ones: more ad spend when search volume is high, existing clients when it is low. He also wants Google ads just for nail trims, but online booking shows only one time, so people who click can’t book.'),
+    t('St. Louis 的 Brian 已经让一个 bot 挑照片发社媒、回评论，并在 Facebook 上收集想约的人的信息。他还用好评做内容，原话：“[We take a] review from Google, and if it calls the groomer out by name, [...] she then uses this template to create the Thankful Thursday.”', 'Brian in St. Louis already has a bot that picks photos for social posts, replies to comments and collects details on Facebook from people who want to book. He also turns good reviews into posts: “[We take a] review from Google, and if it calls the groomer out by name, [...] she then uses this template to create the Thankful Thursday.”'),
+    t('宠物美容店投 Meta 广告的成本，调研里没有查到可靠数据。社媒的点赞不等于预约，要按预约来算效果。', 'Research found no reliable data on what Meta ads cost groomers. Likes are not bookings, so social should be measured by bookings.'),
+    t('“自动投放和发帖往后放”来自早先的分期建议：平台外的功能要过平台审核和商家授权，排在第三期。', '“Come later” follows the earlier phasing proposal: work outside MoeGo needs platform review and merchant permission, so it sits in phase three.'),
+    t('出处：merchant-week-agents/index.html；docs/research C。', 'Sources: merchant-week-agents/index.html; docs/research C.')] },
+
+/* 5 */
+{ k: t('客户怎么说 4/5', 'What customers say 4/5'), h: t('数据都在系统里，老板看不出该先动哪一步', 'The data is there, but the first move isn’t clear'),
+  html: voice(['insane', 'hair', 'where'], 0, 3,
+    t('有人先看完数据，说清哪个价不合适、这周该推什么。', 'Someone to read the data first and say which price is off and what to push this week.'),
+    t('4 位老板里 3 位', '3 of 4 owners'),
+    t('2026 年一项投票里，三分之一的美容师一年多没涨过价。', 'In a 2026 poll, one-third of groomers had not raised prices in over a year.'),
+    t('Growth 要帮老板做判断，包括价格，不能只发消息。', 'Growth has to help with judgment, pricing included, and not only send messages.')),
+  foot: CALLS(),
+  notes: [t('St. Louis 的 Brian 用签到签退时间算出每个品种每小时的收入，决定小型犬涨 10 美元左右，doodle 和同行持平就不动，1 月 1 日生效。', 'Brian in St. Louis had a bot work out revenue per hour by breed from check-in and check-out times. He decided to raise small dogs by about $10 and leave some doodles alone, effective January 1.'),
+    t('纽约的 Brian 按体型和体重定价，觉得在亏钱：半年没剪的和六周一剪的收一样的价。', 'Brian in New York prices by size and weight and feels he is losing money: a dog last groomed six months ago costs the same as one groomed every six weeks.'),
+    t('Nick 每周一让 ChatGPT 按他的目标分析数据，一次只抓一个机会。', 'Every Monday Nick has ChatGPT analyze the data against his goal. He works on one opportunity at a time.'),
+    t('Newson 没算进来：他的相关内容只有 ChatGPT 的概括。六家通话总结（转述）里，Matt 和 Wags and Whiskers 两家都在意美容师不主动加价。', 'Newson is not counted here because we only have ChatGPT’s summary of his view. In the six-call summary (paraphrase), Matt and Wags and Whiskers both care that groomers don’t upcharge.'),
+    t('投票出处：docs/research A。行业数据质量普遍较差，只作参考。', 'Poll source: docs/research A. Industry data is weak overall, so treat it as a rough guide.')] },
+
+/* 6 */
+{ k: t('客户怎么说 5/5', 'What customers say 5/5'), h: t('老板已经在 MoeGo 外面自己搭，也碰到了边界', 'Owners are already building outside MoeGo, and hitting the limits'),
+  html: voice(['ghl', 'upset', 'unison'], 1, 3,
+    t('留在 MoeGo 里，并且分得清哪些交给 AI、哪些由人来。', 'Stay inside MoeGo, with a clear line between AI work and human work.'),
+    t('4 位老板里 3 位在用外部 AI', '3 of 4 owners use outside AI'),
+    t('竞品 PetBoost 已有自动提醒、优惠工具和每周邮件。', 'Competitor PetBoost already has automatic reminders, offer tools and a weekly email.'),
+    t('有老板愿意为此花钱、花时间。谁的客人、谁批准、怎么停，第一版就要做对。', 'Some owners already spend money and time on this. Whose client, who approves and how to stop must be right in version one.')),
+  foot: CALLS(),
+  notes: [t('St. Louis 的 Brian 用一周多在 Grok 上搭了八个 bot，通过浏览器操作 MoeGo。纽约的 Brian 把截图放进 ChatGPT。Nick 用 ChatGPT 做每周分析，并在洗车生意里用 Go High Level。', 'Brian in St. Louis built eight bots on Grok in a little over a week; they operate MoeGo through a browser. Brian in New York pastes screenshots into ChatGPT. Nick uses ChatGPT for a weekly analysis and Go High Level in his car wash business.'),
+    t('Brian 还说 bot 会照字面执行指令：一句“他是 cat groomer”，这位美容师就排不到狗了。', 'Brian also says bots take instructions literally: after one remark that a groomer “is a cat groomer”, that groomer stopped getting dogs.'),
+    t('注意：这几位愿意折腾新工具，比一般老板走得靠前。需求在普通老板里有多普遍，还要验证。', 'Caution: these owners like to tinker and are ahead of the typical owner. How common the need is among ordinary owners still has to be tested.'),
+    t('PetBoost 出处：competitors/petboost/features.md 第 3 节。', 'PetBoost source: competitors/petboost/features.md, section 3.')] },
+
+/* 7 */
+{ k: t('一个有趣的发现', 'An interesting finding'), h: t('店长想增长，但说不出具体怎么做', 'Owners want to grow, but can’t say how'),
+  html: `<div class="body find"><div><p class="asked"><b>${t('我们问', 'We asked')}</b>${t('你们的营销计划是什么？打算怎么让生意增长？', 'What is your marketing plan? How will you grow?')}</p>
+    <p class="said">${t('没有一个人能说得具体', 'Not one could give specifics')}</p></div>
+  <div class="so"><div><h3>${t('旁证', 'Supporting research')} ${tag('res')}</h3><p>${t('老板很少从头做计划，多半是看到信号才反应：约满了、空下来了、客人没按时回来。', 'Owners rarely plan from a blank page. They react to signals: the book is full, the book is empty, clients don’t come back on time.')}</p></div>
+    <div><h3>${t('对我们意味着', 'What it means for us')} ${tag('ours')}</h3><p>${t('答案问不出来，要我们自己找：先服务好几个商家，慢慢摸索；或者找 growth 专家咨询。', 'Asking won’t give us the answer, so we have to find it: serve a few merchants well and learn as we go, or consult growth experts.')}</p></div></div></div>`,
+  foot: t('来源：团队访谈店长时的观察，不是逐字原话。旁证：docs/research B。', 'Source: the team’s observation from owner interviews, not a verbatim quote. Research: docs/research B.'),
+  notes: [t('这一页是团队在访谈里的观察，不是某一位店长的原话。', 'This is the team’s observation across interviews, not one owner’s words.'),
+    t('最接近有计划的是 Nick：他给自己定了每季度增长 5% 左右的目标，但每周该做什么，是靠 ChatGPT 分析数据后告诉他的。', 'Nick comes closest to having a plan: he usually aims for about 5% growth a quarter. But what to do each week comes from ChatGPT’s analysis of his data.'),
+    t('接到后面四页：调研里，营销怎么做、什么时候该变、什么算成功、每个工位的收入怎么看。', 'Leads into the next four slides: what research says about how to market, when to change, what counts as success, and how to read earnings.')] },
+
+/* 8 */
+{ k: t('调研 1/4：怎么做营销', 'Research 1/4: how to market'), h: t('先服务好老客，再花钱拉新', 'Look after existing clients first, then pay for new ones'),
+  html: `<div class="body" style="margin-top:26px"><table class="how"><thead><tr><th></th><th>${t('怎么做', 'What to do')}</th><th>${t('别这么做', 'What to avoid')}</th></tr></thead><tbody>
+    ${[[t('1. 留住老客', '1. Keep regulars'), t('离店前约好下次，再按每只宠物自己的节奏提醒', 'Book the next visit before they leave, then remind by each pet’s own rhythm'), t('不管什么宠物，都按同一个天数提醒', 'One fixed number of days for everyone')],
+       [t('2. 叫回逾期的客人', '2. Win back late ones'), t('先提醒，再发一条个人消息，最后才给优惠', 'A reminder, then a personal note, and an offer only at the end'), t('一上来就打折，客人会学会等', 'Opening with a discount: clients learn to wait')],
+       [t('3. 接住来问的人', '3. Answer inquiries'), t('几分钟内回复，打烊后也回，附上预约链接', 'Reply within minutes, after hours too, with a booking link'), t('隔几天才跟进没约完的人', 'Following up days after an unfinished booking')],
+       [t('4. 填上空档', '4. Fill empty slots'), t('先问候补名单和快到期的客人', 'Ask the waitlist and clients due soon first'), t('全店打折，或给老客发临期特价', 'Shop-wide discounts, or last-minute deals to regulars')],
+       [t('5. 带来新客', '5. Bring in new clients'), t('先做好 Google 商家资料和评价，再考虑广告', 'Get the Google profile and reviews right, then consider ads'), t('用优惠换好评；首次到店就大幅打折', 'Paying for reviews; big first-visit discounts')]]
+      .map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>`,
+  foot: t('来源：docs/research C（本地宠物美容店的营销方法）。多为软件厂商和行业媒体的说法，1 到 5 的排序是我们按调研结论整理的。', 'Source: docs/research C (marketing methods for local groomers). Mostly vendor and trade-press claims; the 1 to 5 order is ours, based on its conclusions.'),
+  notes: [t('调研的第一条结论：最大、证据也最多的杠杆，是店里已有的客人。离店前约下次、按毛质间隔提醒、在 90 天前发现逾期，成本都比拉新低。', 'The first conclusion in the research: the biggest and best-evidenced lever is the clients a shop already has. Booking the next visit at checkout, reminders by coat interval and catching late clients before day 90 all cost less than finding new ones.'),
+    t('几分钟内回复：5 分钟和 30 分钟相比，联系上的比例高很多，但这个数据来自 B2B 销售。约 46% 的美发沙龙预约发生在打烊后（Phorest，2019）。', 'Reply within minutes: contact rates are far higher at 5 minutes than at 30, but that data is from B2B sales. About 46% of salon bookings happen while the salon is closed (Phorest, 2019).'),
+    t('评价：97% 的消费者选本地商家时会看评价（BrightLocal，2026）。用优惠换评价违反 Google 的规定。', 'Reviews: 97% of consumers read reviews when choosing a local business (BrightLocal, 2026). Offering rewards for reviews breaks Google’s policy.'),
+    t('首次优惠可以换个做法：送剪指甲这类小服务，或者约好第二次才解锁优惠。', 'A better first-visit offer: a small free service such as a nail trim, or a discount that unlocks only when the second visit is booked.'),
+    t('调研一共列了 26 种方法，这里只放了主线。推荐奖励、幼犬计划、会员、社媒、社区活动等没有展开。', 'The research lists 26 methods; this slide keeps the main line. Referrals, puppy programs, memberships, social content and community events are left out.')] },
+
+/* 9 */
+{ k: t('调研 2/4：基于什么改变策略', 'Research 2/4: when to change strategy'), h: t('策略跟着信号变，先看店是太满还是太空', 'Strategy follows signals: first, is the shop too full or too empty?'),
+  html: `<div class="body" style="margin-top:26px"><div class="fork">
+    <div><h2>${t('太满', 'Too full')}</h2><p class="sig">${t('候补排到 6 周以上，或利用率超过 80%', 'Waitlist of 6+ weeks, or utilization above 80%')}</p><p class="act">${t('停下拉新，请老板考虑调价', 'Pause new-client ads; suggest a price review')}</p></div>
+    <div><h2>${t('太空', 'Too empty')}</h2><p class="sig">${t('未来两周的预约，明显少于本店平常', 'Bookings for the next two weeks clearly below the shop’s normal')}</p><p class="act">${t('先找逾期客人和候补名单，再拉新', 'Late clients and waitlist first, then new ones')}</p></div></div>
+    <table class="more"><thead><tr><th>${t('其他信号', 'Other signals')}</th><th>${t('参考线', 'Rule of thumb')}</th><th>${t('策略怎么变', 'What changes')}</th></tr></thead><tbody>
+    ${[[t('淡季快到了', 'Slow season ahead'), t('美国多在 1 月中到 2 月，10 月开始准备', 'Mid-January to February in most of the US; prepare from October'), t('趁年底客满预售套餐，把 12 月的客人约到 1 月', 'Pre-sell packages while full; rebook December clients into January')],
+       [t('老客来得越来越晚', 'Regulars coming later'), t('比自己平时的间隔晚了 25%', '25% past their own usual interval'), t('开始提醒；是服务出了问题，就先解决问题', 'Start reminders; if service is the cause, fix that first')],
+       [t('新客不回头', 'New clients don’t return'), t('90 天内第二次到店低于 30–45%', 'Second visit within 90 days below 30–45%'), t('重点从拉新转到首次到店后的跟进', 'Shift from finding new clients to first-visit follow-up')]]
+      .map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>`,
+  foot: t('来源：docs/research B（让店主改变计划的信号）。参考线多来自软件厂商和美发沙龙，应先和本店自己的历史比。', 'Source: docs/research B (signals that change an owner’s plan). Thresholds are mostly from vendors and hair salons; compare with the shop’s own history first.'),
+  notes: [t('调研说最大的两个分岔就是太满和太空。满的时候再做营销，只会多拒绝客人。', 'The research names too full and too empty as the two biggest forks. Marketing into a full book only means turning more people away.'),
+    t('太满时，店主常见的做法还有要求提前约、暂停接新客、招人。这些属于店铺政策和团队，由老板决定，Growth Agent 只转交信号。', 'When too full, owners also require pre-booking, pause new clients or hire. Those are shop policy and team decisions for the owner; Growth Agent only passes on the signal.'),
+    t('“明显少于平常”没有公认的数字。调研里暂用的例子是比本店平常低 15%。', 'There is no agreed number for “clearly below normal”. The research uses 15% below the shop’s own baseline as an example.'),
+    t('还有一类信号在平台之外。Nick 看搜索量决定这周拉新还是叫回老客；附近开了新店、天气和当地活动也要靠老板或外部数据。', 'Some signals sit outside the platform. Nick uses search volume to choose between new and existing clients; new competitors, weather and local events also need the owner or outside data.'),
+    t('节奏：每周看数字，每月复盘，每季度定重点，每年第四季度定目标和价格。', 'Cadence: check the numbers weekly, review monthly, set priorities each quarter, and set goals and prices in Q4.')] },
+
+/* 10 */
+{ k: t('调研 3/4：什么算成功', 'Research 3/4: what counts as success'), h: t('行业数据非常差，只能跟自己比，方法是做实验', 'Industry data is poor, so compare with yourself: run experiments'),
+  html: `<div class="body" style="margin-top:34px"><div class="why">
+    ${[['res', t('行业数据非常差', 'Industry data is poor'), t('17 项基准里，只有 1 项可信度高，多数来自厂商和模板网站。', 'Of 17 benchmarks, only one is highly reliable. Most come from vendors and template sites.')],
+       ['ours', t('所以只能跟自己比', 'So compare with yourself'), t('同一家店、同一段时间、情况相似的客人。', 'Same shop, same weeks, similar clients.')],
+       ['res', t('方法是做实验', 'The method: experiments'), t('每次都留一组对照，先不联系。', 'Every time, keep a control group we don’t contact yet.')]]
+      .map(([k, h, p]) => `<div>${tag(k)}<h2>${h}</h2><p>${p}</p></div>`).join('')}</div>
+    <div class="exp"><h3>${t('情况相似的客人，随机分成两组', 'Split similar clients into two groups at random')}</h3>
+      <div class="bar"><div class="a"><b>${t('实验组 80–90%', 'Test group 80–90%')}</b><span>${t('照常联系', 'Contact as planned')}</span></div><div class="b"><b>${t('对照组 10–20%', 'Control 10–20%')}</b><span>${t('先不联系', 'Not contacted yet')}</span></div></div>
+      <p>${t('两组回访率的差距，<b>才是营销带来的</b>。', 'The difference in how many come back <b>is what marketing earned</b>.')}</p></div></div>`,
+  foot: t('来源：docs/research A（基准可信度）、C（对照组做法）。“非常差”和“只能跟自己比”是我们的结论。', 'Source: docs/research A (benchmark reliability) and C (control groups). “Poor” and “compare with yourself” are our conclusions.'),
+  notes: [t('三份调研都说，宠物美容没有独立的行业基准，多数数字来自软件厂商。每项的可信度见后面的附表。', 'All three research files say there is no independent grooming benchmark; most numbers come from software vendors. The table that follows rates each one.'),
+    t('为什么不能只比前后：淡旺季、涨价、换美容师都会让数字变。同一段时间里留一组不联系，才分得清是不是营销的功劳。', 'Why not just compare before and after: season, price rises and staff changes all move the numbers. A group left alone in the same weeks shows whether marketing did it.'),
+    t('举例（不是真实数据）：联系的客人有 20% 回来，没联系的有 12% 回来，营销带来的是 8 个百分点，不是 20%。', 'Example (not real data): 20% of contacted clients come back and 12% of the control group do. Marketing earned 8 points, not 20%.'),
+    t('可以拿来比的指标：离店前约好下次、新客第二次到店、流失客人被叫回。发送量、打开率、点赞不算成功。', 'What to compare: next visit booked at checkout, new clients’ second visit, lapsed clients won back. Sends, opens and likes don’t count as success.'),
+    t('难处：小店客人少，对照组可能只有几个人，要累计几周再下结论。', 'The hard part: small shops have few clients, so a control group may be only a few people. Add up several weeks before concluding.'),
+    t('如果被问到行业参考值：离店前约好下次 50–70%，新客 90 天内第二次到店 30–45%，流失客人被叫回 5–15%，美容师利用率 75–80%。多来自软件厂商和美发沙龙，只当参考。', 'If asked for industry figures: next visit booked at checkout 50–70%, second visit within 90 days 30–45%, lapsed clients won back 5–15%, groomer utilization 75–80%. Mostly from vendors and hair salons; context only.')] },
+
+/* 11 */
+{ k: t('调研 4/4：收入效率', 'Research 4/4: revenue efficiency'), h: t('一个工位一年能收多少钱，看排没排满、单价够不够', 'What a station earns: is it full, and is the price right?'),
+  html: `<div class="body" style="margin-top:22px"><div class="top"><p class="num">${t('12.5–15 万美元', '$125–150k')}</p><p>${t('每个美容工位一年的收入参考（美国）', 'Reference revenue per grooming station per year (US)')} ${tag('res')}</p></div>
+    <p class="eqh">${t('Paragon 的算法，换算到一个工位', 'Paragon’s worked example, for one station')}</p>
+    <div class="eq">${[['6', t('每天几只狗', 'dogs a day')], ['22', t('每月营业天数', 'days a month')], ['80%', t('排满的比例', 'of slots filled')], ['$75', t('平均客单价', 'average ticket')]].map(([b, c]) => `<div><b>${b}</b><span>${c}</span></div>`).join('<i>×</i>')}<i>=</i><div class="out"><b>${t('$7,920 / 月', '$7,920 / month')}</b><span>${t('一年约 9.5 万美元', 'about $95k a year')}</span></div></div>
+    <p class="eqn">${tag('ours')}&ensp;${t('其他不变，客单价要到约 100 美元，才够得到 12.5 万美元。', 'With everything else the same, the ticket has to reach about $100 to get to $125k.')}</p>
+    <div class="fork"><div><h2>${t('没排满', 'Not full')}</h2><p class="act">${t('营销有用：叫回客人，填上空档', 'Marketing helps: win clients back, fill the gaps')}</p></div>
+    <div><h2>${t('排满了，收入还是低', 'Full, but revenue is low')}</h2><p class="act">${t('营销帮不上：看价格，看耗时', 'Marketing won’t help: look at price and time per dog')}</p></div></div></div>`,
+  foot: t('来源：docs/research A（Paragon，经 MoeGo 转述，可信度中等）。一个工位和全年的数字是我们换算的。先和本店自己的过去比。', 'Source: docs/research A (Paragon, via MoeGo; medium reliability). The per-station and yearly figures are our conversion. Compare with the shop’s own past first.'),
+  notes: [t('这个数衡量整家店的收入效率，不能单独证明营销有效：涨价、换美容师、改排班都会影响它。营销的功劳要看上一页的对照组。', 'This measures how efficiently the whole shop earns. It can’t prove marketing worked on its own: price rises, staff changes and schedules all move it. For marketing’s share, use the control group on the previous slide.'),
+    t('Paragon 的原例是 3 个工位：3 × 22 天 × 6 只 = 396 个名额，按 80% 算是 317 单，乘 75 美元，每月约 2.38 万美元。', 'Paragon’s original example has 3 stations: 3 × 22 days × 6 dogs = 396 slots, 80% of that is 317 grooms, times $75 is about $23.8k a month.'),
+    t('按这个例子换算，一年约 9.5 万美元，低于 12.5–15 万的参考值。可能是参考值用了更高的客单价，也可能算进了附加项目，调研里没有说明。要到 15 万美元，客单价约需 118 美元。', 'Converted to one station, the example gives about $95k a year, below the $125–150k reference. The reference may use a higher ticket or include add-ons; the research doesn’t say. Reaching $150k would take a ticket of about $118.'),
+    t('参考值的其他前提：每次全套美容约 1.25 个美容师工时；工位有人工作的时间超过 90%，美容师容易过劳，质量会下降。', 'Other assumptions: about 1.25 groomer-hours per full groom. Above 90% of open hours at the station, groomers risk burnout and quality drops.'),
+    t('调价由 Growth Agent 提方案、老板决定；排班和招人不归它管，只转交信号。', 'Growth Agent can propose a price change for the owner to decide. Schedules and hiring are outside its scope; it only passes on the signal.'),
+    t('我们看过的那家真实门店，数据里没有排班，现在算不出利用率。', 'The real shop we reviewed has no staff shifts in its data, so utilization can’t be computed today.')] },
+
+/* 12 */
+{ k: t('调研附表：单店基准', 'Research table: shop benchmarks'), h: t('17 项行业基准里，只有 1 项可信度高', 'Of 17 industry benchmarks, only one is highly reliable'),
+  html: (() => {
+    const R = { 3: t('高', 'High'), 2: t('中', 'Med'), 1: t('低–中', 'Low–Med'), 0: t('低', 'Low') };
+    const half = gs => `<table><thead><tr><th></th><th>${t('指标', 'Metric')}</th><th>${t('参考值', 'Reference')}</th><th class="rel">${t('可信度', 'Reliability')}</th></tr></thead><tbody>${gs.map(([g, rows]) => rows.map(([m, v, q], i) => `<tr>${i ? '' : `<td class="cat" rowspan="${rows.length}">${g}</td>`}<td class="m">${m}</td><td class="val">${v}</td><td class="rel">${q === null ? '' : `<span class="r${q}">${R[q]}</span>`}</td></tr>`).join('')).join('')}</tbody></table>`;
+    return `<div class="body bench" style="margin-top:22px">${half([
+      [t('产能', 'Capacity'), [
+        [t('每位美容师每天', 'Dogs per groomer'), t('4–8 只，上门 4–6 只', '4–8 a day; mobile 4–6'), 1],
+        [t('每次全套耗时', 'Time per full groom'), t('约 1.25 个工时', 'About 1.25 hours'), 2],
+        [t('利用率', 'Utilization'), t('约 80%，超过 90% 易过劳', 'About 80%; 90%+ is risky'), 1],
+        [t('约满到 3 周以后', 'Full for 3+ weeks'), t('41% 的美容师', '41% of groomers'), 2]]],
+      [t('价格', 'Price'), [
+        [t('美国客单价', 'US average ticket'), t('45–90 美元', '$45–90'), 0],
+        [t('多伦多全套美容', 'Toronto full groom'), t('120–300 加元以上，看体重', 'C$120–300+, by weight'), 0]]],
+      [t('收入', 'Revenue'), [
+        [t('买附加项目的客人', 'Buy an add-on'), t('目标 70–75% 以上', 'Target 70–75%+'), 1],
+        [t('零售占收入', 'Retail share'), t('10–20%，目标 15%', '10–20%, target 15%'), 0],
+        [t('毛利', 'Gross profit'), t('目标约 60%', 'Target about 60%'), 0]]]])}${half([
+      [t('人工', 'Labor'), [
+        [t('美容师提成', 'Groomer commission'), t('40–60%，多为 45–50%', '40–60%, mostly 45–50%'), 2],
+        [t('人工占服务收入', 'Labor share'), t('目标 35–45%', 'Target 35–45%'), 0],
+        [t('工资税和福利', 'Payroll tax, benefits'), t('工资之外至少加 12%', 'At least 12% on top'), 2],
+        [t('多伦多时薪', 'Toronto hourly wage'), t('17.95–27.50 加元，中位约 20', 'C$17.95–27.50, median ~20'), 3]]],
+      [t('留存', 'Retention'), [
+        [t('建议美容间隔', 'Advised interval'), t('长卷毛 4–8 周，短毛 8–12 周', 'Long 4–8 wks, short 8–12'), 2],
+        [t('首次后不再来', 'Lost after first visit'), '30–40%', 0],
+        [t('客户年留存', 'Yearly retention'), t('60–70%，优秀超过 80%', '60–70%, top 80%+'), 0],
+        [t('离店前约好下次', 'Rebook at exit'), t('上门美容目标 70% 以上', 'Mobile target 70%+'), 0]]],
+      [t('会员', 'Members'), [
+        [t('流失和终身价值', 'Churn, LTV'), t('没找到独立数据', 'No independent data'), null]]]])}</div>`; })(),
+  foot: t('来源：docs/research A 第 1 节，可信度按调研原文。多为美国数据，来自厂商和模板网站。', 'Source: docs/research A, section 1; reliability as rated there. Mostly US data from vendors and template sites.'),
+  notes: [t('怎么用这张表：先和本店自己的过去比，行业数字只当参考。可信度高的那一项是多伦多时薪，来自加拿大政府的 Job Bank。', 'How to use this: compare with the shop’s own past first and treat industry figures as context. The one highly reliable item is the Toronto wage, from the Canadian government’s Job Bank.'),
+    t('价格：洗澡加修剪常见 55–95 美元，城市比郊区贵 15–30%。多伦多全套：30 磅以下 120–130 加元以上，50 磅以下 160–215 加元以上，50 磅以上 260–300 加元以上。', 'Price: bath-and-cut is often $55–95, and urban markets charge 15–30% more than suburban ones. Toronto full groom: C$120–130+ under 30 lb, C$160–215+ up to 50 lb, C$260–300+ over 50 lb.'),
+    t('美容间隔：贵宾型 3–4 周，双层毛 6–12 周。客人一年实际来几次，没有找到公开的平均值；一份二手摘要说 51% 的人在家给狗美容。', 'Interval: 3–4 weeks for poodle types, 6–12 weeks for double coats. No published average for actual visits per year was found; one second-hand summary says 51% groom at home.'),
+    t('离店前约好下次：70% 是上门美容车的目标，不是美容店的。美发沙龙的参考是 50–70%，两者不能直接比。', 'Rebooked at checkout: 70% is a target for mobile groomers, not salons. Hair salons use 50–70%; the two can’t be compared directly.'),
+    t('净利率 20–33% 是模板网站的说法，对按提成付薪的店可能偏乐观，没有放进表里。零售的毛利率数据互相矛盾，也没有放。', 'A 20–33% net margin comes from template sites and is probably optimistic for a commission shop, so it is left out. Retail margin figures conflict and are left out too.'),
+    t('提成、人工和工资只作背景，薪酬不在 Growth Agent 的范围内。', 'Commission, labor and wages are background only; pay is outside Growth Agent’s scope.')] },
+
+/* 13 */
+{ k: t('Growth Agent 怎么工作', 'How Growth Agent works'), h: t('五步循环：看懂店、定重点、写、发、再证明有用', 'A five-step loop: read, decide, write, send, prove'),
+  html: `<div class="body" style="margin-top:26px"><div class="loop">
+    ${[[t('监控', 'Monitor'), t('发生了什么？', 'What happened?'), t('读 12 个月的到访记录，再每天看新线索、到期的宠物和空档。', 'Reads 12 months of visits, then checks new leads, pets due and open slots every day.'), t('产出：五个阶段的缺口', 'Output: the gap at each of five stages')],
+       [t('诊断与决策', 'Decide'), t('现在最该做哪件？', 'What matters most now?'), t('先说店卡在哪、不做什么，再分三类：自己做、问老板、只转交。', 'Names what holds the shop back and what not to do. Then sorts: do it, ask the owner, or pass it on.'), t('产出：重点和主意清单', 'Output: one focus and a set of ideas')],
+       [t('创造内容', 'Write'), t('说什么？', 'What to say?'), t('一次写给一位客人：宠物名字、该来的时间、常用美容师的空档。', 'One client at a time: the pet’s name, when it is due, and their groomer’s open times.'), t('产出：一对一的消息', 'Output: one-to-one messages')],
+       [t('发放', 'Send'), t('对谁、何时？', 'To whom, and when?'), t('到时候自动发，7 天最多一条。排满先不发，有投诉就停。', 'Sends when due, at most one in 7 days. Holds back when full, stops on a complaint.'), t('产出：预约，或转交给人', 'Output: a booking, or a handoff to a person')],
+       [t('复盘', 'Review'), t('有没有用？', 'Did it work?'), t('和没联系的相似客人比，扣掉本来就会来的。', 'Compares with similar clients left alone, and takes out those who would have come anyway.'), t('产出：周报和记忆', 'Output: weekly report and memory')]]
+      .map(([h, q, d, o], i) => `<div><span class="n">${i + 1}</span><h2>${h}</h2><p class="q">${q}</p><p class="d">${d}</p><p class="o">${o}</p></div>`).join('')}</div>
+    <p class="back">↺ ${t('学到的规律、老板定的规则和拒绝的理由都记下来，下一轮接着用。', 'What it learned, the owner’s rules and the reasons for a “no” are kept for the next round.')}</p>
+    <div class="todo"><b>${t('demo 还没做的', 'Not in the demo yet')}</b><p>${t('读平台外的评价、社媒和广告', 'Reading reviews, social and ads outside MoeGo')}</p><p>${t('写帖子、回复评价', 'Writing posts and replying to reviews')}</p><p>${t('交给 AI Receptionist，现在是转给真人', 'Handing off to AI Receptionist; today it goes to a person')}</p></div></div>`,
+  foot: t('来源：Growth Agent demo v3（虚构门店，产品还没上线）；五步框架来自 merchant-week-agents。', 'Source: Growth Agent demo v3 (a fictional shop, not a live product); the five-step frame is from merchant-week-agents.'),
+  notes: [t('监控：五个阶段是新线索、首次到店、常客、流失、会员。每只宠物按自己平时的间隔来算什么时候该来。', 'Monitor: the five stages are new leads, first visit, regulars, lapsed and members. Each pet’s due date comes from its own usual gap.'),
+    t('诊断与决策：五项日常任务自己做；价格和优惠要老板批准；店铺政策和团队的信号只转交，不给方案。', 'Decide: five daily jobs run on their own; price and offers need the owner’s approval; shop policy and team signals are only passed on, with no plan attached.'),
+    t('和早先的五步框架有一处不同：框架里每条内容都是待批准的草稿；demo 里老板先打开任务、看过规则，日常消息就不用逐条批准。', 'One difference from the earlier frame: there, every message is a draft awaiting approval. In the demo the owner turns a job on and sees its rules first, so routine messages need no approval one by one.'),
+    t('发放的其他规则：只联系同意接收的客人，9:00–19:00 之间发，每条短信都能退订，每天最多多约 6 单。', 'Other sending rules: only clients who agreed, between 9:00 and 19:00, every text can be opted out of, and at most 6 extra bookings a day.'),
+    t('复盘：老板说“先不要”时，会问原因，并问是这次还是以后都不要，答案写进记忆。', 'Review: when the owner says “not now”, it asks why, and whether that is for now or always. The answer goes into memory.')] },
+
+/* 14 */
+{ k: t('定位', 'Positioning'), h: t('和别的工具比，我们先判断该做什么，再证明做了有用', 'Unlike other tools, we first decide what matters, then prove it worked'),
+  html: `<div class="body" style="margin-top:26px"><table><thead><tr><th></th><th>${t('营销工具', 'Marketing tools')}<small>${t('短信、邮件群发类', 'text and email campaigns')}</small></th><th>PetBoost<small>${t('同行软件，据其公开页面', 'pet software, per its public pages')}</small></th><th class="us">Growth Agent<small>${t('设计目标，demo 阶段', 'design goal, demo stage')}</small></th></tr></thead><tbody>
+    ${[[t('起点', 'Starts with'), t('老板想好要发什么', 'The owner knows what to send'), t('一组检查和洞察卡，老板挑', 'Checks and insight cards; the owner picks'), t('说清店卡在哪，以及不做什么', 'Names what holds the shop back, and what not to do')],
+       [t('日常执行', 'Daily work'), t('按名单和时间发送', 'Sends by list and schedule'), t('按每只宠物的节奏和规则，自动提醒和挽回', 'Automatic reminders and win-back, by pet rhythm and rules'), t('先看有没有空档，排满就不发，有投诉马上停', 'Checks open slots first, holds back when full, stops on a complaint')],
+       [t('价格和优惠', 'Price and offers'), t('不涉及定价', 'Not covered'), t('工具齐全，会提示偏低的服务，老板自己设', 'Strong tools, flags underpriced services; the owner sets it up'), t('写好方案：依据、金额、把握、能否撤回', 'A ready proposal: evidence, value, confidence, can it be undone')],
+       [t('证明效果', 'Proof'), t('发送、打开和点击', 'Sends, opens and clicks'), t('每周邮件：收入、省下的时间、漏掉的钱', 'Weekly email: earned, time saved, money missed'), t('扣掉本来就会来的客人，只报净增', 'Leaves out clients who would have come anyway')]]
+      .map(r => `<tr>${r.map((c, i) => `<td class="${i === 3 ? 'us' : ''}">${c}</td>`).join('')}</tr>`).join('')}
+    </tbody></table><p class="honest">${tag('ours')}&ensp;${t('PetBoost 在提醒、优惠和周报上已经很强。只做这些赢不了，差别要落在判断和证明上。', 'PetBoost is already strong on reminders, offers and weekly reports. Those alone won’t win; judgment and proof have to be the difference.')}</p></div>`,
+  foot: t('来源：competitors/petboost/features.md 第 3 节（2026-12）。营销工具一列是概括，没有逐个产品核对。', 'Source: competitors/petboost/features.md, section 3 (2026-12). The marketing tools column is a generalization, not checked product by product.'),
+  notes: [t('PetBoost 和我们重叠最多的是客户生命周期：每只宠物的节奏、逾期标记、自动提醒、自动挽回码。每周五下午 4 点发 Weekly Wrap，另有 16 项 Pulse Checks。', 'PetBoost overlaps most on client lifecycle: per-pet rhythm, overdue flags, automatic reminders and win-back codes. It sends a Weekly Wrap every Friday at 4pm and has 16 Pulse Checks.'),
+    t('PetBoost 的“你批准后由 AI 修改”还在封闭测试。我们没有在它的公开页面看到扣除自然回访的算法；没登录它的产品，不能断定没有。', 'PetBoost’s “AI makes changes you approve” is in closed beta. We did not see a method for leaving out clients who would have returned anyway on its public pages. We have not logged in, so we can’t rule it out.'),
+    t('Zenoti、Vagaro、Klaviyo 也在做营销 agent，早先的调研有简单对比，这里没展开。', 'Zenoti, Vagaro and Klaviyo are building marketing agents too. Earlier research compares them briefly; it is not covered here.')] },
+
+/* 15 */
+{ k: t('难点', 'Difficulties'), h: t('六个难点，数据要最先解决', 'Six hard problems, and data comes first'),
+  html: `<div class="body hard">${[
+    ['res', t('数据不全', 'Missing data'), t('一家真实门店的数据里没有排班、价格历史和毛质，现在算不出利用率。', 'One real shop’s data has no staff shifts, price history or coat type, so utilization can’t be computed today.'), t('从预约记录推算，缺的问老板', 'Infer from bookings, ask the owner for the rest')],
+    ['ours', t('选对杠杆', 'Choosing the lever'), t('店已经排满还去拉客，只会多拒绝客人、白送折扣。', 'Pushing demand into a full shop means more people turned away and wasted discounts.'), t('先看产能，也说清不做什么', 'Check capacity first, and say what we won’t do')],
+    ['res', t('证明效果', 'Proving the effect'), t('有些客人不联系也会回来。我们看过的厂商案例都没有对照组。', 'Some clients come back anyway. None of the vendor case studies we read had a comparison group.'), t('每次留一小组不联系，只报净增', 'Leave a small group alone and report only the difference')],
+    ['res', t('短信许可', 'Message consent'), t('一家真实门店 39% 的活跃客户不能收营销短信，约 5 个月有 410 条提醒没发出去。', 'At one real shop, 39% of active clients can’t get marketing texts, and 410 reminders were blocked in about 5 months.'), t('到店时补许可，规则请法务确认', 'Ask for consent in the shop; have legal confirm the rules')],
+    ['cust', t('信任和权限', 'Trust and permission'), t('美容师会因为客人被 bot 约走而不高兴，bot 也会照字面执行指令。', 'Groomers get upset when a bot books their clients, and bots take instructions literally.'), t('先逐条批准，再一类一类放开', 'Approve each one first, then open up type by type')],
+    ['ours', t('小店数据少', 'Small shops, little data'), t('对比组只有几个人时，多一单就会改变结论。', 'When the comparison group is only a few people, one booking can change the conclusion.'), t('累计几周再下结论', 'Wait for several weeks of results')]
+   ].map(([k, h, p, d]) => `<div>${tag(k)}<h2>${h}</h2><p>${p}</p><p class="do">${d}</p></div>`).join('')}</div>`,
+  foot: t('来源：真实数据复核、策略层设计稿、merchant-week-agents（客户通话）。橙色一行是我们的应对思路。', 'Sources: real-data review, strategy-layer draft, merchant-week-agents (customer calls). The orange lines are our proposed answers.'),
+  notes: [t('数据排第一，是我们的判断：产能和每只宠物的间隔算不准，后面的判断、发送和证明都不可靠。', 'Putting data first is our view: if capacity and each pet’s interval are wrong, the diagnosis, the sending and the proof are all unreliable.'),
+    t('五种增长模式里有三种（排不满、排满但价低、忙但不赚钱）靠利用率、每小时收入和上次调价时间来判断，这家店的数据都算不出。', 'Three of the five growth modes (empty chairs, full and underpriced, busy but not profitable) rely on utilization, revenue per groomer-hour and time since the last price change. None can be computed from this shop’s data.'),
+    t('美国短信规则（TCPA）和弃单跟进算不算营销，还没有法务结论。', 'US texting rules (TCPA), and whether abandoned-booking follow-up counts as marketing, have no legal answer yet.'),
+    t('产品 demo（虚构门店）里的例子：8 人的对比组多约 1 单，扣掉的就从 4 单变成 8 单。', 'Example from the product demo (a fictional shop): one more booking in the 8-person comparison group would take out 8 bookings instead of 4.'),
+    t('长期办法是用 MoeGo 的匿名汇总数据做同行对比，能不能用还要决定。', 'The long-term answer is peer comparison from MoeGo’s anonymized data. Whether we may use it is still to be decided.')] },
+
+/* 16 */
+{ k: t('下一步', 'What to do next'), h: t('先用“到期约下次”这一件事证明有效，再往外扩', 'Prove it with one job, rebooking due clients, then expand'),
+  html: `<div class="body" style="margin-top:22px"><ol class="next">${[
+    [t('定边界', 'Set the boundaries'), t('和 AI Receptionist 怎么分工，哪些动作必须老板批准。', 'Who does what with the AI Receptionist, and which actions always need the owner.')],
+    [t('备数据', 'Prepare the data'), t('算出每只宠物的间隔和可约空档，用过去半年的记录回测，不发一条消息。', 'Compute each pet’s interval and the open slots, then back-test on the past six months without sending a message.')],
+    [t('过合规', 'Clear the rules'), t('请法务确认到期提醒和弃单跟进算不算营销短信。', 'Ask legal whether due reminders and abandoned-booking follow-up count as marketing texts.')],
+    [t('小范围试点', 'Run a small pilot'), t('先只出名单，再逐条批准，最后自动发。全程留对比组。', 'List only, then approve each message, then automatic. Keep a comparison group throughout.')],
+    [t('加上老板的决策', 'Add owner decisions'), t('先做调价方案和周报，再做季节计划和优惠，最后是扩张。', 'Price proposals and the weekly report first, then seasonal plans and offers, expansion last.')]
+   ].map(([h, p]) => `<li><h2>${h}</h2><p>${p}</p></li>`).join('')}</ol>
+   <p class="ask"><b>${t('需要拍板：', 'Decisions needed: ')}</b>${t('① Growth 和 AI Receptionist 的分工；② 能不能用匿名汇总的商家数据做同行对比。', '(1) how Growth and the AI Receptionist split the work; (2) whether we may use anonymized merchant data for peer comparison.')}<br><b>${t('同时进行：', 'In parallel: ')}</b>${t('带着产品 demo 回访这几位老板，再找几位普通老板验证。', 'take the product demo back to these owners, and test it with some typical owners too.')}</p></div>`,
+  foot: t('步骤来自已有的闭环开发方案和策略层设计稿，先后顺序是我们的判断。负责人和时间未定。', 'Steps come from the existing rebooking build plan and the strategy-layer draft; the order is our view. Owners and dates are not set.'),
+  notes: [t('为什么先做到期约下次：4 位老板都提到，数据在 MoeGo 里，结果能直接算到预约。', 'Why rebooking first: all 4 owners raised it, the data is in MoeGo, and results trace directly to bookings.'),
+    t('策略层设计稿的建议顺序是：门店模型和诊断，先看产能再发送，然后是调价备忘录和周报。', 'The strategy-layer draft suggests this order: shop model and diagnosis, capacity checks before sending, then the price memo and weekly report.'),
+    t('试点的过关标准（已有方案）：到期客户约上下一次的比例高于基线，退订和投诉没有上升。', 'Pilot pass mark (existing plan): the share of due clients who book their next visit beats the baseline, and opt-outs and complaints don’t rise.'),
+    t('回访老板是我们的建议，来源里没有。已有五类商家的访谈提纲可以用。', 'Going back to the owners is our suggestion, not from a source. Interview scripts already exist.')] }
+];
+
+/* ---------- render and controls ---------- */
+const stage = document.getElementById('stage'), bar = document.getElementById('bar'), notes = document.getElementById('notes');
+let cur = Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1), total = 0;
+function render() {
+  const s = SLIDES(); total = s.length; cur = Math.min(cur, total - 1);
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+  document.title = t('MoeGo Growth：客户、定位和下一步', 'MoeGo Growth: customers, positioning and next steps');
+  stage.innerHTML = s.map((x, i) => `<section class="slide ${x.cls || ''}" aria-label="${i + 1}">${x.k ? `<p class="kicker">${x.k}</p>` : ''}${x.h ? `<h1>${x.h}</h1>` : ''}${x.html}<footer class="foot"><span>${x.foot || ''}</span><span class="pg">${i + 1} / ${total}</span></footer></section>`).join('');
+  bar.innerHTML = [['prev', '‹', t('上一页', 'Previous')], ['next', '›', t('下一页', 'Next')], ['notes', t('备注', 'Notes'), t('讲稿备注（N）', 'Speaker notes (N)')], ['lang', t('EN', '中文'), t('切换语言（L）', 'Switch language (L)')], ['full', t('全屏', 'Full screen'), t('全屏（F）', 'Full screen (F)')], ['print', 'PDF', t('打印成 PDF', 'Print to PDF')]]
+    .map(([a, l, h]) => `<button data-a="${a}" title="${h}" aria-label="${h}" ${a === 'notes' ? `aria-pressed="${document.body.classList.contains('notes')}"` : ''}>${l}</button>`).join('');
+  show(cur);
+}
+function show(i) {
+  cur = Math.max(0, Math.min(total - 1, i));
+  [...stage.children].forEach((el, k) => el.classList.toggle('on', k === cur));
+  notes.innerHTML = SLIDES()[cur].notes.map(p => `<p>${p}</p>`).join(''); notes.scrollTop = 0;
+  history.replaceState(null, '', '#' + (cur + 1));
+}
+function fit() {
+  const h = innerHeight * (document.body.classList.contains('notes') ? .7 : 1), k = Math.min(innerWidth / 1600, h / 900);
+  stage.style.transform = `scale(${k})`; stage.style.left = (innerWidth - 1600 * k) / 2 + 'px'; stage.style.top = (h - 900 * k) / 2 + 'px';
+}
+const act = {
+  prev: () => show(cur - 1), next: () => show(cur + 1),
+  notes: () => { document.body.classList.toggle('notes'); render(); fit(); },
+  lang: () => { LANG = LANG === 'zh' ? 'en' : 'zh'; const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u); render(); },
+  full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}),
+  print: () => window.print()
+};
+bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { act[b.dataset.a](); if (document.activeElement) document.activeElement.blur(); } });
+stage.addEventListener('click', e => { if (String(getSelection())) return; e.clientX < innerWidth * .25 ? act.prev() : act.next(); });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+  const k = { ArrowRight: 'next', ArrowDown: 'next', PageDown: 'next', ' ': 'next', ArrowLeft: 'prev', ArrowUp: 'prev', PageUp: 'prev', n: 'notes', N: 'notes', l: 'lang', L: 'lang', f: 'full', F: 'full' }[e.key];
+  if (k) { e.preventDefault(); act[k](); } else if (e.key === 'Home') show(0); else if (e.key === 'End') show(total - 1);
+});
+let idle; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2500); };
+addEventListener('mousemove', wake); addEventListener('resize', fit); addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+render(); fit(); wake();
+</script>
+</body>
+</html>
