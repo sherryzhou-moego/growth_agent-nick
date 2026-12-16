@@ -1645,12 +1645,12 @@
   .px-bar i.ap { background: var(--success-500); margin-left: 2px; border-radius: 0 4px 4px 0; }
   .px-bar i:has(+ .ap) { border-radius: 0; }
   /* Autopilot's share: the same green block in every chart */
-  .ap-in { margin-top: 14px; padding: 10px 12px 11px; border-radius: 10px; background: var(--success-50); font-size: 12.5px; line-height: 18px; color: var(--n-800); }
+  .ap-in { margin-top: 14px; padding: 10px 12px 11px; border: 1px solid var(--n-300); border-radius: 10px; background: var(--side-bg); font-size: 12.5px; line-height: 18px; color: var(--n-800); }      /* the sidebar's colour */
   .ap-in-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; color: var(--n-900); }
   .ap-in-top i, .ap-line i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--success-500); margin-right: 6px; }
   .ap-in-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 3px 0 4px; }
   .ap-in-row b { min-width: 44px; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--n-900); }
-  .ap-in-bar { height: 8px; border-radius: 4px; background: var(--n-0); overflow: hidden; }
+  .ap-in-bar { height: 8px; border-radius: 4px; background: var(--n-200); overflow: hidden; }
   .ap-in-bar i { display: block; height: 100%; border-radius: 4px; background: var(--success-500); }
   .ap-in p { margin: 0; }
   .px-tile .ap-line { display: block; margin-top: 5px; font-weight: 600; color: var(--n-900); }
@@ -1870,7 +1870,8 @@
   .stage .ob-wizard:not(.fd) .ob-wiz-head { background: var(--n-0); border-color: var(--soft-border); }
   .stage .ob-wizard:not(.fd) .ob-wiz-body { gap: 20px; }
   .stage .scan-found-tray { background: var(--n-0); border: 1px solid var(--soft-border); }
-  .subnav { background: #FDFCFB; gap: 8px; }      /* sidebar: the lighter of the two */
+  .stage, .subnav { --side-bg: #FDFCFB; }
+  .subnav { background: var(--side-bg); gap: 8px; }      /* sidebar: the lighter of the two */
   .subnav-btn:hover { background: #F8F6F2; }
   .subnav-btn.active, .subnav-btn.active:hover { background: var(--n-0); border-color: transparent; box-shadow: 0 2px 10px rgba(29, 33, 36, .10); }      /* selected: white with a light shadow, no border */
 
@@ -1907,7 +1908,7 @@
   .stage :is(.panel, .px-card, .pp-panel, .cn) :is(.panel, .px-card, .px-tile, .px-note, .ap-rule, .ap-plan, .ap-result) { box-shadow: none; }
   /* fills too close to the page background: white */
   .stage :is(.ht, .px-tile, .px-note, .ln-plan, .ap-rule, .ap-plan, .ap-result) { background: var(--n-0); }
-  .stage .cl > div + div { background: var(--n-0); }      /* Clients: the right half of each card */
+  .stage .cl > div + div { background: var(--side-bg); }      /* Clients: the right half of each card */
   .stage .ds-card { --n-quiet: var(--n-0); }      /* tasks not on yet */
   .stage .ap-tab:not(.on) { background: var(--n-0); border-color: var(--n-300); }
   .stage .ap-tab:not(.on):hover { background: var(--n-200); }
@@ -1937,7 +1938,7 @@
   .bz .gs-sg.base.ghost, .bz .gs-leg i.ghost { background: var(--bz-pale); border-color: var(--bz-base); }
   .bz .ap-in-row { grid-template-columns: auto minmax(0, 1fr); }      /* the share as a number: the chart above already draws it */
   .bz .ap-in-bar { display: none; }
-  .bz .ap-in.did { background: var(--bz-pale); } .bz .ap-in.did .ap-in-top i { background: var(--bz-base); }
+  .bz .ap-in.did .ap-in-top i { background: var(--bz-base); }
   .bz .px-card > .bz-plot { margin-top: 16px; }
   .bz-plot { position: relative; font-size: 12px; line-height: 16px; color: var(--n-700); }
   .bz-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
