@@ -1706,14 +1706,6 @@
     .gv-bars.line > span { grid-template-columns: 148px minmax(0, 1fr) 32px; gap: 0 12px; align-items: center; font-size: 13px; line-height: 18px; }
     .gv-bars.line i { order: 1; grid-column: auto; height: 28px; } .gv-bars.line b { order: 2; text-align: right; }
   }
-  /* two bars of the same people, each split its own way */
-  .gv-splits { display: grid; gap: 14px; }
-  .gv-split { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 14px; font-size: 13px; line-height: 18px; color: var(--n-700); }
-  .gv-split > span { padding-top: 4px; }
-  .gv-split > div { display: flex; gap: 2px; }
-  .gv-split > div > span { min-width: 0; }
-  .gv-split i { display: block; height: 26px; } .gv-split > div > span:first-child i { border-radius: 4px 0 0 4px; } .gv-split > div > span:last-child i { border-radius: 0 4px 4px 0; }
-  .gv-split small { display: block; margin-top: 5px; white-space: nowrap; } .gv-split small b { font-size: 15px; line-height: 18px; font-weight: 800; color: var(--n-900); }
   /* Start from scratch: its name, and who to start from */
   .bk-own-row { display: grid; gap: 7px; margin-top: 14px; } .bk-own-row .input-field { width: 100%; }
   /* one bar in two parts */
@@ -1770,7 +1762,6 @@
     .gv-pet { grid-template-columns: minmax(0, 1fr); } .gv-pet > span:last-child { grid-column: auto; }
     .gv-pet > span:first-child { display: flex; align-items: baseline; gap: 6px; margin-bottom: 30px; } .gv-pet + .gv-pet > span:first-child { margin-bottom: 12px; }
     .gv-pets { padding-top: 0; }
-    .gv-split { grid-template-columns: minmax(0, 1fr); } .gv-split > span { padding: 0 0 4px; } .gv-split small b { display: block; }
     .gv.main .gv-big { flex-wrap: wrap; }
   }
   .fx-grow .fd-ico, .id-top .fd-ico, .pl-ico { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px; }
@@ -2477,7 +2468,6 @@
     leadsUsualBooked: 16,                // derived: 127 booked ÷ 8
     leadsFirstText: 'about 20 hours',    // real: middle wait of the leads who didn’t book and did get a text
     leadsTextedOnce: 43,                 // real: of the 52 who didn’t book and got a text from the team, those who got only one
-    leadsWait: [14, 14, 24],             // real: the same 52, first text within 4 hours · 4 to 24 hours · after more than a day (longest 11 days)
     lapsedPassed: 96, lapsedCameBack8w: 16,      // real: regulars who became lapsed Oct 19 – Dec 13 · came back since
     weeklyVisits: [['Oct 19', 151, 13995], ['Oct 26', 142, 12680], ['Nov 2', 169, 14780], ['Nov 9', 154, 14055], ['Nov 16', 173, 15730], ['Nov 23', 165, 13955], ['Nov 30', 159, 14865], ['Dec 7', 189, 16175]],   // real: finished visits and net sales a week
     // real: finished visits for the 52 full weeks from Monday, December 15, 2025
@@ -8170,8 +8160,6 @@
   const FINDINGS = () => {
     const n = x => x.toLocaleString('en-US'), img = label => `role="img" aria-label="${label}"`;
     const rows = list => { const top = Math.max(...list.map(x => x[1])); return `<div class="gv-plot gv-bars line" ${img(list.map(x => `${x[2]}: ${n(x[1])}`).join('; '))}>${list.map(([cls, v, label]) => `<span>${label}<b>${n(v)}</b><i class="${cls}" style="width:${(v / top * 100).toFixed(1)}%"></i></span>`).join('')}</div>`; };
-    // the same people split two ways: [label, [[cls, n, words]]], every bar the full width
-    const splits = list => `<div class="gv-plot gv-splits tnum">${list.map(([label, parts]) => `<div class="gv-split"><span>${label}</span><div ${img(`${label}: ${parts.map(x => `${x[1]} ${x[2]}`).join(', ')}`)}>${parts.map(([c, v, t]) => `<span style="flex:${v} 1 0"><i class="${c}"></i><small><b>${v}</b> ${t}</small></span>`).join('')}</div></div>`).join('')}</div>`;
     // columns with the number on top: list as in rows, tall = the highest one in px
     const cols = (list, tall, cls = '') => { const top = Math.max(...list.map(x => x[1])); return `<div class="gv-plot ${cls}" ${img(list.map(x => `${x[2]}: ${n(x[1])}`).join('; '))}><div class="gv-cols">${list.map(([c, v]) => `<span><b>${n(v)}</b><i class="${c}" style="height:${Math.max(Math.round(v / top * tall), 3)}px"></i></span>`).join('')}</div><div class="gv-x">${list.map(x => `<small>${x[2]}</small>`).join('')}</div></div>`; };
     const key = list => `<div class="gv-key">${list.map(([cls, x]) => `<span><i class="${cls}"></i>${x}</span>`).join('')}</div>`;
@@ -8183,11 +8171,10 @@
     const top = Math.max(...DAYS.map(x => Math.max(x.full, x.booked))), px = v => Math.round(v / top * 122), tip = x => `${dayName(x.d)}: ${x.closed ? 'closed' : `${x.booked} booked, about ${x.open} open`}`;
     return [
       ['What holds you back', [
-        { id: 'leads', title: 'Follow-up texts come late, and mostly once', big: N.leadsFirstText.replace('about ', '~'), unit: 'typical wait for your team’s first text',
-          plot: splits([['First text took', [['pale', N.leadsWait[0], 'in 4 hours'], ['data', N.leadsWait[1], '4–24 hours'], ['act', N.leadsWait[2], 'over a day']]],
-            ['Texts they got', [['data', K.leadsTexted - N.leadsTextedOnce, 'got 2–3'], ['act', N.leadsTextedOnce, 'got only one']]]]),
-          note: `<span>The <b>${K.leadsTexted}</b> new leads your team texted who didn’t book, last 8 weeks</span><span>Calls aren’t in this data</span>`,
-          help: `<b>I reply within minutes in the daytime, offer open times, and follow up if there’s no answer.</b> About ${money(K.worth.leads)} a year if 1 in 10 of all ${N.leadsNotBooked} who didn’t book does, at this pace (estimate).` },
+        { id: 'leads', title: '4 in 10 new leads don’t book', big: `${Math.round(K.leadsBooked / N.leads * 100)}%`, unit: `of ${N.leads} new leads booked, last 8 weeks`,
+          plot: `<div class="gv-plot gv-bar" ${img(`${N.leadsNotBooked} not booked, ${K.leadsBooked} booked`)}><span style="flex:${N.leadsNotBooked} 1 0"><i class="act"></i><small><b>${N.leadsNotBooked}</b>not booked</small></span><span style="flex:${K.leadsBooked} 1 0"><i class="data"></i><small><b>${K.leadsBooked}</b>booked</small></span></div>`,
+          note: '<span>All new leads, October 19 to December 13</span>',
+          help: `<b>If a new lead doesn’t book, I call right away.</b> After 7 PM, I call at 9 the next morning. No answer? I text. About ${money(K.worth.leads)} a year if 1 in 10 of them books, at this pace (estimate).` },
         { id: 'nonext', title: 'Regulars with no next visit', big: K.regularsNothing, unit: `of ${n(N.regulars)} regulars`,
           plot: `<div class="gv-plot gv-bar" ${img(`${K.regularsNothing} regulars have nothing booked, ${K.regularsBooked} have a next visit`)}><span style="flex:${K.regularsNothing} 1 0"><i class="act"></i><small><b>${K.regularsNothing}</b>nothing booked</small></span><span style="flex:${K.regularsBooked} 1 0"><i class="data"></i><small><b>${K.regularsBooked}</b>booked</small></span></div>`,
           note: '<span>Without a date, they come back later.</span>',
