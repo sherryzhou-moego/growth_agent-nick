@@ -1842,6 +1842,34 @@
   .cn-item .chev { font-size: 9px; color: var(--n-600); }
   .cn-more { padding: 0 16px 14px; }
   .cn-more .link { display: inline-block; margin-top: 10px; }
+  .cap { display: grid; grid-template-columns: 326px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .cap-list h2 { margin: 16px 0 4px 12px; font-size: 14.5px; line-height: 20px; font-weight: 800; color: var(--n-900); } .cap-list h2:first-child { margin-top: 0; }
+  .cap-item { display: block; width: 100%; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; text-align: left; }
+  .cap-item:hover { background: var(--n-0); }
+  .cap-item.on { background: var(--brand-50); border-color: #FBDCCB; }
+  .cap-item .r { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .cap-item b { font-size: 13.5px; line-height: 19px; font-weight: 700; color: var(--n-900); }
+  .cap-item .l { display: block; margin-top: 1px; font-size: 12px; line-height: 17px; color: var(--n-700); }
+  .cap-tag { flex: none; padding: 1px 7px; border-radius: 999px; background: var(--n-200); font-size: 11px; line-height: 17px; font-weight: 700; color: var(--n-700); white-space: nowrap; }
+  .cap-tag.ai { background: #FCE3D6; color: #A8410A; }
+  .cap-show { position: sticky; top: 70px; border: 1px solid var(--soft-border, var(--n-300)); border-radius: 14px; background: var(--n-0); box-shadow: var(--soft-shadow); overflow: hidden; }
+  .cap-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--n-300); }
+  .cap-hd b { display: block; font-size: 16px; line-height: 22px; font-weight: 800; color: var(--n-900); } .cap-hd span, .cap-hd .link { font-size: 12px; line-height: 17px; color: var(--n-600); } .cap-hd .link { color: var(--n-900); }
+  .cap-stage { padding: 22px 20px; background: var(--n-warm); }
+  .cap-notes { margin: 0; padding: 14px 18px 16px; list-style: none; display: grid; gap: 8px; border-top: 1px solid var(--n-300); }
+  .cap-notes li { position: relative; padding-left: 16px; font-size: 13.5px; line-height: 19px; font-weight: 600; color: var(--n-900); }
+  .cap-notes li::before { content: ''; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-500); }
+  /* The pieces: the page's own blocks, in a narrower place */
+  .cap-piece > * { margin: 0; } .cap-piece > * + * { margin-top: 12px; }
+  .cap-piece h1 { font-size: 20px; line-height: 27px; }
+  .cap-piece .gv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cap-piece .gv-row > .main { grid-column: 1 / -1; }
+  .cap-piece .cl { grid-template-columns: minmax(0, 1fr); } .cap-piece .cl > div + div { border-left: 0; border-top: 1px solid var(--n-300); }
+  .cap-piece .cap-td { border: 1px solid var(--n-300); border-radius: 12px; overflow: hidden; background: var(--n-0); }
+  .cap-piece .td-body { overflow: visible; } .cap-piece .set { position: static; width: auto; max-width: none; height: auto; max-height: none; box-shadow: none; border: 1px solid var(--n-300); animation: none; }
+  .cap-options .iv-t b { font-size: 19px; }
+  .dock-back { margin-right: 6px; font-size: 12.5px; font-weight: 700; color: var(--brand-600); white-space: nowrap; }
+  @container stage (max-width: 800px) { .cap { grid-template-columns: 210px minmax(0, 1fr); gap: 14px; } .cap-tag { display: none; } }
+  @media (max-width: 760px) { .cap { display: block; } .cap-show { position: static; margin-top: 16px; } }
 
   @media (max-width: 1100px) {
     .id-cols, .px-three { grid-template-columns: minmax(0, 1fr); }
@@ -2586,7 +2614,7 @@
     {
       id: 'lead', name: 'New lead follow-up', aim: 'Get every prospect to a first appointment',
       find: { title: 'Follow up with every new lead', benefit: 'So no inquiry goes cold.', icon: 'lead', tone: 'orange', big: `${N.leadsNotBooked}`, small: 'new leads didn’t book in the last 8 weeks',
-        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking. It asks them to call', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'If a new lead doesn’t reply, I follow up automatically.' } },
+        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking. It asks them to call', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'If a new lead doesn’t book, I follow up right away with a call.' } },
       score: { done: 'Booked', unit: 'booked', week: N.week.leadsBooked },
       result: `${N.week.leadsWorked} leads worked on · ${N.week.leadsBooked} extra booked`,
       week: { bookings: N.week.leadsBooked, revenue: N.week.leadsBooked * N.avgVisit },
@@ -3376,24 +3404,26 @@
   };
   const decDay = t => `December ${21 + Math.floor(t / 1440)}`;
 
-  // What it can do: [id, name, line, kind, notes, page it opens, link text]
+  // What it can do: [id, name, line, AI ability ('' = a product feature), notes]. The example next to each one is in CAN_SHOW.
   const CAN = [
     ['Understands your business', [
-      ['hold', 'Names what holds you back', 'Reads your data and finds the main problem.', 'Reads', ['Names one problem, in plain words.', 'Shows where clients slip away: new leads, regulars, lapsed clients.', 'Says what to work on first.'], 'findings', 'See Findings'],
-      ['rhythm', 'Knows when each pet is due', 'Uses each pet’s own rhythm, not one rule for all.', 'Predicts', ['Learns a pet’s usual gap from its past visits.', 'Late when that time has passed. Lapsed at more than twice the gap.', 'A client who comes every 12 weeks is left alone at 11.'], 'clients:regulars:late', 'See it in Clients'],
-      ['groups', 'Sees patterns across your clients', 'Sorts them into groups, with a next step for each one.', 'Reads', ['Groups new leads by how far they got.', 'Says what the number means, and which task takes it on.'], 'clients', 'See Clients']]],
+      ['hold', 'Names what holds you back', 'Reads a year of visits and finds the main problem.', 'Reads', ['Names one problem, in plain words.', 'Shows where clients slip away: new leads, regulars, lapsed clients.', 'Says what to work on first.']],
+      ['rhythm', 'Knows when each pet is due', 'Uses each pet’s own rhythm, not one rule for all.', 'Predicts', ['Learns a pet’s usual gap from its past visits.', 'Late when that time has passed. Lapsed at more than twice the gap.', 'A client who comes every 12 weeks is left alone at 11.']],
+      ['groups', 'Sees patterns across your clients', 'Sorts them into groups, with a next step for each.', 'Reads', ['Groups clients by how far they got, or how long they’ve been away.', 'Says what the number means, and which Autopilot takes it on.']],
+      ['ahead', 'Looks six months ahead', 'Forecasts your visits from your own past year.', 'Predicts', ['Uses your last 26 weeks without a holiday.', 'Gives a likely range, not just one number.', 'Shows what’s already booked next to what’s expected.']]]],
     ['Works every day', [
-      ['match', 'Matches people to the right opening', 'Looks at the days ahead and who is due.', 'Decides', ['Looks at every day of the next two weeks against a full day.', 'Offers each client the days that still have room.', 'Their usual groomer comes first.', 'Leaves full days alone.'], 'business', 'See Business numbers'],
-      ['tasks', `Runs ${['zero', 'one', 'two', 'three', 'four', 'five'][FLOWS.length]} tasks every day`, 'From new leads to lapsed clients.', '', ['One task for each stage, each with its own settings.', 'Switch any task off whenever you like.', 'Starts by itself. No lists to build.'], 'autopilot', 'See Autopilot'],
-      ['writes', 'Writes to one client at a time', 'About their pet, with a real opening.', 'Writes', ['Names the pet, the groomer and the open time.', 'Uses your own wording. You can teach it more.', 'The reply turns into a booking.'], 'autopilot:lead', 'See New lead follow-up'],
-      ['holds', 'Knows when not to send', 'Checks bookings, the pet’s rhythm and your tags first.', 'Decides', ['Contacts only clients who can get marketing texts or email.', 'Skips anyone who got your mass text this week.', 'A regular who seems quiet may just have a long gap. Then no message goes out.', 'Never contacts a client whose pets have passed away.'], 'memory', 'See Memory'],
-      ['replies', 'Reads replies, brings in a person', 'When a question needs the front desk.', 'Reads', ['Sees that this one needs a person, and says why.', 'Tells the client what happens next.', 'Keeps the answer, so it can help the next client itself.'], 'dashboard', 'See Dashboard']]],
+      ['tasks', `Runs ${['zero', 'one', 'two', 'three', 'four', 'five'][FLOWS.length]} Autopilots every day`, 'From new leads to lapsed clients.', '', ['One for each stage, each with its own settings.', 'Starts by itself. No lists to build.', 'Switch any of them off whenever you like.']],
+      ['own', 'Lets you add your own', 'Pick a goal, or start from scratch.', '', ['You choose who it’s for, the steps and the messages.', 'Nothing goes out until you turn it on.']],
+      ['match', 'Matches people to the right opening', 'Looks at the days ahead and who is due.', 'Decides', ['Looks at every day of the next two weeks against a full day.', 'Offers each client the days that still have room.', 'Their usual groomer comes first.', 'Leaves full days alone.']],
+      ['writes', 'Writes to one client at a time', 'About their pet, with a real opening.', 'Writes', ['Names the pet, the groomer and the open time.', 'Uses your own wording. You can teach it more.', 'The reply turns into a booking.']],
+      ['holds', 'Knows when not to send', 'Checks permissions, bookings and your rules first.', 'Decides', ['Contacts only clients who can get marketing texts or email.', 'Doesn’t call a lapsed client who got your mass text this week.', 'Never contacts a client whose pets have passed away.']],
+      ['replies', 'Reads replies, brings in a person', 'When a question needs the front desk.', 'Reads', ['Sees that this one needs a person, and says why.', 'Tells the client what happens next.', 'Keeps the answer, so it can help the next client itself.']]]],
     ['Brings you decisions', [
-      ['options', 'Brings you ideas to grow', 'Says what it saw, and what it could bring.', 'Reads', ['Finds them in your own data.', 'Says which numbers are estimates.', 'Asks for your yes before it starts anything new.', 'Can change a running task until a set date, then puts it back.'], 'insight', 'See Growth Insight'],
-      ['passes', 'Passes on what’s yours to decide', 'Spots policy and front desk matters, leaves the call to you.', 'Reads', ['Brings you the numbers.', 'Stops there. The decision is yours.'], 'dashboard', 'See Dashboard']]],
+      ['options', 'Brings you ideas to grow', 'Says what it saw, and what it could bring.', 'Reads', ['Finds them in your own data.', 'Says which numbers are estimates.', 'Asks for your yes before it starts anything new.', 'Can change a running Autopilot until a set date, then puts it back.']],
+      ['passes', 'Passes on what’s yours to decide', 'Spots policy and front desk matters, leaves the call to you.', 'Reads', ['Brings you the numbers.', 'Stops there. The decision is yours.']]]],
     ['Shows its work and learns', [
-      ['counts', 'Reports what it started', 'A weekly report, with how every booking was counted.', 'Measures', ['Counts a booking only if it started with its call or text.', `For new leads, only the ones on top of the ${N.leadsUsualBooked} a week who book by themselves.`, 'Says plainly which bookings might have come anyway.'], 'reports', 'See Reports'],
-      ['remembers', 'Remembers what you tell it', 'Your rules, your reasons and your decisions.', 'Learns', ['You set a rule once. It keeps to it every time.', 'It keeps your “not now” and your reason, so it doesn’t ask again too soon.'], 'memory', 'See Memory']]]
+      ['counts', 'Counts only what it started', 'A weekly report, with how every booking was counted.', 'Measures', ['Counts a booking only if it started with its call, text or email.', `For new leads, only the ones on top of the ${N.leadsUsualBooked} a week who book by themselves.`, 'Says plainly that some bookings might have come anyway.']],
+      ['remembers', 'Remembers what you tell it', 'Your rules, your reasons and your decisions.', 'Learns', ['You set a rule once. It keeps to it every time.', 'It keeps your “not now” and your reason, so it doesn’t ask again too soon.']]]]
   ];
 
   // Memory: what never changes, whatever you teach it.
@@ -5588,7 +5618,7 @@
     document.querySelectorAll('[data-dashbadge]').forEach(b => { b.textContent = needing; b.classList.toggle('hidden', !needing); });
 
     const step = currentStep();
-    setHtml(document.getElementById('demoDock'),
+    setHtml(document.getElementById('demoDock'), (state.canBack ? '<button class="dock-back" data-canback="1" type="button">← What it can do</button>' : '') +
       STEPS.map((name, i) => `<button class="dock-dot ${i === step ? 'active' : ''}" data-jump="${i}" type="button" title="${i} · ${name}" aria-label="Step ${i}: ${name}"></button>`).join('') +
       `<span class="dock-label tnum">${step} · ${STEPS[step]}</span>` +
       // Presenter's tool: the only Speed up, shown while something is running.
@@ -8145,7 +8175,7 @@
     // columns with the number on top: list as in rows, tall = the highest one in px
     const cols = (list, tall, cls = '') => { const top = Math.max(...list.map(x => x[1])); return `<div class="gv-plot ${cls}" ${img(list.map(x => `${x[2]}: ${n(x[1])}`).join('; '))}><div class="gv-cols">${list.map(([c, v]) => `<span><b>${n(v)}</b><i class="${c}" style="height:${Math.max(Math.round(v / top * tall), 3)}px"></i></span>`).join('')}</div><div class="gv-x">${list.map(x => `<small>${x[2]}</small>`).join('')}</div></div>`; };
     const key = list => `<div class="gv-key">${list.map(([cls, x]) => `<span><i class="${cls}"></i>${x}</span>`).join('')}</div>`;
-    const reach = [['act', K.lapsedReach[0], 'Texts'], ['data', K.lapsedReach[1], 'Email only'], ['data', K.lapsedReach[2], 'Neither']];
+    const reach = [['act', K.lapsedReach[0], 'Call or text'], ['data', K.lapsedReach[1], 'Email only'], ['data', K.lapsedReach[2], 'Can’t contact yet']];
     // the two pets: a little past the longer rhythm
     const span = Math.max(...RHYTHM.pets.map(x => x.every)) * 1.07, at = d => `${(d / span * 100).toFixed(1)}%`, weeks = d => Math.round(d / 7), short = x => x.every < RHYTHM.rule;
     const petSays = x => (short(x) ? `<b>Due ${longDay(x.due)}.</b> The reminder went out on ${longDay(x.sent)}, <b>${weeks(RHYTHM.rule - x.every)} weeks late</b>. Nothing since.` : `<b>Not due until ${longDay(x.due)}.</b> The reminder went out on ${longDay(x.sent)}, <b>${weeks(x.every - RHYTHM.rule)} weeks early</b>.`);
@@ -8189,7 +8219,7 @@
   }
   // What MoeGo already sends (real), and where each task takes over.
   function handTable() {
-    return `<section class="ho-sec"><h2>What MoeGo already does, and where I pick up</h2><div class="ho"><div class="ho-row ho-head"><span>Every day</span><span>Already running</span><span class="ho-gap">Where it stops</span><span class="ho-me">I pick up</span></div>${DAILY.map(renderFindRow).join('')}</div></section>`;
+    return `<section class="ho-sec"><h2>What MoeGo already does, and where I pick up</h2><div class="ho"><div class="ho-row ho-head"><span>Every day</span><span>Already running</span><span class="ho-gap">Where it stops</span><span class="ho-me">I pick up</span></div>${[...DAILY.filter(f => f.id !== 'review'), flowById('review')].map(renderFindRow).join('')}</div></section>`;
   }
 
   /* ── Dashboard: the report as one card, plans with an end date, passed on to you ── */
@@ -8603,21 +8633,75 @@
   }
   /* ═══ SCHEDULE · end ═══ */
 
-  /* ── What it can do ── */
-  function renderCan(el) {
-    el.innerHTML = `${pageHead('What it can do', 'Pick one to see how it works in your business.')}
-      ${CAN.map(([title, items]) => `<h2 class="sec-title">${title}</h2><div class="cn">${items.map(([id, name, line, kind, notes, go, link]) => {
-        const open = state.canOpen === id;
-        return `<div><button class="cn-item" data-can="${id}" type="button" aria-expanded="${open}"><span><b>${name}</b>${line}</span>${kind ? `<span class="tag discover">AI · ${kind}</span>` : '<span></span>'}<span class="chev">${open ? '▲' : '▼'}</span></button>
-          ${open ? `<div class="cn-more"><ul class="px-list">${notes.map(n => `<li><span>${n}</span></li>`).join('')}</ul><button class="link" data-cango="${go}" type="button">${link} →</button></div>` : ''}</div>`;
-      }).join('')}</div>`).join('')}`;
+  /* ── What it can do: the list on the left, one example on the right ──
+     Nothing is drawn for this page. step, nav and set are a moment of the demo; the example is cut out of the page that moment shows, and
+     "See it in the demo" opens that same page at `at`. The dock then keeps a way back to where the presenter was (state.canBack). */
+  const canQ = (p, q) => p.querySelector(q), canAll = (p, q) => [...p.querySelectorAll(q)], canDrop = (p, q) => canAll(p, q).forEach(x => x.remove());
+  const canPart = k => `[data-part="${k}"]`;
+  const CAN_OPEN = { 0: true, 1: true, 2: true, 3: true };      // a client's history, with the messages open
+  const CAN_SHOW = {
+    hold: { step: 1, page: 'Findings', at: '.fx-sec', cut: p => [canQ(p, '.find-hero h1'), canQ(p, '.gv-row')] },
+    rhythm: { step: 1, page: 'Findings', at: '.fx-sec + .fx-sec', also: ['See the late clients', 2, 'clients', { seg: 'regulars:late' }, '#set-regulars'], cut: p => [canAll(p, '.gv-row')[1].firstElementChild] },
+    groups: { step: 2, nav: 'clients', page: 'Clients', set: { seg: 'lapsed:m3' }, at: '#set-lapsed', cut: p => [canQ(p, '#set-lapsed')] },
+    ahead: { step: 2, nav: 'schedule', page: 'Schedule', at: '.px-card.bz', cut: p => [canQ(p, '.px-card.bz')] },
+    tasks: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'rebook' }, at: '.ap-list', cut: p => { canDrop(p, '.ap-head-right'); return [canQ(p, '.ap-list'), canQ(p, '.ap-detail-head'), canQ(p, '.ln')]; } },
+    own: { step: 4, nav: 'autopilot', page: 'Autopilot', pick: true, cut: p => { canDrop(p, '.x-btn, [data-part="say"]'); return [p.firstElementChild]; } },
+    match: { step: 4, nav: 'business', page: 'Business numbers', at: '.bz .wide', cut: p => [canQ(p, '.bz .wide')] },
+    writes: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'rebook' }, who: 'Tina W.', cut: p => { canDrop(p, '.x-btn, .td-now, .td-info, .td-todo'); return [p]; } },
+    holds: { step: 4, nav: 'memory', page: 'Memory', at: '[data-keep]', cut: p => { const k = canQ(p, '[data-keep]'); let n = 0; [...k.children].forEach(x => { if (x.matches('.sec-divider')) n++; if (n === 3) x.remove(); }); return [k]; } },
+    replies: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Marcus T.', cut: p => { canDrop(p, '.x-btn, .td-info'); return [p]; } },
+    options: { step: 4, nav: 'insight', page: 'Growth Insight', at: '#idea-refill', cut: p => [canQ(p, '#idea-refill')] },
+    passes: { step: 4, nav: 'dashboard', page: 'Dashboard', at: canPart('signals'), cut: p => [canQ(p, canPart('signals'))] },
+    counts: { step: 4, nav: 'reports', page: 'Reports', at: canPart('report'), cut: p => [canQ(p, canPart('report'))] },
+    remembers: { step: 4, nav: 'memory', page: 'Memory', at: '.stage .panel', cut: p => { canDrop(p, '.coach-band'); return [canQ(p, '.panel')]; } }
+  };
+  // The demo at one moment, as in jumpToStep, without the chat
+  function canMoment(x) {
+    if (x.step === 1) { state = makeState('findings'); state.findIntro = false; return; }
+    state = makeState('ready');
+    if (x.step >= 4) { presetTasks(true); state.week = 1; state.sim = weekSim(); weekNeeds(); }
+    Object.assign(state, { nav: x.nav }, x.set);
   }
+  function canCut(x) {      // draw that page off screen and cut the piece out
+    const keep = state, host = document.createElement('div');
+    try {
+      canMoment(x);
+      if (x.who) { const view = apView(flowById(state.apFlow)); state.drawer = { key: view.key, who: view.data.people.find(p => p.owner === x.who).id, toggled: { ...CAN_OPEN } }; host.className = 'cap-td'; host.innerHTML = renderTaskDrawer(view, state.drawer.who); }
+      else if (x.pick) pickPanel(host);
+      else ({ autopilot: renderAutopilot, memory: renderMemory, dashboard: renderDashboard, ...PLUS_PAGES }[state.phase === 'findings' ? '' : state.nav] || renderFindings)(host);
+      return x.cut(host).map(el => {
+        [el, ...el.querySelectorAll('*')].forEach(n => { if (!n.closest('svg')) n.removeAttribute('id'); n.classList.remove('fade-in', 'fd-rise', 'wr-in'); });
+        return el.outerHTML;
+      }).join('');
+    } finally { state = keep; }
+  }
+  const canItems = () => CAN.flatMap(g => g[1]);
+  function renderCan(el) {
+    const id = state.canOpen && CAN_SHOW[state.canOpen] ? state.canOpen : canItems()[0][0], [, name, , , notes] = canItems().find(x => x[0] === id), x = CAN_SHOW[id];
+    el.innerHTML = `${pageHead('What it can do', 'Pick one to see it at work in your shop.')}
+      <div class="cap"><div class="cap-list">${CAN.map(([title, items]) => `<h2>${title}</h2>${items.map(([k, n, line, kind]) => `<button class="cap-item ${k === id ? 'on' : ''}" data-cap="${k}" type="button" aria-pressed="${k === id}"><span class="r"><b>${n}</b><span class="cap-tag ${kind ? 'ai' : ''}">${kind ? `AI · ${kind}` : 'Product feature'}</span></span><span class="l">${line}</span></button>`).join('')}`).join('')}</div>
+        <section class="cap-show" aria-label="${name}">
+          <div class="cap-hd"><div><b>${name}</b><span>Example from ${x.page}${x.also ? ` · <button class="link" data-capsee="${id}:also" type="button">${x.also[0]}</button>` : ''}</span></div><button class="btn btn-primary btn-sm" data-capsee="${id}" type="button">See it in the demo →</button></div>
+          <div class="cap-stage"><div class="cap-piece cap-${id}" inert>${canCut(x)}</div></div>
+          <ul class="cap-notes">${notes.map(n => `<li>${n}</li>`).join('')}</ul></section></div>`;
+  }
+  function canSee(key) {
+    const [id, also] = key.split(':'), x = CAN_SHOW[id], y = also ? { step: x.also[1], nav: x.also[2], set: x.also[3], at: x.also[4] } : x, back = state;
+    jumpToStep(y.step);
+    Object.assign(state, { canBack: back, reportIntro: false, anim: null, findIntro: false }, y.step === 1 ? {} : { nav: y.nav, ...y.set });
+    if (y.pick) openPick();
+    if (y.who) { const view = apView(flowById(state.apFlow)), p = view.data.people.find(q => q.owner === y.who); state.drawer = { key: view.key, who: p.id, toggled: { ...CAN_OPEN } }; taskUi(view.key).tab = 'done'; }
+    render(); window.scrollTo(0, 0);
+    const el = y.at && document.getElementById('stage').querySelector(y.at.replace('.stage ', ''));
+    if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - document.querySelector('.topnav').offsetHeight - 16));
+  }
+  function canReturn() { const back = state.canBack; clearTimers(); chatReset(); state = back; render(); window.scrollTo(0, 0); syncSim(); }
 
   /* ── Memory: ideas the owner answered, and what never changes ── */
   const overSay = s => (s.by === 'owner' ? 'Ended when you changed the setting' : `You ended this plan on ${planDate(s.day).replace('Dec', 'December').replace('Jan', 'January')}`);
   const memoryIdeas = () => [...ideaRules().map(({ idea, s }) => [s.rule, s.did === 'yes' && idea.mode === 'plan' && planOver(idea.id) ? overSay(s.over) : s.reason ? `Why: ${s.reason.toLowerCase()}` : '', idea.mode === 'plan' ? flowById(idea.task).name : 'Growth Insight'])] /* PLANS */
     .map(([rule, sub, tag]) => `<div class="list-row"><div class="entity-body"><span class="entity-name">${rule}</span>${sub ? `<span class="entity-sub">${sub}</span>` : ''}</div><span class="tag neutral">${tag}</span></div>`).join('');
-  const memoryKeep = () => `<section class="panel">${KEEP.map(([t, mark, lines]) => `<div class="sec-divider">${t} ${mark}</div>${lines.map(l => `<div class="list-row"><div class="entity-body"><span class="px-sub" style="margin:0">${l}</span></div></div>`).join('')}`).join('')}</section>`;
+  const memoryKeep = () => `<section class="panel" data-keep="1">${KEEP.map(([t, mark, lines]) => `<div class="sec-divider">${t} ${mark}</div>${lines.map(l => `<div class="list-row"><div class="entity-body"><span class="px-sub" style="margin:0">${l}</span></div></div>`).join('')}`).join('')}</section>`;
 
   // Scroll to a block after the page is drawn (render() starts each page at the top).
   const showBlock = id => { const x = document.getElementById(id); if (x) { const bar = document.querySelector('.topnav'); window.scrollTo(0, x.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 16); } };
@@ -8637,14 +8721,8 @@
     if ((t = hit('[data-ideaact]'))) { const [id, act] = t.dataset.ideaact.split(':'); ideaAct(id, act); render(); return true; }
     if ((t = hit('[data-ideamore]'))) { const id = t.dataset.ideamore; ideaMore[id] = !ideaMore[id]; render(); const again = document.querySelector(`[data-ideamore="${id}"]`); if (again) again.focus({ preventScroll: true }); return true; } /* INSIGHT VISUALS */
     if ((t = hit('[data-can]'))) { state.canOpen = state.canOpen === t.dataset.can ? null : t.dataset.can; render(); return true; }
-    if ((t = hit('[data-cango]'))) {
-      const [page, a, b] = t.dataset.cango.split(':');
-      if (page === 'findings') { jumpToStep(1); return true; }
-      goTo(page);
-      if (page === 'autopilot' && a) state.apFlow = a;
-      if (page === 'clients' && b) state.seg = `${a}:${b}`;
-      render(); if (b) showBlock(`set-${a}`); return true;
-    }
+    if ((t = hit('[data-cap]'))) { const id = t.dataset.cap; state.canOpen = id; render(); const again = document.querySelector(`[data-cap="${id}"]`); if (again) again.focus({ preventScroll: true }); return true; }
+    if ((t = hit('[data-capsee]'))) { canSee(t.dataset.capsee); return true; }
     return false;
   }
   const PLUS_PAGES = { reports: renderReports, business: renderBusiness, schedule: renderSchedule, clients: renderClients, insight: renderInsight, can: renderCan };
@@ -8667,6 +8745,7 @@
     let t;
 
     if ((t = hit('[data-jump]'))) { jumpToStep(Number(t.dataset.jump)); return; }
+    if (hit('[data-canback]')) { canReturn(); return; }
     if (state.phase === 'ready' && plusClick(hit)) return;
 
     // Welcome → scan → findings → dashboard
@@ -8832,7 +8911,7 @@
     if (hit('#clearMemToast')) { state.memToast = null; render(); return; }
 
     // Navigation
-    if ((t = hit('[data-nav]'))) { goTo(t.dataset.nav); render(); return; }
+    if ((t = hit('[data-nav]'))) { if (t.dataset.nav === 'can' && state.canBack) { canReturn(); return; } goTo(t.dataset.nav); render(); return; }
     if ((t = hit('[data-goto]'))) { goTo(t.dataset.goto); render(); return; }
 
     if (menuWasOpen) render();    // a click on nothing in particular still closes the Sort menu
