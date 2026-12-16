@@ -1763,7 +1763,6 @@
   /* phone: the button stays at the bottom too, with room under it for the demo dock */
   @media (max-width: 760px) { .stage:has(.ob-wizard.fd) { padding-bottom: 0; } .fd .ob-wiz-foot.fx-foot { position: sticky; bottom: 0; z-index: 2; padding: 10px 0 56px; } }
   .ho-sec { margin-top: 28px; } .ho-sec h2 { margin: 0 0 10px; font-size: 14.5px; line-height: 20px; font-weight: 700; color: var(--n-900); }
-  .sim-note { margin: 0; padding: 6px 16px 0; text-align: center; font-size: 12px; line-height: 16px; color: var(--n-600); } .sim-note.hidden { display: none; }
   .eg-tag { display: inline-block; margin-left: 7px; padding: 0 6px; border-radius: 5px; background: var(--n-200, #EEF0F3); font-size: 11px; line-height: 17px; font-weight: 600; color: var(--n-700); vertical-align: 1px; }
   /* Room on both sides: the same edges as the landing page at 1280, a little more on wider screens */
   @container stage (min-width: 961px) { .ob-wizard.fd { max-width: min(94%, 760px + 30cqw); } }
@@ -2113,19 +2112,17 @@
   .sc-top { position: relative; height: 24px; font-size: 12.5px; line-height: 24px; font-weight: 700; color: var(--n-900); }
   .sc-top > * { position: absolute; top: 0; white-space: nowrap; }
   .sc-top > b { transform: translateX(-50%); padding: 0 10px; border-radius: 999px; background: var(--n-900); color: var(--n-0); font-size: 12px; font-weight: 700; }
-  .bz-line.sc-plot { height: 210px; }
-  .sc-plot svg { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .sc-plot svg.under { z-index: 0; }
-  .sc-plot path.before { stroke: var(--n-700); stroke-width: 1.25; }
-  .sc-plot path.band { fill: var(--bz-base); fill-opacity: .3; stroke: none; }
-  .sc-plot path.mid { stroke: var(--bz-deep); stroke-width: 1.75; stroke-dasharray: 5 4; }
-  .sc-plot .col { position: absolute; bottom: 0; border-radius: 2px 2px 0 0; background: var(--bz-base); }
-  .sc-plot .col.now { background: var(--bz-deep); }
-  .sc-plot .col.add { background: var(--success-500); }
+  .bz-line.sc-plot { height: 220px; }
+  .sc-plot svg { position: absolute; inset: 0; pointer-events: none; }
+  .sc-plot path.ahead { fill: var(--bz-pale); stroke: none; }
+  .sc-plot path.edge { stroke: var(--bz-base); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .sc-plot .col { position: absolute; bottom: 0; border-radius: 4px 4px 0 0; background: var(--bz-soft); }
+  .sc-plot .col.now { border-radius: 2px 2px 0 0; background: var(--bz-deep); }
+  .sc-plot .col.add { border-radius: 2px 2px 0 0; background: var(--success-500); }
   .sc-plot .today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--n-900); }
-  .sc-plot .say { position: absolute; z-index: 2; font-size: 12.5px; line-height: 17px; color: var(--n-700); white-space: nowrap; pointer-events: none; }
-  .sc-plot .say b { display: block; color: var(--n-900); }
-  .sc-plot .dip { position: absolute; z-index: 2; font-size: 11.5px; line-height: 14px; font-weight: 600; color: var(--n-700); white-space: nowrap; pointer-events: none; }
+  .sc-plot .say { position: absolute; z-index: 2; font-size: 13px; line-height: 17px; font-weight: 700; color: var(--n-900); white-space: nowrap; pointer-events: none; }
+  .sc-plot .say.dip { font-size: 11.5px; line-height: 14px; font-weight: 500; color: var(--n-700); }
+  .sc-plot .say.key { flex-direction: column; margin: 0; font-size: 12.5px; font-weight: 600; color: var(--n-800); }
   .sc-plot .gs-tip b { color: #fff; }
   .sc-plot .bz-hit { z-index: 3; }
   .sc-plot .bz-hit .gs-tip, .sc-plot .bz-hit:nth-last-child(-n+2) .gs-tip { top: 6px; bottom: auto; left: calc(100% + 6px); right: auto; transform: none; z-index: 5; }
@@ -2134,8 +2131,6 @@
   .sc-leg span { display: inline-flex; align-items: center; gap: 6px; }
   .sc-leg i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 2px; background: var(--bz-base); }
   .sc-leg i.now { background: var(--bz-deep); } .sc-leg i.add { background: var(--success-500); }
-  .sc-leg i.before { width: 16px; height: 0; border-radius: 0; border-top: 1.5px solid var(--n-700); background: none; }
-  .sc-leg i.band { width: 18px; height: 12px; background: linear-gradient(90deg, var(--bz-deep) 60%, transparent 0) center / 6px 1.75px repeat-x, color-mix(in srgb, var(--bz-base) 30%, white); }
   .sc-say { margin: 12px 0 0; font-size: 13.5px; line-height: 20px; color: var(--n-800); }
   .sc-say b { color: var(--n-900); }
   .sc-swipe { display: none; }
@@ -2191,7 +2186,8 @@
     .sc-figs > div:first-child { padding-left: 0; border-left: 0; }
     .sc-scroll { overflow-x: auto; margin-inline: -18px; padding: 0 18px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .sc-scroll::-webkit-scrollbar { display: none; }
-    .sc-in { width: 860px; }
+    .sc-in { min-width: 600px; }      /* so all six months ahead fit on a 375 px screen */
+    .sc-plot .bz-hit.next .gs-tip { left: auto; right: calc(var(--after) * -100%); }      /* at the right end of the chart, so never cut off */
     .sc-swipe { display: block; margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--n-600); }
   }
   @container stage (max-width: 480px) {
@@ -2299,7 +2295,6 @@
           </div>
         </div>
       </header>
-      <p class="sim-note hidden" id="simNote">Simulated week. People in conversations and results are examples.</p>
 
       <div class="mobile-nav" id="mobileNav">
         <button class="moe-tab" data-nav="dashboard" type="button">Dashboard <span class="pill-num tnum hidden" data-dashbadge></span></button>
@@ -2517,10 +2512,6 @@
     firstYear: [2465, 1977], older: [6141, 6671],      // derived: visits by clients in their first 365 days, and by all others · the year before, the past year
     firstByMonth: [46, 51, 43, 63, 54, 50, 57, 66, 62, 55, 54, 52, 40, 40, 33, 46, 36, 41, 44, 43, 40, 38, 39, 41],      // real: first visits a month, December 2024 – November 2026
     half: 5, last4: 3,                                     // derived, %: June – November below the year before · the last 4 weeks above it
-    // real: visits a week, 52 weeks from Monday, December 15, 2025 (to December 13) · the same weeks a year before · days closed
-    weeks: [205, 142, 141, 188, 152, 133, 198, 172, 173, 183, 164, 175, 175, 171, 163, 128, 165, 163, 176, 160, 170, 158, 174, 142, 163, 180, 172, 185, 140, 171, 175, 164, 157, 172, 150, 154, 169, 153, 151, 164, 173, 141, 170, 177, 162, 151, 177, 172, 183, 166, 166, 194],
-    weeksBefore: [164, 117, 145, 160, 153, 160, 156, 149, 137, 152, 158, 173, 151, 154, 162, 159, 165, 155, 163, 163, 157, 162, 179, 142, 157, 173, 193, 188, 167, 179, 175, 188, 176, 162, 166, 140, 185, 164, 167, 182, 197, 173, 163, 151, 177, 177, 171, 184, 209, 148, 151, 180],
-    shut: [0, 2, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
     months: [['Dec 15 – 31', 402, 353, 8], ['January', 725, 682, 10], ['February', 708, 596, 13], ['March', 736, 709, 11], ['April', 686, 685, 10], ['May', 714, 713, 11], ['June', 753, 774, 16], ['July', 713, 773, 10], ['August', 705, 727, 8], ['September', 680, 758, 11], ['October', 726, 731, 12], ['November', 730, 774, 15], ['Dec 1 – 14', 370, 331, 10]],      // real: visits, the year before · derived: full days
     // From here on weeks run Tuesday to Monday, from December 15, 2026. real: booked on December 14 (the first two are the ones on Business numbers)
     booked: [K.week1.booked, K.week2.booked, 33, 15, 10, 11, 6, 2, 4, 3, 4, 3, 1],
@@ -5535,7 +5526,6 @@
     ts.className = 'mate-meta' + (statusLive ? ' live' : '');
 
     const ready = state.phase === 'ready';
-    document.getElementById('simNote').classList.toggle('hidden', !(ready && (state.week === 1 || state.mid || DAILY.some(started))));
     document.getElementById('desktopSubnav').classList.toggle('hidden', !ready);
     document.getElementById('mobileNav').classList.toggle('hidden', !ready);
     document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === state.nav));
@@ -8418,35 +8408,33 @@
   /* ═══ SCHEDULE · start ═══
      The past year, what is booked for the next three months, and the forecast for six. Every number comes from SCHED, K or N, as of December 14, at every step.
      Only the green part follows the simulated week: Autopilot's visits on their own days (AUTO_DAYS), on top of what was booked. */
-  const SC_TODAY = 364, SC_DAYS = 365 + 26 * 7;      // days from Monday, December 15, 2025: today · the last day of the forecast
+  const SC_TODAY = 365, SC_DAYS = 365 + 26 * 7;      // days from Monday, December 15, 2025: the end of today · the end of the forecast
   const scNum = n => n.toLocaleString('en-US'), scDay = i => new Date(YEAR_FROM + i * 864e5), scDate = i => daySay(scDay(i));
   const scWeek = (a, b) => (scDay(a).getUTCMonth() === scDay(b).getUTCMonth() ? `${scDate(a)} – ${scDay(b).getUTCDate()}` : `${scDate(a)} – ${scDate(b)}`);
   const scNext = i => scWeek(365 + i * 7, 371 + i * 7);      // week i from December 15, 2026
   const scAdded = i => (i < 2 ? autoVisits(15 + i * 7, 21 + i * 7) : 0);
   const SC_PACE = { ahead: 'Ahead', usual: 'As usual', early: 'A little behind, still early', far: 'Too early to tell' };
   let scLeft = null;      // how far the owner scrolled the timeline on a phone
+  // One scale, visits a week: the past year as the average of each month, the weeks ahead as expected (pale) and, inside it, as booked (dark).
   function schedTimeline() {
-    const S = SCHED, H = 210, TOP = 232, at = d => (d / SC_DAYS * 100).toFixed(2), y = v => H - v / TOP * H, px = v => (v / TOP * H).toFixed(1);
-    const col = (d, v, cls, up = 0) => `<i class="col ${cls}" style="left:calc(${at(d)}% + 1px);width:calc(${at(7)}% - 3px);height:${px(v)}px${up ? `;bottom:${(up / TOP * H + 2).toFixed(1)}px` : ''}"></i>`;
-    const mids = S.mid.map((_, i) => 368.5 + i * 7), ends = v => [[365, v[0]], ...v.map((n, i) => [mids[i], n]), [SC_DAYS, v[25]]];
-    const line = p => `M${p.map(([d, v]) => `${at(d)} ${y(v).toFixed(1)}`).join('L')}`, svg = (inner, cls = '') => `<svg class="${cls}" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
-    const past = S.weeks.map((v, i) => `${scWeek(i * 7, i * 7 + 6)}, ${scDay(i * 7).getUTCFullYear()}<br><b>${v} visits</b><br>${S.weeksBefore[i]} the year before${S.shut[i] ? `<br>Closed ${days(S.shut[i])}` : ''}`);
-    const next = S.mid.map((v, i) => { const add = scAdded(i); return `${scNext(i)}, ${scDay(365 + i * 7).getUTCFullYear()}${i < 13 ? `<br><b>${S.booked[i]} booked on December 14</b>${add ? `<br>+${add} by Autopilot` : ''}` : ''}<br>About ${v} expected, likely ${S.low[i]} to ${S.high[i]}${S.closed[i] ? `<br>Closed: ${S.closed[i][0]}` : ''}`; });
-    const hit = (d, tip, end) => `<div class="bz-hit${end ? ' end' : ''}" style="left:${at(d)}%;width:${at(7)}%"><div class="gs-tip tnum">${tip}</div></div>`;
-    const month = (m, label) => `<span style="left:${at((Date.UTC(2025, m, 1) - YEAR_FROM) / 864e5)}%">${label}</span>`, far = S.normalWeek, added = scAdded(0) + scAdded(1);
+    const S = SCHED, H = 220, TOP = 232, at = d => (d / SC_DAYS * 100).toFixed(2), y = v => (H - v / TOP * H).toFixed(1), far = S.normalWeek, added = scAdded(0) + scAdded(1);
+    const col = (d, n, v, cls, up = 0) => `<i class="col ${cls}" style="left:calc(${at(d)}% + 1px);width:calc(${at(n)}% - 3px);height:${(v / TOP * H).toFixed(1)}px${up ? `;bottom:${(up / TOP * H + 2).toFixed(1)}px` : ''}"></i>`;
+    const hit = (d, n, tip, cls = '', after = 0) => `<div class="bz-hit ${cls}" style="left:${at(d)}%;width:${at(n)}%;--after:${after}"><div class="gs-tip tnum">${tip}</div></div>`;
+    const first = i => (i ? (Date.UTC(2025, 11 + i, 1) - YEAR_FROM) / 864e5 : 0);      // day a month starts on, 0 = December 2025
+    const past = S.months.map(([name, visits, before], i) => { const d = first(i), n = (i === 12 ? SC_TODAY : first(i + 1)) - d; return { name, visits, before, d, n, week: visits / n * 7 }; });
+    const next = S.mid.map((v, i) => { const add = scAdded(i); return `${scNext(i)}, ${scDay(371 + i * 7).getUTCFullYear()}${i < 13 ? `<br><b>${S.booked[i]} booked on December 14</b>${add ? `<br>+${add} by Autopilot` : ''}` : ''}<br>About ${v} expected, likely ${S.low[i]} to ${S.high[i]}${S.closed[i] ? `<br>Closed: ${S.closed[i][0]}` : ''}`; });
+    const edge = S.mid.map((v, i) => `${i ? 'L' : 'M'}${at(365 + i * 7)} ${y(v)}L${at(372 + i * 7)} ${y(v)}`).join(''), month = (i, label) => `<span style="left:${at(first(i))}%">${label}</span>`;
     return `<div class="sc-scroll"><div class="sc-in">
-        <div class="sc-top"><span style="right:calc(${(100 - SC_TODAY / SC_DAYS * 100).toFixed(2)}% + 62px)">The past year</span><b style="left:${at(SC_TODAY + .5)}%">Today, Dec 14</b><span style="left:calc(${at(SC_TODAY)}% + 62px)">The next six months</span></div>
+        <div class="sc-top"><b style="left:${at(SC_TODAY)}%">Today, Dec 14</b></div>
         <div class="bz-plot bz-line sc-plot tnum" ${bzImg(`Visits a week. Past year: ${scNum(S.visits)}, the year before ${scNum(S.visitsBefore)}. Next three months: ${S.bookedAll} booked on December 14. Next six months: about ${scNum(S.six[0])} expected, likely ${scNum(S.six[1])} to ${scNum(S.six[2])}. The low weeks are the ones with closed days.`)}>
-          ${svg(`<path class="band" d="${line(ends(S.high))}L${line(ends(S.low).reverse()).slice(1)}Z"/>`, 'under')}
-          ${S.weeks.map((v, i) => col(i * 7, v, '')).join('')}${S.booked.map((v, i) => col(365 + i * 7, v, 'now') + (scAdded(i) ? col(365 + i * 7, scAdded(i), 'add', v) : '')).join('')}
-          ${svg(`<path class="before" d="${line(S.weeksBefore.map((v, i) => [i * 7 + 3.5, v]))}"/><path class="mid" d="${line(ends(S.mid))}"/>`)}
-          <i class="today" style="left:${at(SC_TODAY + .5)}%"></i>
-          <span class="dip" style="left:${at(374)}%;top:${y(222).toFixed(0)}px">${S.closed[1][1]}, ${S.closed[2][1]}</span><span class="dip" style="left:${at(mids[14])}%;top:${y(222).toFixed(0)}px;transform:translateX(-50%)">${S.closed[14][1]}</span><span class="dip" style="right:0;top:${y(222).toFixed(0)}px">${S.closed[23][1]}</span>
-          <span class="say" style="left:${at(396)}%;top:${y(92).toFixed(0)}px"><b>Booked so far</b>${S.bookedAll} visits</span>
-          <span class="say" style="right:0;top:${y(92).toFixed(0)}px;text-align:right"><b>Expected</b>about ${far} a week,<br>likely ${S.low[25]} to ${S.high[25]}</span>
-          ${past.map((t, i) => hit(i * 7, t)).join('')}${next.map((t, i) => hit(365 + i * 7, t, i > 7)).join('')}</div>
-        <div class="bz-months tnum">${month(12, 'Jan 2026')}${month(15, 'Apr')}${month(18, 'Jul')}${month(21, 'Oct')}${month(24, 'Jan 2027')}${month(27, 'Apr')}</div></div></div>
-      <div class="sc-leg"><span><i></i>Visits a week</span><span><i class="before"></i>The year before</span><span><i class="now"></i>Booked on December 14</span>${added ? `<span><i class="add"></i>+${added} by Autopilot</span>` : ''}<span><i class="band"></i>Expected, with the likely range. It dips when you’re closed.</span></div>`;
+          <svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="ahead" d="${edge}V${H}H${at(365)}Z"/><path class="edge" d="${edge}"/></svg>
+          ${past.map(m => col(m.d, m.n, m.week, '')).join('')}${S.booked.map((v, i) => col(365 + i * 7, 7, v, 'now') + (scAdded(i) ? col(365 + i * 7, 7, scAdded(i), 'add', v) : '')).join('')}
+          <i class="today" style="left:${at(SC_TODAY)}%"></i>
+          <span class="say" style="right:calc(${(100 - at(SC_TODAY)).toFixed(2)}% + 10px);top:8px">Past year: steady</span><span class="say" style="left:calc(${at(SC_TODAY)}% + 10px);top:8px">Expected: about ${far} a week</span>
+          <span class="say dip" style="right:0;top:${(y(far) - 19).toFixed(0)}px">Dips are weeks with closed days</span>
+          <div class="sc-leg say key" style="left:${at(393)}%;top:${y(92)}px"><span><i class="now"></i>Already booked</span>${added ? `<span><i class="add"></i>+${added} by Autopilot</span>` : ''}</div>
+          ${past.map((m, i) => hit(m.d, m.n, `${m.name}${i % 12 ? '' : ','} ${i ? 2026 : 2025}<br><b>${m.visits} visits</b>, about ${Math.round(m.week)} a week<br>${m.before} the year before`)).join('')}${next.map((t, i) => hit(365 + i * 7, 7, t, i > 7 ? 'next end' : 'next', 25 - i)).join('')}</div>
+        <div class="bz-months tnum">${month(1, 'Jan 2026')}${month(4, 'Apr')}${month(7, 'Jul')}${month(10, 'Oct')}${month(13, 'Jan 2027')}${month(16, 'Apr')}</div></div></div>`;
   }
   // Where a recommendation runs: the task, or the plan in it
   function recFoot(x) {
@@ -8466,10 +8454,9 @@
         <div><b>${scNum(S.visits)}</b><span>visits in the past year</span><small>${scNum(S.visitsBefore)} the year before</small></div>
         <div><b>${S.first}</b><span>first-time clients</span><small>${S.firstBefore} the year before</small></div>
         <div><b>${scNum(S.six[0])}</b><span>visits expected in the next six months</span><small>Likely ${scNum(S.six[1])} to ${scNum(S.six[2])} (estimate)</small></div></div></section>
-      <section class="px-card bz"><div class="px-h"><h2>Visits a week: what happened, what’s booked, what to expect</h2></div>
-        ${schedTimeline()}<span class="sc-swipe">Swipe the chart: back for the past year, on to June.</span>
-        <p class="sc-say"><b>Clients book about a week ahead,</b> so low bookings from January are normal.</p>
-        <div class="bz-note tnum">This page says ${scNum(S.visits)} visits and Business numbers says about ${yearAbout()}, because this page also counts ${S.neverClosed} visits that were checked in but never closed.</div></section>
+      <section class="px-card bz"><div class="px-h"><h2>Visits a week, past and ahead</h2></div>
+        ${schedTimeline()}<span class="sc-swipe">Swipe the chart to see the past year.</span>
+        <p class="sc-say"><b>Clients book about a week ahead,</b> so low bookings from January are normal.</p></section>
       <div class="px-two bz"${open.weeks ? ' style="align-items:start"' : ''}>
         <section class="px-card"><div class="px-h"><h2>Booked so far, next three months</h2></div><p class="px-sub">${S.bookedAll} visits to ${scDate(364 + 91).replace('Mar', 'March')}. On a usual Monday it’s about ${S.usualAll}.</p>
           <div class="sc-wk tnum">${S.booked.slice(0, near).map((n, i) => `<div><span>${scNext(i)}</span><span class="bar" role="img" aria-label="${n} booked, usually ${S.usual[i]} by now"><i style="width:${(n / most * 100).toFixed(1)}%"></i><u style="left:${(S.usual[i] / most * 100).toFixed(1)}%"></u></span><b>${n}</b><em class="${S.pace[i]}">${SC_PACE[S.pace[i]]}</em></div>`).join('')}
@@ -8488,13 +8475,13 @@
           <p><b>What it assumes.</b> Nothing changes: the same team and opening days, and new clients at the pace of the last 26 weeks. If fewer new clients keep coming, expect the lower half of the range. It leaves out anything Autopilot adds.</p>
           <p><b>What it can’t do.</b> It’s good for the total, not for telling one normal week from another. That’s why the line is flat. The same weeks last year had ${scNum(S.sixBefore)} visits.</p>
           <p>Business numbers shows a typical week of ${N.visitsPerWeek}. That one counts finished visits only, in the last 8 weeks.</p>`)}
-        ${fold('sc-year', 'The past year, month by month', 'Visits against the year before.', `<p>June to November had ${S.half}% fewer visits than the year before. The last 4 weeks had ${S.last4}% more.</p><table class="sc-tab"><thead><tr><th>Month</th><th>Visits</th><th>Year before</th><th>Change</th><th>Full days</th></tr></thead><tbody>${S.months.map(([m, a, b, full]) => `<tr><td>${m}</td><td>${a}</td><td>${b}</td><td>${pct(a, b)}</td><td>${full}</td></tr>`).join('')}<tr class="sum"><td>Year</td><td>${scNum(S.visits)}</td><td>${scNum(S.visitsBefore)}</td><td>${pct(S.visits, S.visitsBefore)}</td><td>${sum(S.months.map(m => m[3]))}</td></tr></tbody></table><p class="bz-note">A full day reaches your busiest 1 in 4 of that weekday, last 13 weeks.</p>`)}
+        ${fold('sc-year', 'The past year, month by month', 'Visits against the year before.', `<p>June to November had ${S.half}% fewer visits than the year before. The last 4 weeks had ${S.last4}% more.</p><table class="sc-tab"><thead><tr><th>Month</th><th>Visits</th><th>Year before</th><th>Change</th><th>Full days</th></tr></thead><tbody>${S.months.map(([m, a, b, full]) => `<tr><td>${m}</td><td>${a}</td><td>${b}</td><td>${pct(a, b)}</td><td>${full}</td></tr>`).join('')}<tr class="sum"><td>Year</td><td>${scNum(S.visits)}</td><td>${scNum(S.visitsBefore)}</td><td>${pct(S.visits, S.visitsBefore)}</td><td>${sum(S.months.map(m => m[3]))}</td></tr></tbody></table><p class="bz-note">A full day reaches your busiest 1 in 4 of that weekday, last 13 weeks.</p><p class="bz-note">This page says ${scNum(S.visits)} visits and Business numbers says about ${yearAbout()}, because this page also counts ${S.neverClosed} visits that were checked in but never closed.</p>`)}
         ${fold('sc-cancel', 'Cancellations', `About ${Math.round(S.cancelled / 52)} a week. Most of them are moved, not lost.`, `<p><b>${scNum(S.cancelled)} in the past year,</b> with the ${S.noShows} no-shows in that number. ${S.cameAnyway}% of the clients still came within 14 days.</p>
           <p><b>${S.late} were late:</b> less than 24 hours before the visit, or after it began. That’s about ${Math.round(S.late / 52)} a week.</p>
           <p><b>${S.lateEmpty} of those times stayed empty,</b> about ${Math.round(S.lateEmpty / 52)} a week. With a day or more of notice, most times are filled again.</p>`)}
       </div></div>`;
-    const box = el.querySelector('.sc-scroll');      // on a phone the chart scrolls sideways, and opens with Today in view
-    if (box.scrollWidth > box.clientWidth) { box.scrollLeft = scLeft === null ? box.scrollWidth * SC_TODAY / SC_DAYS - box.clientWidth * .42 : scLeft; box.addEventListener('scroll', () => { scLeft = box.scrollLeft; }); }
+    const box = el.querySelector('.sc-scroll');      // on a phone the chart scrolls sideways, and opens at the right end: Today and the months ahead
+    if (box.scrollWidth > box.clientWidth) { box.scrollLeft = scLeft === null ? box.scrollWidth : scLeft; box.addEventListener('scroll', () => { scLeft = box.scrollLeft; }); }
   }
   /* ═══ SCHEDULE · end ═══ */
 
