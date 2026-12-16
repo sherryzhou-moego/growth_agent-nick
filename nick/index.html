@@ -1374,7 +1374,7 @@
   .bk-rows .sk-g:first-child { padding-top: 6px; }
   .bk-rows .sk-row { min-height: 40px; padding-left: 0; padding-right: 0; font-size: 13.5px; }
   .bk-rows .sk-row:last-child { border-bottom: 0; }
-  .bk-rows .sk-row b { flex: 0 0 150px; overflow: hidden; text-overflow: ellipsis; }
+  .bk-rows .sk-row b { flex: 0 1 150px; min-width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bk-rows .sk-row b i { margin-left: 5px; font-style: normal; font-weight: 500; }
   .bk-rows .sk-row .link { text-decoration: none; font-weight: 600; color: var(--n-700); }
   .bk-rows .sk-row .link:hover { text-decoration: underline; color: var(--n-900); }
@@ -1382,7 +1382,7 @@
   #setPanel .bk-pane:has(.bk-stick) [data-part="skip"] .sk-last, #setPanel .bk-in:has(.bk-stick) [data-part="skip"] .sk-last { display: none; }
   .bk-list .bk-toggle { justify-self: start; }
   .ask-ga svg { width: 15px; height: 15px; margin-right: 6px; color: var(--discover-700); }
-  .bk-rows .sk-info { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bk-rows .sk-info { min-width: 0; flex-shrink: 3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bk-st { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--n-900); text-align: right; }
   span.ln-b { cursor: default; }
   #setPanel .set.blocks.pick { max-width: 560px; height: auto; }
@@ -5885,7 +5885,7 @@
   const BLK = {
     blank: { type: 'People', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [] },      // Start from scratch, before he says who it is for
     lead: { type: 'Leads', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
-      ['age', 'How long ago', [['now', 'Just came in'], ['30', 'Last 30 days'], ['all', 'Last 3 months']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, each one wider than the one before. 'all' = the whole pool, three months
+      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Just came in']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, widest first. 'all' = the whole pool, three months
       ['talked', 'Talked before', [['no', 'No'], ['yes', 'Yes, didn’t book']], (x, v) => x.talked === v],
       G_SIZE] },
     winback: { type: 'Lapsed clients', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
@@ -5952,13 +5952,12 @@
   /* ── The people. Names, pets and which tag each one has are MADE UP. The totals are the page's own: N.week.leads this week, LEAD_AGO before that, and each task's count ── */
   const MADE_FIRST = 'Abby Adam Alan Alex Amber Andrea Angie Anna April Ashley Beth Bill Blake Brad Brandi Bruce Carla Carol Casey Chad Cindy Cody Connie Craig Dan Darla David Dawn Debbie Diane Doug Drew Ed Ellen Emily Eric Evan Faith Frank Gail Gary Gina Gloria Greg Heidi Ian Iris Jack Jamie Jan Jason Jen Jeff Jill Joe Judy Julie Karen Kate Keith Kelly Ken Kim Kyle Lance Leah Linda Lisa Lori Mark Marie Matt Megan Melissa Mike Monica Morgan Nancy Natalie Nina Norma Oscar Pam Patrick Paula Peggy Pete Phyllis Ralph Randy Renee Rita Roger Ron Rose Roy Russ Ruth Sally Scott Sean Sheila Sherry Stacy Steve Sue Susan Tammy Ted Teresa Terry Tim Todd Tony Tracy Valerie Vicki Walt Wanda Wendy Yvonne'.split(' ');
   const MADE_PET = 'Biscuit Maggie Tucker Roxy Oreo Ruby Buddy Lily Rocky Coco Gizmo Abby Jake Molly Scout Nala Otis Piper Rex Sadie Simba Stella Toby Willow Ziggy Bailey Charlie Daisy Finn Ginger Harley Izzy Jasper Koda Luna Max Moose'.split(' ');
-  // REAL: new leads of September 14 – December 13 who had not booked by December 14 (152 of 354; 08a_leads.csv + 06_messages.csv), as days before December 14.
-  // none = no text from the team (82; the 45 of the last 8 weeks are N.leadsUnanswered) · quiet = the team texted, no reply (55) · talked = the client texted back (15).
-  // Calls are not in the data. This week's leads (demo data) come on top, and the real ones of December 14 are left out, so nobody counts twice.
+  // DEMO NUMBERS, not real counts: 86 people, so that with this week's 11 "Last 3 months" shows 97, like the set-up card (the user's choice, December 16).
+  // Each number is days before December 14: none = no text from the team, quiet = texted, no reply, talked = texted back.
   const LEAD_AGO = {
-    none: [1, 1, 1, 1, 2, 3, 6, 7, 8, 13, 14, 19, 20, 22, 23, 23, 23, 23, 24, 24, 27, 27, 28, 28, 32, 32, 33, 35, 36, 36, 37, 37, 41, 43, 43, 43, 43, 45, 47, 49, 50, 51, 51, 52, 54, 57, 59, 62, 64, 65, 66, 66, 67, 68, 68, 70, 71, 73, 74, 75, 75, 75, 75, 75, 76, 77, 77, 77, 77, 79, 79, 79, 82, 82, 83, 83, 84, 84, 87, 90, 90, 90],
-    quiet: [1, 1, 3, 4, 4, 4, 5, 7, 7, 11, 14, 20, 20, 21, 21, 24, 25, 25, 26, 27, 30, 31, 32, 33, 34, 34, 35, 36, 38, 38, 40, 40, 41, 47, 49, 49, 50, 50, 51, 53, 56, 58, 62, 64, 65, 70, 72, 75, 76, 85, 85, 87, 87, 87, 87],
-    talked: [2, 19, 21, 23, 26, 30, 33, 35, 37, 46, 56, 57, 63, 73, 75]
+    none: [1, 1, 2, 6, 7, 13, 19, 20, 23, 23, 24, 24, 27, 28, 32, 33, 36, 37, 41, 43, 43, 45, 49, 51, 52, 54, 59, 64, 66, 67, 68, 70, 73, 75, 75, 75, 76, 77, 77, 79, 82, 82, 83, 84, 90, 90],
+    quiet: [1, 3, 4, 5, 7, 11, 20, 21, 21, 25, 26, 30, 31, 33, 34, 36, 38, 40, 41, 49, 50, 51, 53, 58, 64, 70, 72, 76, 85, 87, 87],
+    talked: [19, 23, 30, 33, 37, 46, 57, 63, 75]
   };
   const agoSay = d => `Asked ${d === 1 ? '1 day' : d <= 30 ? `${d} days` : `${Math.round(d / 7)} weeks`} ago`;
   const TALKED = [      // made-up names for the first ones who talked (from the demo's script, unused there)
@@ -6130,7 +6129,7 @@
     t.fork = null; t.last = t.whoDraft = null;
     if (!t.who) t.who = {};
     if (isLead(f)) {
-      t.who = { age: ['now'] };
+      t.who = { age: ['all'] };
       const after = step(t, b, 'text', 2), email = step(t, b, 'email', 23, { r: { same: after.id } }), text = step(t, b, 'text', 7, { r: { same: after.id }, s: email });
       t.root = { id: 1, o, d: 0, h: 0, m: 5, r: after, s: text };
     } else if (ownOpts(f)) {
@@ -6172,7 +6171,7 @@
   const allSteps = (n, from = null, side = null, out = []) => { if (n && !n.same) { out.push({ n, from, side }); allSteps(n.r, n, 'r', out); allSteps(n.s, n, 's', out); } return out; };
   const findStep = (f, id) => allSteps(rootOf(f)).find(x => x.n.id === id);
   const nextStep = (f, n, side) => { const x = n[side]; return !x ? null : x.same ? (findStep(f, x.same) || {}).n || null : x; };
-  const isFresh = f => { const w = apT(f).who; return baseOf(f) === 'lead' && (w.age || []).length === 1 && w.age[0] === 'now'; };
+  const isFresh = f => { const w = apT(f).who; return baseOf(f) === 'lead' && !f.blk || baseOf(f) === 'lead' && (w.age || []).length === 1 && w.age[0] === 'now'; };      // New lead follow-up itself always answers right away, with no daily limit, whoever is on its list
   // The usual days between two contacts: what a new step starts with. Nothing holds him to it
   const gapOf = (f, side) => (!side ? 0 : isFresh(f) ? GAPS.fresh : side === 'r' ? GAPS.replied : { review: GAPS.review, fill: FILL_N.once }[baseOf(f)] || GAPS.other);      // in days
   const waitOf = n => n.d * DAYM + n.h * 60 + n.m;
