@@ -2588,9 +2588,9 @@
       week: { bookings: N.week.leadsBooked, revenue: N.week.leadsBooked * N.avgVisit },
       team: o => (o.askto === 'me' ? BIZ.owner : BIZ.office),      // BLOCKS: who gets the questions I can't answer
       settings: [
-        { key: 'first', label: 'How', options: [['call', 'Call'], ['text', 'Text']], ask: {
-          q: 'About 3 in 10 of your new leads come in before 8 AM or after 6 PM. When a new one comes in, should I call first or text first?',
-          a: { call: ['Call first', 'Got it — call first. If one comes in after 7 PM, I call at 9 the next morning.', 'call within 5 minutes, or at 9 the next morning if it’s after 7 PM, and text if there’s no answer'], text: ['Text first', 'Got it — text first. If one comes in after 7 PM, I text at 9 the next morning.', 'text within 5 minutes, or at 9 the next morning if it’s after 7 PM'] }
+        { key: 'first', label: 'How', options: [['call', 'Call'], ['text', 'Text'], ['email', 'Email'], ['team', 'Pass to the team']], ask: {
+          q: 'About 3 in 10 of your new leads come in before 8 AM or after 6 PM. When a new one comes in, how should I reach out first?',
+          a: { call: ['Call first', 'Got it — call first. If one comes in after 7 PM, I call at 9 the next morning.', 'call within 5 minutes, or at 9 the next morning if it’s after 7 PM, and text if there’s no answer'], text: ['Text first', 'Got it — text first. If one comes in after 7 PM, I text at 9 the next morning.', 'text within 5 minutes, or at 9 the next morning if it’s after 7 PM'], email: ['Email first', 'Got it — email first. If one comes in after 7 PM, I email at 9 the next morning.', 'email within 5 minutes, or at 9 the next morning if it’s after 7 PM'], team: ['Pass to my team', 'Got it — I pass each new lead to your team and stay quiet.', 'pass each new lead to your team'] }
         } },
         { key: 'book', label: 'When they’re ready to book', options: [['book', 'Book it'], ['team', 'Check with my team']], ask: {
           q: 'When they’re ready to book, should I put them straight on the calendar, or check with your team first?',
@@ -2612,7 +2612,7 @@
         rule: ['Don’t quote prices by text', 'never quote prices by text']
       },
       message: {
-        label: o => (o.first === 'call' ? 'Call opening' : 'First text'),
+        label: o => ({ call: 'Call opening', email: 'First email' }[o.first] || 'First text'),
         who: 'Maddie P. · Waffles',
         openers: o => (o.first === 'call'
           ? [`Hi Maddie, it’s the AI assistant at ${BIZ.name} — Nick asked me to call you personally, and`, `Hi Maddie, quick call from the AI assistant at ${BIZ.name} —`, `Hello Maddie, I’m the AI assistant calling on behalf of the team at ${BIZ.name} —`]
@@ -2621,6 +2621,7 @@
           const slot = o.with === 'room' ? 'We have an opening Thursday at 10:30 AM.' : 'Which day suits you best?';
           const offer = offerSay(o, 1, ' your first full groom');
           if (o.first === 'call') return `“${hi || `Hi Maddie, this is the AI assistant at ${BIZ.name} —`} thanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? 'Want me to book it for you?' : 'Want me to hold it? Our team will confirm the time with you.'}”`;
+          if (o.first === 'email') return mailed('A groom for Waffles', `${hi || `Hi Maddie, it’s the AI assistant at ${BIZ.name}.`}\nThanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? `Pick a time here: ${LINK}` : 'Reply YES and our team will confirm your time.'}`);
           return `“${hi || `Hi Maddie, it’s the AI assistant at ${BIZ.name}.`} Thanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? `Pick a time here: ${LINK}` : 'Reply YES and our team will confirm your time.'}”`;
         }
       },
@@ -2636,7 +2637,7 @@
       cards: [
         // BLOCKS: the first three steps of the flow as it is now (the Findings popup draws these)
         { name: 'Who', cond: o => `New leads, just came in${o.lost === 'yes' ? ' · or looked for a time online and left' : ''}` },
-        { name: 'Step 1', cond: o => `${firstWhen(leadF())}, 9 AM–7 PM · ${BY_NAME[o.first]}${stepTail(o, 1)}`, here: 6 },
+        { name: 'Step 1', cond: o => `${firstWhen(leadF())}, 9 AM–7 PM · ${WAY_NAME[o.first]}${stepTail(o, 1)}`, here: 6 },
         ...[1, 2].map(i => ({ name: () => { const x = silentLine(leadF())[i]; return x ? sinceSay(x.at) : `Day ${[0, 7, 30][i]}`; }, cond: () => { const x = silentLine(leadF())[i]; return x ? `${i === 1 ? 'No reply' : 'Still no reply'} · ${WAY_NAME[x.n.o.first]}` : 'Off · nothing is sent'; }, here: 0 }))
       ],
       report: {
@@ -3325,11 +3326,11 @@
       sees: m => `${m(null, 'booked')} new leads booked, on top of the ${N.leadsUsualBooked} a week who book by themselves. The other ${m(null, 'texted')} I contacted have not booked yet.`,
       rows: {
         booked: [null, m => `${m(null, 'booked')} more, from last week’s new leads. The usual ${N.leadsUsualBooked} who book by themselves aren’t added here.`],
-        texted: ['Contacted, not booked', m => `The ${m(null, 'texted')} more are new leads from last week, called or texted within 5 minutes, or at 9 the next morning if they came in after 7 PM.`],
+        texted: ['Contacted, not booked', m => `The ${m(null, 'texted')} more are new leads from last week, contacted within 5 minutes, or at 9 the next morning if they came in after 7 PM.`],
         silent: [null, (m, now) => (leadWide() ? `${leadF().name} covers earlier leads now, so I write to these ${now('silent')} from here.` : `No change. I work on leads as they come in, so I haven’t contacted these ${now('silent')}. To reach them too, choose Last 30 days or Last 3 months under Who in New lead follow-up.`)]
       },
       next: { lead: (on, o) => (on
-        ? `Each new lead gets ${A_BY[o.first]} ${lowFirst(firstWhen(leadF()))}. After 7 PM, at 9 the next morning.`
+        ? `Each new lead ${o.first === 'team' ? 'goes to your team' : `gets ${A_BY[o.first]}`} ${lowFirst(firstWhen(leadF()))}. After 7 PM, at 9 the next morning.`
         : 'New lead follow-up is paused. New leads get no message until you turn it back on.') }
     },
     regulars: {
@@ -3684,6 +3685,8 @@
     // First contact follows the task's "First contact" setting.
     const first = (p, slot) => o => (o.first === 'call'
       ? say('call', 'Called, no answer · left voicemail + text', 'grey', voicemail(p), out(firstText(p, slot, true)))
+      : o.first === 'email' ? say('email', 'Emailed the next opening', 'grey', mail(`A groom for ${p.pet}`, firstText(p, slot, false)))
+      : o.first === 'team' ? say('lead', `Passed to ${BIZ.office} to contact`, 'grey', notes(`${p.owner} · ${p.pet}`, `Next opening: ${slot}`))
       : say('text', 'Texted the next opening', 'grey', out(firstText(p, slot, false))));
     // BLOCKS: the second contact goes out the way the step is set. on7 = the script only plays it while that step is on Day 7.
     const on7 = () => !!weekStep();
@@ -3715,6 +3718,8 @@
     const ryanCall = o => (o.first === 'call'
       ? say('call', 'Called · answered · booked Thu 8:30 AM with Alyssa', 'green',
         notes('Picked up 2 minutes after he left the booking page', 'Booked Thu 8:30 AM with Alyssa · full groom', 'Quoted about $120 for a Golden his size', 'Confirmation text sent'), ['rec', 'lead'], out(ryanText))
+      : o.first === 'email' ? say('email', 'Replied · booked Thu 8:30 AM with Alyssa', 'green', mail('A groom for Cooper', firstText(ryan, 'Thursday at 8:30 AM with Alyssa', false)), inn('Thursday 8:30 works.'), out(ryanText))
+      : o.first === 'team' ? say('lead', 'Passed to your team · booked Thu 8:30 AM with Alyssa', 'green', staff(BIZ.office, 'Booked Thu 8:30 AM with Alyssa · full groom'), out(ryanText))
       : say('text', 'Replied · booked Thu 8:30 AM with Alyssa', 'green', out(firstText(ryan, 'Thursday at 8:30 AM with Alyssa', false)), inn('Thursday 8:30 works.'), out(ryanText)));
     const weekOn = p => ({ ...p, info: p.info.map(([k, v]) => [k, k === 'Came in' ? `Last ${v}` : v]) });
 
@@ -3780,6 +3785,7 @@
           ev(tm(0, '1:07 PM'), nate, {
             e: o => (o.first === 'call'
               ? say('call', 'Missed call · called back in 2 min · left voicemail + text', 'grey', voicemail(nate), out(firstText(nate, 'Monday at 3:00 PM', true)))
+              : o.first !== 'text' ? first(nate, 'Monday at 3:00 PM')(o)
               : say('text', 'Missed call · texted back in 2 min', 'grey', out(firstText(nate, 'Monday at 3:00 PM', false)))),
             step: 1, next: d7(tm(7, '1:07 PM'))
           }),
@@ -4619,7 +4625,12 @@
     if (onPanel && o[key] === value && !ends) return;
     const put = () => {
       if (ends) planEnd('xmas', 'owner');
+      const from = o[key];
       o[key] = value;
+      if (isLead(f) && key === 'first' && from !== value) {      // with the team, nothing follows; another way again brings the follow-ups back
+        const t = apT(f), R = rootOf(f);
+        if (value === 'team') { t.kept = { r: R.r, s: R.s }; R.r = R.s = null; t.fork = null; } else if (from === 'team' && t.kept && !R.r && !R.s) Object.assign(R, t.kept);
+      }
       if (key === whenKey(f)) fromOpts(f);      // BLOCKS: the first step follows
       const main = key.replace(/good$/, '');      // how long an offer is good for belongs to the offer
       state.taught = state.taught.filter(x => !(x.task === id && x.key === main));
@@ -6469,7 +6480,7 @@
     if (!x) return [];
     const n = x.n, o = n.o, share = isLead(f) && o === lo, by = o.first, first = !x.side && ownOpts(f), visit = first && (b === 'review' || (b === 'recurring' && !f.blk));
     const num = (k, label) => `<label><input class="sp-amt" data-bkwhen="${k}" type="number" min="0" step="1" value="${n[k]}" aria-label="${label}">${label}</label>`;
-    const ways = share ? [['call', 'Call'], ['text', 'Text']] : first && !f.blk ? f.settings.find(y => y.key === 'c1by').options : [['text', 'Text'], ['call', 'Call'], ['email', 'Email'], ...(b === 'review' || b === 'fill' || b === 'holiday' ? [] : [['team', 'Pass to the team']])].filter(y => b !== 'holiday' || y[0] !== 'call');
+    const ways = share ? f.settings.find(y => y.key === 'first').options : first && !f.blk ? f.settings.find(y => y.key === 'c1by').options : [['text', 'Text'], ['call', 'Call'], ['email', 'Email'], ...(b === 'review' || b === 'fill' || b === 'holiday' ? [] : [['team', 'Pass to the team']])].filter(y => b !== 'holiday' || y[0] !== 'call');
     // The hours of the day sit next to the days. Leads don't have them: a new lead hears back at once
     if (by === 'none') return [...last, head('First action'), ['set', [row('how', 'How', seg(ways, by, v => `data-bkhow="${i}:${v}"`))], 'set-sec']];
     const tod = hasTod(f, n) ? `<select data-bktod="${i}" aria-label="Time of day">${[['any', '9 AM–7 PM'], ['am', '9 AM–noon'], ['pm', 'Noon–4 PM'], ['eve', '4–7 PM']].map(([v, l]) => `<option value="${v}"${o.c1tod === v ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '';
@@ -6483,7 +6494,7 @@
     if (!x.side) { const p = paceOf(f); rows.push(row('pace', 'New people a day', `<span class="bk-pace"><input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p || ''}" aria-label="New people a day">${setSeg([['0', 'No limit']], p ? '' : '0', v => `data-bkpace="${v}"`)}</span>`, `First contacts only, not follow-ups<br>${paceLive(f)}`)); }
     if (first && b === 'winback') rows.push(own('order'));
     rows.push(row(share ? 'first' : 'how', 'How', seg(ways, by, v => (share ? `data-setopt="first:${v}"` : `data-bkhow="${i}:${v}"`))));
-    if (share) rows.push(own('with'));
+    if (share && by !== 'team') rows.push(own('with'));
     if (first && b === 'winback' && by === 'call') rows.push(own('noanswer', '', 'If they don’t pick up'), own('c2when', '', 'That text goes out'));
     if (first) ['offer', 'full'].filter(k => STEP_SETS[b][1].includes(k)).forEach(k => rows.push(own(k)));
     if (by !== 'team') {
@@ -6502,7 +6513,7 @@
       const v = replyOf(n), opts = [...(canShare(f, n) ? [['same', 'Same as the first time']] : []), ['own', 'Its own step'], ['end', 'Stop there']];
       rows.push(row('reply', `If they reply${x.side === 'r' ? ' again' : ''}, then go quiet`, seg(opts, v, k => `data-bkr="${i}:${k}"`)));
     }
-    const cap = `${val(f.message.label || '', f)} · example for ${f.message.who}`, usual = share || (first && ownMessage(baseF(f), 1, o)), msgs = share || (first && by !== 'team') ? STEP_MSGS[b][1](o).map(([l, text], k) => [`1:${k}:${by}`, l, text]) : [[`n${i}:${by}`, ...stepText(f, x)]];
+    const cap = `${val(f.message.label || '', f)} · example for ${f.message.who}`, usual = by !== 'team' && (share || (first && ownMessage(baseF(f), 1, o))), msgs = (share && by !== 'team') || (first && by !== 'team') ? STEP_MSGS[b][1](o).map(([l, text], k) => [`1:${k}:${by}`, l, text]) : [[`n${i}:${by}`, ...stepText(f, x)]];
     return [...last, head(WAY_NAME[by]), ['set', rows.filter(Boolean), 'set-sec'],
       ...(usual ? [['say', panelSay(f, t.say, o, cap), 'set-sec sp-msg']] : []),
       ...(f.scratch && by !== 'team' ? [['msg0', blankMsg(f, `n${i}:${by}`, by === 'call' ? 'What I say on the call' : by === 'email' ? 'Email' : 'Text'), 'set-sec sp-msg']] : msgs.map(([key, l, text], k) => [`msg${k}`, panelMsg(f, key, l, text), 'set-sec sp-msg'])),
@@ -6606,7 +6617,8 @@
     if (b === 'holiday') return `${when === 'On the day' ? 'On the day of' : when} ${listOr(holiPicks(o).map(h => h.name))}, I ${DO_WAY[by]} each client${paceOf(f) ? `, up to ${paceSay(paceOf(f))}` : ''}. No reply: nothing more goes out.`;
     const start = b === 'fill' ? `${{ now: 'As soon as I see a light day', 2: '2 days before a light day', 1: 'The day before a light day' }[o.c1when]}, I ${DO_WAY[by]} ${paceOf(f) ? `up to ${paceOf(f)} ` : ''}clients who are due. The first yes gets each opening.`
       : queued(f) && !waitOf(root) && paceOf(f) ? `${paceOf(f)} new people a weekday: one ${{ text: 'text', call: 'call', email: 'email', team: 'note to your team' }[by]} each.`
-      : `${when}${['rebook', 'review', 'recurring'].includes(b) && !queued(f) ? ',' : ''} I ${DO_WAY[by]} each ${isLead(f) ? 'new lead' : 'client'}${paceOf(f) ? `, up to ${paceSay(paceOf(f))}` : ''}.`;
+      : `${when}${['rebook', 'review', 'recurring'].includes(b) && !queued(f) ? ',' : ''} I ${by === 'team' ? 'pass' : DO_WAY[by]} each ${isLead(f) ? 'new lead' : 'client'}${by === 'team' ? ' to your team' : ''}${paceOf(f) ? `, up to ${paceSay(paceOf(f))}` : ''}.`;
+    if (by === 'team') return `${start} I stay quiet until they’re done.`;
     return `${start} No reply: ${more.length ? more.map(x => pl(x.n)).join(', then ') : 'I stop there'}. ${B.r}: ${r ? pl(r) : 'I stop there'}.`;
   }
   const listOr = l => (l.length > 3 ? 'each holiday' : l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l[0]);
@@ -7156,7 +7168,6 @@
     if (/\bvips?\b|\btag(?:ged)?\b|\b(?:big|small|large) dogs?\b|\bcats?\b|\bpupp/.test(t) || SKIP_BREEDS.test(t)) return tell('That’s about which clients, so it belongs in <b>Who</b>, not in a step. To treat some clients differently, make a second Autopilot for them. To leave them out, start with “Skip”.');
     const first = /\bfirst\b|\bnew leads?\b/.test(t), when = /\b(?:on|during|while|before|after|at|until|when|if|unless|around|between)\b/.test(t), bare = bareWay(t);
     if (way && (bare || (!when && /\binstead\b|\bprefer\b|\brather\b/.test(t))) && (first || /\binstead\b|\bprefer\b|\brather\b/.test(t) || NOT.test(m) || f.draft)) {
-      if (isLead(f) && way === 'email') return tell('New leads get a call or a text first. I didn’t change that.');
       if (isLead(f)) return opt('first', way, `For the first contact, I <b>${DO_WAY[way]}</b>.`);
       if (b === 'holiday' && way === 'call') return tell('A greeting goes out by text or email. I didn’t change that.');
       if (root.o.first === way) return tell('That’s already how it works. Nothing to change.');
