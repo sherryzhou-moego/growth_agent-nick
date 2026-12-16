@@ -2622,10 +2622,7 @@
           q: 'When someone new looks for a time online and leaves, MoeGo texts them to call the shop. Should I offer them real openings too?',
           a: { yes: ['Yes, offer openings', 'Good — they get two or three real openings.', 'offer real openings when someone looks for a time online and leaves'], no: ['Leave it to MoeGo', 'OK — only MoeGo’s text goes out.', 'leave online drop-offs to MoeGo’s text'] }
         } },
-        { key: 'with', label: 'What to offer first', options: [['room', 'The first opening'], ['any', 'Ask which day suits them']], ask: {
-          q: 'What should I offer first: your first opening, or ask which day suits them?',
-          a: { room: ['The first opening', 'Good — the first opening goes first.', 'offer your first opening'], any: ['Ask which day', 'OK — I’ll ask which day suits them.', 'ask which day suits them'] }
-        } },
+        { key: 'with', label: '', options: [['room', '']] },      // not shown: always offers the first opening
         { key: 'askto', label: 'Questions I can’t answer go to', options: [['office', 'The front desk'], ['me', 'Me']] }      // BLOCKS: shared by every Autopilot
       ],
       chat: {
@@ -6547,7 +6544,6 @@
     if (!x.side) { const p = paceOf(f); rows.push(row('pace', 'New people a day', `<span class="bk-pace"><input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p || ''}" aria-label="New people a day">${setSeg([['0', 'No limit']], p ? '' : '0', v => `data-bkpace="${v}"`)}</span>`, `First contacts only, not follow-ups<br>${paceLive(f)}`)); }
     if (first && b === 'winback') rows.push(own('order'));
     rows.push(row(share ? 'first' : 'how', 'How', seg(ways, by, v => (share ? `data-setopt="first:${v}"` : `data-bkhow="${i}:${v}"`))));
-    if (share && by !== 'team') rows.push(own('with'));
     if (first && b === 'winback' && by === 'call') rows.push(own('noanswer', '', 'If they don’t pick up'), own('c2when', '', 'That text goes out'));
     if (first) ['offer', 'full'].filter(k => STEP_SETS[b][1].includes(k)).forEach(k => rows.push(own(k)));
     if (by !== 'team') {
@@ -7216,8 +7212,6 @@
     // When the first contact goes out
     const hm = hmIn(t), soonest = (SOON.test(t) || /\bas soon as\b/.test(t)) && !way;
     if ((hm !== null || soonest) && b === 'lead' && !queued(f)) { const v = soonest ? 0 : w; return ask(`The first contact goes out <b>${!v ? 'right away' : `${v < DAYM ? 'within' : 'after'} ${waitSay(dhm(v))}`}</b>.`, 'Change it', () => { setWhen(f, 1, 0, 0, v); turnTo(1); return `Done. ${firstWhen(f)}.`; }); }
-    if (isLead(f) && /\bno preference\b|\bany groomer\b|\bwhoever\b|\bdoesn'?t matter who\b/.test(t)) return opt('with', 'any', 'I’ll offer <b>whoever has the first opening</b>.');
-    if (isLead(f) && (/\bmost (?:openings|room)\b/.test(t) || false) && !NOT.test(m)) return opt('with', 'room', 'I’ll offer <b>the groomers with the most openings</b> first.');
     if (/\bvips?\b|\btag(?:ged)?\b|\b(?:big|small|large) dogs?\b|\bcats?\b|\bpupp/.test(t) || SKIP_BREEDS.test(t)) return tell('That’s about which clients, so it belongs in <b>Who</b>, not in a step. To treat some clients differently, make a second Autopilot for them. To leave them out, start with “Skip”.');
     const first = /\bfirst\b|\bnew leads?\b/.test(t), when = /\b(?:on|during|while|before|after|at|until|when|if|unless|around|between)\b/.test(t), bare = bareWay(t);
     if (way && (bare || (!when && /\binstead\b|\bprefer\b|\brather\b/.test(t))) && (first || /\binstead\b|\bprefer\b|\brather\b/.test(t) || NOT.test(m) || f.draft)) {
