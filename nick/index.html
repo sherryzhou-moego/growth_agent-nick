@@ -1746,6 +1746,27 @@
   .gv-line em.rule { transform: translateX(-10px); }
   /* phone: the button stays at the bottom too, with room under it for the demo dock */
   @media (max-width: 760px) { .stage:has(.ob-wizard.fd) { padding-bottom: 0; } .fd .ob-wiz-foot.fx-foot { position: sticky; bottom: 0; z-index: 2; padding: 10px 0 56px; } }
+  /* New leads up close, under the table of what MoeGo already does: each step today beside the same step with the agent, then the first text itself */
+  .nl-sec { display: flex; flex-direction: column; gap: 12px; }
+  .nl-sec > h2 { margin: 4px 0 0; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--n-900); }
+  .nl-sec { --nl-now: #4469A8; --nl-me: #C94F0C; }
+  .nl-t { display: grid; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; font-size: 13px; line-height: 18px; color: var(--n-700); }
+  .stage .px-card.nl-t { padding: 0; }
+  .nl-t > * { padding: 13px 20px; border-top: 1px solid var(--n-300); } .nl-t > :nth-child(-n+3) { border-top: 0; }
+  .nl-t > :nth-child(3n+1) { display: flex; align-items: center; font-weight: 600; }
+  .nl-t > :nth-child(3n), .nl-two > .me { background: var(--brand-50); }
+  .nl-t b { display: block; font-size: 15px; line-height: 21px; font-weight: 700; }
+  .nl-sec .now, .nl-t .now b { color: var(--nl-now); } .nl-sec .me-h, .nl-t .me b { color: var(--nl-me); }
+  .nl-t .now, .nl-t .me { color: var(--n-700); }
+  .nl-t .hd { font-weight: 800; } .nl-t .hd.now { color: var(--nl-now); } .nl-t .hd.me { color: var(--nl-me); }
+  .nl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .nl-two > section { display: block; padding: 18px 20px 20px; }
+  .nl-two h3 { font-size: 13px; line-height: 18px; font-weight: 800; } .nl-two h4 { margin: 4px 0 0; font-size: 17px; line-height: 24px; font-weight: 700; }
+  .nl-two .act { background: #F47B35; } .nl-two .data { background: #9DB4D6; }
+  .nl-who { margin: 14px 0 6px; font-size: 13px; line-height: 18px; color: var(--n-700); }
+  .nl-msg { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--n-0); font-size: 14px; line-height: 21px; color: var(--n-900); } .nl-msg b { font-weight: 700; color: var(--nl-me); }
+  .nl-src { margin: 0; font-size: 12px; line-height: 17px; color: var(--n-700); }
+  @container stage (max-width: 760px) { .nl-two { grid-template-columns: minmax(0, 1fr); } .nl-t { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1fr); } .nl-t > * { padding: 12px; } }
   .ho-sec h2 { margin: 4px 0 12px; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--n-900); }
   .eg-tag { display: inline-block; margin-left: 7px; padding: 0 6px; border-radius: 5px; background: var(--n-200, #EEF0F3); font-size: 11px; line-height: 17px; font-weight: 600; color: var(--n-700); vertical-align: 1px; }
   /* Room on both sides: the same edges as the landing page at 1280, a little more on wider screens */
@@ -2468,6 +2489,8 @@
     leadsUsualBooked: 16,                // derived: 127 booked ÷ 8
     leadsFirstText: 'about 20 hours',    // real: middle wait of the leads who didn’t book and did get a text
     leadsTextedOnce: 43,                 // real: of the 52 who didn’t book and got a text from the team, those who got only one
+    leadsLeftOnline: 42, leadsAtTime: 19,        // real: of the 97, those who left online booking partway · whose last step was choosing a time
+    leadsFirstSaid: [['Asked for a quick call', 21], ['Asked what day or time', 18], ['Said you left a message', 10], ['Something else', 2], ['Offered an open time', 1]],      // real: what the team's first text to the 52 said, sorted by its wording
     lapsedPassed: 96, lapsedCameBack8w: 16,      // real: regulars who became lapsed Oct 19 – Dec 13 · came back since
     weeklyVisits: [['Oct 19', 151, 13995], ['Oct 26', 142, 12680], ['Nov 2', 169, 14780], ['Nov 9', 154, 14055], ['Nov 16', 173, 15730], ['Nov 23', 165, 13955], ['Nov 30', 159, 14865], ['Dec 7', 189, 16175]],   // real: finished visits and net sales a week
     // real: finished visits for the 52 full weeks from Monday, December 15, 2025
@@ -7579,6 +7602,7 @@
           </div>
 
           ${handTable()}
+          ${leadsUpClose()}
           ${findingsCards()}
         </div>
 
@@ -8203,6 +8227,29 @@
   function findingsCards() {
     const card = (x, i) => `<section class="px-card gv fd-rise ${i % 3 ? '' : 'main'}" style="--i:${i + 1}"><h3>${x.title}</h3><div class="gv-big tnum"><b>${x.big}</b><span>${x.unit}</span></div>${x.plot}<div class="gv-note">${x.note}</div><p class="gv-help">${MASCOT_SVG}<span>${x.help}</span></p></section>`;
     return FINDINGS().map(([name, list], g) => `<div class="fx-sec"><h2>${name}</h2><div class="gv-row">${list.map((x, i) => card(x, g * 3 + i)).join('')}</div></div>`).join('');
+  }
+  // New leads up close. "Today" is real (N); the two texts are made-up examples.
+  function leadsUpClose() {
+    const texted = N.leadsNotBooked - N.leadsUnanswered, said = N.leadsFirstSaid, top = said[0][1], offered = said[said.length - 1][1];
+    const cell = (cls, b, t) => `<div class="${cls}"><b>${b}</b>${t}</div>`;
+    const row = (name, now, me) => `<div>${name}</div>${cell('now', ...now)}${cell('me', ...me)}`;
+    return `<div class="nl-sec"><h2>New leads: today, and with Growth Agent</h2>
+      <div class="px-card nl-t tnum"><div class="hd"></div><div class="hd now">Today</div><div class="hd me">With Growth Agent</div>
+        ${row('First contact', [`${cap(N.leadsFirstText)} to the first text`, `Middle value for the ${texted} your team texted who didn’t book`], ['A call within 5 minutes', 'After 7 PM, at 9 the next morning. No answer: voicemail and a text'])}
+        ${row('What it offers', ['Automatic text asks them to call', 'Only if they left mid-booking. Few texts give an open time'], ['A real open time', `Questions I can’t answer go to ${BIZ.office}`])}
+        ${row('No time that suits', [`${N.leadsAtTime} of ${N.leadsLeftOnline} stopped at choosing a time`, 'New leads who left online booking partway'], ['I note the time they want', 'I text them when a spot like that opens up or someone cancels'])}
+        ${row('After that', [`${N.leadsTextedOnce} of those ${texted} got only one text`, `The other ${texted - N.leadsTextedOnce} got two or three`], ['A text on day 7, an email on day 30', 'Then I stop. Replied but not booked: a text after 2 days'])}
+      </div>
+      <div class="nl-two tnum">
+        <section class="px-card gv"><h3 class="now">Today: your team’s first text</h3><h4 class="now">${offered} of ${texted} offered an open time</h4>
+          <div class="gv-plot gv-bars line" role="img" aria-label="${said.map(([t, v]) => `${t}: ${v}`).join('; ')}">${said.map(([t, v], i) => `<span>${t}<b>${v}</b><i class="${i === said.length - 1 ? 'act' : 'data'}" style="width:${(v / top * 100).toFixed(1)}%"></i></span>`).join('')}</div></section>
+        <section class="px-card gv me"><h3 class="me-h">With Growth Agent</h3><h4 class="me-h">Every text is different, with the next times that fit</h4>
+          <p class="nl-who">Maddie asked for a full groom, on a weekday morning</p>
+          <p class="nl-msg">Hi Maddie, it’s the AI assistant at ${BIZ.name}. We can do <b>Waffles’ full groom Thursday at 10:30 AM or Friday at 9:30 AM</b>. Which works for you? Reply STOP to opt out.</p>
+          <p class="nl-who">Chris looked at weekend times online, then left</p>
+          <p class="nl-msg">Hi Chris, it’s the AI assistant at ${BIZ.name}. Still looking for a weekend spot for Biscuit? <b>Saturday at 11:00 AM and Sunday at 1:00 PM are open</b>. Want one? Reply STOP to opt out.</p></section>
+      </div>
+      <p class="nl-src">October 19 to December 13. Calls from the shop aren’t in this data. The two texts are examples, with made-up people and times.</p></div>`;
   }
   // What MoeGo already sends (real), and where each task takes over.
   function handTable() {
