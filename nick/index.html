@@ -2604,7 +2604,7 @@
     {
       id: 'lead', name: 'New lead follow-up', aim: 'Get every prospect to a first appointment',
       find: { title: 'Follow up with every new lead', benefit: 'So no inquiry goes cold.', icon: 'lead', tone: 'orange', big: `${N.leadsNotBooked}`, small: 'new leads didn’t book in the last 8 weeks',
-        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking. It asks them to call', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'If a new lead doesn’t book, I follow up right away with a call.' } },
+        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'If a new lead doesn’t book, I follow up right away with a call.' } },
       score: { done: 'Booked', unit: 'booked', week: N.week.leadsBooked },
       result: `${N.week.leadsWorked} leads worked on · ${N.week.leadsBooked} extra booked`,
       week: { bookings: N.week.leadsBooked, revenue: N.week.leadsBooked * N.avgVisit },
