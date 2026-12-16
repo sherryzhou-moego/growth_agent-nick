@@ -2100,6 +2100,111 @@
   }
   /* INSIGHT VISUALS · end */
 
+  /* ═══ SCHEDULE · start ═══ The Schedule page only. Fog blue as on Business numbers; green only for what Autopilot added. */
+  .sc-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr); gap: 18px 34px; align-items: center; padding: 22px 24px; }
+  .sc-head h2 { margin: 0; font-size: 22px; line-height: 29px; font-weight: 800; letter-spacing: -0.5px; color: var(--n-900); }
+  .sc-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sc-figs > div { padding: 2px 0 2px 20px; border-left: 1px solid var(--n-300); }
+  .sc-figs b { display: block; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -1px; color: var(--n-900); }
+  .sc-figs span { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--n-800); }
+  .sc-figs small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 17px; color: var(--n-700); }
+  /* the timeline */
+  .sc-scroll { margin-top: 16px; }
+  .sc-top { position: relative; height: 24px; font-size: 12.5px; line-height: 24px; font-weight: 700; color: var(--n-900); }
+  .sc-top > * { position: absolute; top: 0; white-space: nowrap; }
+  .sc-top > b { transform: translateX(-50%); padding: 0 10px; border-radius: 999px; background: var(--n-900); color: var(--n-0); font-size: 12px; font-weight: 700; }
+  .bz-line.sc-plot { height: 210px; }
+  .sc-plot svg { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .sc-plot svg.under { z-index: 0; }
+  .sc-plot path.before { stroke: var(--n-700); stroke-width: 1.25; }
+  .sc-plot path.band { fill: var(--bz-base); fill-opacity: .3; stroke: none; }
+  .sc-plot path.mid { stroke: var(--bz-deep); stroke-width: 1.75; stroke-dasharray: 5 4; }
+  .sc-plot .col { position: absolute; bottom: 0; border-radius: 2px 2px 0 0; background: var(--bz-base); }
+  .sc-plot .col.now { background: var(--bz-deep); }
+  .sc-plot .col.add { background: var(--success-500); }
+  .sc-plot .today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--n-900); }
+  .sc-plot .say { position: absolute; z-index: 2; font-size: 12.5px; line-height: 17px; color: var(--n-700); white-space: nowrap; pointer-events: none; }
+  .sc-plot .say b { display: block; color: var(--n-900); }
+  .sc-plot .dip { position: absolute; z-index: 2; font-size: 11.5px; line-height: 14px; font-weight: 600; color: var(--n-700); white-space: nowrap; pointer-events: none; }
+  .sc-plot .gs-tip b { color: #fff; }
+  .sc-plot .bz-hit { z-index: 3; }
+  .sc-plot .bz-hit .gs-tip, .sc-plot .bz-hit:nth-last-child(-n+2) .gs-tip { top: 6px; bottom: auto; left: calc(100% + 6px); right: auto; transform: none; z-index: 5; }
+  .sc-plot .bz-hit.end .gs-tip { left: auto; right: calc(100% + 6px); }
+  .sc-leg { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-size: 12px; line-height: 17px; color: var(--n-700); }
+  .sc-leg span { display: inline-flex; align-items: center; gap: 6px; }
+  .sc-leg i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 2px; background: var(--bz-base); }
+  .sc-leg i.now { background: var(--bz-deep); } .sc-leg i.add { background: var(--success-500); }
+  .sc-leg i.before { width: 16px; height: 0; border-radius: 0; border-top: 1.5px solid var(--n-700); background: none; }
+  .sc-leg i.band { width: 18px; height: 12px; background: linear-gradient(90deg, var(--bz-deep) 60%, transparent 0) center / 6px 1.75px repeat-x, color-mix(in srgb, var(--bz-base) 30%, white); }
+  .sc-say { margin: 12px 0 0; font-size: 13.5px; line-height: 20px; color: var(--n-800); }
+  .sc-say b { color: var(--n-900); }
+  .sc-swipe { display: none; }
+  /* booked so far, a week a line */
+  .sc-wk { display: grid; gap: 9px; margin-top: 14px; font-size: 12.5px; line-height: 18px; color: var(--n-800); }
+  .sc-wk > div { display: grid; grid-template-columns: 96px minmax(0, 1fr) 30px 136px; gap: 10px; align-items: center; }
+  .sc-wk > div > span:first-child { font-weight: 600; white-space: nowrap; }
+  .sc-wk b { text-align: right; color: var(--n-900); }
+  .sc-wk .bar { position: relative; height: 14px; }
+  .sc-wk .bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--bz-deep); }
+  .sc-wk .bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--n-900); box-shadow: 0 0 0 1.5px var(--n-0); }
+  .sc-wk em { font-style: normal; color: var(--n-700); } .sc-wk em.ahead { font-weight: 700; color: var(--n-900); }
+  .sc-wk > .far { grid-template-columns: 96px minmax(0, 1fr); padding-top: 9px; border-top: 1px solid var(--n-200); color: var(--n-700); }
+  .sc-leg i.tick { width: 2px; height: 14px; border-radius: 0; background: var(--n-900); }
+  /* who filled the schedule: fewer new clients, and the gap that older clients filled */
+  .sc-who { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 0 28px; align-items: start; align-content: center; margin-top: 14px; }
+  .sc-who > div > p { margin: 0 0 8px; font-size: 12.5px; line-height: 17px; font-weight: 700; color: var(--n-700); }
+  .sc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; text-align: center; }
+  .sc-pair > span { display: flex; flex-direction: column; justify-content: flex-end; height: 150px; border-bottom: 1px solid var(--n-300); }
+  .sc-pair b { font-size: 20px; line-height: 27px; font-weight: 800; letter-spacing: -0.4px; color: var(--n-900); }
+  .sc-pair i { display: block; width: min(64px, 100%); margin: 0 auto; border-radius: 5px 5px 0 0; background: var(--bz-base); }
+  .sc-pair i.key { background: var(--bz-deep); }
+  .sc-pair i.gone { border: 1.5px dashed var(--bz-base); border-bottom: 0; background: var(--bz-pale); }
+  .sc-pair small { align-self: start; margin-top: -6px; font-size: 12px; line-height: 16px; color: var(--n-700); }
+  .sc-pair small strong { display: block; font-weight: 600; color: var(--n-900); }
+  /* tables under Details */
+  .sc-tab { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 12.5px; line-height: 18px; color: var(--n-800); }
+  .sc-tab th { padding: 5px 8px 5px 0; text-align: right; vertical-align: bottom; font-size: 11.5px; line-height: 15px; font-weight: 700; color: var(--n-600); }
+  .sc-tab td { padding: 5px 8px 5px 0; text-align: right; border-top: 1px solid var(--n-200); white-space: nowrap; }
+  .sc-tab :is(th, td):first-child { text-align: left; } .sc-tab td:first-child { font-weight: 600; }
+  .sc-tab.words :is(th, td):last-child { padding: 5px 0 5px 12px; text-align: left; white-space: normal; }
+  .sc-tab.words td:nth-child(4):last-child { padding: 5px 8px 5px 0; text-align: right; }      /* the rows next to the one long cell */
+  .sc-tab tr.sum td { font-weight: 700; color: var(--n-900); }
+  .sc-more { max-width: 720px; display: grid; gap: 8px; font-size: 13px; line-height: 19px; color: var(--n-800); }
+  .sc-more p { margin: 0; } .sc-more b { color: var(--n-900); }
+  .sc-sec { display: flex; flex-direction: column; gap: 16px; }
+  .sc-sec .sec-title { margin: 0; }
+  .sc-foot { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  /* three pictures of the ideas that come from the schedule (Schedule and Growth Insight) */
+  .iv-mon { display: flex; align-items: flex-end; gap: 2px; height: 58px; max-width: 340px; border-bottom: 1px solid var(--n-300); }
+  .iv-mon span { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
+  .iv-mon span:nth-child(13) { margin-left: 4px; }
+  .iv-mon i { width: 100%; border-radius: 2px 2px 0 0; background: var(--iv-data); } .iv-mon i.key { background: var(--iv-deep); }
+  .iv-mon .gs-tip { bottom: calc(100% + 2px); font-style: normal; } .iv-mon span:hover .gs-tip { display: block; }
+  .iv-mon span:nth-child(-n+4) .gs-tip { left: 0; transform: none; }
+  .iv-ends.iv-half { max-width: 340px; display: grid; grid-template-columns: 1fr 1fr; font-size: 12px; line-height: 16px; }
+  .iv-slots { display: grid; grid-template-columns: max-content minmax(0, 190px); gap: 4px 10px; align-items: center; }
+  .iv-slots small { font-size: 11.5px; line-height: 16px; color: var(--n-600); text-align: right; }
+  .iv-slots span { padding: 3px 11px; border-radius: 6px; background: color-mix(in srgb, var(--iv-data) 32%, white); color: var(--n-800); font-size: 12px; line-height: 18px; }
+  .iv-slots .gone { border: 1.5px dashed var(--iv-deep); background: var(--n-0); color: var(--n-900); font-weight: 700; }
+  @container stage (max-width: 780px) {
+    .sc-head { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+    .sc-figs > div:first-child { padding-left: 0; border-left: 0; }
+    .sc-scroll { overflow-x: auto; margin-inline: -18px; padding: 0 18px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .sc-scroll::-webkit-scrollbar { display: none; }
+    .sc-in { width: 860px; }
+    .sc-swipe { display: block; margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--n-600); }
+  }
+  @container stage (max-width: 480px) {
+    .sc-head h2 { font-size: 20px; line-height: 27px; }
+    .sc-figs { grid-template-columns: minmax(0, 1fr); }
+    .sc-figs > div, .sc-figs > div:first-child { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 10px 0; border: 0; border-top: 1px solid var(--n-200); }
+    .sc-figs b { grid-row: span 2; font-size: 26px; }
+    .sc-wk > div { grid-template-columns: 92px minmax(0, 1fr) 28px; gap: 3px 8px; }
+    .sc-wk > div > em { grid-column: 2 / -1; margin-top: -2px; font-size: 12px; line-height: 15px; }
+    .sc-who { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  }
+  /* ═══ SCHEDULE · end ═══ */
+
   /* ═══ FLOW LEFT ═══ The Autopilot flow chart: the soft card look, and one line down the left, under the card icons.
      Also needs `.bk-col` next to `.stage` where the SOFT CARDS values are set. */
   .bk-col { --fl-x: 26px; --fl-text: 51px; --fl-pill: 13px; --fl-gap: 14px; }      /* line (2px, under the icon centre) · card title · icon's left edge · room between the two roads */
@@ -2202,6 +2307,7 @@
         <button class="moe-tab" data-nav="reports" type="button">Reports</button>
         <button class="moe-tab" data-nav="memory" type="button">Memory</button>
         <button class="moe-tab" data-nav="business" type="button">Business numbers</button>
+        <button class="moe-tab" data-nav="schedule" type="button">Schedule</button>
         <button class="moe-tab" data-nav="clients" type="button">Clients</button>
         <button class="moe-tab" data-nav="insight" type="button">Growth Insight</button>
         <button class="moe-tab" data-nav="can" type="button">What it can do</button>
@@ -2240,6 +2346,12 @@
             <span class="subnav-left">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>
               Business numbers
+            </span>
+          </button>
+          <button class="subnav-btn" data-nav="schedule" type="button">
+            <span class="subnav-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg>
+              Schedule
             </span>
           </button>
           <button class="subnav-btn" data-nav="clients" type="button">
@@ -2375,7 +2487,7 @@
 
   // PLUS DATA, the numbers (the rest of it is further down)
   const K = {
-    everVisited: 5708, records: 7102,                    // real: clients with a finished visit · client records
+    everVisited: 5708, records: 7102,                    // real: clients who have been in at least once · client records
     leadsByWeek: [21, 27, 27, 24, 44, 23, 23, 35],       // real: new leads a week, from Oct 19 (224)
     leadsBooked: 127, leadsTexted: 52, leadsOff: 65,     // real: booked · not booked, got a text from the team · came in before 8 AM or after 6 PM
     week1: { booked: 167, value: 16320, open: 15, full: 182 },       // real: Dec 15–21, as booked on Dec 14 · ESTIMATE: openings, 167 + 15
@@ -2395,6 +2507,38 @@
     nextBooked: 6.8, nextPeers: 9.7, backBooked: 93, backNot: 68,    // real: % of visits that leave with the next one booked, here and at the middle one of 32 Illinois salons of similar size · % back on time, with and without
     // ESTIMATES, $ (how each is worked out: FINDINGS, and facts.md). Never add them together: the same clients are in several
     worth: { stopped: 5800, reminder: 4800, lost: 8000, leads: 5700 }
+  };
+
+  // SCHEDULE: the past year, what is booked, and the forecast. Copied from schedule-facts.json (its paths are in data-map.md), as of the end of December 14. No step changes it.
+  // A visit here = finished, or checked in and never checked out: 8,648 = 8,445 + 203. Business numbers counts finished visits only.
+  const SCHED = {
+    visits: 8648, visitsBefore: 8606, neverClosed: 203,        // real: Dec 15, 2025 – Dec 14, 2026 · the year before · of them, never checked out
+    first: 479, firstBefore: 655,                                // real: clients whose first visit ever was in that year
+    firstYear: [2465, 1977], older: [6141, 6671],      // derived: visits by clients in their first 365 days, and by all others · the year before, the past year
+    firstByMonth: [46, 51, 43, 63, 54, 50, 57, 66, 62, 55, 54, 52, 40, 40, 33, 46, 36, 41, 44, 43, 40, 38, 39, 41],      // real: first visits a month, December 2024 – November 2026
+    half: 5, last4: 3,                                     // derived, %: June – November below the year before · the last 4 weeks above it
+    // real: visits a week, 52 weeks from Monday, December 15, 2025 (to December 13) · the same weeks a year before · days closed
+    weeks: [205, 142, 141, 188, 152, 133, 198, 172, 173, 183, 164, 175, 175, 171, 163, 128, 165, 163, 176, 160, 170, 158, 174, 142, 163, 180, 172, 185, 140, 171, 175, 164, 157, 172, 150, 154, 169, 153, 151, 164, 173, 141, 170, 177, 162, 151, 177, 172, 183, 166, 166, 194],
+    weeksBefore: [164, 117, 145, 160, 153, 160, 156, 149, 137, 152, 158, 173, 151, 154, 162, 159, 165, 155, 163, 163, 157, 162, 179, 142, 157, 173, 193, 188, 167, 179, 175, 188, 176, 162, 166, 140, 185, 164, 167, 182, 197, 173, 163, 151, 177, 177, 171, 184, 209, 148, 151, 180],
+    shut: [0, 2, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+    months: [['Dec 15 – 31', 402, 353, 8], ['January', 725, 682, 10], ['February', 708, 596, 13], ['March', 736, 709, 11], ['April', 686, 685, 10], ['May', 714, 713, 11], ['June', 753, 774, 16], ['July', 713, 773, 10], ['August', 705, 727, 8], ['September', 680, 758, 11], ['October', 726, 731, 12], ['November', 730, 774, 15], ['Dec 1 – 14', 370, 331, 10]],      // real: visits, the year before · derived: full days
+    // From here on weeks run Tuesday to Monday, from December 15, 2026. real: booked on December 14 (the first two are the ones on Business numbers)
+    booked: [K.week1.booked, K.week2.booked, 33, 15, 10, 11, 6, 2, 4, 3, 4, 3, 1],
+    usual: [136, 45, 30, 24, 19, 14, 10, 8, 7, 6, 5, 4, 4],                    // derived: booked by now for the same week ahead on a usual Monday, lowered for closed days
+    lastYear: [182, 80, 30, 30, 18, 9, 10, 15, 5, 4, 1, 8, 3],                 // derived: the same Monday last year
+    pace: ['ahead', 'ahead', 'usual', 'early', 'early', 'usual', 'far', 'far', 'far', 'far', 'far', 'far', 'far'],      // derived
+    bookedAll: 328, usualAll: 335, lastYearAll: 395, recurring: 15,      // real · derived · derived · real
+    // ESTIMATE, the forecast: if nothing changes, and with no effect of Autopilot. Flat on purpose. Only weeks with a closed day dip.
+    low: [168, 100, 119, 149, 149, 149, 149, 149, 149, 149, 149, 149, 149, 145, 121, 145, 145, 145, 145, 145, 145, 145, 145, 120, 145, 145],
+    mid: [186, 121, 144, 169, 169, 169, 169, 169, 169, 169, 169, 169, 169, 169, 147, 169, 169, 169, 169, 169, 169, 169, 169, 146, 169, 169],
+    high: [203, 143, 170, 189, 188, 188, 188, 188, 188, 188, 188, 188, 188, 192, 174, 192, 192, 192, 192, 192, 192, 192, 192, 172, 192, 192],
+    closed: { 1: ['Christmas Eve and Christmas Day', 'Christmas'], 2: ['New Year’s Day', 'New Year’s'], 14: ['Easter', 'Easter'], 23: ['Memorial Day', 'Memorial Day'] },      // by week, 0 = December 15: probably closed, as last year
+    six: [4290, 3900, 4690], sixBefore: 4319, normalWeek: 169,        // ESTIMATE: 26 weeks, likely range · real: the same weeks last year · derived: the average of the last 26 weeks without a holiday
+    offWeek: 8, offSix: 5.5, inRange: [85, 88],      // derived, %: tested from every Monday since January 2024 · a typical week off by · the six-month total off by · weeks that fell inside the range
+    // Cancellations in the past year. real: all · no-shows, part of all · under 24 hours, or after the start · derived: of those, the time stayed empty · % of clients who came within 14 days · empty, with 2 to 24 hours of notice
+    cancelled: 1588, noShows: 249, late: 767, lateEmpty: 418, cameAnyway: 59, refillable: 126,
+    // ESTIMATES, $. gap = fewer new clients × visits in their first year × $90: the size of the gap, never a promise. refill = refillable × 1 in 4 (our assumption) × $90. Never add them together.
+    gap: 57700, gapVisits: 3.6, refill: 2800
   };
 
   // Real: the next 14 salon days, as booked on Dec 14. full = visits on a full day (75th percentile of that weekday, last 13 weeks): the data has no shift hours.
@@ -2745,9 +2889,9 @@
   const DAILY = FLOWS;      // the five Autopilot tasks
   const flowById = id => FLOWS.find(f => f.id === id) || SUGGESTED.find(f => f.id === id) || (id === 'older' ? OLDER : id ? (state.made || []).find(f => f.id === id) : undefined);      // BLOCKS: the last two
 
-  /* ── FILL LIGHT DAYS — a sixth Autopilot task that Growth Agent proposes at the end of the Week 1 report.
-     It is NOT in FLOWS: the report cards, the totals, the Dashboard cards and "all five" never count it. It only shows as
-     the report's ending (renderReportNext), in the settings panel, and — once turned on — as a sixth tab on the Autopilot page.
+  /* ── FILL LIGHT DAYS — an Autopilot task the owner can pick himself under "+ New Autopilot". Never proposed: his data does not support it (schedule-facts.md).
+     It is NOT in FLOWS: the report cards, the totals, the Dashboard cards and "all five" never count it. It only shows in the
+     settings panel and, once turned on, as a tab on the Autopilot page.
      Every number, with its source (real = the merchant's JSON · computed · made up): */
   const FILL_N = {
     day: { name: 'Sunday', date: 'Dec 27', booked: 8, full: 24 },   // real, as booked on Dec 14: the Sunday after Christmas · a full Sunday (75th percentile, 13 weeks). 8 is the normal pace 13 days ahead: never call it empty
@@ -2780,21 +2924,10 @@
       who: 'Faye M. · Olive',
       text: o => `“Good morning, Faye! We wanted to reach out personally: we have openings on ${FILL_N.day.name}, ${FILL_N.day.date.replace('Dec', 'December')}, right after Christmas, and Olive is about due for her next groom. Vlad can see her at 9:30 AM or 11:00 AM.${offerSay(o, 1)} Reply with the time that works and it’s yours, or STOP to opt out.”`
     },
-    // The report's ending. learned = what the first week showed (each line must agree with the report above it).
-    next: {
-      learned: () => [
-        `Clients say yes when asked on time: <b>${N.week.renewed} of the ${N.week.reachable}</b> I contacted rebooked.`,
-        `Your weeks fill close to the day: on December 14, the next 7 days were <b>${weekShare()}% booked</b>.`
-      ],
-      week: o => `Optional. <b>${FILL_N.day.name}, ${FILL_N.day.date}</b> had ${FILL_N.day.booked} visits booked on December 14, a normal pace that far ahead. If a day like that is still light when it gets close, I text clients who are ${o.who === 'due' ? 'due' : 'due or overdue'}.`,
-      proof: () => 'Nothing goes out unless a day is still light. No discount unless you set one.',
-      on: 'On · starts today',
-      onLine: o => `First check this morning: ${FILL_N.day.name}, ${FILL_N.day.date} still has room, ${fillAsk(o)} clients to ask.`,
-      chat: 'is on. I’ll check the days ahead each morning, starting today.'
-    }
+    next: { on: 'On · starts today', chat: 'is on. I’ll check the days ahead each morning, starting today.' }
   };
 
-  /* ── HOLIDAY GREETINGS — the second task proposed at the end of the Week 1 report (same mechanics as FILL; not in FLOWS).
+  /* ── HOLIDAY GREETINGS — the task proposed at the end of the Week 1 report (same mechanics as FILL; not in FLOWS).
      A greeting before each holiday, with that holiday's own offer: the settings panel has one row per holiday. Sources: */
   const HOLI_N = {
     recurring: N.recurring,        // real: clients on a recurring schedule
@@ -2843,8 +2976,8 @@
       chat: 'is on. You can change the offer for any holiday in its settings.'
     }
   };
-  // What the report's ending proposes, in order, and the words they share.
-  const SUGGESTED = [FILL, HOLI];
+  // The two tasks outside FLOWS, then what the report's ending proposes, and its words.
+  const SUGGESTED = [FILL, HOLI], PROPOSED = [HOLI];
   const SUG = { title: 'Suggested for this week', tag: 'New Autopilot task', go: 'Set it up', no: 'Not now', back: 'Show' };
 
   /* STEP EDITOR — every step that contacts someone can be edited the same way: when, time of day, how, offer, message.
@@ -3048,7 +3181,7 @@
   // Passed on to you: the agent shows the numbers and stops there.
   const SIGNALS = [
     { title: 'Nearly half your regulars can’t get a marketing text or email', data: `${N.regularNoChannel} of ${N.regulars.toLocaleString('en-US')} have no channel on file.`, note: 'Only they can agree. The front desk can ask at checkout.' },
-    { title: 'Not every client record has a visit', data: `Your list holds ${K.records.toLocaleString('en-US')} records. ${K.everVisited.toLocaleString('en-US')} have a finished visit.`, note: 'Which ones to keep is yours to decide.' }
+    { title: 'Not every client record has a visit', data: `Your list holds ${K.records.toLocaleString('en-US')} records. ${K.everVisited.toLocaleString('en-US')} have been in at least once.`, note: 'Which ones to keep is yours to decide.' }
   ];
 
   const oldOn = () => optsOf(flowById('lead')).old !== 'no';      // his answer to OLD_ASK
@@ -3062,6 +3195,32 @@
   // When the Week 1 bookings happen: before Monday, December 21 · that day · later
   const visitsWhen = () => ({ done: autoVisits(15, 20), today: autoVisits(21, 21), later: autoVisits(22, 28) });
 
+  // What to do, from the schedule (schedule-facts.md, part 4). One object each: the Schedule page shows all three, and Growth Insight shows `refill` and `newclients`
+  // from these same objects (see IDEAS), with the same pictures (IDEA_PICS). when · agent · nick · says · math = the words under Details.
+  const RECS = [
+    { id: 'newclients', rec: true, mode: 'note', icon: 'lead', kind: 'New clients', title: 'Find out why fewer new clients come',
+      when: 'This week. The drop starts in December 2025.',
+      agent: 'New lead follow-up answers every new person within minutes. The review request keeps new reviews coming.',
+      nick: 'Remember what changed in November or December 2025: the Google listing, the booking button on your website, ads, or how many new dogs you take.',
+      says: ['We’re busy enough.', `Today, yes: older clients came ${SCHED.older[1] - SCHED.older[0]} times more and filled the gap. But every year some regulars leave, and new clients replace them.`],
+      math: `${SCHED.firstBefore - SCHED.first} fewer new clients, about ${SCHED.gapVisits} visits each in their first year, at ${money(N.avgVisit)} a visit: about ${money(SCHED.gap)}. That is the size of the gap, not something I promise.` },
+    { id: 'refill', rec: true, mode: 'yes', icon: 'wait', kind: 'Calendar', title: 'Refill late cancellations',
+      when: 'Every day, from now on.',
+      agent: 'When a time opens with at least 2 hours to go, Due-for-groom rebooking offers it to clients who are due and can come at short notice.',
+      nick: 'Say yes or no to same-day offers.',
+      says: ['They just move to another day.', 'About half do come within two weeks. But the empty hour is gone, and I can give it to someone else.'],
+      math: `${SCHED.refillable} empty times a year had 2 to 24 hours of notice. If 1 in 4 is refilled, at ${money(N.avgVisit)} a visit, that’s about ${money(SCHED.refill)} a year (estimate). The 1 in 4 is our assumption.`,
+      yes: 'Approved. It runs inside Due-for-groom rebooking.', rule: 'When a client cancels late, offer the time to clients who are due',
+      no: { now: 'No same-day offers for now', always: 'Never offer same-day openings' } },
+    { id: 'hold', rec: true, icon: 'booked', kind: 'Season', title: 'Hold promotions until after Christmas',
+      when: 'Until December 21. Then offer the days from December 26.',
+      agent: 'The plan “Write to clients earlier around Christmas” writes to regulars due in Christmas week a few days early, and offers the days from December 26.',
+      nick: 'Hold any mass text or email until December 22.',
+      says: ['A promotion fills the last gaps.', `They fill anyway: only about ${K.week1.open} were left on December 14, and that week’s late bookings were still to come.`],
+      math: 'No dollar amount. It keeps the last openings for regulars who are due.' }
+  ];
+  const recById = id => RECS.find(x => x.id === id);
+
   // Growth Insight. mode: plan = a change to a running task until a set date (see PLANS) · yes = needs the owner's yes, kept in Memory ·
   // sug = a task proposed with the first weekly report · note = for the owner and the office. Gains are ESTIMATES: "if 1 in N" is a share we chose.
   const IDEAS = [
@@ -3072,6 +3231,7 @@
       likely: `If 1 in 4 of those ${N.dueWeek2Reach} books: about ${Math.round(N.dueWeek2Reach / 4)} visits (estimate).`, line: 'Write 3 days before the due date, not on it', part: '3 days before the due date, not on it. No extra messages.',
       rule: 'Dec 21 – Jan 3: write to clients 3 days before the due date',
       no: { now: 'No earlier messages this Christmas', always: 'Don’t write earlier around holidays' } },
+    recById('refill'),      // the same object as on the Schedule page
     { id: 'consent', mode: 'yes', icon: 'email', kind: 'Messages', title: 'Ask for text permission at checkout',
       saw: `${N.regularNoChannel} of your ${N.regulars.toLocaleString('en-US')} regulars can’t get a marketing text or email. Neither MoeGo’s reminder nor I can write to them.`,
       does: 'Each morning I give the front desk a short list: who is coming in today and can’t get messages yet. They ask, the client decides.',
@@ -3082,11 +3242,9 @@
       does: 'I thank a client right after a 5-star rating and ask them to pass your booking link to a friend. Once each, and no reward unless you set one.',
       gain: `If 1 in 10 brings a friend: about ${Math.round(K.stars / 10)} new leads in 8 weeks (estimate)`, yes: 'Approved. It starts with the next 5-star rating.', rule: 'After a 5-star rating, ask the client to bring a friend, once',
       no: { now: 'Don’t ask for referrals for now', always: 'Never ask for referrals after a rating' } },
-    { id: 'fill', mode: 'sug', task: 'fill', icon: 'booked', kind: 'Calendar', title: 'Fill light days',
-      saw: `Optional. Days two weeks out look open, and that’s normal: your clients book about ${K.leadTime} days ahead. A few days are still light when they get close.`,
-      does: 'Each morning I look for a light day and ask clients who are due or overdue, for the openings Win back and Rebooking haven’t filled. No discount unless you set one.', gain: 'A light day gets a few more visits' },
     { id: 'holiday', mode: 'sug', task: 'holiday', icon: 'star', kind: 'Season', title: 'Holiday greetings',
       saw: `Christmas is close, and ${N.regularReach} of your regulars can get a message from me.`, does: 'A personal greeting before each holiday. An offer only if you add one.', gain: 'A reason to write that isn’t a reminder' },
+    recById('newclients'),      // the same object as on the Schedule page
     { id: 'checkout', mode: 'note', icon: 'repeat', kind: 'Front desk', title: 'Offer the next visit before they leave',
       saw: `${K.nextBooked}% of your visits leave with the next one booked. At Illinois salons of similar size, the middle one is at ${K.nextPeers}%.`,
       does: 'One question at checkout: “Same time in 6 weeks?” Start with the clients who come like clockwork.',
@@ -3407,6 +3565,12 @@
         return `<span>${cap(parts.join(', plus '))}.${state.tasks.rebook.ran ? ' The biggest share came from clients who were due.' : ''} The weekly report is at the top of your dashboard.</span>`;
       },
       goto: ['dashboard', 'Open the dashboard']
+    },
+    schedule: {
+      show: () => state.phase === 'ready',
+      q: 'What will the next six months look like?',
+      a: () => `<span>Steady. About <strong>${SCHED.six[0].toLocaleString('en-US')} visits</strong>, likely ${SCHED.six[1].toLocaleString('en-US')} to ${SCHED.six[2].toLocaleString('en-US')}, if nothing changes. The same weeks last year had ${SCHED.sixBefore.toLocaleString('en-US')}. What’s missing is new clients: ${SCHED.first} in the past year, ${SCHED.firstBefore} the year before.</span>`,
+      goto: ['schedule', 'Open Schedule']
     },
     protect: {
       show: () => true,
@@ -4662,6 +4826,7 @@
     let key = kind;
     if (!key && /\?\s*$|^(what|why|who|how|which|when|did|does|do|is|are|can|show|tell)\b/.test(lower.trim())) {
       if (/turn .*off|switch .*off|stop it|pause/.test(lower)) key = 'off';
+      else if (/forecast|next (?:\w+ )?months?\b|\bmy schedule\b|\bthe schedule\b/.test(lower)) key = 'schedule';
       else if (/protect|never|skip|who/.test(lower)) key = 'protect';
       else if (onCount() > 0 && /running|right now|doing now|going on/.test(lower)) key = 'running';
       else if (state.week === 0 && /turn on|set ?up|happens|how (does|do|will) (it|this|autopilot)/.test(lower)) key = 'setup';
@@ -5338,7 +5503,7 @@
   let dashEvent = null;
   onSimEvent(info => {
     // The pages that show Autopilot's share follow its results; not while a list is open on them. The others are snapshots.
-    const follows = ['business', 'clients'].includes(state.nav) && info && info.gain && !(document.activeElement && document.activeElement.tagName === 'SELECT');
+    const follows = ['business', 'schedule', 'clients'].includes(state.nav) && info && info.gain && !(document.activeElement && document.activeElement.tagName === 'SELECT');
     if (state.phase !== 'ready' || !(['dashboard', 'autopilot'].includes(state.nav) || follows)) return;
     dashEvent = info;
     render();
@@ -7325,8 +7490,7 @@
     ];
   }
 
-  // The report's ending: the Autopilot tasks Growth Agent proposes from what the week showed (SUGGESTED — Fill light days,
-  // Holiday greetings). Each is a card until it is answered; "Not now" and "Turn on" fold it into one line. One ending, never two.
+  // The report's ending: the Autopilot tasks Growth Agent proposes from what the week showed (PROPOSED: Holiday greetings). Each is a card until it is answered; "Not now" and "Turn on" fold it into one line. One ending, never two.
   function renderReportNext(ahead) {
     const next = `<span class="wr-foot-next">${REPORT_WEEK.next}</span>`;
     if (!state.tasks.rebook.ran) return ['foot', `${ahead ? `<span class="wr-foot-h">Already lined up for this week</span>${ahead}` : ''}<span class="sp"></span>${next}`, 'wr-foot tnum'];      // it builds on what Rebooking showed
@@ -7354,11 +7518,9 @@
         <div class="wn-foot"><p class="wn-say">${x.week(o)}</p>${buttons(f)}</div>
       `, 'wn-task'];
     };
-    const open = SUGGESTED.filter(f => !state.tasks[f.id].on && !state.tasks[f.id].later);
     return ['next', [
       ['title', `<span>${SUG.title}</span><span class="wr-handed">${REPORT_WEEK.next}</span>`, 'wr-title'],
-      ...(open.includes(FILL) ? [['learned', `<ul class="wn-learned">${FILL.next.learned().map(s => `<li>${s}</li>`).join('')}</ul>`]] : []),
-      ...SUGGESTED.map(one)
+      ...PROPOSED.map(one)
     ], 'wr-sec wr-next tnum'];
   }
 
@@ -8054,6 +8216,7 @@
         <div class="none" style="height:${cut - 2}px"><div class="gs-tip">${silent} of ${sent} requests got no answer</div><b>${silent} · ${pct(silent)}%</b>No answer</div>
         <div class="yes" style="height:${h}px"><div style="flex:${stars} 1 0"><div class="gs-tip">${answered} of ${sent} requests answered, ${stars} of them with 5 stars</div><span><b>${answered} · ${pct(answered)}%</b> Answered</span><span class="top"><b>${stars}</b> with 5 stars</span></div><div class="other" style="flex:${answered - stars} 1 0"><div class="gs-tip">${answered - stars} ratings under 5 stars</div></div></div></div>`;
   };
+  const yearAbout = () => (Math.round(N.yearVisits.reduce((a, b) => a + b, 0) / 100) * 100).toLocaleString('en-US');      // Schedule says it too
   function renderBusiness(el) {
     const weeks = N.weeklyVisits.map(([d], i) => [d, K.leadsByWeek[i]]), after = state.week === 1, when = after ? 'last week' : 'so far this week';
     const wk = autoVisits(14, 20), ahead = autoVisits(15, 28), booked = after ? weekTotals().bookings : state.sim.totals.bookings;
@@ -8070,11 +8233,11 @@
       </div>
       <div class="px-two bz">
         <section class="px-card wide"><div class="px-h"><h2>Booked against a full day, Dec 15 – 28</h2></div><p class="px-sub">Dec 15 – 21 was nearly full on December 14: ${weekShare()}% booked, about ${K.week1.open} openings left. The days after Christmas are still open. That’s normal: clients book about ${K.leadTime} days ahead.</p>${daysChart()}
-          ${apShare(ahead, openings, `${count(ahead, 'visit')} added for Dec 15 – 28. These days had about ${openings} openings on December 14. Other new bookings since then aren’t shown.`, 'openings', 'about')}${feeds([[flowById('rebook').name, 'data-openflow="rebook"'], ['Fill light days', 'data-idea="fill"']])}</section>
-        <section class="px-card"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${(Math.round(N.yearVisits.reduce((a, b) => a + b, 0) / 100) * 100).toLocaleString('en-US')} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`}</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
-          ${apShare(wk, N.visitsPerWeek + wk, `${count(wk, 'visit')} for Dec 14 – 20, on top of a typical week of ${N.visitsPerWeek}.${booked > wk ? ` ${booked - wk} more ${booked - wk === 1 ? 'is' : 'are'} booked for later days.` : ''}`, 'visits')}${feeds([['Weekly report', 'data-goto="reports"']])}</section>
+          ${apShare(ahead, openings, `${count(ahead, 'visit')} added for Dec 15 – 28. These days had about ${openings} openings on December 14. Other new bookings since then aren’t shown.`, 'openings', 'about')}${feeds([[flowById('rebook').name, 'data-openflow="rebook"'], ['Schedule', 'data-goto="schedule"']])}</section>
+        <section class="px-card"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${yearAbout()} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`}</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
+          ${apShare(wk, N.visitsPerWeek + wk, `${count(wk, 'visit')} for Dec 14 – 20, on top of a typical week of ${N.visitsPerWeek}.${booked > wk ? ` ${booked - wk} more ${booked - wk === 1 ? 'is' : 'are'} booked for later days.` : ''}`, 'visits')}${feeds([['Weekly report', 'data-goto="reports"'], ['Schedule', 'data-goto="schedule"']])}</section>
         <section class="px-card"><div class="px-h"><h2>Usual visits by weekday</h2></div><p class="px-sub">${DAY_FULL[busy[0]]} is your busiest day. A usual day here is the middle one of the last 13 weeks.</p>${weekCells(N.weekdayVisits.map(([d, n]) => [d, n, `${DAY_FULL[d]} · usually ${n} visits`]))}
-          ${feeds([['Fill light days', 'data-idea="fill"']])}</section>
+          ${feeds([[flowById('rebook').name, 'data-openflow="rebook"']])}</section>
         <section class="px-card"><div class="px-h"><h2>Clients who come like clockwork</h2></div><p class="px-sub">They come about every ${N.clockWeeks} weeks. Only ${N.clockOn} are on a schedule, and ${N.clockNothing} have nothing booked.</p>
           ${groupFlow(N.clockwork, 'clients', [['On a schedule', N.clockOn + sched.n, 'deep', sched.n, 'added'], ['Next visit booked', N.clockwork - N.clockOn - N.clockNothing, 'base'], ['Nothing booked', N.clockNothing - sched.n, 'pale']])}
           ${apShare(sched.n, N.clockwork, `${count(sched.n, 'client')} said yes to a standing spot. Their visits are now booked ahead for the year.`, 'clockwork clients')}${feeds([[flowById('recurring').name, 'data-openflow="recurring"'], ['Clients', 'data-goto="clients"']])}</section>
@@ -8160,6 +8323,7 @@
 
   /* ── Growth Insight ── */
   function ideaFoot(x) {
+    if (x.id === 'newclients') return `<span>For you and ${BIZ.office}. I can’t find this out by messaging clients.</span><button class="link" data-goto="schedule" type="button">See it on Schedule →</button>`;
     if (x.mode === 'note') return `<span>For you and ${BIZ.office}. I can’t do this by messaging clients.</span>`;
     if (x.mode === 'sug') { const [label, cls, go] = taskLink(x.task); return `<span>A new Autopilot task <span class="tag st ${cls}" style="margin-left:6px">${label}</span></span>${go}`; }
     const s = ideaState[x.id], btn = (act, label, cls = 'btn-secondary') => `<button class="btn ${cls} btn-sm" data-ideaact="${x.id}:${act}" type="button">${label}</button>`;
@@ -8197,13 +8361,21 @@
       [ivNum(K.stars, `of ${K.answered} ratings in 8 weeks were 5 stars. Nothing asks those clients to tell a friend.`), `<div class="iv-stars" role="img" aria-label="5 stars">${icon('star').repeat(5)}</div>`],
       [ivSay('Right after a 5-star rating, I say thanks and ask. Once each.'), ivMsg(`Thank you, Cora! Know someone with a dog? Pass this on: ${LINK}`)],
       [ivAbout(Math.round(K.stars / 10), 'new leads in 8 weeks'), ivOneIn(10, 'brings a friend')]],
-    fill: () => {
-      const day = FILL_N.day;
+    newclients: () => {
+      const m = SCHED.firstByMonth, top = Math.max(...m), avg = a => Math.round(a.reduce((x, y) => x + y, 0) / a.length), name = i => new Date(Date.UTC(2024, 11 + i, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
       return [
-        [ivSay(`Some days are still light when they get close. Your clients book about ${K.leadTime} days ahead.`), `<div class="iv-days">${DAYS.filter(y => y.d >= 26).map(y => `<span>${dayName(y.d)}</span><span class="iv-bar" role="img" aria-label="${y.booked} booked of about ${y.full}"><i style="width:${(y.booked / y.full * 100).toFixed(1)}%"></i></span><b>${y.booked} booked</b>`).join('')}</div><div class="iv-ends"><span>On December 14. A normal pace two weeks out.</span></div>`],
-        [ivSay('Each morning I look for a light day and text clients who are due or overdue'), ivMsg(`We have openings on ${day.name}, ${day.date.replace('Dec', 'December')}. Vlad can see Olive at 9:30 AM or 11:00 AM.`)],
-        [ivSay('A light day gets a few more visits'), ivMsg('9:30 works!', 'in')]];
+        [ivNum(SCHED.first, `first-time clients in the past year, ${SCHED.firstBefore} the year before`), `<div class="iv-mon" role="img" aria-label="First visits a month, about ${avg(m.slice(0, 12))} until November 2025 and about ${avg(m.slice(12))} since December 2025">${m.map((n, i) => `<span><i class="${i < 12 ? '' : 'key'}" style="height:${(n / top * 100).toFixed(0)}%"></i><em class="gs-tip tnum">${name(i)} · ${n}</em></span>`).join('')}</div><div class="iv-ends iv-half"><span>About ${avg(m.slice(0, 12))} a month before</span><span><b>About ${avg(m.slice(12))} since Dec 2025</b></span></div>`],
+        [ivSay('Think back to November and December 2025. What changed?'), `<div class="iv-todo">${['Your Google listing', 'The booking button on your website', 'Ads', 'How many new dogs you take'].map(t => `<span><i></i>${t}</span>`).join('')}</div>`],
+        [`<div class="iv-t est"><b><small>about</small>${money(SCHED.gap)}</b><span>is the size of the gap (estimate)</span></div>`, '<div class="iv-none">Not something I promise</div>']];
     },
+    refill: () => [
+      [ivNum(Math.round(SCHED.late / 52), `a week cancel within a day, or don’t show. About ${Math.round(SCHED.lateEmpty / 52)} of those times stay empty.`), `<div class="iv-slots" role="img" aria-label="Three times on an example day. The middle one was cancelled that morning and is empty.">${[['11:00 AM', 'Booked'], ['1:00 PM', 'Cancelled this morning', 'gone'], ['2:30 PM', 'Booked']].map(([t, w, c]) => `<small>${t}</small><span class="${c || ''}">${w}</span>`).join('')}</div>`],
+      [ivSay('When a time opens with at least 2 hours to go, I offer it to clients who are due'), `${ivMsg('A spot just opened today at 1:00 PM. Would you like it?')}<div style="display:flex;justify-content:flex-end;max-width:320px;margin-top:7px">${ivMsg('Yes, please!', 'in')}</div>`],
+      [ivAbout(money(SCHED.refill), 'a year'), ivOneIn(4, `of the ${SCHED.refillable} empty times with enough notice is refilled`)]],
+    hold: () => [
+      [ivNum(SCHED.booked[0], 'visits were already booked for Dec 15 – 21 on December 14'), `<div class="iv-days">${[['Booked', SCHED.booked[0], 'key'], ['Usual by now', SCHED.usual[0], '']].map(([t, n, c]) => `<span>${t}</span><span class="iv-bar" role="img" aria-label="${n}"><i class="${c}" style="width:${(n / SCHED.booked[0] * 100).toFixed(0)}%"></i></span><b>${n}</b>`).join('')}</div>`],
+      [ivSay('Hold mass texts and emails until December 22. Then offer the days after Christmas.'), `<div class="iv-dates"><span>${ivDate('Dec', 22, 'on')}Send from</span>${icon('chev', 2.2)}<span>${ivDate('Dec', 26)}Offer from</span></div>`],
+      [ivAbout(K.week1.open, 'openings kept for regulars who are due'), '<div class="iv-none">No dollar amount</div>']],
     holiday: () => [
       [ivNum(N.regularReach, `regulars can get a message from me, and ${HOLIDAYS[0].name} is close`), `<div class="iv-dates">${HOLIDAYS.slice(0, 4).map((h, i) => `<span>${ivDate(...h.date.split(' '), i ? '' : 'on')}${h.name.replace(' Day', '')}</span>`).join('')}</div>`],
       [ivSay('A personal greeting before each holiday. An offer only if you add one.'), ivMsg(`${HOLIDAYS[0].hello}, Jasmine! Thank you for trusting us with Peanut this year.`)],
@@ -8214,9 +8386,11 @@
       [ivSay(`Regulars who left with a visit booked were back on time more often: ${K.backBooked}% against ${K.backNot}%`), '<div class="iv-none">A comparison, not proof</div>']]
   };
   const IDEA_SHARE = { xmas: '1 in 4', consent: '1 in 3', refer: '1 in 10' };      // the shares we chose, said once more in the details
-  const ideaCaps = x => [x.mode === 'plan' ? 'Why now' : 'What I saw', { note: 'What you could do', plan: 'What changes' }[x.mode] || 'What I’d do'];
+  const ideaCaps = x => x.rec ? ['Why', 'What to do'] : [x.mode === 'plan' ? 'Why now' : 'What I saw', { note: 'What you could do', plan: 'What changes' }[x.mode] || 'What I’d do'];
+  // The words under Details of an idea that comes from the schedule (RECS)
+  const recMore = x => `<div class="iv-fold" id="more-${x.id}"><div class="id-cols tnum">${[['When', x.when], ['What I do', x.agent], ['What only you can do', x.nick]].map(([t, text]) => `<div><span class="px-cap">${t}</span><p>${text}</p></div>`).join('')}</div><p><b>“${x.says[0]}”</b> ${x.says[1]}</p><p><b>${x.id === 'hold' ? 'The result.' : 'The estimate.'}</b> ${x.math}</p></div>`;
   const ideaBody = x => `<div class="iv">${IDEA_PICS[x.id](x).map(([line, pic], i) => `<div class="iv-z"><span class="px-cap">${[...ideaCaps(x), 'Likely result'][i]}</span>${line}<div class="iv-p">${pic}</div></div>`).join('')}</div>
-        ${ideaMore[x.id] ? `<div class="iv-fold" id="more-${x.id}"><div class="id-cols tnum">${[x.saw, x.does, x.gain].map((text, i) => `<div><span class="px-cap">${[...ideaCaps(x), x.mode === 'plan' ? 'Until' : 'Likely result'][i]}</span><p>${text}</p></div>`).join('')}</div>${IDEA_SHARE[x.id] ? `<p>${x.likely ? `${x.likely} ` : ''}“${IDEA_SHARE[x.id]}” is an assumption, not a forecast.</p>` : ''}</div>` : ''}`;
+        ${ideaMore[x.id] ? x.rec ? recMore(x) : `<div class="iv-fold" id="more-${x.id}"><div class="id-cols tnum">${[x.saw, x.does, x.gain].map((text, i) => `<div><span class="px-cap">${[...ideaCaps(x), x.mode === 'plan' ? 'Until' : 'Likely result'][i]}</span><p>${text}</p></div>`).join('')}</div>${IDEA_SHARE[x.id] ? `<p>${x.likely ? `${x.likely} ` : ''}“${IDEA_SHARE[x.id]}” is an assumption, not a forecast.</p>` : ''}</div>` : ''}`;
   const ideaMoreBtn = x => `<button class="iv-more" data-ideamore="${x.id}" type="button" aria-expanded="${!!ideaMore[x.id]}" aria-controls="more-${x.id}">Details${icon('chev', 2.4)}</button>`;
   /* ═══ INSIGHT VISUALS · end ═══ */
   function renderInsight(el) {
@@ -8240,6 +8414,89 @@
     else if (act === 'now' || act === 'always') Object.assign(s, { did: 'no', ask: null, rule: x.no[act] });
     else Object.assign(s, { did: null, ask: null, reason: '', rule: '' });
   }
+
+  /* ═══ SCHEDULE · start ═══
+     The past year, what is booked for the next three months, and the forecast for six. Every number comes from SCHED, K or N, as of December 14, at every step.
+     Only the green part follows the simulated week: Autopilot's visits on their own days (AUTO_DAYS), on top of what was booked. */
+  const SC_TODAY = 364, SC_DAYS = 365 + 26 * 7;      // days from Monday, December 15, 2025: today · the last day of the forecast
+  const scNum = n => n.toLocaleString('en-US'), scDay = i => new Date(YEAR_FROM + i * 864e5), scDate = i => daySay(scDay(i));
+  const scWeek = (a, b) => (scDay(a).getUTCMonth() === scDay(b).getUTCMonth() ? `${scDate(a)} – ${scDay(b).getUTCDate()}` : `${scDate(a)} – ${scDate(b)}`);
+  const scNext = i => scWeek(365 + i * 7, 371 + i * 7);      // week i from December 15, 2026
+  const scAdded = i => (i < 2 ? autoVisits(15 + i * 7, 21 + i * 7) : 0);
+  const SC_PACE = { ahead: 'Ahead', usual: 'As usual', early: 'A little behind, still early', far: 'Too early to tell' };
+  let scLeft = null;      // how far the owner scrolled the timeline on a phone
+  function schedTimeline() {
+    const S = SCHED, H = 210, TOP = 232, at = d => (d / SC_DAYS * 100).toFixed(2), y = v => H - v / TOP * H, px = v => (v / TOP * H).toFixed(1);
+    const col = (d, v, cls, up = 0) => `<i class="col ${cls}" style="left:calc(${at(d)}% + 1px);width:calc(${at(7)}% - 3px);height:${px(v)}px${up ? `;bottom:${(up / TOP * H + 2).toFixed(1)}px` : ''}"></i>`;
+    const mids = S.mid.map((_, i) => 368.5 + i * 7), ends = v => [[365, v[0]], ...v.map((n, i) => [mids[i], n]), [SC_DAYS, v[25]]];
+    const line = p => `M${p.map(([d, v]) => `${at(d)} ${y(v).toFixed(1)}`).join('L')}`, svg = (inner, cls = '') => `<svg class="${cls}" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
+    const past = S.weeks.map((v, i) => `${scWeek(i * 7, i * 7 + 6)}, ${scDay(i * 7).getUTCFullYear()}<br><b>${v} visits</b><br>${S.weeksBefore[i]} the year before${S.shut[i] ? `<br>Closed ${days(S.shut[i])}` : ''}`);
+    const next = S.mid.map((v, i) => { const add = scAdded(i); return `${scNext(i)}, ${scDay(365 + i * 7).getUTCFullYear()}${i < 13 ? `<br><b>${S.booked[i]} booked on December 14</b>${add ? `<br>+${add} by Autopilot` : ''}` : ''}<br>About ${v} expected, likely ${S.low[i]} to ${S.high[i]}${S.closed[i] ? `<br>Closed: ${S.closed[i][0]}` : ''}`; });
+    const hit = (d, tip, end) => `<div class="bz-hit${end ? ' end' : ''}" style="left:${at(d)}%;width:${at(7)}%"><div class="gs-tip tnum">${tip}</div></div>`;
+    const month = (m, label) => `<span style="left:${at((Date.UTC(2025, m, 1) - YEAR_FROM) / 864e5)}%">${label}</span>`, far = S.normalWeek, added = scAdded(0) + scAdded(1);
+    return `<div class="sc-scroll"><div class="sc-in">
+        <div class="sc-top"><span style="right:calc(${(100 - SC_TODAY / SC_DAYS * 100).toFixed(2)}% + 62px)">The past year</span><b style="left:${at(SC_TODAY + .5)}%">Today, Dec 14</b><span style="left:calc(${at(SC_TODAY)}% + 62px)">The next six months</span></div>
+        <div class="bz-plot bz-line sc-plot tnum" ${bzImg(`Visits a week. Past year: ${scNum(S.visits)}, the year before ${scNum(S.visitsBefore)}. Next three months: ${S.bookedAll} booked on December 14. Next six months: about ${scNum(S.six[0])} expected, likely ${scNum(S.six[1])} to ${scNum(S.six[2])}. The low weeks are the ones with closed days.`)}>
+          ${svg(`<path class="band" d="${line(ends(S.high))}L${line(ends(S.low).reverse()).slice(1)}Z"/>`, 'under')}
+          ${S.weeks.map((v, i) => col(i * 7, v, '')).join('')}${S.booked.map((v, i) => col(365 + i * 7, v, 'now') + (scAdded(i) ? col(365 + i * 7, scAdded(i), 'add', v) : '')).join('')}
+          ${svg(`<path class="before" d="${line(S.weeksBefore.map((v, i) => [i * 7 + 3.5, v]))}"/><path class="mid" d="${line(ends(S.mid))}"/>`)}
+          <i class="today" style="left:${at(SC_TODAY + .5)}%"></i>
+          <span class="dip" style="left:${at(374)}%;top:${y(222).toFixed(0)}px">${S.closed[1][1]}, ${S.closed[2][1]}</span><span class="dip" style="left:${at(mids[14])}%;top:${y(222).toFixed(0)}px;transform:translateX(-50%)">${S.closed[14][1]}</span><span class="dip" style="right:0;top:${y(222).toFixed(0)}px">${S.closed[23][1]}</span>
+          <span class="say" style="left:${at(396)}%;top:${y(92).toFixed(0)}px"><b>Booked so far</b>${S.bookedAll} visits</span>
+          <span class="say" style="right:0;top:${y(92).toFixed(0)}px;text-align:right"><b>Expected</b>about ${far} a week,<br>likely ${S.low[25]} to ${S.high[25]}</span>
+          ${past.map((t, i) => hit(i * 7, t)).join('')}${next.map((t, i) => hit(365 + i * 7, t, i > 7)).join('')}</div>
+        <div class="bz-months tnum">${month(12, 'Jan 2026')}${month(15, 'Apr')}${month(18, 'Jul')}${month(21, 'Oct')}${month(24, 'Jan 2027')}${month(27, 'Apr')}</div></div></div>
+      <div class="sc-leg"><span><i></i>Visits a week</span><span><i class="before"></i>The year before</span><span><i class="now"></i>Booked on December 14</span>${added ? `<span><i class="add"></i>+${added} by Autopilot</span>` : ''}<span><i class="band"></i>Expected, with the likely range. It dips when you’re closed.</span></div>`;
+  }
+  // Where a recommendation runs: the task, or the plan in it
+  function recFoot(x) {
+    const link = id => taskLink(id)[2], name = id => `<b>${flowById(id).name}</b>`;
+    if (x.id === 'newclients') return `<span>${name('lead')} answers everyone who does ask. The search for the reason is yours.</span>${link('lead')}`;
+    if (x.id === 'refill') { const s = ideaState.refill; return `<span>Runs inside ${name('rebook')}. ${s.did === 'yes' ? '<span class="id-ok">Approved.</span>' : s.did ? 'You said not now.' : 'It needs your yes.'}</span><span class="btn-row">${s.did ? '' : '<button class="link" data-idea="refill" type="button">Answer it →</button>'}${link('rebook')}</span>`; }
+    const plan = planById('xmas'), shown = planShown(plan), yes = ideaState.xmas.did === 'yes';
+    return `<span>Goes with the plan <b>${plan.title}</b>${shown ? yes ? ', in Autopilot' : '. It needs your yes' : `. ${state.week === 1 ? 'It is part of' : 'It comes after your first week with'} ${flowById('rebook').name}`}.</span>${shown && !yes ? '<button class="link" data-idea="xmas" type="button">See the plan →</button>' : link('rebook')}`;
+  }
+  function renderSchedule(el) {
+    const S = SCHED, open = state.findOpen || {}, near = S.pace.indexOf('far'), most = Math.max(...S.booked, ...S.usual), sum = a => a.reduce((x, y) => x + y, 0), gone = S.firstYear[0] - S.firstYear[1], more = S.older[1] - S.older[0];
+    const tall = (n, top) => Math.round(n / top * 118), green = scAdded(0) + scAdded(1), pct = (a, b) => { const p = Math.round((a / b - 1) * 100); return `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(p)}%`; };
+    const fold = (id, name, line, body) => `<div><button class="cn-item" data-can="${id}" type="button" aria-expanded="${state.canOpen === id}"><span><b>${name}</b>${line}</span><span></span><span class="chev">${state.canOpen === id ? '▲' : '▼'}</span></button>${state.canOpen === id ? `<div class="cn-more"><div class="sc-more tnum">${body}</div></div>` : ''}</div>`;
+    const rec = x => `<section class="px-card id" id="rec-${x.id}"><div class="id-top"><span class="fd-ico slate">${icon(x.icon)}</span><h3>${x.title}</h3>${ideaMoreBtn(x)}</div>${ideaBody(x)}<div class="id-foot">${recFoot(x)}</div></section>`;
+    el.innerHTML = `${pageHead('Schedule', `Your past year, what’s booked, and what to expect, as of December 14.${green ? ' Green is what Autopilot added.' : ''}`, green ? '' : srcReal)}
+      <section class="px-card sc-head tnum"><h2>Your schedule is steady. New clients are what’s missing.</h2><div class="sc-figs">
+        <div><b>${scNum(S.visits)}</b><span>visits in the past year</span><small>${scNum(S.visitsBefore)} the year before</small></div>
+        <div><b>${S.first}</b><span>first-time clients</span><small>${S.firstBefore} the year before</small></div>
+        <div><b>${scNum(S.six[0])}</b><span>visits expected in the next six months</span><small>Likely ${scNum(S.six[1])} to ${scNum(S.six[2])} (estimate)</small></div></div></section>
+      <section class="px-card bz"><div class="px-h"><h2>Visits a week: what happened, what’s booked, what to expect</h2></div>
+        ${schedTimeline()}<span class="sc-swipe">Swipe the chart: back for the past year, on to June.</span>
+        <p class="sc-say"><b>Clients book about a week ahead,</b> so low bookings from January are normal.</p>
+        <div class="bz-note tnum">This page says ${scNum(S.visits)} visits and Business numbers says about ${yearAbout()}, because this page also counts ${S.neverClosed} visits that were checked in but never closed.</div></section>
+      <div class="px-two bz"${open.weeks ? ' style="align-items:start"' : ''}>
+        <section class="px-card"><div class="px-h"><h2>Booked so far, next three months</h2></div><p class="px-sub">${S.bookedAll} visits to ${scDate(364 + 91).replace('Mar', 'March')}. On a usual Monday it’s about ${S.usualAll}.</p>
+          <div class="sc-wk tnum">${S.booked.slice(0, near).map((n, i) => `<div><span>${scNext(i)}</span><span class="bar" role="img" aria-label="${n} booked, usually ${S.usual[i]} by now"><i style="width:${(n / most * 100).toFixed(1)}%"></i><u style="left:${(S.usual[i] / most * 100).toFixed(1)}%"></u></span><b>${n}</b><em class="${S.pace[i]}">${SC_PACE[S.pace[i]]}</em></div>`).join('')}
+            <div class="far"><span>From ${scDate(365 + near * 7)}</span><span>${sum(S.booked.slice(near))} booked. Too early to tell.</span></div></div>
+          <div class="sc-leg"><span><i class="now"></i>Booked on December 14</span><span><i class="tick"></i>Usual by now</span></div>
+          ${open.weeks ? `<table class="sc-tab words tnum"><thead><tr><th>Week</th><th>Booked</th><th>Usual by now</th><th>Same Monday last year</th><th></th></tr></thead><tbody>${S.booked.map((n, i) => `<tr><td>${scNext(i)}</td><td>${n}</td><td>${S.usual[i]}</td><td>${S.lastYear[i]}</td>${i > near ? '' : `<td${i === near ? ` rowspan="${S.booked.length - near}" style="vertical-align:top"` : ''}>${SC_PACE[S.pace[i]]}</td>`}</tr>`).join('')}<tr class="sum"><td>All 13 weeks</td><td>${S.bookedAll}</td><td>${S.usualAll}</td><td>${S.lastYearAll}</td><td></td></tr></tbody></table><div class="bz-note">Usual is the middle number on past Mondays, lowered for weeks with closed days. The weeks don’t add up to the total, because each one has its own middle.</div>` : ''}
+          <div class="px-feeds"><button class="link" data-findmore="weeks" type="button" aria-expanded="${!!open.weeks}">${open.weeks ? 'Less' : 'Details'}</button></div></section>
+        <section class="px-card"><div class="px-h"><h2>Who filled the schedule</h2></div><p class="px-sub">Fewer new clients came. Older clients made more visits and filled the gap.</p>
+          <div class="sc-who tnum"><div><p>First-time clients</p><div class="sc-pair" role="img" aria-label="${S.firstBefore} the year before, ${S.first} in the past year"><span><b>${S.firstBefore}</b><i style="height:${tall(S.firstBefore, S.firstBefore)}px"></i></span><span><b>${S.first}</b><i class="key" style="height:${tall(S.first, S.firstBefore)}px"></i></span><small><strong>Year before</strong></small><small><strong>Past year</strong></small></div></div>
+            <div><p>Visits, against the year before</p><div class="sc-pair" role="img" aria-label="Clients in their first year: ${scNum(S.firstYear[0])} to ${scNum(S.firstYear[1])} visits. Older clients: ${scNum(S.older[0])} to ${scNum(S.older[1])} visits."><span><b>−${gone}</b><i class="gone" style="height:${tall(gone, more)}px"></i></span><span><b>+${more}</b><i class="key" style="height:${tall(more, more)}px"></i></span><small><strong>Clients in their first year</strong>${scNum(S.firstYear[0])} → ${scNum(S.firstYear[1])}</small><small><strong>Older clients</strong>${scNum(S.older[0])} → ${scNum(S.older[1])}</small></div></div></div></section>
+      </div>
+      <div class="sc-sec"><h2 class="sec-title">What to do</h2>${RECS.map(rec).join('')}</div>
+      <div class="sc-sec"><h2 class="sec-title">Details</h2><div class="cn">
+        ${fold('sc-how', 'How the forecast works', 'And how far you can trust it.', `<p><b>How it’s made.</b> It’s the average of your last 26 weeks without a holiday, ${S.normalWeek} visits a week. Weeks with a closed day get less. The first week also looks at what’s already booked.</p>
+          <p><b>How reliable it is.</b> I tested it on past dates, with only what was known on each day. A typical week was off by about ${S.offWeek}%, and the six-month total by about ${S.offSix}%. The real week fell inside the likely range ${S.inRange[0]} to ${S.inRange[1]} times out of 100.</p>
+          <p><b>What it assumes.</b> Nothing changes: the same team and opening days, and new clients at the pace of the last 26 weeks. If fewer new clients keep coming, expect the lower half of the range. It leaves out anything Autopilot adds.</p>
+          <p><b>What it can’t do.</b> It’s good for the total, not for telling one normal week from another. That’s why the line is flat. The same weeks last year had ${scNum(S.sixBefore)} visits.</p>
+          <p>Business numbers shows a typical week of ${N.visitsPerWeek}. That one counts finished visits only, in the last 8 weeks.</p>`)}
+        ${fold('sc-year', 'The past year, month by month', 'Visits against the year before.', `<p>June to November had ${S.half}% fewer visits than the year before. The last 4 weeks had ${S.last4}% more.</p><table class="sc-tab"><thead><tr><th>Month</th><th>Visits</th><th>Year before</th><th>Change</th><th>Full days</th></tr></thead><tbody>${S.months.map(([m, a, b, full]) => `<tr><td>${m}</td><td>${a}</td><td>${b}</td><td>${pct(a, b)}</td><td>${full}</td></tr>`).join('')}<tr class="sum"><td>Year</td><td>${scNum(S.visits)}</td><td>${scNum(S.visitsBefore)}</td><td>${pct(S.visits, S.visitsBefore)}</td><td>${sum(S.months.map(m => m[3]))}</td></tr></tbody></table><p class="bz-note">A full day reaches your busiest 1 in 4 of that weekday, last 13 weeks.</p>`)}
+        ${fold('sc-cancel', 'Cancellations', `About ${Math.round(S.cancelled / 52)} a week. Most of them are moved, not lost.`, `<p><b>${scNum(S.cancelled)} in the past year,</b> with the ${S.noShows} no-shows in that number. ${S.cameAnyway}% of the clients still came within 14 days.</p>
+          <p><b>${S.late} were late:</b> less than 24 hours before the visit, or after it began. That’s about ${Math.round(S.late / 52)} a week.</p>
+          <p><b>${S.lateEmpty} of those times stayed empty,</b> about ${Math.round(S.lateEmpty / 52)} a week. With a day or more of notice, most times are filled again.</p>`)}
+      </div></div>`;
+    const box = el.querySelector('.sc-scroll');      // on a phone the chart scrolls sideways, and opens with Today in view
+    if (box.scrollWidth > box.clientWidth) { box.scrollLeft = scLeft === null ? box.scrollWidth * SC_TODAY / SC_DAYS - box.clientWidth * .42 : scLeft; box.addEventListener('scroll', () => { scLeft = box.scrollLeft; }); }
+  }
+  /* ═══ SCHEDULE · end ═══ */
 
   /* ── What it can do ── */
   function renderCan(el) {
@@ -8285,7 +8542,7 @@
     }
     return false;
   }
-  const PLUS_PAGES = { reports: renderReports, business: renderBusiness, clients: renderClients, insight: renderInsight, can: renderCan };
+  const PLUS_PAGES = { reports: renderReports, business: renderBusiness, schedule: renderSchedule, clients: renderClients, insight: renderInsight, can: renderCan };
 
   /* ═══════════════════════════════════════════════════
      EVENTS
