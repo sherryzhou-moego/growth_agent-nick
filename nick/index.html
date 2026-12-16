@@ -3152,7 +3152,7 @@
        Dashboard    the weekly report card · progress of the plans
        Reports      the whole weekly report · When the visits happen · What the win-back calls told me · Plans · Your decisions ·
                     Handed to the office · Coming up: lapsed clients still to call
-       Every chart  Autopilot's green share (apShare, apLine)
+       Every chart  Autopilot's green share (apShare)
        Clients      every change from Week 1 on (clientMoves) · the names in "A client in this group" (their visit pattern is real)
        Memory       "New leads book most when I name a day and a groomer" */
 
@@ -8095,7 +8095,6 @@
     return `<div class="ap-in tnum ${cls}"><div class="ap-in-top"><span><i></i>Autopilot${state.week === 1 ? ', after a week' : ', so far'}</span></div>
       <div class="ap-in-row"><b>${pct}%</b><div class="ap-in-bar" role="img" aria-label="${pct}% by Autopilot"><i style="width:${Math.min(pct, 100)}%"></i></div><span>${n} of ${cls === 'about' ? 'about ' : ''}${of}${unit ? ` ${unit}` : ''}</span></div><p>${text}</p></div>`;
   };
-  const apLine = (n, text) => (n ? `<span class="ap-line"><i></i>${text}</span>` : '');
 
   /* ── Findings: two groups of three cards, the first one of each group wide ── */
   // MURPHY and JOEY are REAL clients' dogs. Only the dog's name and dates are shown. Days are counted from the last visit; due = last visit + the usual gap.
@@ -8316,19 +8315,13 @@
     const share = (n, of) => Math.round(n / of * 100), openings = K.week1.open + K.week2.open;
     const weekOf = d => (N.weeklyVisits.find(x => x[0] === d) || [d, 0])[1], busy = N.weekdayVisits.reduce((a, b) => (b[1] > a[1] ? b : a));
     el.innerHTML = `${pageHead('Business numbers', `Your last 8 weeks, and the 14 days from December 15${green ? ', as of December 14' : ''}${green ? '. In green: what Autopilot added' : ''}.`, green ? '' : srcReal)}
-      <div class="px-tiles tnum">
-        <div class="px-tile"><small>Finished visits a week</small><b>${N.visitsPerWeek}</b><span>average, last 8 weeks</span>${apLine(wk, after ? `+${wk} by Autopilot last week` : `+${wk} booked by Autopilot this week`)}</div>
-        <div class="px-tile"><small>Average visit</small><b>${money(N.avgVisit)}</b><span>before tip, last 90 days</span>${apLine(booked, `${count(booked, 'booking')}, ${money(booked * N.avgVisit)} by Autopilot`)}</div>
-        <div class="px-tile"><small>On a recurring schedule</small><b>${N.recurring}</b><span>clients, and ${N.clockwork} come like clockwork</span>${apLine(sched.n, `+${sched.n} by Autopilot ${when}`)}</div>
-        <div class="px-tile"><small>5-star ratings</small><b>${K.stars}</b><span>of ${K.answered} ratings, last 8 weeks</span>${apLine(rated, `+${rated} ratings by Autopilot ${when}`)}</div>
-      </div>
       <div class="px-two bz">
         <section class="px-card wide"><div class="px-h"><h2>Booked against a full day, Dec 15 – 28</h2></div><p class="px-sub">Dec 15 – 21 was nearly full on December 14: ${weekShare()}% booked, about ${K.week1.open} openings left. The days after Christmas are still open. That’s normal: clients book about ${K.leadTime} days ahead.</p>${daysChart()}
           ${apShare(ahead, openings, `${count(ahead, 'visit')} added for Dec 15 – 28. These days had about ${openings} openings on December 14. Other new bookings since then aren’t shown.`, 'openings', 'about')}</section>
         <section class="px-card"><div class="px-h"><h2>Usual visits by weekday</h2></div><p class="px-sub">${DAY_FULL[busy[0]]} is your busiest day. A usual day here is the middle one of the last 13 weeks.</p>${columns(N.weekdayVisits.map(([d, n]) => [d, n, 0, `${DAY_FULL[d]} · usually ${n} visits`, d === busy[0]]))}</section>
-        <section class="px-card"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${yearAbout()} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`}</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
-          ${apShare(wk, N.visitsPerWeek + wk, `${count(wk, 'visit')} for Dec 14 – 20, on top of a typical week of ${N.visitsPerWeek}.${booked > wk ? ` ${booked - wk} more ${booked - wk === 1 ? 'is' : 'are'} booked for later days.` : ''}`, 'visits')}</section>
-        <section class="px-card"><div class="px-h"><h2>Clients who come like clockwork</h2></div><p class="px-sub">They come about every ${N.clockWeeks} weeks. Only ${N.clockOn} are on a schedule, and ${N.clockNothing} have nothing booked.</p>
+        <section class="px-card"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${yearAbout()} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`} An average visit is ${money(N.avgVisit)} before tip, last 90 days.</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
+          ${apShare(wk, N.visitsPerWeek + wk, `${count(wk, 'visit')} for Dec 14 – 20, on top of a typical week of ${N.visitsPerWeek}.${booked > wk ? ` ${booked - wk} more ${booked - wk === 1 ? 'is' : 'are'} booked for later days.` : ''} Together: ${money(booked * N.avgVisit)}.`, 'visits')}</section>
+        <section class="px-card"><div class="px-h"><h2>Clients who come like clockwork</h2></div><p class="px-sub">They come about every ${N.clockWeeks} weeks. Only ${N.clockOn} are on a schedule (${N.recurring} across all your clients), and ${N.clockNothing} have nothing booked.</p>
           ${groupFlow(N.clockwork, 'clients', [['On a schedule', N.clockOn + sched.n, 'deep', sched.n, 'added'], ['Next visit booked', N.clockwork - N.clockOn - N.clockNothing, 'base'], ['Nothing booked', N.clockNothing - sched.n, 'pale']])}
           ${apShare(sched.n, N.clockwork, `${count(sched.n, 'client')} said yes to a standing spot. Their visits are now booked ahead for the year.`, 'clockwork clients')}</section>
         <section class="px-card"><div class="px-h"><h2>Reviews</h2></div><p class="px-sub">${N.reviewsSent} requests in 8 weeks. ${K.stars} of the ${K.answered} ratings were 5 stars.</p>
