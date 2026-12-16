@@ -560,9 +560,9 @@
   .gs-chip { background: var(--success-50); color: var(--success-600); border-radius: 7px; padding: 2px 8px; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 0; }
   .gs-leg { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--n-700); }
   .gs-leg span { display: flex; align-items: center; gap: 6px; }
-  .gs-leg i { width: 9px; height: 9px; border-radius: 2px; background: var(--n-400); flex: 0 0 9px; }
+  .gs-leg i { width: 9px; height: 9px; border-radius: 2px; background: #9DB4D6; flex: 0 0 9px; }
   .gs-leg i.add { background: var(--success-500); }
-  .gs-leg i.ghost { background: var(--n-200); border: 1px dashed var(--n-400); }
+  .gs-leg i.ghost { background: #E9EEF6; border: 1px dashed #9DB4D6; }
   .gs-chart { flex: 1; min-width: 0; }
   .gs-cols { display: flex; align-items: flex-end; gap: 6px; height: 138px; border-bottom: 1px solid var(--n-300); position: relative; }
   .gs-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; }
@@ -570,9 +570,9 @@
   .gs-v.q { font-weight: 500; color: var(--n-600); }
   .gs-sg { width: min(28px, 72%); transform-origin: bottom; }
   .gs-sg.add { background: var(--success-500); border-radius: 4px 4px 0 0; margin-bottom: 2px; }
-  .gs-sg.base { background: var(--n-400); }
+  .gs-sg.base { background: #9DB4D6; }
   .gs-sg.base.top { border-radius: 4px 4px 0 0; }
-  .gs-sg.base.ghost { background: var(--n-200); border: 1px dashed var(--n-400); border-bottom: 0; }
+  .gs-sg.base.ghost { background: #E9EEF6; border: 1px dashed #9DB4D6; border-bottom: 0; }
   .gs-col.soft .gs-sg.base { opacity: 0.55; }
   .gs-col:hover .gs-sg { filter: brightness(0.93); }
   .gs-tip { display: none; position: absolute; bottom: calc(100% - 22px); left: 50%; transform: translateX(-50%); z-index: 3; background: var(--n-900); color: #fff; font-size: 11.5px; line-height: 16px; padding: 6px 9px; border-radius: 7px; white-space: nowrap; pointer-events: none; }
@@ -720,7 +720,7 @@
   .wh-bar .base { flex: 0 0 var(--base); border-radius: 8px 3px 3px 8px; background: var(--n-200); color: var(--n-700); }
   .wh-bar .add { flex: 1 1 0; justify-content: center; border-radius: 3px 8px 8px 3px; background: var(--success-500); color: #fff; transform-origin: left center; }
   .wh-ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 5px; font-size: 12px; line-height: 16px; color: var(--n-600); }
-  .wh-ends b { color: var(--success-600); font-weight: 700; }
+  .wh-ends b { color: var(--success-600); font-weight: 700; text-align: right; } .wh-amt { display: none; }
   .wr-sec { border-top: 1px solid var(--n-200); padding: 12px 20px 16px; }
   .wr-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 10px; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--n-600); }
   .wr-handed { font-size: 12.5px; font-weight: 500; white-space: nowrap; }
@@ -1470,6 +1470,7 @@
     .wc-amt { font-size: 28px; line-height: 32px; }
   }
   @container stage (max-width: 700px) {
+    .wh-bar .add { font-size: 0; padding: 0; } .wh-amt { display: inline; }      /* the green part is too short for its amount here: it moves to the line below */
     .wc.paid .wc-top .fd-ico { display: none; }
     .wc-box { padding: 11px 12px; }
     .wc.paid .wc-top { gap: 5px; }
@@ -1617,7 +1618,7 @@
   .px-bar > span:first-child { font-weight: 600; }
   .px-bar > span:last-child { text-align: right; color: var(--n-600); white-space: nowrap; }
   .px-bar > span:last-child b { color: var(--n-900); font-weight: 700; }
-  .px-bar i { display: block; height: 12px; border-radius: 0 4px 4px 0; background: var(--n-400); min-width: 2px; }
+  .px-bar i { display: block; height: 12px; border-radius: 0 4px 4px 0; background: #9DB4D6; min-width: 2px; }
   .px-bar i.good { background: var(--success-500); }
   .px-bar > span:nth-child(2) { display: flex; }
   .px-bar i.ap { background: var(--success-500); margin-left: 2px; border-radius: 0 4px 4px 0; }
@@ -1960,8 +1961,8 @@
   .bz-line .bz-hit .gs-tip { bottom: calc(100% - 8px); }
   .bz-line .bz-hit:nth-last-child(-n+2) .gs-tip { left: auto; right: 0; transform: none; }
   .bz-line .bz-hit.first .gs-tip { left: 0; transform: none; }
-  .bz-line.bz-year .usual span { left: 0; bottom: auto; top: 34px; width: auto; white-space: nowrap; } .bz-year .bz-hit.end .gs-tip { left: auto; right: 0; transform: none; }
-  .bz-months { position: relative; height: 15px; margin-top: 5px; font-size: 11px; line-height: 15px; color: var(--n-600); } .bz-months span { position: absolute; white-space: nowrap; }
+  .bz-year .bz-hit.end .gs-tip { left: auto; right: 0; transform: none; }
+  .bz-months { position: relative; height: 15px; margin-top: 5px; font-size: 11px; line-height: 15px; color: var(--n-600); } .bz-months > span { position: absolute; white-space: nowrap; }
   .bz-x { display: flex; margin-top: 5px; font-size: 11px; line-height: 15px; color: var(--n-600); }
   .bz-x span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; }
   .bz-x .now { color: var(--n-900); font-weight: 700; }
@@ -2127,6 +2128,18 @@
     .gs-body { flex-direction: column; gap: 14px; }
     .gs-hero, .gs-chart { flex: none; width: 100%; }
     .gs-body .gs-xl span:is(:nth-child(even), :has(+ .now)):not(.now) { visibility: hidden; }
+  }
+  /* phone */
+  .gs-leg .avg-k { display: none; }
+  @container stage (max-width: 560px) {
+    .gs-cols, .gs-xl { gap: 3px; } .gs-chart .has-avg { padding-right: 0; } .gs-avg span { display: none; }
+    .gs-leg .avg-k { display: flex; } .gs-leg .avg-k i { width: 9px; height: 0; border-radius: 0; background: none; border-top: 1.5px dashed var(--n-600); }
+    .gs-xl span:last-child { display: flex; justify-content: flex-end; }
+    .gs-v { font-size: 10px; } .has-avg .gs-v { padding: 0; } .gs-sg { width: min(24px, 78%); }
+    .suggest-chip { height: auto; min-height: 26px; padding-top: 4px; padding-bottom: 4px; text-align: left; }
+    .bz-months .yr { display: none; }
+    .px-bar.wk { grid-template-columns: minmax(0, 1fr) auto 78px; row-gap: 5px; }
+    .px-bar.wk > span:nth-child(2) { grid-column: 1 / -1; order: 1; }
   }
 </style>
 </head>
@@ -3030,8 +3043,8 @@
   // Findings: drawn from N and K (FIND5). Nothing is typed a second time.
   // Passed on to you: the agent shows the numbers and stops there.
   const SIGNALS = [
-    { title: 'Nearly half your regulars can’t get a marketing text or email', data: `${N.regularNoChannel} of ${N.regulars.toLocaleString('en-US')} have no channel on file. The 8-week reminder doesn’t seem to reach them either.`, note: 'Only they can agree. The front desk can ask at checkout.' },
-    { title: 'Your client list has never been cleaned up', data: `It holds ${K.records.toLocaleString('en-US')} records. ${K.everVisited.toLocaleString('en-US')} of them have a finished visit.`, note: 'Which ones to keep is yours to decide.' }
+    { title: 'Nearly half your regulars can’t get a marketing text or email', data: `${N.regularNoChannel} of ${N.regulars.toLocaleString('en-US')} have no channel on file.`, note: 'Only they can agree. The front desk can ask at checkout.' },
+    { title: 'Not every client record has a visit', data: `Your list holds ${K.records.toLocaleString('en-US')} records. ${K.everVisited.toLocaleString('en-US')} have a finished visit.`, note: 'Which ones to keep is yours to decide.' }
   ];
 
   const oldOn = () => optsOf(flowById('lead')).old !== 'no';      // his answer to OLD_ASK
@@ -3134,7 +3147,7 @@
   const CLIENT_SETS = [
     { id: 'regulars', title: 'Regulars', sub: 'Came at least 3 times in the past year, and at least once in the last 4 months.', base: N.regulars, unit: 'regulars', sees: `${K.regularsNothing} of them have nothing booked. ${N.overdue} are already past their usual time.`, acts: ['rebook'],
       segs: [['booked', 'Next visit booked', K.regularsBooked, 'They already have a next visit. I leave them alone.', 1], ['late', 'Past their usual time', N.overdue, `Nothing booked, and later than they usually come. I can text or email ${N.overdueReach} of them. The front desk has to ask the rest.`], ['due', 'Due Dec 15 – 21', N.dueNext7, `Nothing booked yet. I can text or email ${N.dueReach}. The other ${N.week.frontDesk} go on the front desk’s list.`], ['later', 'Nothing booked, not due yet', K.regularsNothing - N.overdue - N.dueNext7, `They come about every ${K.regularsEvery} weeks. I write when each one’s own time comes.`]],
-      eg: { late: [['Christine Max · Molly', 'overdue', 'Comes about every 9 weeks, 18 visits. Last visit Sep 9 · due Nov 10']], due: [['Yana Lyushkov · Eevee', 'due', 'Comes about every 9 weeks, 25 visits. Last visit Oct 14 · due Dec 15'], ['Dan DeRose Jr · Scout', 'due', 'Comes about every 6 weeks, 26 visits. Last visit Nov 9 · due Dec 21'], ['Kaylee Adams · Penny', 'due', 'Comes about every 6 weeks, 8 visits. Last visit Nov 9 · due Dec 17. Can’t get messages, so the front desk asks']] } },
+      eg: { due: [ ['Dan DeRose Jr · Scout', 'due', 'Comes about every 6 weeks, 26 visits. Last visit Nov 9 · due Dec 21'], ['Kaylee Adams · Penny', 'due', 'Comes about every 6 weeks, 8 visits. Last visit Nov 9 · due Dec 17. Can’t get messages, so the front desk asks']] } },
     { id: 'reach', title: 'Regulars, by how I can reach them', sub: `The same ${N.regulars.toLocaleString('en-US')} regulars.`, base: N.regulars, unit: 'regulars', sees: `${N.regularNoChannel} can’t get a marketing text or email. Only they can change that, so the front desk has to ask.`, acts: ['@consent'],
       segs: [['text', 'Can get texts', N.regularText, 'I can call or text them.', 1], ['email', 'Email only', N.regularEmail, 'I write to them by email, never by text.'], ['none', 'Neither', N.regularNoChannel, 'I don’t contact them. The front desk can ask when they come in.']], eg: {} },
     { id: 'lapsed', title: 'Lapsed clients, by time away', sub: 'Nothing booked, and away for more than twice their own usual gap.', base: N.lapsed, unit: 'clients', sees: `I can contact ${N.lapsedReach} of the ${N.lapsed}: ${K.lapsedReach[0]} by text, ${K.lapsedReach[1]} by email only.`, acts: ['winback'],
@@ -4871,12 +4884,19 @@
   const FIRST_TOUCH = ['First contact', 'Text with 2 openings', 'Invite'];
   // Its parts add up to the total: won (booked, rated…) + going + person (needs the owner, or with the team) + closed.
   // ahead = not contacted yet, so not in the total.
+  function isAhead(view, p) {
+    const s = getSim(view), q = queueOf(view), ps = s.people[p.id];
+    if (q) return ps.step === q.batch && !s.q.called[p.id];
+    return !ps.done && !!ps.next && FIRST_TOUCH.includes(ps.next.what);
+  }
+  function aheadCount(view) { const q = queueOf(view); return q ? q.toCall : view.data.people.filter(p => isAhead(view, p)).length; }
+  const goingCount = view => Math.max(0, inFlowCount(view) - aheadCount(view));      // in progress = contacted, not finished: the same number on every page
+  const doneByMe = view => doneCount(view) - (view.data.notMine || 0);      // without the ones on the front desk's list: they were never contacted
   function reachOf(view, won) {
-    const s = getSim(view), q = queueOf(view);
-    const ahead = q ? q.toCall : view.data.people.filter(p => { const ps = s.people[p.id]; return !ps.done && ps.next && FIRST_TOUCH.includes(ps.next.what); }).length;
+    const s = getSim(view), q = queueOf(view), ahead = aheadCount(view);
     const groups = view.data.people.filter(p => p.group && (needsYou(view, p) || withTeam(view, p))).length;
     const closedGroups = view.data.doneTotal === undefined ? view.data.people.filter(p => p.group && s.people[p.id].done).length - groups : 0;
-    const going = Math.max(0, inFlowCount(view) - ahead), person = withCount(view) - groups;
+    const going = goingCount(view), person = withCount(view) - groups;
     const closed = Math.max(0, doneCount(view) - closedGroups - (view.data.notMine || 0) - won);
     return { total: won + going + person + closed, won, going, person, closed, ahead, queue: !!q };
   }
@@ -4909,6 +4929,7 @@
     if (ps.done === OUTCOME.team) return ps.handled ? `<span class="tag neutral">Handled by ${teamOf(view, ps)}</span>` : `<span class="tag office">With ${teamOf(view, ps)}</span>`;
     if (ps.done) return `<span class="tag ${TONE_TAG[ps.done.tone]}">${ps.done.label}</span>`;
     if (view.flow.cards[ps.step].pool) return '<span class="tag neutral">Waiting</span>';
+    if (isAhead(view, p)) return '<span class="tag neutral">Up next</span>';
     return isTalking(ps) ? '<span class="tag talking">Talking</span>' : '<span class="tag neutral">Reaching out</span>'; /* BLOCKS */
   }
   function nextText(view, ps, now) {
@@ -4919,13 +4940,16 @@
   }
 
   // Who is listed right now, in order, and how many more are not shown.
+  // The tab on screen: Up next stands in for In progress while nobody has been contacted yet, and goes when it is empty
+  const tabOf = view => { const ui = taskUi(view.key), n = aheadCount(view); return ui.tab === 'next' && !n ? 'in' : ui.tab === 'in' && n && !ui.num && ui.filter === null && !goingCount(view) ? 'next' : ui.tab; };
   function taskRows(view) {
     const s = getSim(view);
     const ui = taskUi(view.key);
     if (ui.tab === 'with' && !withCount(view)) ui.tab = 'done';     // the last one was closed: it is under Done now
-    const num = (ui.tab === 'in') === (ui.num !== 'won') ? ui.num : null;      // BLOCKS: one of the numbers on top is chosen
-    const you = ui.tab === 'with' || num === 'with';
-    const done = ui.tab !== 'in' || you;
+    const at = tabOf(view), open = at === 'in' || at === 'next';
+    const num = open === (ui.num !== 'won') ? ui.num : null;      // BLOCKS: one of the numbers on top is chosen
+    const you = at === 'with' || num === 'with';
+    const done = !open || you;
     const q = queueOf(view);
     const last = p => { const ps = s.people[p.id]; return ps.hist.length ? ps.hist[ps.hist.length - 1].t : -Infinity; };
     const nextT = p => { const n = nextOf(view, s.people[p.id]); return n && n.t !== null && n.t > state.sim.now ? n.t : Infinity; };
@@ -4943,24 +4967,25 @@
       if (needsYou(view, p) || withTeam(view, p)) return you;
       if (you) return false;
       if (done) return !!ps.done && (num !== 'won' || ps.done.label === view.flow.score.done);
-      if (num && num !== 'won') return numOf(view, ps) === num;
+      if (num && num !== 'won') return numOf(view, p) === num;
       if (ui.filter !== null) return ps.step === ui.filter;
       // Someone who just finished stays a while, then moves to Done. The pool is not listed: it has its own line and filter.
+      if (at === 'next' || isAhead(view, p)) return at === 'next' && isAhead(view, p);
       return (ps.step !== null && !(q && ps.step === q.pool)) || !!s.leaving[p.id];
     }).sort((a, b) => cmp(a, b) || order.get(a.id) - order.get(b.id));
     // On the Done tab, by latest activity, a call with a transcript leads the list (it is the one worth opening).
     const hasRec = p => { const hist = s.people[p.id].hist; return hist.length && recOf(entryOf(view, hist[hist.length - 1])) ? 1 : 0; };
     if (done && !you && ui.sort === 'latest') list.sort((a, b) => hasRec(b) - hasRec(a));
     const shown = view.data.listAll ? list : list.slice(0, PP_MAX);
-    const total = num ? (leadNums(view).find(x => x[0] === num) || [0, 0, 0])[2] : you ? withCount(view) : done ? doneCount(view) : (ui.filter !== null ? stepCount(view, ui.filter) : inFlowCount(view));
-    return { shown, more: Math.max(0, total - shown.filter(p => done || s.people[p.id].step !== null).length), waiting: !done && !num && ui.filter === null && q ? q.waiting : 0 };
+    const total = num ? (leadNums(view).find(x => x[0] === num) || [0, 0, 0])[2] : you ? withCount(view) : done ? doneByMe(view) : ui.filter !== null ? stepCount(view, ui.filter) : at === 'next' ? aheadCount(view) : goingCount(view);
+    return { shown, more: Math.max(0, total - shown.filter(p => done || s.people[p.id].step !== null).length), waiting: !done && !num && ui.filter === null && q ? q.waiting + (at === 'next' ? 0 : q.toCall) : 0, at };
   }
 
   // The result pills ("Handled by the front desk") need a wider second column than the step names: on the Done tab, on
   // a list that keeps the people who finished, and on the list of the ones with the front desk. Nobody on the Done tab
   // has a next step, so that column folds away.
   // With extra columns the name gets a little less room and the latest activity a little more, so rows stay short.
-  const ppCols = view => { const ui = taskUi(view.key), fin = ui.tab !== 'in'; return `minmax(0, 1.5fr) ${fin ? '176px' : view.data.linger || ui.num === 'with' ? '148px' : '106px'} minmax(0, 1.6fr) ${fin ? '0px' : 'minmax(0, 1fr)'}`; };
+  const ppCols = view => { const ui = taskUi(view.key), fin = !['in', 'next'].includes(ui.tab); return `minmax(0, 1.5fr) ${fin ? '176px' : view.data.linger || ui.num === 'with' ? '148px' : '106px'} minmax(0, 1.6fr) ${fin ? '0px' : 'minmax(0, 1fr)'}`; };
 
   function renderPersonLine(view, p) {
     const s = getSim(view);
@@ -4986,17 +5011,17 @@
     const key = view.key;
     const live = [];      // no live bar: the clock is not shown, and Speed up lives in the demo dock
 
-    const { shown, more, waiting } = taskRows(view);
+    const { shown, more, waiting, at } = taskRows(view);
     const sortOpen = state.sortOpen === key;
     const sorts = SORTS.map(x => (x[0] === 'step' ? ['step', 'Status'] : x));
     const sortLabel = sorts.find(x => x[0] === ui.sort)[1];
     const withN = withCount(view);
     // "With a person" is amber while one of them needs the owner, neutral when they are all with the team.
-    const tab = (id, label, n) => `<button class="seg-btn ${id === 'with' ? `with ${needCount(view) ? 'amber' : ''}` : ''} ${ui.tab === id ? 'active' : ''}" data-pptab="${id}" data-task="${key}" type="button" aria-pressed="${ui.tab === id}">${label} (${n})</button>`;
-    const fin = ui.tab !== 'in';        // the With a person and Done tabs: a result instead of a step, no next action
+    const tab = (id, label, n) => `<button class="seg-btn ${id === 'with' ? `with ${needCount(view) ? 'amber' : ''}` : ''} ${at === id ? 'active' : ''}" data-pptab="${id}" data-task="${key}" type="button" aria-pressed="${at === id}">${label} (${n})</button>`;
+    const fin = at !== 'in' && at !== 'next', ahead = aheadCount(view);        // the With a person and Done tabs: a result instead of a step, no next action
     // The header is split into parts so that a changing count never rewrites (and so never closes) the Sort menu.
     const head = [
-      ['tabs', `<span class="seg-group tnum">${tab('in', 'In progress', inFlowCount(view))}${tab('done', 'Done', doneCount(view))}</span>`],
+      ['tabs', `<span class="seg-group tnum">${tab('in', 'In progress', goingCount(view))}${ahead ? tab('next', 'Up next', ahead) : ''}${tab('done', 'Done', doneByMe(view))}</span>`],
       ...(ui.num && (ui.tab === 'in') === (ui.num !== 'won') ? [['num', `<button class="pp-filter" data-num="${ui.num}" data-task="${key}" type="button" aria-label="Show everyone in progress">${numLabel(view, ui.num)}<span aria-hidden="true">✕</span></button>`]] : []),
       ...(ui.tab === 'in' && ui.filter !== null ? [['filter', `<button class="pp-filter" data-card="${ui.filter}" data-task="${key}" type="button" aria-label="Clear the step filter">${view.flow.cards[ui.filter].pool ? 'Waiting' : `At ${stepName(view, ui.filter)}`}<span aria-hidden="true">✕</span></button>`]] : []),
       ['sort', `
@@ -5007,7 +5032,8 @@
     const cols = `<span>Client</span><span>${fin ? 'Result' : 'Status'}</span><span>Latest</span><span>${fin ? '' : 'Next'}</span>`;
     const empty = fin ? 'Nobody has finished yet.' : ({ wait: 'Nobody is waiting right now.', with: `Nobody is with ${teamName(view)} right now.` }[ui.num] || (ui.num ? 'Nobody is at this step right now.' : 'Nobody is in progress right now.'));
     const foot = (shown.length === 0 && !more ? `<div class="pp-empty">${empty}</div>` : more ? `<div class="pp-more tnum">+${more.toLocaleString('en-US')} more</div>` : '')
-      + (waiting ? `<div class="pp-more tnum">${waiting.toLocaleString('en-US')} more waiting their turn</div>` : '');
+      + (waiting ? `<div class="pp-more tnum">${waiting.toLocaleString('en-US')} ${at === 'next' ? 'more waiting their turn' : 'not contacted yet'}</div>` : '')
+      + (at === 'done' && !ui.num && view.data.notMine ? `<div class="pp-more tnum">${view.data.notMine} more were due but can’t get my messages. They’re on ${BIZ.office}’s list.</div>` : '');
 
     return [
       ['nums', renderNums(view)],
@@ -5190,7 +5216,7 @@
   // What other pages can read: one task's numbers right now.
   function taskStats(view) {
     const s = getSim(view);
-    return { inProgress: inFlowCount(view), done: doneCount(view), gained: s.gained, last: s.last };
+    return { inProgress: goingCount(view), done: doneByMe(view), gained: s.gained, last: s.last };
   }
 
   // Subscribe to events: fn(info) is called after each one, so a page can update just what changed.
@@ -5746,11 +5772,11 @@
     const f = leadF(), view = apView(f), rows = skipPeople(f, true), out = [], person = owner => rows.find(x => x.owner === owner);
     const add = (x, st, note) => out.push({ ...x, age: 'now', talked: x.talked || 'no', st, at: 'lead', note });
     if (view) {
-      const s = getSim(view), n = { in: inFlowCount(view), team: withCount(view), left: doneCount(view) };
+      const s = getSim(view), n = { wait: aheadCount(view), in: goingCount(view), team: withCount(view), left: doneCount(view) };
       view.data.people.forEach(p => {
-        const ps = s.people[p.id], x = person(p.owner), st = withTeam(view, p) || needsYou(view, p) ? 'team' : ps.done ? 'left' : ps.step !== null ? 'in' : null;
+        const ps = s.people[p.id], x = person(p.owner), st = withTeam(view, p) || needsYou(view, p) ? 'team' : ps.done ? 'left' : ps.step === null ? null : isAhead(view, p) ? 'wait' : 'in';
         if (!x || !st) return;
-        n[st]--; add({ ...x, talked: ps.talk ? 'yes' : 'no' }, st, st === 'in' ? (isTalking(ps) ? 'Talking' : 'Reaching out') : st === 'team' ? `With ${teamOf(view, ps)}` : ps.handled ? `Handled by ${teamOf(view, ps)}` : ps.done.label);
+        n[st]--; add({ ...x, talked: ps.talk ? 'yes' : 'no' }, st, st === 'wait' ? 'Came in this week' : st === 'in' ? (isTalking(ps) ? 'Talking' : 'Reaching out') : st === 'team' ? `With ${teamOf(view, ps)}` : ps.handled ? `Handled by ${teamOf(view, ps)}` : ps.done.label);
       });
       for (let i = 0; i < n.in; i++) add(madePerson(i, 'New lead'), 'in', 'Reaching out');
       for (let i = 0; i < n.left; i++) add(madePerson(60 + i, 'New lead'), 'left', 'No reply');
@@ -5782,9 +5808,9 @@
   const TASK_INFO = (b, i) => ({ winback: `Last visit ${lapsedMonths(i)} months ago`, rebook: `Last groom ${5 + i % 3} weeks ago`, recurring: `${[7, 12, 9, 15, 6][i % 5]} visits`, review: i % 4 === 3 ? 'Sunday · first visit' : 'Sunday · full groom' })[b];
   // REAL clients (facts.json > lists, channel "text"), as of December 14: who would be contacted first. They only ever wait on a list: nothing made up happens to them
   const REAL_NEXT = {
-    rebook: [['Yana Lyushkov', 'Eevee', 'Doodle', 'Vlad', 'Due Dec 15'], ['Dan DeRose Jr', 'Scout', 'Australian Labradoodle', 'Alyssa', 'Due Dec 21'], ['Christine Max', 'Molly', 'Pomeranian', 'Nicolette', 'Was due Nov 10']],
-    winback: [["Colleen Novak", "Murphy", "Golden Doodle", "Carlos", "Last visit 11 months ago"], ["Ashley Ancheta", "Rocky", "Siberian Husky", "", "Last visit 3 months ago"], ["Julie Ruch", "Chester", "Golden Retriever", "", "Last visit 8 months ago"], ["Lisa Shultz", "Sophie", "Mini Poodle Mix", "Kaitlin", "Last visit 4 months ago"], ["Mary Culp", "Charlie", "Coton De Tulear", "", "Last visit 10 months ago"], ["Deanna Panico", "Henley", "Mixed Breed - Smooth Coat", "Katie", "Last visit 7 months ago"], ["Karen Akaka", "Maile", "Golden Retriever", "Kaitlin", "Last visit 5 months ago"], ["Lori Lemme", "Lucy", "Sheepadoodle", "Kaitlin", "Last visit 6 months ago"]],
-    recurring: [["Mandy Mengyan", "Max", "Golden Doodle", "", "Every 8 weeks"], ["Christine Max", "Molly", "Pomeranian", "Nicolette", "Every 9 weeks"], ["Yana Lyushkov", "Eevee", "Doodle", "Vlad", "Every 9 weeks"], ["Jenna Meyer", "Rory", "Cavapoo", "Kaitlin", "Every 10 weeks"], ["Jean Elie", "Peppa", "Soft Coated Wheaten Terrier", "", "Every 9 weeks"], ["Ryan Knauff", "Luna", "Labradoodle", "Alyssa", "Every 8 weeks"], ["Yelena Shapiro", "Simba", "Mini Bernedoodle", "", "Every 10 weeks"], ["Keisha Osgood", "Pepper", "Dalmatian", "Holly", "Every 5 weeks"]]
+    rebook: [['Bill Cooley', 'Coco-Chanel', 'Maltese', '', 'Due Dec 16'], ['Grigita Leslie', 'Greya', 'Bernedoodle', 'Vlad', 'Due Dec 20'], ['Dan DeRose Jr', 'Scout', 'Australian Labradoodle', 'Alyssa', 'Due Dec 21']],
+    winback: [["Colleen Novak", "Murphy", "Golden Doodle", "Carlos", "Last visit 11 months ago"], ["Julie Ruch", "Chester", "Golden Retriever", "", "Last visit 8 months ago"], ["Lisa Shultz", "Sophie", "Mini Poodle Mix", "Kaitlin", "Last visit 4 months ago"], ["Mary Culp", "Charlie", "Coton De Tulear", "", "Last visit 10 months ago"], ["Karen Akaka", "Maile", "Golden Retriever", "Kaitlin", "Last visit 5 months ago"], ["Lori Lemme", "Lucy", "Sheepadoodle", "Kaitlin", "Last visit 6 months ago"]],
+    recurring: [["Mandy Mengyan", "Max", "Golden Doodle", "", "Every 8 weeks"], ["Jenna Meyer", "Rory", "Cavapoo", "Kaitlin", "Every 10 weeks"], ["Jean Elie", "Peppa", "Soft Coated Wheaten Terrier", "", "Every 9 weeks"], ["Ryan Knauff", "Luna", "Labradoodle", "Alyssa", "Every 8 weeks"], ["Yelena Shapiro", "Simba", "Mini Bernedoodle", "", "Every 10 weeks"], ["Keisha Osgood", "Pepper", "Dalmatian", "Holly", "Every 5 weeks"]]
   };
   const realNext = b => (REAL_NEXT[b] || []).filter(x => b !== 'winback' || optsOf(flowById('winback')).lapsed !== 'year' || !/1[2-8] months/.test(x[4])).map(([owner, pet, breed, groomer, note]) => ({ owner, pet, breed, groomer, tags: [], lb: lbOf(breed), visits: 9, info: note, real: true, listed: true, now: true, note }));
   function taskPool(b) {
@@ -5793,10 +5819,10 @@
     let k = TASK_FROM[b];
     const fill = (n, st, note) => { for (let i = 0; i < n; i++) { add(madePerson(k, TASK_INFO(b, k - TASK_FROM[b])), st, typeof note === 'function' ? note(i) : note); k++; } };
     if (!view) { realNext(b).forEach(x => add(x, 'wait', x.note)); rows.forEach(x => add(x, 'wait', 'Waiting')); fill(Number(String(f.skip.count(optsOf(f))).replace('~', '')) - out.length, 'wait', 'Waiting'); return out; }
-    const s = getSim(view), q = queueOf(view), n = { wait: q ? q.waiting : 0, in: inFlowCount(view), team: withCount(view), left: doneCount(view) }, seen = new Set();
-    if (n.wait) realNext(b).forEach(x => { add(x, 'wait', x.note); n.wait--; });
+    const s = getSim(view), q = queueOf(view), n = { wait: (q ? q.waiting : 0) + aheadCount(view), in: goingCount(view), team: withCount(view), left: doneCount(view) }, seen = new Set();
+    if (q && q.waiting) realNext(b).forEach(x => { add(x, 'wait', x.note); n.wait--; });
     view.data.people.forEach(p => {
-      const ps = s.people[p.id], x = rows.find(y => y.owner === p.owner), st = withTeam(view, p) || needsYou(view, p) ? 'team' : ps.done ? 'left' : ps.step === null ? null : q && ps.step === q.pool ? 'wait' : 'in';
+      const ps = s.people[p.id], x = rows.find(y => y.owner === p.owner), st = withTeam(view, p) || needsYou(view, p) ? 'team' : ps.done ? 'left' : ps.step === null ? null : (q && ps.step === q.pool) || isAhead(view, p) ? 'wait' : 'in';
       seen.add(p.owner);
       if (st) n[st]--;
       if (!x) return;
@@ -5806,7 +5832,7 @@
     rows.filter(x => x.listed && !seen.has(x.owner)).forEach(x => add(x, 'wait', 'Waiting'));
     fill(n.wait, 'wait', 'Waiting'); fill(n.in, 'in', 'Reaching out');
     const good = Math.max(0, state.week === 1 ? f.score.week - view.data.people.filter(p => p.done && p.done.tone === 'green').length : state.mid ? (N.mid[b] || {}).n || 0 : 0);
-    fill(n.left, 'left', i => (i < good ? f.score.done : b === 'winback' ? 'Not now' : 'No reply'));
+    fill(n.left, 'left', i => (i < good ? f.score.done : i >= n.left - (view.data.notMine || 0) ? 'On the front desk’s list' : b === 'winback' ? 'Not now' : 'No reply'));
     return out;
   }
   // The days with openings in the week of December 22 (real: DAYS), less what Autopilot has booked into them since. Who is asked for each day is MADE UP
@@ -6310,13 +6336,14 @@
   }
   const doneSoFar = view => { const f = view.flow; return (state.tasks[f.id].ran ? f.score.week : 0) + (taskStats(view).gained[f.score.done] || 0); };      // the same sum as on the Dashboard
   function leadNums(view) {
-    const f = view.flow, q = queueOf(view), need = needCount(view), n = withCount(view), at = {};
+    const f = view.flow, s = getSim(view), q = queueOf(view), need = needCount(view), n = withCount(view), at = {};
     f.cards.forEach((c, i) => { if (holdsPeople(view, i) && !c.pool) { const k = lineAt(f, i); at[k] = (at[k] || 0) + stepCount(view, i); } });
-    return [...(q ? [['wait', 'Waiting', q.waiting, 'wait', 'Not contacted yet']] : []), ...stepNums(f, at), ...(n ? [['with', need === n ? 'Needs you' : need ? 'With a person' : `With ${teamName(view)}`, n, 'team', need ? 'Waiting for an answer' : 'Your team has them']] : []), ['won', f.score.done, doneSoFar(view), f.id === 'review' ? 'star' : 'booked', wonSay(f, doneSoFar(view))]];
+    if (q) at[lineAt(f, q.batch)] -= q.toCall; else view.data.people.filter(p => isAhead(view, p) && s.people[p.id].step !== null).forEach(p => { at[lineAt(f, s.people[p.id].step)]--; });      // a step counts who was contacted
+    return [...(q ? [['wait', 'Waiting', q.waiting + q.toCall, 'wait', `Not contacted yet${q.toCall ? ` · ${q.toCall} ${q.label}` : ''}`]] : []), ...stepNums(f, at), ...(n ? [['with', need === n ? 'Needs you' : need ? 'With a person' : `With ${teamName(view)}`, n, 'team', need ? 'Waiting for an answer' : 'Your team has them']] : []), ['won', f.score.done, doneSoFar(view), f.id === 'review' ? 'star' : 'booked', wonSay(f, doneSoFar(view))]];
   }
   const numLabel = (view, id) => (leadNums(view).find(x => x[0] === id) || ['', ''])[1];
   // Which of the numbers a person is counted in
-  const numOf = (view, ps) => { const q = queueOf(view); return ps.step === null ? null : q && ps.step === q.pool ? 'wait' : `s${lineAt(view.flow, ps.step)}`; };
+  const numOf = (view, p) => { const q = queueOf(view), ps = getSim(view).people[p.id]; return ps.step === null ? null : q && ps.step === q.pool ? 'wait' : isAhead(view, p) ? (q ? 'wait' : null) : `s${lineAt(view.flow, ps.step)}`; };
   const numsHtml = (list, one) => `<div class="ln tnum"><div class="ln-now">${list.slice(0, -1).map(x => one(x, true)).join('')}</div>${one(list[list.length - 1])}</div>`;
   const numIn = (f, [, label, n, ico, sub], unit) => `<span class="ln-t">${icon(ico)}${label}</span><b class="${n ? '' : 'zero'}">${n}${unit && n ? `<em>${f.skip.unit[n === 1 ? 0 : 1]}</em>` : ''}</b><small>${sub}</small>`;
   const renderNums = view => numsHtml(leadNums(view), (x, unit) => { const on = taskUi(view.key).num === x[0]; return `<button class="ln-b ${{ won: 'won', with: 'side' }[x[0]] || ''} ${on ? 'sel' : ''}" data-num="${x[0]}" data-task="${view.key}" type="button" aria-pressed="${on}" title="Show who">${numIn(view.flow, x, unit)}</button>`; });
@@ -6982,6 +7009,7 @@
     el.querySelector('.ow-card').style.setProperty('--ow-k', W.speed);     // the CSS reveals keep pace with the walk
     setTimeout(() => {
       const t0 = performance.now();
+      setTimeout(() => { if (track.isConnected) finish(); }, walkMs + 300);      // no frames (a hidden window): show the end
       (function tick(t) {
         if (!track.isConnected) return;
         const pct = Math.min(1, (t - t0) / walkMs) * 100;
@@ -7121,9 +7149,9 @@
       const target = Number(m[2].replace(/,/g, ''));
       const delay = Number(el.dataset.count), ms = Number(el.dataset.countMs) || 600;      // data-count-ms = how long it takes
       const show = v => { el.textContent = m[1] + Math.round(v).toLocaleString('en-US'); };
-      let t0;
+      let t0, over = false;
       const tick = now => {
-        if (!el.isConnected) return;   // the screen was redrawn: it already shows the final number
+        if (over || !el.isConnected) return;   // the screen was redrawn: it already shows the final number
         if (t0 === undefined) t0 = now;
         const p = Math.min(1, (now - t0 - delay) / ms);
         if (p > 0) show(target * (1 - Math.pow(1 - p, 3)));
@@ -7131,7 +7159,7 @@
       };
       show(0);
       requestAnimationFrame(tick);
-      setTimeout(() => { if (el.isConnected) show(target); }, delay + 700);   // safety net if frames are throttled
+      setTimeout(() => { over = true; if (el.isConnected) show(target); }, delay + ms + 150);   // safety net if frames are throttled
     });
   }
 
@@ -7272,7 +7300,7 @@
           <div class="wh-bar" style="--base:${(typical / (typical + w.revenue)) * 100}%" role="img" aria-label="A typical week ${money(typical)}, plus ${money(w.revenue)} from Growth Agent">
             <i class="base">A typical week · ${REPORT_MATH.typicalVisits} visits · ${money(typical)}</i><i class="add">+${money(w.revenue)}</i>
           </div>
-          <div class="wh-ends"><span>Your average over the last 8 weeks</span><b>Added by Growth Agent</b></div>
+          <div class="wh-ends"><span>Your average over the last 8 weeks</span><b>Added by Growth Agent<span class="wh-amt">: +${money(w.revenue)}</span></b></div>
         </div>
       ` : `
         <div class="wh-main">
@@ -7528,7 +7556,7 @@
         cols.push({ x: REPORT_WEEK.name, base: N.visitsPerWeek, ghost: 1, add: wt.bookings, tip: `${REPORT_WEEK.name} · a typical ${N.visitsPerWeek} visits + ${wt.bookings} booked by Growth Agent` });
         cols.push({ x: 'This week', base: N.visitsPerWeek, ghost: 1, soft: 1, now: 1, add: since, tip: `This week so far · ${since} booked by Growth Agent, on a typical ${N.visitsPerWeek}` });
         avg = N.visitsPerWeek;
-        legend = `<span><i></i>Visits you completed</span><span><i class="ghost"></i>A typical week, not in yet</span><span><i class="add"></i>Booked by Growth Agent</span>`;
+        legend = `<span><i></i>Visits you completed</span><span><i class="ghost"></i>A typical week, not in yet</span><span><i class="add"></i>Booked by Growth Agent</span><span class="avg-k"><i></i>Typical week · ${N.visitsPerWeek} visits</span>`;
       } else {
         const lastWeek = spread(wt.bookings, N.week1ByDay);
         cols = N.weekdayVisits.map(([d, usual], i) => {
@@ -7793,9 +7821,9 @@
   const feeds = list => `<div class="px-feeds"><span>Feeds</span>${list.map(([label, attr]) => `<button class="link" ${attr} type="button">${label}</button>`).join('')}</div>`;
 
   /* ── Findings: five cards, in the order of facts.md ── */
-  // LUCY and EEVEE are REAL clients (facts.json > lists). Only their visit dates are shown, and only what the data says.
+  // LUCY and MAX are REAL clients (facts.json > lists). Only their visit dates are shown, and only what the data says.
   const LUCY = { pet: 'Lucy', who: 'Lori Lemme', visits: ['2025-01-19', '2025-03-16', '2025-05-04', '2025-07-06', '2025-09-20', '2025-11-22', '2026-02-07', '2026-04-11', '2026-06-13'], due: '2026-08-15', every: 9 };
-  const EEVEE = { pet: 'Eevee', who: 'Yana Lyushkov', visits: ['2025-12-18', '2026-02-19', '2026-04-22', '2026-06-24', '2026-08-26', '2026-10-14'], due: '2026-12-15', every: 9 };
+  const MAX = { pet: 'Max', who: 'Mandy Mengyan', visits: ['2025-12-22', '2026-02-18', '2026-04-15', '2026-06-11', '2026-08-06', '2026-10-01', '2026-11-24'], due: '2027-01-19', every: 8 };
   const TODAY = '2026-12-14';
   // What each finding could be worth. ESTIMATES (facts.md): the shares in the text are our assumptions. Never added together: the same clients are in several findings.
   const FIND5 = [
@@ -7826,7 +7854,7 @@
     () => { const list = [['', K.gapSooner, 'Come sooner', 'reminder is late'], ['hit', K.gapClose, 'About 8 weeks', 'reminder fits'], ['', K.gapLater, 'Come later', 'reminder is early']], top = Math.max(...list.map(x => x[1]));
       return `<div class="fv-pic"><div class="rb" role="img" aria-label="${list.map(x => `${x[2]}: ${x[1]} regulars, ${x[3]}`).join('; ')}">${list.map(([c, n]) => `<span class="${c}">${c ? '<em>8-week reminder</em>' : ''}<i style="height:${Math.round(n / top * 92)}px"></i></span>`).join('')}${list.map(x => `<small><b>${x[2]}</b>${x[3]}</small>`).join('')}</div></div>`; },
     () => `<div class="fv-pic"><div class="bs" role="img" aria-label="The online booking screen at the step: pick a time"><div class="bs-steps"><i class="on"></i><i class="on"></i><i class="now"></i><i></i></div><b>Pick a time</b><div class="bs-times">${['9:00 AM', '10:30 AM', '1:00 PM'].map(t => `<span>${t}</span>`).join('')}</div><div class="bs-out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>Left here</div></div></div>`,
-    () => `<div class="fv-pic"><small><b>${EEVEE.pet}</b>, a real client’s dog. About every ${EEVEE.every} weeks.</small>${visitLine(EEVEE, EEVEE.visits[0], EEVEE.due, (at, dots) => `<div class="vl sm" style="margin-top:6px" role="img" aria-label="Eevee: 6 visits about 9 weeks apart. Due December 15, nothing booked.">${dots}<i class="miss" style="left:100%"></i><em class="dn l" style="left:0">${dateSay(EEVEE.visits[0])}</em><em class="up hot r" style="left:100%">Nothing booked</em><em class="dn r" style="left:100%">Due <b>${dateSay(EEVEE.due)}</b></em></div>`)}</div>`,
+    () => `<div class="fv-pic"><small><b>${MAX.pet}</b>, a real client’s dog. About every ${MAX.every} weeks.</small>${visitLine(MAX, MAX.visits[0], MAX.due, (at, dots) => `<div class="vl sm" style="margin-top:6px" role="img" aria-label="Max: 7 visits about 8 weeks apart, from December 2025 to November 24, 2026. Due January 19, 2027, nothing booked.">${dots}<i class="miss" style="left:100%"></i><em class="dn l" style="left:0">Dec 2025</em><em class="up hot r" style="left:100%">Nothing booked</em><em class="dn r" style="left:100%">Due <b>Jan 19</b></em></div>`)}</div>`,
     () => { const list = [['', K.leadsBooked, 'Booked'], ['pale', K.leadsTexted, 'Texted, not booked'], ['hot', N.leadsUnanswered, 'Never texted']], top = K.leadsBooked;
       return `<div class="fv-pic"><div class="lb" role="img" aria-label="${list.map(x => `${x[2]}: ${x[1]}`).join('; ')}">${list.map(([c, n, t]) => `<span>${t}<i class="${c}" style="width:${(n / top * 100).toFixed(1)}%"></i></span>`).join('')}</div></div>`; }
   ];
@@ -7990,15 +8018,15 @@
   // A year of weeks as one clean line: a label a month, the typical week dashed, Autopilot's part of the last week in green. add = [visits, label]
   const YEAR_FROM = Date.UTC(2025, 11, 15), weekDay = i => new Date(YEAR_FROM + i * 7 * 864e5), daySay = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const yearLine = (vals, usual, add) => {
-    const H = 140, lo = 0, all = add ? [...vals, usual + add] : vals, hi = Math.max(...all) + 6, n = all.length, x = i => (i + 0.5) / n * 100, y = v => H - (v - lo) / (hi - lo) * H;
+    const H = 140, all = add ? [...vals, usual + add] : vals, lo = Math.floor((Math.min(...all) - 4) / 10) * 10, hi = Math.max(...all) + 6, n = all.length, x = i => (i + 0.5) / n * 100, y = v => H - (v - lo) / (hi - lo) * H;
     const tip = (v, i) => (i === vals.length ? `Week of ${daySay(weekDay(i))} · a typical ${usual} visits + ${add} by Autopilot` : `Week of ${daySay(weekDay(i))} · ${v} visits`);
-    const months = []; for (let m = 1; m < 13; m++) { const d = Date.UTC(2026, m - 1, 1), i = (d - YEAR_FROM) / (7 * 864e5); if (m % 2) months.push([`${new Date(d).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}${m === 1 ? ' 2026' : ''}`, i / n * 100]); }
+    const months = []; for (let m = 1; m < 13; m++) { const d = Date.UTC(2026, m - 1, 1), i = (d - YEAR_FROM) / (7 * 864e5); if (m % 2) months.push([`${new Date(d).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}${m === 1 ? '<span class="yr"> 2026</span>' : ''}`, i / n * 100]); }
     return `<div class="bz-plot bz-line bz-year" ${bzImg(`Finished visits a week for a year, from ${Math.min(...vals)} to ${Math.max(...vals)}. A typical week has ${usual}.`)}>
         <svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="M${vals.map((v, i) => `${x(i).toFixed(2)} ${y(v).toFixed(1)}`).join('L')}"/></svg>
-        <div class="usual" style="top:${y(usual).toFixed(1)}px"><span class="tnum">Dashed: a typical week, ${usual} visits</span></div>
+        <div class="usual" style="top:${y(usual).toFixed(1)}px"></div>
         ${add ? `<i class="plus" style="left:${x(n - 1)}%;top:${y(usual + add).toFixed(1)}px;height:${(y(usual) - y(usual + add)).toFixed(1)}px"></i><span class="v add tnum" style="left:${x(n - 1)}%;top:${(y(usual + add) - 18).toFixed(1)}px">+${add}</span>` : ''}
         ${all.map((v, i) => `<div class="bz-hit${i < 6 ? ' first' : ''}${i > n - 8 ? ' end' : ''}" style="left:${i / n * 100}%;width:${100 / n}%"><div class="gs-tip tnum">${tip(v, i)}</div></div>`).join('')}</div>
-      <div class="bz-months tnum">${months.map(([t, at]) => `<span style="left:${at.toFixed(1)}%">${t}</span>`).join('')}</div>`;
+      <div class="bz-months tnum">${months.map(([t, at]) => `<span style="left:${at.toFixed(1)}%">${t}</span>`).join('')}</div><div class="bz-note tnum">Dashed line: a typical week, ${usual} visits. The scale starts at ${lo}.</div>`;
   };
   // One group and where it went. rows = [label, n, tone, part that is Autopilot's, what Autopilot did]
   const groupFlow = (total, name, rows) => {      // did = 'written to' and the like: Autopilot only wrote to them, so fog blue, never green
@@ -8121,7 +8149,7 @@
         if (moves.length) return clientWeekCard(c, moves, act, part[c.id] ? part[c.id]() : '');
         const seg = c.segs.find(s => state.seg === `${c.id}:${s[0]}`), max = Math.max(...c.segs.map(s => s[2])), eg = seg && c.eg[seg[0]];
         return `<section class="px-card cl" id="set-${c.id}"><div><div class="px-h"><h2>${c.title}</h2><span class="px-cap tnum">${c.base.toLocaleString('en-US')} ${c.unit}</span></div><p class="px-sub">${c.sub}</p>
-          <div class="px-bars pick">${c.segs.map(s => `<button class="px-bar tnum ${s === seg ? 'on' : ''}" data-seg="${c.id}:${s[0]}" type="button" aria-pressed="${s === seg}"><span>${s[1]}</span><span><i class="${s[4] && !apOn ? 'good' : ''}" style="width:${(s[2] / max * 100).toFixed(1)}%"></i></span><span><b>${s[2]}</b> · ${Math.round(s[2] / c.base * 100)}%</span></button>`).join('')}</div>${part[c.id] ? part[c.id]() : ''}</div>
+          <div class="px-bars pick">${c.segs.map(s => `<button class="px-bar tnum ${s === seg ? 'on' : ''}" data-seg="${c.id}:${s[0]}" type="button" aria-pressed="${s === seg}"><span>${s[1]}</span><span><i style="width:${(s[2] / max * 100).toFixed(1)}%"></i></span><span><b>${s[2]}</b> · ${Math.round(s[2] / c.base * 100)}%</span></button>`).join('')}</div>${part[c.id] ? part[c.id]() : ''}</div>
           <div><span class="px-cap">${seg ? `${seg[1]} · ${seg[2]}` : `All ${c.base.toLocaleString('en-US')}`}</span><p class="cl-sees">${seg ? seg[3] : c.sees}</p>${c.acts.map(act).join('')}
           ${eg ? `<div class="cl-eg"><span class="px-cap">${eg.length > 1 ? 'Clients' : 'A client'} in this group on December 14</span>${eg.map(([who, st, line]) => `<div class="px-row tnum"><div><b>${who}</b> <span class="tag ${RHYTHM_TAG[st]}">${st}</span><small>${line}</small></div></div>`).join('')}</div>` : ''}</div></section>`;
       }).join('')}`;
@@ -8509,6 +8537,21 @@
       e.target.click();         // a Dashboard card is a link to its task
     }
   });
+
+  // Nothing stays hidden or half-drawn when animations don't run (a hidden or throttled window): any entrance that should be over
+  // by now is put at its end, and all of them at once while the page is hidden. Endless ones (the dots) are left alone.
+  const animSeen = new WeakMap();
+  function settleAnims() {
+    const now = performance.now();
+    document.getAnimations().forEach(a => {
+      const end = a.effect ? a.effect.getComputedTiming().endTime : Infinity;
+      if (!Number.isFinite(end)) return;
+      if (!animSeen.has(a)) animSeen.set(a, now);
+      if (document.hidden || now - animSeen.get(a) > end + 250) a.finish();
+    });
+  }
+  setInterval(settleAnims, 250);
+  document.addEventListener('visibilitychange', settleAnims);
 
   const qp = new URLSearchParams(window.location.search).get('step');
   const startStep = qp === null ? NaN : Number(qp);
