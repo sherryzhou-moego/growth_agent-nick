@@ -913,7 +913,6 @@
   .ap-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
   .ap-top .btn { margin: -4px 0; white-space: nowrap; }
   .ap-top .panel-sub { grid-column: 1 / -1; }
-  .ds-run-head { display: flex; align-items: baseline; gap: 12px; }
   .ap-grid { display: flex; flex-direction: column; gap: 14px; }
   /* Tasks are pills across the top. Orange = the task you are on. Icon and name only. */
   .ap-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -6600,7 +6599,7 @@
   function subTabs(x, tab) {
     return [OLDER, ...made()].filter(f => f.base === x.id && !f.draft && (f.id !== 'older' || started(leadF()))).map(f => { const st = flowStatus(f).label; return tab(f, st === 'Running' ? '' : st); }).join('');
   }
-  // The list of the seven tasks. Opened by "+ New Autopilot" (the Autopilot page, the Dashboard) and by the chat, at every step
+  // The list of the seven tasks. Opened by "+ New Autopilot" on the Autopilot page and by the chat, at every step
   function openPick() {
     Object.assign(state, { panel: 'pick', drawer: null }); Object.assign(state.chat, { convo: null, talk: null, replies: [] }); talkPrune();
     if (PHONE.matches) state.chat.open = false;      // on a phone the chat would cover the list
@@ -7907,7 +7906,7 @@
     // The live numbers sit right under the page title from the first task turned on, and stay there. Below them the five
     // cards, the same during set-up and after it; once all five are on they get the heading "What's running".
     const cardCls = f => (fresh[f.id] === undefined || guide ? '' : `ds-new k${fresh[f.id]}`);
-    const run = ['run', [...(guide ? [] : [['title', '<h2 class="sec-title">What’s running</h2><button class="link" data-bknew="1" type="button">+ New Autopilot</button>', 'ds-run-head']]), ['cards', tasks.map(f => [f.id, renderDashCard(f), cardCls(f)]), 'ds-grid']], `ds-sec ${guide ? '' : fade}`, calm];
+    const run = ['run', [...(guide ? [] : [['title', '<h2 class="sec-title">What’s running</h2>']]), ['cards', tasks.map(f => [f.id, renderDashCard(f), cardCls(f)]), 'ds-grid']], `ds-sec ${guide ? '' : fade}`, calm];
     const sum = ['sum', dashSummary(), state.week === 1 ? 'panel' : 'ds-strip'];
     if (live) parts.push(sum);
     if (tasks.length) parts.push(run);
