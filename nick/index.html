@@ -1311,7 +1311,7 @@
   .bk-lit { animation: bkLit 1400ms ease-out; }
   @keyframes bkLit { 0%, 40% { background: color-mix(in srgb, var(--brand-200) 45%, white); } }
   /* One line down the middle, then a real fork: two roads side by side. --bk-line = the colour of every connector: the panel's warm grey, darker */
-  .blocks { --bk-line: #B8B1A4; }
+  .blocks { --bk-line: #D3CDC2; }
   .bk-w { position: relative; min-height: 30px; padding: 5px 0; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; color: var(--n-700); text-align: center; }
   .bk-w::before, .bk-fork::before, .bk-lh::before, .bk-lc.fin::before, .bk-end::before { content: ''; position: absolute; left: 50%; width: 2px; margin-left: -1px; background: var(--bk-line); }
   .bk-w::before { top: 0; bottom: 0; }
@@ -1901,6 +1901,9 @@
   .bz { --bz-base: #9DB4D6; --bz-deep: #5F82BD; }      /* mist blue (the user's choice, December 15) */
   .bz { --bz-pale: color-mix(in srgb, var(--bz-base) 16%, white); --bz-soft: color-mix(in srgb, var(--bz-base) 42%, white); }
   .bz .gs-sg.base, .bz .gs-leg i { background: var(--bz-base); }
+  .bz .gs-cols.days { flex: 1 0 138px; height: auto; }
+  .bz .gs-cols.days .gs-col { height: auto; align-self: stretch; }
+  .bz .gs-cols.days .gs-sg { flex: none; width: min(40px, 72%); }
   .bz .peak .gs-sg.base { background: var(--bz-deep); }      /* the busiest weekday */
   .bz .gs-leg i.add { background: var(--success-500); }
   .bz .gs-sg.base.ghost, .bz .gs-leg i.ghost { background: var(--bz-pale); border-color: var(--bz-base); }
@@ -8007,10 +8010,10 @@
   const bars = (rows, max, total) => rows.map(([label, n, cls = '', extra, ap = 0]) => `<div class="px-bar tnum"><span>${label}</span><span>${n ? `<i class="${ap && cls === 'good' ? '' : cls}" style="width:${((n - ap) / max * 100).toFixed(1)}%"></i>${ap ? `<i class="ap" style="width:${(ap / max * 100).toFixed(1)}%" title="${ap} by Autopilot"></i>` : ''}` : ''}</span><span><b>${n}</b>${total ? ` · ${Math.round(n / total * 100)}%` : extra || ''}</span></div>`).join('');
   // rows: [label, n] or, for the week Autopilot worked in, [label, usual (dashed), what Autopilot added, its tooltip]. A fifth value marks the highest bar
   const columns = (rows, unit, mark) => {
-    const max = Math.max(...rows.map(x => x[1] + (x[2] || 0))), px = n => Math.round(n / max * 108);
-    return `<div class="gs-cols">${rows.map(([d, n, add, tip, peak]) => `<div class="gs-col${peak ? ' peak' : ''}"><div class="gs-tip tnum">${tip || `Week of ${d} · ${n} ${unit}${mark && mark[0] === d ? ` · ${mark[1]}` : ''}`}</div>${add ? `<span class="gs-v tnum">${n ? '+' : ''}${add}</span><div class="gs-sg add" style="height:${Math.max(px(add), 4)}px"></div>${n ? `<div class="gs-sg base ghost" style="height:${px(n)}px"></div>` : ''}`
-      : `<span class="gs-v q tnum">${n}</span><div class="gs-sg base top" style="height:${px(n)}px"></div>`}</div>`).join('')}</div>
-      <div class="gs-xl tnum${rows.some(x => x[4]) ? ' days' : ''}">${rows.map(([d, , add]) => `<span class="${add ? 'now' : ''}">${d}</span>`).join('')}</div>`;
+    const max = Math.max(...rows.map(x => x[1] + (x[2] || 0))), px = n => Math.round(n / max * 108), days = rows.some(x => x[4]);      // days: the bars grow with the card, so it ends level with the one beside it
+    return `<div class="gs-cols${days ? ' days' : ''}">${rows.map(([d, n, add, tip, peak]) => `<div class="gs-col${peak ? ' peak' : ''}"><div class="gs-tip tnum">${tip || `Week of ${d} · ${n} ${unit}${mark && mark[0] === d ? ` · ${mark[1]}` : ''}`}</div>${add ? `<span class="gs-v tnum">${n ? '+' : ''}${add}</span><div class="gs-sg add" style="height:${Math.max(px(add), 4)}px"></div>${n ? `<div class="gs-sg base ghost" style="height:${px(n)}px"></div>` : ''}`
+      : `<span class="gs-v q tnum">${n}</span><div class="gs-sg base top" style="height:${days ? `calc((100% - 30px) * ${(n / max).toFixed(3)})` : `${px(n)}px`}"></div>`}</div>`).join('')}</div>
+      <div class="gs-xl tnum${days ? ' days' : ''}">${rows.map(([d, , add]) => `<span class="${add ? 'now' : ''}">${d}</span>`).join('')}</div>`;
   };
   // Where a task stands, and the one thing to do about it: set it up, or see it at work.
   function taskLink(id, short) {
@@ -8296,8 +8299,8 @@
       <div class="px-two bz">
         <section class="px-card wide"><div class="px-h"><h2>Booked against a full day, Dec 15 – 28</h2></div><p class="px-sub">Dec 15 – 21 was nearly full on December 14: ${weekShare()}% booked, about ${K.week1.open} openings left. The days after Christmas are still open. That’s normal: clients book about ${K.leadTime} days ahead.</p>${daysChart()}
           ${apShare(ahead, openings, `${count(ahead, 'visit')} added for Dec 15 – 28. These days had about ${openings} openings on December 14. Other new bookings since then aren’t shown.`, 'openings', 'about')}</section>
-        <section class="px-card wide"><div class="px-h"><h2>Usual visits by weekday</h2></div><p class="px-sub">${DAY_FULL[busy[0]]} is your busiest day. A usual day here is the middle one of the last 13 weeks.</p>${columns(N.weekdayVisits.map(([d, n]) => [d, n, 0, `${DAY_FULL[d]} · usually ${n} visits`, d === busy[0]]))}</section>
-        <section class="px-card wide"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${yearAbout()} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`}</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
+        <section class="px-card"><div class="px-h"><h2>Usual visits by weekday</h2></div><p class="px-sub">${DAY_FULL[busy[0]]} is your busiest day. A usual day here is the middle one of the last 13 weeks.</p>${columns(N.weekdayVisits.map(([d, n]) => [d, n, 0, `${DAY_FULL[d]} · usually ${n} visits`, d === busy[0]]))}</section>
+        <section class="px-card"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${yearAbout()} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`}</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
           ${apShare(wk, N.visitsPerWeek + wk, `${count(wk, 'visit')} for Dec 14 – 20, on top of a typical week of ${N.visitsPerWeek}.${booked > wk ? ` ${booked - wk} more ${booked - wk === 1 ? 'is' : 'are'} booked for later days.` : ''}`, 'visits')}</section>
         <section class="px-card"><div class="px-h"><h2>Clients who come like clockwork</h2></div><p class="px-sub">They come about every ${N.clockWeeks} weeks. Only ${N.clockOn} are on a schedule, and ${N.clockNothing} have nothing booked.</p>
           ${groupFlow(N.clockwork, 'clients', [['On a schedule', N.clockOn + sched.n, 'deep', sched.n, 'added'], ['Next visit booked', N.clockwork - N.clockOn - N.clockNothing, 'base'], ['Nothing booked', N.clockNothing - sched.n, 'pale']])}
