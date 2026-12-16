@@ -7551,8 +7551,8 @@
     return { rows: list.map(p => [`${p.owner} · ${p.pet}`, what(p)]), more: /^\+[1-9]/.test(more) ? more : '' };      // "+0 more" is left out
   }
 
-  // Weekly report: one card per task. A task that brings bookings leads with its amount, the bookings behind it, its share
-  // of the week's total, its funnel and how it was before Autopilot; the other two lead with their own unit and are not
+  // Weekly report: one card per task. A task that brings bookings leads with its amount, the bookings behind it,
+  // its funnel and how it was before Autopilot; the other two lead with their own unit and are not
   // money. The card opens the names (one at a time). A task that did not run is greyed out.
   function renderReportCard(f, i, total, best) {
     const r = f.report;
@@ -7570,13 +7570,11 @@
     }
     const open = state.openReportRow === f.id;
     const paid = reportPaid(f);
-    const share = paid ? (f.week.revenue / total) * 100 : 0;
     return `
       <button class="wc-box" style="--i:${i}" data-reportrow="${f.id}" type="button" aria-expanded="${open}" title="${open ? 'Hide' : 'See'} who this was">
         ${top}<span class="chev">${open ? '▲' : '▼'}</span></span>
         <span class="wc-amt tnum">${paid ? money(f.week.revenue) : r.n}</span>
         <span class="wc-what tnum">${paid ? `${f.week.bookings} ` : ''}${val(r.what, f)}</span>
-        ${paid ? `<span class="wc-share tnum"><span aria-hidden="true"><i style="width:${share}%"></i></span>${Math.round(share)}% of the total</span>` : ''}
         <span class="wc-ends tnum">${r.funnel || `${r.from[0]} ${r.from[1]} → ${r.n} ${r.unit}`}</span>
         <span class="wc-note tnum">${val(r.line, f)}</span>
       </button>
@@ -7603,7 +7601,7 @@
 
 
   // The weekly report, on the Reports page (the Dashboard only keeps a card that opens it: reportCard). Top to bottom: the week's amount as a lift over a typical
-  // week, with the monthly pace and one bar (typical week + added); the three tasks that bring bookings, biggest first; the
+  // week, with the monthly pace; the three tasks that bring bookings, biggest first; the
   // two that are not money; what is already lined up. It is a snapshot: its numbers never follow the live simulation (the
   // Dashboard's own numbers carry on from them and say so).
   // Returned as parts for patch(), so opening a card only rewrites that piece.
@@ -7639,17 +7637,11 @@
           <div class="wh-eyebrow">${REPORT_WEEK.eyebrow}</div>
           <div class="wh-line">
             <b class="wh-num tnum" data-count="0" data-count-ms="1100">+${money(w.revenue)}</b>
-            <span class="wh-up tnum"><b>+${REPORT_MATH.lift(w.revenue)}%</b><span>on top of a typical week · ${visitsWhen().done} of the ${w.bookings} visits are done</span></span>
+            <span class="wh-up tnum"><b>+${REPORT_MATH.lift(w.revenue)}%</b><span>on top of a typical ${money(typical)} week · ${visitsWhen().done} of the ${w.bookings} visits are done</span></span>
           </div>
           <p class="wh-say tnum"><b>${plural(w.bookings, 'booking')}</b> added to your calendar. Each one started with a call, text or email from Growth Agent.</p>
         </div>
         <div class="wh-pace tnum"><span>At this pace</span><b>~${money(REPORT_MATH.monthly(w.revenue))} <small>a month</small></b><span>I count later weeks lower than Week 1</span></div>
-        <div class="wh-lift tnum">
-          <div class="wh-bar" style="--base:${(typical / (typical + w.revenue)) * 100}%" role="img" aria-label="A typical week ${money(typical)}, plus ${money(w.revenue)} from Growth Agent">
-            <i class="base">A typical week · ${REPORT_MATH.typicalVisits} visits · ${money(typical)}</i><i class="add">+${money(w.revenue)}</i>
-          </div>
-          <div class="wh-ends"><span>Your average over the last 8 weeks</span><b>Added by Growth Agent<span class="wh-amt">: +${money(w.revenue)}</span></b></div>
-        </div>
       ` : `
         <div class="wh-main">
           <h3 class="wh-title">Growth Agent wasn’t on this week.</h3>
@@ -7663,7 +7655,7 @@
           ...other.map((f, i) => card(f, paid.length + i, 'plain')),
           ...(openCard ? [['people', renderReportPeople(openCard), `wc-more ${reportPaid(openCard) ? '' : 'low'}`]] : [])
         ], 'wr-cards'],
-        ...(w.revenue ? [['fine', `Every booking is counted at your average visit, ${money(N.avgVisit)} before tips: ${paid.filter(ran).map(f => f.week.bookings).join(' + ')} = ${plural(w.bookings, 'booking')} = ${money(w.revenue)}.`, 'wr-fine tnum']] : [])
+        ...(w.revenue ? [['fine', `Every booking is counted at your average visit, ${money(N.avgVisit)} before tips: ${paid.filter(ran).map(f => f.week.bookings).join(' + ')} = ${plural(w.bookings, 'booking')} = ${money(w.revenue)}. Some of these clients might have come back on their own. I don’t take that out.`, 'wr-fine tnum']] : [])
       ], 'wr-sec'],
       renderReportNext(ahead)
     ];
@@ -7825,14 +7817,11 @@
     `;
   }
 
-  // The live summary. Before the first weekly report: what is on the calendar, who is in progress, who is next
-  // (only the three tasks that book visits). Once there is a report it becomes a chart: see dashChart().
+  // The live summary, the same strip before and after the first weekly report: what is on the calendar, who is in progress, who is next
+  // (only the three tasks that book visits). 
   const SUM_TASKS = ['rebook', 'winback', 'lead'];
-  const SUM_VIEWS = { time: 'Over time', task: 'By task' };
-  const SUM_RANGES = { week: 'This week', last: 'Last week', w8: 'Last 8 weeks' };
   const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   function dashSummary() {
-    if (state.week === 1) return dashChart();
     const t = state.sim.totals;
     const rows = SUM_TASKS.map(flowById).filter(started).map(f => { const view = apView(f); return { f, q: queueOf(view), s: taskStats(view), rc: reachOf(view, 0) }; });      // the same count as on the task cards
     const doing = rows.reduce((n, r) => n + r.rc.going, 0);
@@ -7871,60 +7860,6 @@
     raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left-- > 0) out[i]++; });
     return out;
   }
-  // Week 1 on: one chart. Grey is the merchant's usual, green is what Growth Agent booked on top; the range says what is counted,
-  // so it never disagrees with the weekly report (Last week = the report, This week = everything since its snapshot).
-  function dashChart() {
-    const v = state.sumView || (state.sumView = { m: 'time', r: 'w8' });
-    const t = state.sim.totals, wt = weekTotals(), since = Math.max(0, t.bookings - wt.bookings);
-    const lift = rev => `<span class="gs-chip">+${REPORT_MATH.lift(rev)}%</span>`;
-    const hero = v.r === 'week' ? (since
-        ? `<div class="gs-big tnum"><span data-bump="booking">+${money(since * N.avgVisit)}</span>${lift(since * N.avgVisit)}</div><div class="gs-sub2"><b>${count(since, 'booking')}</b> since ${REPORT_WEEK.snap}</div>`
-        : `<div class="gs-big plain">No bookings yet this week</div><div class="gs-sub2">Counting from ${REPORT_WEEK.snap}.</div>`)
-      : v.r === 'last' ? `<div class="gs-big tnum">+${money(wt.revenue)}${lift(wt.revenue)}</div><div class="gs-sub2"><b>${count(wt.bookings, 'booking')}</b> in ${REPORT_WEEK.name} · same as your report</div>`
-      : `<div class="gs-big tnum"><span data-bump="booking">+${money(t.revenue)}</span></div><div class="gs-sub2"><b>${count(t.bookings, 'booking')}</b> since you turned on Autopilot</div>`;
-    let chart, legend;
-    if (v.m === 'task') {
-      const by = SUM_TASKS.map(flowById).map(f => {
-        const now = (taskStats(apView(f)).gained[f.score.done] || 0), then = state.tasks[f.id].ran ? f.week.bookings : 0;
-        return [f.name, v.r === 'week' ? now : v.r === 'last' ? then : now + then];
-      });
-      const max = Math.max(...by.map(x => x[1]), 1), all = by.reduce((n, x) => n + x[1], 0);
-      chart = `<div class="gs-hb">${by.map(([name, n]) => `<div class="gs-row"><span>${name}</span>
-        <div class="gs-track"><div class="gs-hseg" style="width:${(n / max * 100).toFixed(1)}%"></div></div>
-        <span class="tnum">${n ? `<b>${money(n * N.avgVisit)}</b> · ${count(n, 'booking')} · ${Math.round(n / all * 100)}%` : 'Nothing booked yet'}</span></div>`).join('')}</div>`;
-      legend = `<span><i class="add"></i>Booked by Growth Agent</span>`;
-    } else {
-      const today = Math.min(dayOf(state.sim.now), 6), days = state.sim.days || {};
-      let cols, avg = 0;
-      if (v.r === 'w8') {
-        cols = N.weeklyVisits.map(([d, n, sales]) => ({ x: d, base: n, add: 0, v: n, q: 1, tip: `Week of ${d} · ${n} visits · ${money(sales)}` }));
-        cols.push({ x: REPORT_WEEK.name, base: N.visitsPerWeek, ghost: 1, add: wt.bookings, tip: `${REPORT_WEEK.name} · a typical ${N.visitsPerWeek} visits + ${wt.bookings} booked by Growth Agent` });
-        cols.push({ x: 'This week', base: N.visitsPerWeek, ghost: 1, soft: 1, now: 1, add: since, tip: `This week so far · ${since} booked by Growth Agent, on a typical ${N.visitsPerWeek}` });
-        avg = N.visitsPerWeek;
-        legend = `<span><i></i>Visits you completed</span><span><i class="ghost"></i>A typical week, not in yet</span><span><i class="add"></i>Booked by Growth Agent</span><span class="avg-k"><i></i>Typical week · ${N.visitsPerWeek} visits</span>`;
-      } else {
-        const lastWeek = spread(wt.bookings, N.week1ByDay);
-        cols = N.weekdayVisits.map(([d, usual], i) => {
-          const add = v.r === 'last' ? lastWeek[i] : Object.keys(days).reduce((n, k) => n + (Math.min(Number(k), 6) === i ? days[k] : 0), 0);
-          return { x: d, base: usual, add, soft: v.r === 'week' && i > today, now: v.r === 'week' && i === today, tip: `${d} · usually ${usual} visits${add ? ` · ${add} booked by Growth Agent` : ''}` };
-        });
-        legend = `<span><i></i>Your usual day, last 13 weeks</span><span><i class="add"></i>Booked by Growth Agent</span>`;
-      }
-      const max = Math.max(...cols.map(c => c.base + c.add), 1), px = n => Math.round(n / max * 112);
-      chart = `<div class="gs-cols${avg ? ' has-avg' : ''}">${cols.map(c => `<div class="gs-col${c.soft ? ' soft' : ''}"><div class="gs-tip tnum">${c.tip}</div>
-          ${c.add ? `<span class="gs-v tnum">+${c.add}</span>` : c.v ? `<span class="gs-v q tnum">${c.v}</span>` : ''}
-          ${c.add ? `<div class="gs-sg add" style="height:${Math.max(px(c.add), 4)}px"></div>` : ''}
-          <div class="gs-sg base${c.add ? '' : ' top'}${c.ghost ? ' ghost' : ''}" style="height:${px(c.base)}px"></div></div>`).join('')}
-          ${avg ? `<div class="gs-avg" style="bottom:${px(avg)}px"><span>Typical week · ${avg}</span></div>` : ''}</div>
-        <div class="gs-xl tnum${avg ? ' has-avg' : ''}">${cols.map(c => `<span class="${c.now ? 'now' : ''}">${c.x}</span>`).join('')}</div>`;
-    }
-    const seg = (key, items) => `<div class="gs-rg">${Object.keys(items).map(k => `<button type="button" data-sumview="${key}:${k}" class="${v[key] === k ? 'on' : ''}">${items[k]}</button>`).join('')}</div>`;
-    return [
-      ['head', `<div class="ds-sum-head"><h2>Since you turned on Autopilot</h2><div class="gs-ctl">${seg('m', SUM_VIEWS)}${seg('r', SUM_RANGES)}</div></div>`],
-      ['body', [['hero', `${hero}<div class="gs-leg">${legend}</div>`, 'gs-hero'], ['chart', chart, 'gs-chart']], 'gs-body']
-    ];
-  }
-
   // One page that grows over time, top to bottom: Needs you (only while something is open) · Handed to your team (one
   // line, once something was) · weekly report (week 1) ·
   // live numbers (from the first task turned on, always above the cards) ·
@@ -7956,7 +7891,7 @@
     // cards, the same during set-up and after it; once all five are on they get the heading "What's running".
     const cardCls = f => (fresh[f.id] === undefined || guide ? '' : `ds-new k${fresh[f.id]}`);
     const run = ['run', [...(guide ? [] : [['title', '<h2 class="sec-title">What’s running</h2>']]), ['cards', tasks.map(f => [f.id, renderDashCard(f), cardCls(f)]), 'ds-grid']], `ds-sec ${guide ? '' : fade}`, calm];
-    const sum = ['sum', dashSummary(), state.week === 1 ? 'panel' : 'ds-strip'];
+    const sum = ['sum', dashSummary(), 'ds-strip'];
     if (live) parts.push(sum);
     if (tasks.length) parts.push(run);
     parts.push(...dashExtra());
@@ -7977,7 +7912,6 @@
       const next = document.querySelector('.ds-card.next .btn'), over = next ? next.getBoundingClientRect().bottom + 8 - window.innerHeight : 0;
       if (over > 0) window.scrollBy({ top: over, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }, 400);
-    if (state.week === 1 && state.sumGrow !== false) { state.sumGrow = false; host.querySelectorAll(':scope > [data-part="sum"] .gs-sg, :scope > [data-part="sum"] .gs-hseg').forEach(x => replay(x, 'gs-grow')); }
     if (has('week')) runCountUps(host.querySelector(':scope > [data-part="report"]'));     // the report just arrived: its amount counts up
 
     // The event that just happened: its card lights up, and a number that grew jumps.
@@ -8260,40 +8194,17 @@
 
   /* ── Reports ── */
   function reportDetails() {
-    const t = state.tasks, w = weekTotals(), when = visitsWhen(), soon = when.done + when.today;
-    const decided = [...Object.keys(state.decided).map(id => { const p = needPerson(id); return [`${p && !p.group ? `${p.owner} · ` : ''}${NEEDS[id].q}`, NEEDS[id].actions[state.decided[id].i].label]; }),
-      ...ideaRules().map(({ idea, s }) => [idea.title, planSay(idea)])];
+    const t = state.tasks;
     const handed = DAILY.filter(f => t[f.id].ran).flatMap(f => TASK_DATA[f.id].running.people.filter(p => p.done === OUTCOME.team).map(p => [p, p.hist.find(x => { const e = typeof x.e === 'function' ? x.e(t[f.id].opts) : x.e; return e.tone === 'amber'; }), f]));
     const said = (p, x, f) => { const e = typeof x.e === 'function' ? x.e(t[f.id].opts) : x.e; return e.what.replace(/^Called · answered · /, '').replace(/ · sent to .*$/, ''); };
     return `
       <div class="px-two">
-        <section class="px-card"><div class="px-h"><h3>When these ${w.bookings} visits happen</h3></div>
-          <div class="px-bars">${bars([['Last week, Dec 14 – 20', when.done, 'good'], ['Today, Mon, Dec 21', when.today, 'good'], ['After today', when.later, 'good']], Math.max(when.done, when.today, when.later, 1))}</div>
-          <p class="px-sub" style="margin-top:12px">Dec 15 – 21 was ${weekShare()}% booked on December 14, with about ${K.week1.open} openings left. ${soon} of the ${w.bookings} visits landed on those days, and ${when.later} are later.</p></section>
-        <section class="px-card"><div class="px-h"><h3>How I counted</h3></div>
-          <ul class="px-list">
-            <li><span><b>Rebooking and Win-back:</b> every booking that started with my call, text or email, ${N.week.renewed} and ${N.week.winBooked}.</span></li>
-            <li><span><b>New leads:</b> only ones from the ${N.week.leadsWorked} I worked on, ${N.week.leadsBooked}. The usual ${N.leadsUsualBooked} who book by themselves aren’t counted.</span></li>
-            <li><span>Each booking counts at your average visit, ${money(N.avgVisit)} before tips.</span></li>
-            <li><span>Some of these clients might have come back on their own. I don’t take that out, so read this as bookings I started.</span></li>
-          </ul></section>
         <section class="px-card"><div class="px-h"><h3>What the ${N.week.called} win-back calls told me</h3></div>
           <p class="px-sub">${CALLS.booked} booked · ${CALLS.waiting} waiting on a reply · ${CALLS.closed.reduce((n, x) => n + x[1], 0)} didn’t book:</p>
           <div class="px-bars">${bars(CALLS.closed, Math.max(...CALLS.closed.map(x => x[1])))}</div></section>
-        <section class="px-card"><div class="px-h"><h3>Plans: what I said, what happened</h3></div>
-          <div class="px-rows">
-            <div class="px-row tnum"><div><b>Fill the last openings this week</b><small>I said: about ${K.week1.open} openings were left for Dec 15 – 21. What happened: ${soon} booked, ${when.today} of them today.</small></div><span class="tag neutral">${soon} of about ${K.week1.open}</span></div>
-          </div></section>
-        <section class="px-card"><div class="px-h"><h3>Your decisions so far</h3></div>
-          <div class="px-rows">${decided.map(([q, a]) => `<div class="px-row"><div><b>${a}</b><small>${q}</small></div></div>`).join('') || '<p class="px-sub">Nothing needed you this week.</p>'}</div>
-          <div class="px-feeds"><button class="link" data-goto="memory" type="button">See them in Memory →</button></div></section>
         <section class="px-card"><div class="px-h"><h3>Handed to ${BIZ.office}: ${handed.length}</h3></div>
           <div class="px-rows">${handed.map(([p, x, f]) => `<div class="px-row"><div><b>${p.owner}</b> · ${p.pet}<small>${cap(said(p, x, f))}</small></div><span class="tag success">Done</span></div>`).join('')}</div></section>
-        <section class="px-card"><div class="px-h"><h3>Who I can reach</h3>${srcReal}</div>
-          <p class="px-sub">Of your ${N.lapsed} lapsed clients, ${N.lapsedReach} can hear from me:</p>
-          <div class="px-bars">${bars([['Can get texts', K.lapsedReach[0]], ['Email only', K.lapsedReach[1]], ['Neither', K.lapsedReach[2]]], Math.max(...K.lapsedReach), N.lapsed)}</div>
-          <p class="px-sub" style="margin-top:12px">In all your records, ${K.noTextConsent.toLocaleString('en-US')} clients can’t get marketing texts. ${K.emailOnly} of them can get email, and ${K.noChannel.toLocaleString('en-US')} neither. ${cap(BIZ.office)} can ask them at checkout.</p></section>
-        <section class="px-card"><div class="px-h"><h3>Coming up</h3></div>
+        <section class="px-card" style="grid-column:1/-1"><div class="px-h"><h3>Coming up</h3></div>
           <ul class="px-list">
             <li><span><b>${N.dueWeek2}</b> clients come due Dec 22 – 28 with nothing booked ${srcReal}</span></li>
             <li><span><b>About ${K.week2.open}</b> openings were still left for Dec 22 – 28 on December 14. That’s normal: clients book about ${K.leadTime} days ahead ${srcReal}</span></li>
@@ -8856,7 +8767,6 @@
     if (hit('[data-panelclose]') || e.target.id === 'setPanel') { closePanel(); render(); return; }
 
     // Autopilot tasks. Turning one on for the first time is a conversation; after that the switch just switches.
-    if ((t = hit('[data-sumview]'))) { const [key, to] = t.dataset.sumview.split(':'); (state.sumView = state.sumView || { m: 'time', r: 'w8' })[key] = to; state.sumGrow = true; render(); return; }
     if ((t = hit('[data-turnon]'))) { startConvo(t.dataset.turnon); render(); return; }
     if ((t = hit('[data-switch]'))) {
       const id = t.dataset.switch;
