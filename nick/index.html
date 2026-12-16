@@ -468,11 +468,15 @@
   .ho-wf small { font-size: 12.5px; line-height: 17px; color: var(--n-600); }
   .ho-wf.none b { color: var(--n-600); font-weight: 600; }
   .ho-row .ho-gap { align-items: center; text-align: center; border-left: 1px dashed var(--n-400); border-right: 1px dashed var(--n-400); }
-  .ho-gap .fd-num { font-size: 14.5px; line-height: 20px; letter-spacing: 0; }      /* the same numbers are large on the cards above */
+  /* the number on the left in a fixed width, so every label starts at the same place */
+  .ho-row:not(.ho-head) > .ho-gap { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 10px; align-content: center; align-items: center; text-align: left; }
+  .ho-gap .fd-num { font-size: 26px; line-height: 32px; letter-spacing: -0.6px; }
   .ho-gap .fd-small { font-size: 12px; line-height: 16px; white-space: normal; }
   .ho-me { background: var(--brand-50); font-size: 13.5px; line-height: 19px; font-weight: 600; color: var(--n-900); }
   .ho-head .ho-me { color: var(--brand-600); background: var(--brand-50); }
-  .ho-head .ho-gap { border-color: transparent; }
+  .ho-head .ho-gap { border-color: transparent; align-items: flex-start; text-align: left; }
+  /* smaller window: room for the labels beside the numbers */
+  @media (min-width: 761px) and (max-width: 1000px) { .ho-row { grid-template-columns: 170px 160px minmax(190px, 1fr) minmax(0, 1fr); } .ho-row:not(.ho-head) > .ho-gap { grid-template-columns: 48px minmax(0, 1fr); gap: 0 8px; padding-left: 12px; padding-right: 10px; } .ho-head > .ho-gap { padding-left: 12px; } }
   .ho-leave { padding: 10px 16px; font-size: 12.5px; line-height: 18px; color: var(--n-600); }
   .ho-leave b { color: var(--n-800); font-weight: 700; }
   @media (max-width: 760px) {
@@ -482,6 +486,7 @@
     /* no column heads here, so each part of a row says what it is */
     .ho-row > span { padding: 9px 16px; } .ho-row .ho-task { padding: 13px 16px 9px; }
     .ho-row:not(.ho-head) > span:not(.ho-task)::before { font-size: 11.5px; line-height: 16px; font-weight: 700; color: var(--n-600); }
+    .ho-row > .ho-gap::before { grid-column: 1 / -1; }
     .ho-row > .ho-wf::before { content: 'Already running'; } .ho-row > .ho-gap::before { content: 'Where it stops'; } .ho-row:not(.ho-head) > .ho-me::before { content: 'I pick up'; color: var(--brand-600); }
   }
 
@@ -1669,10 +1674,9 @@
   .fx-sec { display: flex; flex-direction: column; gap: 10px; }
   .fx-sec > h2 { margin: 4px 0 0; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--n-900); display: flex; align-items: center; gap: 10px; }
   /* FINDINGS-CHARTS: two groups of three cards, the wide card of each row is the one to read first. The cards share the rows of the grid
-     (subgrid), so title, number, chart, note and the agent's line sit at the same heights. Details adds a row under its own card only. */
+     (subgrid), so title, number, chart, note and the agent's line sit at the same heights. */
   .gv-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
-  .gv { --c-act: #F47B35; --c-data: #9DB4D6; --c-pale: #E3EAF4; position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; padding: 18px 20px 14px; text-align: left; }
-  .gv.open { grid-row: span 7; }
+  .gv { --c-act: #F47B35; --c-data: #9DB4D6; --c-pale: #E3EAF4; position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; padding: 18px 20px 20px; text-align: left; }
   .gv h3 { margin: 0 -12px 0 0; font-size: 15px; line-height: 21px; font-weight: 700; letter-spacing: -0.1px; color: var(--n-900); }
   .gv-big { display: flex; align-items: baseline; gap: 0 8px; margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--n-700); }
   .gv-big b { font-size: 32px; line-height: 42px; font-weight: 800; letter-spacing: -1.1px; color: var(--n-900); white-space: nowrap; }
@@ -1699,6 +1703,16 @@
     .gv-bars.line > span { grid-template-columns: 148px minmax(0, 1fr) 32px; gap: 0 12px; align-items: center; font-size: 13px; line-height: 18px; }
     .gv-bars.line i { order: 1; grid-column: auto; height: 28px; } .gv-bars.line b { order: 2; text-align: right; }
   }
+  /* two bars of the same people, each split its own way */
+  .gv-splits { display: grid; gap: 14px; }
+  .gv-split { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 14px; font-size: 13px; line-height: 18px; color: var(--n-700); }
+  .gv-split > span { padding-top: 4px; }
+  .gv-split > div { display: flex; gap: 2px; }
+  .gv-split > div > span { min-width: 0; }
+  .gv-split i { display: block; height: 26px; } .gv-split > div > span:first-child i { border-radius: 4px 0 0 4px; } .gv-split > div > span:last-child i { border-radius: 0 4px 4px 0; }
+  .gv-split small { display: block; margin-top: 5px; white-space: nowrap; } .gv-split small b { font-size: 15px; line-height: 18px; font-weight: 800; color: var(--n-900); }
+  /* Start from scratch: its name, and who to start from */
+  .bk-own-row { display: grid; gap: 7px; margin-top: 14px; } .bk-own-row .input-field { width: 100%; }
   /* one bar in two parts */
   .gv-bar { display: flex; gap: 2px; }
   .gv-bar > span { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -1722,11 +1736,6 @@
   .gv-help { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 9px 11px; border-radius: 8px; background: #F6F7F8; font-size: 13px; line-height: 18px; color: var(--n-800); }
   .gv-help b { font-weight: 800; color: var(--brand-600); }
   .gv-help svg { flex: 0 0 18px; width: 18px; height: 18px; }
-  .gv-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; line-height: 20px; }
-  .gv-foot .link { font-size: 13px; }
-  .gv-foot button[aria-expanded] { color: var(--n-700); }
-  .gv-more { display: grid; align-content: start; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--n-300); font-size: 12.5px; line-height: 18px; color: var(--n-700); }
-  .gv-more p { margin: 0; } .gv-more b { color: var(--n-900); }
   /* Two pets on one line of days since the last visit: ring = due by the pet's own rhythm, dashed = the 8-week reminder, orange = the days it comes too late */
   .gv-pets { display: grid; gap: 18px; padding-top: 20px; }
   .gv-pet { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 14px; align-items: center; font-size: 13px; line-height: 18px; color: var(--n-700); }
@@ -1752,12 +1761,14 @@
   }
   @container stage (max-width: 560px) {
     .gv-row { display: flex; flex-direction: column; gap: 14px; }
-    .gv { display: flex; padding: 16px 16px 12px; }
+    .gv { display: flex; padding: 16px; }
     .gv.main { margin-bottom: 0; }
     .gv.main .gv-big b { font-size: 36px; line-height: 42px; }
     .gv-pet { grid-template-columns: minmax(0, 1fr); } .gv-pet > span:last-child { grid-column: auto; }
     .gv-pet > span:first-child { display: flex; align-items: baseline; gap: 6px; margin-bottom: 30px; } .gv-pet + .gv-pet > span:first-child { margin-bottom: 12px; }
     .gv-pets { padding-top: 0; }
+    .gv-split { grid-template-columns: minmax(0, 1fr); } .gv-split > span { padding: 0 0 4px; } .gv-split small b { display: block; }
+    .gv.main .gv-big { flex-wrap: wrap; }
   }
   .fx-grow .fd-ico, .id-top .fd-ico, .pl-ico { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px; }
   .fx-grow .fd-ico svg, .id-top .fd-ico svg { width: 15px; height: 15px; }
@@ -2433,6 +2444,8 @@
     leads: 224, leadsNotBooked: 97, leadsUnanswered: 45,         // real: new leads in 8 weeks, from every source · not booked · of those, no text written by the team (calls are not in the data)
     leadsUsualBooked: 16,                // derived: 127 booked ÷ 8
     leadsFirstText: 'about 20 hours',    // real: middle wait of the leads who didn’t book and did get a text
+    leadsTextedOnce: 43,                 // real: of the 52 who didn’t book and got a text from the team, those who got only one
+    leadsWait: [14, 14, 24],             // real: the same 52, first text within 4 hours · 4 to 24 hours · after more than a day (longest 11 days)
     lapsedPassed: 96, lapsedCameBack8w: 16,      // real: regulars who became lapsed Oct 19 – Dec 13 · came back since
     weeklyVisits: [['Oct 19', 151, 13995], ['Oct 26', 142, 12680], ['Nov 2', 169, 14780], ['Nov 9', 154, 14055], ['Nov 16', 173, 15730], ['Nov 23', 165, 13955], ['Nov 30', 159, 14865], ['Dec 7', 189, 16175]],   // real: finished visits and net sales a week
     // real: finished visits for the 52 full weeks from Monday, December 15, 2025
@@ -2481,7 +2494,7 @@
     overdueBack: 57,                                     // derived: % of regulars already late who were back 8 weeks later
     // What leaving with no date costs. real: regular visits in the past year that left with nothing booked · derived: days later they came back · their usual gap in days
     noDate: { visits: 5408, later: 8.2, gap: 59 },
-    // ESTIMATES, $ (how each is worked out: FINDINGS, and facts.md). Never add them together: the same clients are in several. noDate = one quarter of noDateMost, the ceiling
+    // ESTIMATES, $ (how each is worked out: facts.md). Never add them together: the same clients are in several. noDate = one quarter of noDateMost, the ceiling
     worth: { stopped: 5800, reminder: 4800, leads: 5700, noDate: 17000, noDateMost: 67000 }
   };
 
@@ -2522,8 +2535,6 @@
   const dayName = d => `${DAYS.find(x => x.d === d).dow}, Dec ${d}`;
   const weekShare = () => Math.round(K.week1.booked / K.week1.full * 100);
 
-  // The old leads: part of New lead follow-up, not a second task. 45 at 5 a weekday from Tue Dec 15, none on Dec 24 or 25 → the last 5 go out on Tue Dec 29 (oldTo() when he changes the number).
-  const OLD = { total: N.leadsUnanswered, perDay: 5, from: 'Dec 15', byWeek1: 20 };
   const PROTECTED_REASONS = [
     `clients whose pets have all passed away (${N.petPassedClients})`,
     `anyone who unsubscribed (${N.unsubscribed})`
@@ -2571,7 +2582,7 @@
     {
       id: 'lead', name: 'New lead follow-up', aim: 'Get every prospect to a first appointment',
       find: { title: 'Follow up with every new lead', benefit: 'So no inquiry goes cold.', icon: 'lead', tone: 'orange', big: `${N.leadsNotBooked}`, small: 'new leads didn’t book in the last 8 weeks',
-        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking. It asks them to call', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'I answer every new lead within minutes, and offer real times.' } },
+        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking. It asks them to call', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'If a new lead doesn’t reply, I follow up automatically.' } },
       score: { done: 'Booked', unit: 'booked', week: N.week.leadsBooked },
       result: `${N.week.leadsWorked} leads worked on · ${N.week.leadsBooked} extra booked`,
       week: { bookings: N.week.leadsBooked, revenue: N.week.leadsBooked * N.avgVisit },
@@ -2592,10 +2603,6 @@
         { key: 'with', label: 'What to offer first', options: [['room', 'The first opening'], ['any', 'Ask which day suits them']], ask: {
           q: 'What should I offer first: your first opening, or ask which day suits them?',
           a: { room: ['The first opening', 'Good — the first opening goes first.', 'offer your first opening'], any: ['Ask which day', 'OK — I’ll ask which day suits them.', 'ask which day suits them'] }
-        } },
-        { key: 'old', label: 'Older leads', options: [['yes', 'Write to them'], ['no', 'Leave them for now']], live: () => (N.leadsUnanswered ? `Now: ${N.leadsUnanswered} not booked, with no text from your team` : ''), ask: {      // OLD_ASK: asked once in the chat, before the task is on; not on the settings panel. After that, the Older leads switch stops it
-          q: `You also have ${N.leadsUnanswered} older leads: not booked, and no text from your team. Should I write to them too? ${OLD.perDay} a weekday, one message each.`,
-          a: { yes: ['Yes, write to them', 'Good — I’ll start tomorrow, newest first. They get their own Autopilot: <b>Older leads</b>.', () => `write to the ${N.leadsUnanswered} older leads, ${lowFirst(paceSay(paceOf(flowById('older'))))}, one message each`], no: ['Leave them for now', 'OK — I’ll leave them alone.', `leave the ${N.leadsUnanswered} older leads alone for now`] }
         } },
         { key: 'askto', label: 'Questions I can’t answer go to', options: [['office', 'The front desk'], ['me', 'Me']] }      // BLOCKS: shared by every Autopilot
       ],
@@ -2642,7 +2649,7 @@
     {
       id: 'review', name: 'Post-visit review', aim: 'Get an answer after every visit',
       find: { title: 'Get an answer after every visit', benefit: 'More 5-star reviews, with nobody chasing.', icon: 'star', tone: 'gold', big: N.reviewsSilent.toLocaleString('en-US'), small: 'review requests nobody answered',
-        hand: { name: 'Reviews', wf: 'Review Booster', does: `${N.reviewsSent.toLocaleString('en-US')} requests in 8 weeks`, gap: N.reviewsSilent.toLocaleString('en-US'), gapLabel: 'never answered', me: 'I follow up the next morning, then once more.' } },
+        hand: { name: 'Reviews', wf: 'Review Booster', does: `${N.reviewsSent.toLocaleString('en-US')} requests in 8 weeks`, gap: N.reviewsSilent.toLocaleString('en-US'), gapLabel: 'never answered', me: 'If they don’t rate the visit, I reach out a different way.' } },
       score: { done: 'Rated', unit: 'rated', week: N.week.ratings },
       result: `${N.week.ratings} rated · ${N.week.lowScores} low score handed off`,
       week: { ratings: N.week.ratings, handed: N.week.lowScores },      // the low score: the long wait at pick-up
@@ -2858,7 +2865,7 @@
   // The order on every page (see TASK_ORDER)
   FLOWS.sort((a, b) => TASK_ORDER.indexOf(a.id) - TASK_ORDER.indexOf(b.id));
   const DAILY = FLOWS;      // the five Autopilot tasks
-  const flowById = id => FLOWS.find(f => f.id === id) || SUGGESTED.find(f => f.id === id) || (id === 'older' ? OLDER : id ? (state.made || []).find(f => f.id === id) : undefined);      // BLOCKS: the last two
+  const flowById = id => FLOWS.find(f => f.id === id) || SUGGESTED.find(f => f.id === id) || (id ? (state.made || []).find(f => f.id === id) : undefined);      // BLOCKS: the last one
 
   /* ── FILL LIGHT DAYS — an Autopilot task the owner can pick himself under "+ New Autopilot". Never proposed: his data does not support it (schedule-facts.md).
      It is NOT in FLOWS: the report cards, the totals, the Dashboard cards and "all five" never count it. It only shows in the
@@ -2957,7 +2964,7 @@
      made here (STEP_WHEN, STEP_BY, time of day, offer); the others are the task's own settings.
      Defaults are what each step did before it could be edited, with no offer anywhere. All wording here is written for the demo. */
   const STEP_SETS = {
-    lead: [['old', 'lost', 'skip'], ['first', 'with', 'c1off', 'msg'], [], [], ['book', 'askto']],      // BLOCKS: 0 Who, 1 first Action, 3 once they're booked (folded under 1), 4 the same in every Autopilot (Always-on rules). The steps after that are in state.tasks.lead.root
+    lead: [['lost', 'skip'], ['first', 'with', 'c1off', 'msg'], [], [], ['book', 'askto']],      // BLOCKS: 0 Who, 1 first Action, 3 once they're booked (folded under 1), 4 the same in every Autopilot (Always-on rules). The steps after that are in state.tasks.lead.root
     review: [['skip'], ['ask', 'c1by'], [], [], [], ['site', 'c2when', 'c2by'], ['low', 'c4when', 'c4by']],
     rebook: [['late', 'lost', 'skip'], ['when', 'c1by', 'offer', 'c1off']],
     winback: [['lapsed', 'skip'], ['pace', 'order', 'c1by', 'noanswer', 'c2when', 'c1off'], [], ['c3when', 'c3by']],
@@ -3143,7 +3150,7 @@
        Every client named anywhere: lists, drawer, call history, chat, settings messages, Skip list, Needs you, Handed to your team.
        Dashboard    the weekly report card · progress of the plans
        Reports      the whole weekly report · When the visits happen · What the win-back calls told me · Plans · Your decisions ·
-                    Handed to the office · Coming up: lapsed clients still to call, pace of the older leads
+                    Handed to the office · Coming up: lapsed clients still to call
        Every chart  Autopilot's green share (apShare, apLine)
        Clients      every change from Week 1 on (clientMoves) · the names in "A client in this group" (their visit pattern is real)
        Memory       "New leads book most when I name a day and a groomer" */
@@ -3155,22 +3162,7 @@
     { title: 'Not every client record has a visit', data: `Your list holds ${K.records.toLocaleString('en-US')} records. ${K.everVisited.toLocaleString('en-US')} have been in at least once.`, note: 'Which ones to keep is yours to decide.' }
   ];
 
-  const oldOn = () => optsOf(flowById('lead')).old !== 'no';      // his answer to OLD_ASK
-  function oldWritten() { const s = planOver('old'); return s ? s.sent : oldCount(); } /* PLANS */
-  function oldCount() {      // made up, in step with the clock: how many were written to so far
-    if (!oldOn()) return 0;
-    if (!(state.week === 1 ? state.tasks.lead.ran : started(flowById('lead')))) return 0;
-    const x = oldFrom();
-    return Math.min(x.n + x.per * (oldBatches() - x.b), OLD.total);
-  }
-  // Days on which a batch has gone out so far. The first four are in week 0
-  const oldBatches = () => { const d = Math.max(dayOf(state.sim.now), 0); return state.week === 1 ? 4 + Math.min(d, 3) : Math.min(d, 4); };
-  // His number counts from the moment he changed it: what was already sent stays. Week 1 always starts from its own result
-  const oldFrom = () => { const p = paceOf(flowById('older')) || 1e6, x = apT(flowById('older')).opts.paceFrom, w = state.week; return !x || x.week > w ? { b: 0, n: 0, per: OLD.perDay } : x.week < w ? { b: 4, n: OLD.byWeek1, per: p } : { ...x, per: p }; };
-  const oldBatchOf = k => { const x = oldFrom(); return k < x.n ? Math.min(Math.floor(k / OLD.perDay), x.b - 1) : x.b + Math.floor((k - x.n) / x.per); };      // the batch the k-th one is in
-  const oldDay = i => { let d = OLD_DAYS[Math.min(i, OLD_DAYS.length - 1)]; for (let k = OLD_DAYS.length - 1; k < i; k++) do d++; while ([0, 6].includes(new Date(2026, 11, d).getDay()) || d === 32); return d; };      // days of December: 32 = January 1, closed
-  const oldLast = () => oldDay(oldBatchOf(OLD.total - 1));
-  const oldTo = (month = 'short') => new Date(2026, 11, oldLast()).toLocaleDateString('en-US', { month, day: 'numeric' });
+
 
   // When the Week 1 bookings happen: before Monday, December 21 · that day · later
   const visitsWhen = () => ({ done: autoVisits(15, 20), today: autoVisits(21, 21), later: autoVisits(22, 28) });
@@ -3233,42 +3225,41 @@
   const NO_REASONS = ['Bad timing', 'Costs too much', 'Not our style', 'Just a feeling'];
   // What the owner answered. One object for the whole demo, like the suggested tasks: it survives the step dock, a restart clears it.
   const ideaState = {};
-  const ideaReset = () => [...IDEAS.filter(x => x.mode === 'yes' || x.mode === 'plan'), OLD_PLAN].forEach(x => { ideaState[x.id] = { did: null, ask: null, reason: '', rule: '', over: null, kept: null }; });
+  const ideaReset = () => [...IDEAS.filter(x => x.mode === 'yes' || x.mode === 'plan')].forEach(x => { ideaState[x.id] = { did: null, ask: null, reason: '', rule: '', over: null, kept: null }; });
   /* ═══ PLANS · start ═══
      A plan changes one thing in one running task until a set date. Then the task's own settings are back. One plan per task.
-     old = came with New lead follow-up, no yes needed · xmas = timing (an option of the task's own setting, with dates).
-     Answers live in ideaState: did, reason, rule, plus over = { by: 'end' (End now) | 'owner' (changed the same setting), week, day, sent }
+     xmas = timing (an option of the task's own setting, with dates).
+     Answers live in ideaState: did, reason, rule, plus over = { by: 'end' (End now) | 'owner' (changed the same setting), week, day }
      and kept = the answer to "keep it as your setting?" once a timing plan has run out.
      No booking is ever added because of a plan: the Week 1 results stay as they are. */
-  const OLD_PLAN = { id: 'old', task: 'lead', auto: true, from: -6, get to() { return oldLast() - 21; }, get dates() { return `${OLD.from} – ${oldTo().replace('Dec ', '')}`; }, title: `Write to the ${OLD.total} older leads`, get line() { return `Write to the ${OLD.total} older leads, ${lowFirst(paceSay(paceOf(flowById('older'))))}`; } };
   ideaReset();
-  const planById = id => (id === 'old' ? OLD_PLAN : IDEAS.find(x => x.id === id && x.mode === 'plan'));
+  const planById = id => IDEAS.find(x => x.id === id && x.mode === 'plan');
   const planToday = () => dayOf(state.sim.now) - (state.week === 1 ? 0 : 7);      // 0 = Monday, December 21
   const planDate = d => new Date(2026, 11, 21 + d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const planOver = id => { const s = ideaState[id].over; return s && s.week === state.week ? s : null; };
   // null = not there · wait = approved, not begun · on · over = ended by the owner · done = ran out
   function planPhase(id) {
     const x = planById(id), d = planToday();
-    if (x.auto ? !started(flowById(x.task)) || !oldOn() : state.week !== 1 || ideaState[id].did !== 'yes') return null;
+    if (state.week !== 1 || ideaState[id].did !== 'yes') return null;
     return planOver(id) ? 'over' : d < x.from ? 'wait' : d <= x.to ? 'on' : 'done';
   }
-  const planEnd = (id, by) => { ideaState[id].over = { by, week: state.week, day: planToday(), sent: id === 'old' ? oldCount() : 0 }; };
+  const planEnd = (id, by) => { ideaState[id].over = { by, week: state.week, day: planToday() }; };
   // Offered one week in, while its task is on, and only if it would change something. An answer stays on the card.
   const planShown = x => state.week === 1 && (!!ideaState[x.id].did || (state.tasks[x.task].on && planToday() <= x.to && optsOf(flowById('rebook')).when === 'due'));
   // The task's settings as they work right now: the owner's, plus the timing plan while it runs. The owner's own choice is never overwritten.
   const nowOpts = f => (f.id === 'rebook' && planPhase('xmas') === 'on' ? { ...optsOf(f), when: 'early' } : optsOf(f));
   // The line in the task, right under its head
   function planLine(f) {
-    if (isLead(f) || f.blk) return ''; /* BLOCKS: the older leads have an Autopilot of their own */
-    const x = [OLD_PLAN, ...IDEAS.filter(y => y.mode === 'plan')].find(y => y.task === f.id), phase = x && planPhase(x.id);
+    if (isLead(f) || f.blk) return ''; /* BLOCKS */
+    const x = IDEAS.find(y => y.mode === 'plan' && y.task === f.id), phase = x && planPhase(x.id);
     if (!phase) return '';
     const s = ideaState[x.id], early = optsOf(f).when === 'early', btn = (act, label, cls = 'btn-secondary') => `<button class="btn ${cls} btn-sm" data-planact="${x.id}:${act}" type="button">${label}</button>`;
     const row = (title, line, side, acts) => `<div class="ap-plan tnum"><span><b>${title}</b>${line}</span>${side ? `<small>${side}</small>` : ''}${acts}</div>`;
-    const back = x.id === 'xmas' ? (early ? '3 days before is now your setting' : 'Back to the due date') : x.id === 'old' ? `${s.over && s.over.sent} of ${OLD.total} written to, no more go out` : s.over && s.over.day < x.from ? 'It hadn’t begun, so nothing was sent' : 'Invites go out after a visit again';
+    const back = x.id === 'xmas' ? (early ? '3 days before is now your setting' : 'Back to the due date') : s.over && s.over.day < x.from ? 'It hadn’t begun, so nothing was sent' : 'Invites go out after a visit again';
     if (phase === 'over') return row(s.over.day < x.from ? 'You canceled this plan' : 'You ended this plan', back, '', x.id === 'xmas' && early ? '' : btn('undo', 'Undo', 'btn-text'));
-    if (phase === 'done') return x.id !== 'xmas' ? row(`Plan ended ${planDate(x.to)}`, x.id === 'old' ? 'Every older lead has had a message' : 'Invites go out after a visit again', '', '')
+    if (phase === 'done') return x.id !== 'xmas' ? row(`Plan ended ${planDate(x.to)}`, 'Invites go out after a visit again', '', '')
       : s.kept !== null ? '' : row(`Plan ended ${planDate(x.to)}`, 'Back to the due date', '', `${btn('leave', 'Leave it', 'btn-text')}${btn('keep', 'Keep 3 days before')}`);
-    const wait = phase === 'wait' ? (x.from - planToday() === 1 ? 'Starts tomorrow' : `Starts ${planDate(x.from)}`) : x.id === 'old' ? `${oldWritten()} of ${OLD.total} written to` : '';
+    const wait = phase === 'wait' ? (x.from - planToday() === 1 ? 'Starts tomorrow' : `Starts ${planDate(x.from)}`) : '';
     return row(phase === 'wait' ? `Plan ${x.dates}` : `Plan until ${planDate(x.to)}`, x.line, [wait, state.tasks[f.id].on ? '' : 'Paused with this task'].filter(Boolean).join(' · '), btn('end', phase === 'wait' ? 'Cancel plan' : 'End now'));
   }
   function planAct(id, act) {
@@ -3298,13 +3289,13 @@
     { id: 'clockwork', title: 'Clients who come like clockwork', sub: 'Regulars whose gaps between visits barely change.', base: N.clockwork, unit: 'clients', sees: `They come about every ${N.clockWeeks} weeks, but only ${N.clockOn} are on a schedule.`, acts: ['recurring'],
       segs: [['sched', 'On a recurring schedule', N.clockOn, 'Their visits are already on the calendar.', 1], ['booked', 'Next visit booked', N.clockwork - N.clockOn - N.clockNothing, 'Booked one visit at a time.'], ['nothing', 'Nothing booked', N.clockNothing, 'They will most likely come anyway. A standing spot saves booking each visit.']],
       eg: { nothing: [['Mandy Mengyan · Max', 'on time', 'Comes about every 8 weeks, 33 visits. Last visit Nov 24 · due Jan 19'], ['Keisha Osgood · Pepper', 'on time', 'Comes about every 5 weeks, 38 visits. Last visit Dec 5 · due Jan 12']] } },
-    { id: 'leads', title: 'New leads, last 8 weeks', sub: 'Everyone who asked for the first time, and where they stand.', base: N.leads, unit: 'leads', sees: `${N.leadsNotBooked} didn’t book. ${N.leadsUnanswered} of them never got a text from your team.`, acts: ['lead', '#old', '@refer'],
+    { id: 'leads', title: 'New leads, last 8 weeks', sub: 'Everyone who asked for the first time, and where they stand.', base: N.leads, unit: 'leads', sees: `${N.leadsNotBooked} didn’t book. Your team texted ${K.leadsTexted} of them, usually after ${N.leadsFirstText}, and ${N.leadsTextedOnce} of those got only one text.`, acts: ['lead', '@refer'],
       segs: [['booked', 'Booked', K.leadsBooked, `${Math.round(K.leadsBooked / N.leads * 100)}% of all new leads, most of them by themselves.`, 1], ['texted', 'Texted, not booked', K.leadsTexted, `They waited ${N.leadsFirstText} for the first text (middle value).`], ['silent', 'No text from your team', N.leadsUnanswered, 'Not booked. Calls from the shop aren’t in the data, so some may have had one.']],
       eg: {} }
   ];
 
   /* CLIENTS, ONE WEEK ON (made up). A snapshot of Monday, December 21, 6:00 AM, like the weekly report: Dec 14 plus what Autopilot
-     changed, and nothing else. No count is typed here: a move is a sample client whose Week 1 result is in TASK DATA, plus the clients of that result who aren't on the list (no p), or a total of N / OLD.
+     changed, and nothing else. No count is typed here: a move is a sample client whose Week 1 result is in TASK DATA, plus the clients of that result who aren't on the list (no p), or a total of N.
        move = { n, task, from, to: 'group:row' (either can be missing), p: the sample client (missing for unnamed clients) }
      Assumed: 5 of the 12 rebooked clients were due this week and 7 were already late; the 6 who joined are clockwork clients with nothing booked, not due yet.
      Not added, because nothing in the data says how many: the 16 leads a week that book anyway, clients who lapse or come back on
@@ -3319,7 +3310,7 @@
     const back = { from: 'regulars:due', to: 'regulars:booked' }, late = { from: 'regulars:late', to: 'regulars:booked' }, join = { from: 'regulars:later', to: 'regulars:booked' }, sched = { from: 'clockwork:nothing', to: 'clockwork:sched' }, LATE = 7, won = { to: 'leads:booked' };
     return [
       ...all('lead', () => won, won),
-      ...(state.tasks.lead.ran ? [...(oldOn() ? [{ n: OLD.byWeek1, task: 'lead', from: 'leads:silent', to: 'leads:texted' }] : []), { n: N.week.leadsWorked - N.week.leadsBooked, task: 'lead', to: 'leads:texted' }] : []),
+      ...(state.tasks.lead.ran ? [{ n: N.week.leadsWorked - N.week.leadsBooked, task: 'lead', to: 'leads:texted' }] : []),
       ...all('recurring', () => join, join), ...all('recurring', () => sched, sched),
       ...all('rebook', () => back, back).flatMap(x => (x.p ? [x] : [{ ...x, n: x.n - LATE }, { ...x, ...late, n: LATE }])),
       ...all('winback', p => ({ from: months(p) }), { from: 'lapsed:m3' })
@@ -3331,15 +3322,15 @@
   const CLIENT_WEEK = {
     leads: {
       title: 'New leads since October 19', sub: () => `The ${N.leads} from before December 14, plus the ${N.week.leadsWorked} I worked on last week`,
-      sees: (m, now) => `${oldOn() ? `${m('silent')} older leads have a first message now. None has booked yet. ` : ''}${m(null, 'booked')} new leads booked, on top of the ${N.leadsUsualBooked} a week who book by themselves.${oldOn() ? '' : ` The ${now('silent')} older leads have no message, as you asked.`}`,
+      sees: m => `${m(null, 'booked')} new leads booked, on top of the ${N.leadsUsualBooked} a week who book by themselves. The other ${m(null, 'texted')} I contacted have not booked yet.`,
       rows: {
         booked: [null, m => `${m(null, 'booked')} more, from last week’s new leads. The usual ${N.leadsUsualBooked} who book by themselves aren’t added here.`],
-        texted: ['Contacted, not booked', m => `${oldOn() ? `${m('silent')} older leads got their first message. The other ${m(null, 'texted')}` : `The ${m(null, 'texted')} more`} are new leads from last week, called or texted within 5 minutes, or at 9 the next morning if they came in after 7 PM.`],
-        silent: ['No text yet', (m, now) => !oldOn() ? `You asked me to leave these ${now('silent')} alone for now, so none has a message.` : `Autopilot wrote to ${m('silent')} of the ${N.leadsUnanswered}, December 15 to 18. ${now('silent')} have had no message yet.`]
+        texted: ['Contacted, not booked', m => `The ${m(null, 'texted')} more are new leads from last week, called or texted within 5 minutes, or at 9 the next morning if they came in after 7 PM.`],
+        silent: [null, (m, now) => (leadWide() ? `${leadF().name} covers earlier leads now, so I write to these ${now('silent')} from here.` : `No change. I work on leads as they come in, so I haven’t contacted these ${now('silent')}. To reach them too, choose Last 30 days or Last 3 months under Who in New lead follow-up.`)]
       },
-      next: { lead: (on, o, now) => (on
-        ? `${!oldOn() ? `I leave the ${now('silent')} older leads alone, as you asked.` : planOver('old') ? 'You ended the plan for the older leads, so the rest get no message.' : `Write to the ${now('silent')} older leads left, ${lowFirst(paceSay(paceOf(flowById('older'))))}, none on December 24 or 25. The last go out ${oldTo('long')}.`} Each new lead gets ${A_BY[o.first]} ${lowFirst(firstWhen(leadF()))}. After 7 PM, at 9 the next morning.`
-        : `New lead follow-up is paused. ${planOver('old') || !oldOn() ? 'New leads' : `The ${now('silent')} older leads left and any new lead`} get no message until you turn it back on.`) }
+      next: { lead: (on, o) => (on
+        ? `Each new lead gets ${A_BY[o.first]} ${lowFirst(firstWhen(leadF()))}. After 7 PM, at 9 the next morning.`
+        : 'New lead follow-up is paused. New leads get no message until you turn it back on.') }
     },
     regulars: {
       sees: (m, now) => `${m('due', 'booked') + m('late', 'booked')} rebooked and ${m('later', 'booked')} joined a recurring schedule. ${now('late')} are still past their usual time.`,
@@ -4199,7 +4190,7 @@
       //   since = the week it was first switched on (null = never)
       //   ran   = it was on during the week that the weekly report covers
       //   opts  = its settings (defaults = first option of each)
-      tasks: { ...Object.fromEntries(DAILY.map(f => [f.id, { on: false, since: null, ran: false, opts: defaultsOf(f), ...panelExtras(f) }])), ...sugTasks, ...olderTask() },
+      tasks: { ...Object.fromEntries(DAILY.map(f => [f.id, { on: false, since: null, ran: false, opts: defaultsOf(f), ...panelExtras(f) }])), ...sugTasks },
       flowOpen: null,           // flow id shown in the read-only popup (Findings)
       // The settings panel: the task it shows, and the setting to highlight on the next render (one-off)
       // panelStep = the step whose settings show (-1: all folded, phones only) · panelLim = the Always-on rules are open
@@ -4408,14 +4399,14 @@
   function jumpToStep(step) {
     clearTimers();
     chatReset();
-    const before = state, picked = state.decided, keepOld = optsOf(flowById('lead')).old;
+    const before = state, picked = state.decided;
     const mine = step >= 1 ? state.taught.filter(x => x.custom || x.mine) : [];      // the rule that was talked through stays until the demo is restarted (step 0)
     if (step <= 0) { fillReset(); ideaReset(); laterOnes = []; state = makeState('welcome'); }
     else if (step === 1) state = makeState('findings');
     else {
       state = makeState('ready');
       chatNote(CHAT_NOTE.welcome, step === 2);
-      if (step >= 3) { optsOf(flowById('lead')).old = keepOld; presetTasks(step >= 4); chatNote(CHAT_NOTE.allOn); }
+      if (step >= 3) { presetTasks(step >= 4); chatNote(CHAT_NOTE.allOn); }
       if (step === 3) { state.mid = true; skipTo(T_MID); midExtra(); }
       if (step >= 4) { state.week = 1; state.sim = weekSim(); weekNeeds(picked); chatNote(weekNote(), step === 4); }
       if (step === 4) { state.reportIntro = true; state.anim = 'week'; }
@@ -4632,7 +4623,7 @@
       if (key === whenKey(f)) fromOpts(f);      // BLOCKS: the first step follows
       const main = key.replace(/good$/, '');      // how long an offer is good for belongs to the offer
       state.taught = state.taught.filter(x => !(x.task === id && x.key === main));
-      if (key !== 'old') state.taught.unshift({ task: id, key: main });      // memoryIdeas says it
+      state.taught.unshift({ task: id, key: main });      // memoryIdeas says it
     };
     if (onPanel) blkChange(f, SHARED.includes(key) ? 'share' : undefined, ends ? PLAN_ENDED : 'Saved.', put); else put();
     state.panelHl = key;
@@ -5871,7 +5862,7 @@
   /* ═══ SKIP · end ═══ */
   /* ═══ BLOCKS · start ═══
      An Autopilot is built from blocks: Who → Action → Condition → next Action … → End. Spec: design-autopilot-blocks.md.
-     Every task is built this way: the five that always run, Older leads (`older`), Fill light days and Holiday greetings (`fill`, `holiday`),
+     Every task is built this way: the five that always run, Fill light days and Holiday greetings (`fill`, `holiday`),
      and the ones made by chat (state.made, each with a `base` task).
        state.tasks[id].who   = the tag filter { group key: [values] }, none chosen = everyone · whoDraft = a change he hasn't saved yet
        state.tasks[id].root  = the first Action. A step = { id, o: how (o.first) and the offer, d/h/m: the When, r: what follows "Replied, not booked", s: what follows "No reply" }.
@@ -5882,18 +5873,19 @@
   const DAYM = 1440, SHARED = ['book', 'askto'];      // SHARED = set once for every Autopilot, kept with New lead follow-up, shown in Always-on rules
   const isLead = f => !!f && f.id === 'lead', isBlk = f => !!f, isSug = f => f === FILL || f === HOLI;
   const leadF = () => flowById('lead'), apT = f => state.tasks[f.id], baseOf = f => f.base || f.id, baseF = f => flowById(baseOf(f));
-  const made = () => state.made || [], blkFlows = () => [...DAILY.flatMap(f => (f.id === OLDER.base ? [f, OLDER] : [f])), FILL, HOLI, ...made()];
-  const ownOpts = f => !f.blk || baseOf(f) !== 'lead';      // its settings and its first step are one object
-  const A_WAY = { text: 'a text', call: 'a call', email: 'an email', team: 'a note to your team' }, DO_WAY = { text: 'text', call: 'call', email: 'email', team: 'pass to the team' };
-  const WAY_NAME = { ...BY_NAME, team: 'Pass to the team' }, WAY_ICO = { text: 'text', call: 'phone', email: 'mail', team: 'team' };
+  const made = () => state.made || [], blkFlows = () => [...DAILY, FILL, HOLI, ...made()];
+  const ownOpts = f => !f.scratch && (!f.blk || baseOf(f) !== 'lead');      // its settings and its first step are one object
+  const A_WAY = { text: 'a text', call: 'a call', email: 'an email', team: 'a note to your team', none: 'a first action' }, DO_WAY = { text: 'text', call: 'call', email: 'email', team: 'pass to the team', none: 'contact' };
+  const WAY_NAME = { ...BY_NAME, team: 'Pass to the team', none: 'First action' }, WAY_ICO = { text: 'text', call: 'phone', email: 'mail', team: 'team', none: 'plus' };      // none = built from scratch, not chosen yet
 
   /* What each task brings: its kind of client, its tags, what can happen after a contact, and what the conversation is for */
   const isDay = (x, v) => x.day === v, G_GROOM = ['groomer', 'Usual groomer', null, (x, v) => x.groomer === v], G_TAG = ['tag', 'My tags', null, (x, v) => x.tags.includes(v)];
   const G_SIZE = ['size', 'Dog size', [['s', 'Under 25 lb'], ['m', '25 to 50 lb'], ['l', 'Over 50 lb']], (x, v) => !!x.lb && (x.lb < 25 ? 's' : x.lb > 50 ? 'l' : 'm') === v], G_BREED = ['breed', 'Breed', null, (x, v) => breedSay(x) === v];
   const G_REACH = ['reach', 'How I can reach them', [['text', 'Can get texts'], ['email', 'Email only']], (x, v) => (x.reach || 'text') === v];
   const BLK = {
+    blank: { type: 'People', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [] },      // Start from scratch, before he says who it is for
     lead: { type: 'Leads', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
-      ['age', 'How long ago', [['now', 'Just came in'], ['30', 'Last 30 days'], ['all', 'All']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, each one wider than the one before
+      ['age', 'How long ago', [['now', 'Just came in'], ['30', 'Last 30 days'], ['all', 'Last 3 months']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, each one wider than the one before. 'all' = the whole pool, three months
       ['talked', 'Talked before', [['no', 'No'], ['yes', 'Yes, didn’t book']], (x, v) => x.talked === v],
       G_SIZE] },
     winback: { type: 'Lapsed clients', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
@@ -5907,13 +5899,49 @@
     fill: { type: 'Clients to ask', start: 'A light day', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [['day', 'Which day', null, isDay, 2], G_GROOM, G_SIZE] },
     holiday: { type: 'Who gets it', start: 'A holiday', done: 'Booked', r: 'They replied', s: 'No reply', groups: [['holi', 'Which holiday', HOLIDAYS.map(h => [h.key, h.name]), () => true, 2], G_GROOM, G_SIZE] }
   };
+  const leadWide = () => { const a = (apT(leadF()).who || {}).age || ['now']; return started(leadF()) && a[0] !== 'now'; };      // he widened New lead follow-up beyond the ones who just came in
   const groupsOf = (b, pane) => BLK[b].groups.filter(g => (g[4] || 0) === pane);
+  /* Start from scratch: f.scratch. Nothing is filled in. He picks who to start from (SCRATCH_WHO): f.base goes from 'blank' to that task's people and
+     filters, and nothing else of that task comes along. Steps are plain ones, every message is his own (words), and blankNeeds says what is still missing. */
+  const SCRATCH_WHO = ['lead', 'rebook', 'recurring', 'winback'], SCRATCH_NAME = 'New Autopilot';
+  const dropBlank = () => { state.made = made().filter(x => !(x.scratch && x.draft)); };
+  const noWords = f => allSteps(rootOf(f)).filter(x => !['team', 'none'].includes(x.n.o.first) && !apT(f).words[`n${x.n.id}:${x.n.o.first}`]);
+  function blankNeeds(f) {
+    if (!f.scratch || !f.draft) return [];
+    const name = (f.name || '').trim().toLowerCase(), first = rootOf(f).o.first, who = f.base !== 'blank', m = who && members(f), quiet = noWords(f);
+    return [!name ? 'a name' : blkFlows().some(x => x !== f && !x.draft && x.name.toLowerCase() === name) ? 'a name you haven’t used' : '', !who ? 'who it’s for' : !(m.wait.length + m.later.length) ? 'someone on the list' : '', first === 'none' ? 'the first action' : '',
+      quiet.length ? (quiet.length === 1 && !quiet[0].side ? 'your message' : `your message in ${quiet.length === 1 ? 'one step' : `${quiet.length} steps`}`) : ''].filter(Boolean);
+  }
+  function startBlank() {
+    if (isBuild()) buildDrop(true);
+    dropBlank();
+    const n = state.nid = (state.nid || 0) + 1;
+    const f = { id: `new${n}`, no: n, base: 'blank', blk: true, scratch: true, draft: true, name: '', nameAt: '', aim: 'Built from scratch', find: { icon: 'plus', tone: 'slate' }, settings: [], cards: [], chat: { rule: ['Don’t quote prices by text'] }, message: { get who() { return egSay(f); } } };
+    f.skip = { ...blkSkip('lead', () => f), on: [] };
+    state.made = [...made(), f]; state.tasks[f.id] = blkTask({}, null);
+    Object.assign(state, { panel: f.id, panelStep: PHONE.matches ? -1 : 0, panelHl: null, panelEdit: null, panelLim: false });
+    Object.assign(state.chat, { convo: null, talk: null, replies: [], build: null }); talkPrune();
+    if (!PHONE.matches) openChat();
+    chatSay('Nothing is filled in. Give it a name, choose who it’s for, then the first action. Nothing goes out until you turn it on.');
+  }
+  function blankWho(f, b) {
+    const t = apT(f), src = flowById(b);
+    if (!f.draft || f.base === b) return;
+    f.base = b; f.settings = src.settings.filter(x => x.key === 'lapsed'); f.skip = { ...blkSkip(b, () => f), on: [] };
+    t.opts = sugDefaults(src); delete t.opts.pace;
+    Object.assign(t, { who: {}, whoDraft: null, last: null, openTag: {}, allNames: false }); Object.assign(t.skip, { rules: [], picked: [], read: null, last: null });
+  }
+  const blankName = f => `<label class="set-label" for="bkName">Name</label><input class="input-field" id="bkName" data-bkname="1" type="text" maxlength="40" autocomplete="off" placeholder="Name this Autopilot" value="${esc(f.nameAt)}">`;
+  const blankFrom = f => `<span class="set-label">Who it’s for</span><span class="sk-chips">${SCRATCH_WHO.map(b => `<button class="sk-chip ${f.base === b ? 'on' : ''}" data-bkbase="${b}" type="button" aria-pressed="${f.base === b}">${BLK[b].type}</button>`).join('')}</span>`;
+  // His own message for a step: an empty box until he writes it
+  function blankMsg(f, key, label) {
+    const w = apT(f).words[key], open = !w || state.panelEdit === key, p = egOf(f);
+    return `<span class="set-cap split"><span>${label}${f.base === 'blank' ? '' : ` · example for ${f.message.who}`}</span><em>${open ? '' : `<button class="link sp-edit" data-wedit="${key}" type="button">Edit</button>`}</em></span>${open ? `<form class="sp-form" data-form="wording" data-key="${key}" data-from=""><textarea aria-label="Your message" placeholder="Write your message">${w ? esc(w.text) : ''}</textarea>
+      <span class="set-none">${f.base === 'blank' ? 'Write it for one client.' : `Write it as if to ${esc(p.owner.split(' ')[0])}, about ${esc(p.pet)}.`} I swap in each client’s name and pet.${f.draft ? '' : ' Until you save it, this step sends nothing.'}</span>
+      <div class="btn-row"><button class="btn btn-primary btn-sm" type="submit">Save</button>${w ? '<button class="btn btn-text btn-sm" data-wcancel="1" type="button">Cancel</button>' : ''}</div></form>` : `<div class="sp-quote">${quoted(w.text)}</div>`}`;
+  }
   const TASKS7 = [['lead', 'Turn new leads into clients'], ['review', 'Ask for a review'], ['rebook', 'Remind clients who are due to book'], ['recurring', 'Invite clients to a recurring schedule'], ['winback', 'Win back lapsed clients'], ['fill', 'Fill light days'], ['holiday', 'Send holiday greetings']];
 
-  /* Older leads: the second Autopilot for leads. It is on when he said yes to the older leads during set-up and didn't stop them: the same
-     facts the Reports, Clients and Memory pages read (opts.old, planOver('old')), so every page agrees. */
-  const OLDER = { id: 'older', base: 'lead', blk: true, name: 'Older leads', aim: 'One last try with leads nobody answered', find: { icon: 'older', tone: 'orange' }, settings: [], cards: [], chat: { rule: ['Don’t quote prices by text'] },
-    message: { get who() { return egSay(OLDER); } }, skip: blkSkip('lead', () => OLDER) };
   function blkSkip(base, self) {      // the approved Skip block, for an Autopilot that has no list of its own in FLOWS
     const K = { lead: ['Leads', 'lead', 'leads', 'Dogs over 80 lb', ['cat']], winback: ['Clients', 'client', 'clients', 'Clients with only 2 visits', ['cat']], rebook: ['Clients', 'client', 'clients', 'Dogs over 80 lb', ['cat']], recurring: ['Regulars', 'regular', 'regulars', 'Regulars with only 3 visits', ['cat']], fill: ['Clients', 'client', 'clients', 'Dogs over 80 lb', ['upset', 'noshows', 'cat']], holiday: ['Clients', 'client', 'clients', 'Dogs over 80 lb', ['upset', 'cat']], review: ['Visits', 'visit', 'visits', 'Dogs over 80 lb', ['nails', 'bath']] }[base];
     return { on: ['fill', 'holiday'].includes(base) ? ['blast'] : [], more: K[4], know: K[4].includes('upset') ? [] : ['upset'], ppl: K[0], eg: K[3], off: `I don’t contact these ${K[2]}.`, do: 'On the list', count: () => skipPeople(self()).length, unit: [K[1], K[2]], tail: ' on this list', rows: [] };
@@ -5921,19 +5949,21 @@
   function blkTask(who, f) { return { on: false, since: null, ran: false, opts: f ? sugDefaults(baseF(f)) : {}, ...panelExtras(f || {}), who, root: null }; }
   [FILL, HOLI].forEach(f => { f.skip = blkSkip(f.id, () => f); Object.defineProperty(f, 'draft', { get: () => !!state.chat.build && state.chat.build.id === f.id, set() {} }); });      // a draft while the chat builds it
   fillReset();      // now that they have a Skip list
-  function olderTask() {
-    const t = blkTask({ age: ['all'], talked: ['no'] });
-    delete t.on; delete t.since;
-    const up = () => state.tasks.lead.since !== null && state.tasks.lead.opts.old !== 'no';
-    return { older: Object.defineProperties(t, { on: { get: () => up() && state.tasks.lead.on && !planOver('old') }, since: { get: () => (up() ? 0 : null) } }) };
-  }
-
-  /* ── The people. Names, pets and which tag each one has are MADE UP. The totals are the page's own: N.week.leads this week, N.leadsUnanswered older ones, and each task's count ── */
+  /* ── The people. Names, pets and which tag each one has are MADE UP. The totals are the page's own: N.week.leads this week, LEAD_AGO before that, and each task's count ── */
   const MADE_FIRST = 'Abby Adam Alan Alex Amber Andrea Angie Anna April Ashley Beth Bill Blake Brad Brandi Bruce Carla Carol Casey Chad Cindy Cody Connie Craig Dan Darla David Dawn Debbie Diane Doug Drew Ed Ellen Emily Eric Evan Faith Frank Gail Gary Gina Gloria Greg Heidi Ian Iris Jack Jamie Jan Jason Jen Jeff Jill Joe Judy Julie Karen Kate Keith Kelly Ken Kim Kyle Lance Leah Linda Lisa Lori Mark Marie Matt Megan Melissa Mike Monica Morgan Nancy Natalie Nina Norma Oscar Pam Patrick Paula Peggy Pete Phyllis Ralph Randy Renee Rita Roger Ron Rose Roy Russ Ruth Sally Scott Sean Sheila Sherry Stacy Steve Sue Susan Tammy Ted Teresa Terry Tim Todd Tony Tracy Valerie Vicki Walt Wanda Wendy Yvonne'.split(' ');
   const MADE_PET = 'Biscuit Maggie Tucker Roxy Oreo Ruby Buddy Lily Rocky Coco Gizmo Abby Jake Molly Scout Nala Otis Piper Rex Sadie Simba Stella Toby Willow Ziggy Bailey Charlie Daisy Finn Ginger Harley Izzy Jasper Koda Luna Max Moose'.split(' ');
-  const TALKED = [      // made up: leads who wrote back once and never booked (the names were already in the demo's script, unused)
-    ['Sofia M.', 'Gus', 'Mini Schnauzer', 'Zoe', '16 days ago'], ['Victor L.', 'Hazel', 'Cocker Spaniel', 'Alyssa', '7 weeks ago'], ['Derek W.', 'Rosie', 'Golden Retriever', 'Alyssa', '29 days ago'], ['Anton P.', 'Maple', 'Aussiedoodle', 'Alyssa', '23 days ago'],
-    ['Lauren B.', 'Teddy', 'Maltipoo', 'Jenna', '6 weeks ago'], ['Tanya F.', 'Duke', 'Standard Poodle', 'Zoe', '2 months ago'], ['Hallie N.', 'Jasper', 'Havanese', 'Vlad', '3 months ago'], ['Ray C.', 'Winnie', 'Bichon Frise', 'Jenna', '4 months ago']];
+  // REAL: new leads of September 14 – December 13 who had not booked by December 14 (152 of 354; 08a_leads.csv + 06_messages.csv), as days before December 14.
+  // none = no text from the team (82; the 45 of the last 8 weeks are N.leadsUnanswered) · quiet = the team texted, no reply (55) · talked = the client texted back (15).
+  // Calls are not in the data. This week's leads (demo data) come on top, and the real ones of December 14 are left out, so nobody counts twice.
+  const LEAD_AGO = {
+    none: [1, 1, 1, 1, 2, 3, 6, 7, 8, 13, 14, 19, 20, 22, 23, 23, 23, 23, 24, 24, 27, 27, 28, 28, 32, 32, 33, 35, 36, 36, 37, 37, 41, 43, 43, 43, 43, 45, 47, 49, 50, 51, 51, 52, 54, 57, 59, 62, 64, 65, 66, 66, 67, 68, 68, 70, 71, 73, 74, 75, 75, 75, 75, 75, 76, 77, 77, 77, 77, 79, 79, 79, 82, 82, 83, 83, 84, 84, 87, 90, 90, 90],
+    quiet: [1, 1, 3, 4, 4, 4, 5, 7, 7, 11, 14, 20, 20, 21, 21, 24, 25, 25, 26, 27, 30, 31, 32, 33, 34, 34, 35, 36, 38, 38, 40, 40, 41, 47, 49, 49, 50, 50, 51, 53, 56, 58, 62, 64, 65, 70, 72, 75, 76, 85, 85, 87, 87, 87, 87],
+    talked: [2, 19, 21, 23, 26, 30, 33, 35, 37, 46, 56, 57, 63, 73, 75]
+  };
+  const agoSay = d => `Asked ${d === 1 ? '1 day' : d <= 30 ? `${d} days` : `${Math.round(d / 7)} weeks`} ago`;
+  const TALKED = [      // made-up names for the first ones who talked (from the demo's script, unused there)
+    ['Sofia M.', 'Gus', 'Mini Schnauzer', 'Zoe'], ['Derek W.', 'Rosie', 'Golden Retriever', 'Alyssa'], ['Anton P.', 'Maple', 'Aussiedoodle', 'Alyssa'], ['Lauren B.', 'Teddy', 'Maltipoo', 'Jenna'],
+    ['Victor L.', 'Hazel', 'Cocker Spaniel', 'Alyssa'], ['Tanya F.', 'Duke', 'Standard Poodle', 'Zoe'], ['Hallie N.', 'Jasper', 'Havanese', 'Vlad'], ['Ray C.', 'Winnie', 'Bichon Frise', 'Jenna']];
   let madeNames = null;
   function madePerson(i, info) {
     if (!madeNames) {
@@ -5947,7 +5977,6 @@
   }
   const todayNum = () => 14 + dayOf(state.sim.now) + (state.week === 1 ? 7 : 0);      // the day of December
   // st = wait · in · team · left, at = the Autopilot that has them now
-  const OLD_DAYS = [15, 16, 17, 18, 21, 22, 23, 28, 29];      // weekdays, none on Dec 24 or 25
   function leadPool() {
     const f = leadF(), view = apView(f), rows = skipPeople(f, true), out = [], person = owner => rows.find(x => x.owner === owner);
     const add = (x, st, note) => out.push({ ...x, age: 'now', talked: x.talked || 'no', st, at: 'lead', note });
@@ -5964,14 +5993,14 @@
       rows.forEach(x => add(x, 'wait', 'Came in this week'));
       for (let i = 0; out.length < N.week.leadsWorked; i++) add(madePerson(i, 'This week'), 'wait', 'Came in this week');
     }
-    // The older leads, newest first: written to in that order, a batch a day on OLD_DAYS
-    const gone = takenFrom('older'), has = started(OLDER), written = has ? oldWritten() : 0;
-    let k = 0;
-    for (let i = 0; i < N.leadsUnanswered; i++) {
-      const ago = Math.round(8 + i * 47 / Math.max(1, N.leadsUnanswered - 1)), x = madePerson(90 + i, `Asked ${ago <= 30 ? `${ago} days` : `${Math.round(ago / 7)} weeks`} ago`), mine = has && !gone.has(x.owner), batch = oldBatchOf(k), sent = mine && k++ < written ? oldDay(batch) : 0;
-      out.push({ ...x, age: ago <= 30 ? '30' : 'old', talked: 'no', at: mine ? 'older' : null, st: !sent ? 'wait' : sent + 7 <= todayNum() ? 'left' : 'in', note: !sent ? 'No text yet' : sent + 7 <= todayNum() ? 'No reply' : `${WAY_SENT[rootOf(OLDER).o.first]} Dec ${sent}` });
-    }
-    TALKED.forEach(([owner, pet, breed, groomer, ago]) => out.push({ owner, pet, breed, groomer, tags: [], lb: lbOf(breed), visits: 0, info: `Asked ${ago}`, age: /month|week/.test(ago) ? 'old' : '30', talked: 'yes', st: 'wait', at: null, note: 'Talked, didn’t book' }));
+    // Who came in before this week and has not booked: nobody in the script contacts them, they are here for the Who filter
+    const put = (x, ago, talked, note) => out.push({ ...x, age: ago <= 30 ? '30' : 'old', talked, at: null, st: 'wait', note });
+    LEAD_AGO.none.forEach((ago, i) => put(madePerson(i < N.leadsUnanswered ? 90 + i : 800 + i, agoSay(ago)), ago, 'no', 'No text yet'));
+    LEAD_AGO.quiet.forEach((ago, i) => put(madePerson(890 + i, agoSay(ago)), ago, 'no', 'Texted by your team, no reply'));
+    LEAD_AGO.talked.forEach((ago, i) => {
+      const [owner, pet, breed, groomer] = TALKED[i] || [];
+      put(owner ? { owner, pet, breed, groomer, tags: [], lb: lbOf(breed), visits: 0, info: agoSay(ago) } : madePerson(950 + i, agoSay(ago)), ago, 'yes', 'Talked, didn’t book');
+    });
     return out;
   }
   // The made-up names among this week's leads, for the Skip block: it skips from the same list that Who shows
@@ -5980,7 +6009,6 @@
     const n = view ? inFlowCount(view) - view.data.people.filter(p => s.people[p.id].step !== null).length : N.week.leadsWorked - f.skip.rows.length;
     return Array.from({ length: Math.max(0, n) }, (_, i) => ({ ...madePerson(i, 'New lead'), listed: true, now: true }));
   }
-  const WAY_SENT = { text: 'Texted', call: 'Called', email: 'Emailed', team: 'With your team since' };
   // The five tasks' own lists: the people of the page, then made-up names up to the page's totals
   const TASK_FROM = { winback: 140, rebook: 1010, review: 1080, fill: 1180, holiday: 1270, recurring: 1290 };
   const evenly = (i, a, n) => Math.floor((i + 1) * a / n) > Math.floor(i * a / n);      // true for a of every n, spread out
@@ -6047,7 +6075,8 @@
   }
   function poolOf(f) {
     const b = baseOf(f);
-    if (b === 'lead') return f === OLDER ? leadPool().filter(x => x.age !== 'now') : leadPool();      // who just came in is never an older lead
+    if (b === 'blank') return [];
+    if (b === 'lead') return leadPool();
     let out = b === 'fill' ? fillPool(f) : b === 'holiday' ? holiPool(f) : taskPool(b);
     // A second one for openings or holidays: whoever the first one has is on its list
     if (f.blk && isSug(flowById(b)) && sugTasks[b].on && (b === 'fill' || holiPicks(sugTasks[b].opts).some(h => holiPicks(f.draft ? { of: f.id } : optsOf(f)).includes(h)))) { const mo = sugTasks[b].opts, mw = sugTasks[b].who; out.forEach(x => { if (!x.at && (b === 'fill' ? mo.who !== 'due' || x.note === 'Due' : mo.who === optsOf(f).who) && fitsWho(b, x, mw)) x.at = b; }); }
@@ -6111,7 +6140,7 @@
       fromOpts(f);
       // What each task did before: Due reminder a text a week later and an email on Day 30 · Win back one more call · Recurring and Review one reminder
       if (!f.blk) t.root.s = b === 'rebook' ? step(t, b, 'text', 7, { s: step(t, b, 'email', 23) }) : b === 'winback' ? step(t, b, 'call', 7) : b === 'recurring' ? step(t, b, 'text', 11) : b === 'review' ? step(t, b, 'text', GAPS.review) : null;
-    } else t.root = { ...step(t, b, 'text', 0), id: 1 };
+    } else t.root = { ...step(t, b, f.scratch ? 'none' : 'text', 0), id: 1 };
     return t.root;
   }
   /* The settings other pages read, and the first step, say the same thing */
@@ -6151,10 +6180,11 @@
   const dhm = w => ({ d: Math.floor(w / DAYM), h: Math.floor(w % DAYM / 60), m: w % 60 });      // minutes → a readable wait: 48 hours = 2 days
   const afterSay = n => (waitOf(n) ? `after ${waitSay(n)}` : 'right away');
   const sinceSay = at => (!at ? 'Right away' : at % DAYM ? `After ${waitSay(dhm(at))}` : `Day ${at / DAYM}`);      // a step by its time from the first contact: "Day 7", or "After 2 hours"
-  const queued = f => { const b = baseOf(f); return b === 'winback' || (b === 'lead' && !isFresh(f)) || (b === 'recurring' && !!f.blk); };      // a list of people who are already waiting goes out a few a day
+  const queued = f => { const b = baseOf(f); return (f.scratch && !isFresh(f)) || b === 'winback' || (b === 'lead' && !isFresh(f)) || (b === 'recurring' && !!f.blk); };      // a list of people who are already waiting goes out a few a day
   const asWhen = { now: 'As soon as I see it', 2: '2 days ahead', 1: 'The day before' };
   function firstWhen(f) {
     const n = rootOf(f), w = waitOf(n), b = baseOf(f);
+    if (f.scratch) return !w ? (queued(f) ? (paceOf(f) ? paceSay(paceOf(f)) : 'No daily limit') : 'Right away') : `After ${waitSay(n)}`;
     if (b === 'rebook') return cap(dueSay({ when: !n.d ? 'due' : n.before ? 'early' : 'late', whenN: n.d }));
     if (b === 'holiday') return n.d ? `${days(n.d)} before` : 'On the day';
     if (b === 'fill') return asWhen[apT(f).opts.c1when];
@@ -6162,7 +6192,7 @@
     return !w ? (queued(f) ? (paceOf(f) ? paceSay(paceOf(f)) : 'No daily limit') : 'Right away') : w < DAYM ? `Within ${waitSay(n)}` : `After ${waitSay(n)}`;
   }
   // New people a day: first contacts only, one number per Autopilot, 0 = no limit. These are the numbers it starts with: the made-up weeks follow them
-  const PACE0 = { winback: 8, rebook: 12, recurring: 8, older: OLD.perDay };
+  const PACE0 = { winback: 8, rebook: 12, recurring: 8 };
   const paceOf = f => { const v = apT(f).opts.pace; return v === undefined ? (f.id in PACE0 ? PACE0[f.id] : f.blk && queued(f) ? 10 : 0) : Number(v); };
   const flowWhen = f => { const p = paceOf(f), q = queued(f) && !waitOf(rootOf(f)); return [q ? '' : firstWhen(f), p ? paceSay(p) : ''].filter(Boolean).join(' · '); };      // on the line above the first step
   const paceSay = p => (p ? `${p.toLocaleString('en-US')} a weekday` : 'No limit');
@@ -6170,8 +6200,7 @@
   function setPace(f, v) {
     const n = Math.round(v), t = apT(f);
     if (n === paceOf(f)) return;
-    const from = f.id === 'older' ? { week: state.week, b: oldBatches(), n: oldCount() } : null;
-    blkChange(f, 1, 'Saved.', () => { t.opts.pace = `${n}`; if (from) t.opts.paceFrom = from; });
+    blkChange(f, 1, 'Saved.', () => { t.opts.pace = `${n}`; });
     blkNote(f, 'pace', `New people a day: ${lowFirst(paceSay(n))}`);
   }
   // How many are still to contact. Rebooking and the invites hold more clients than their lists name, so theirs come from the limits in the data
@@ -6183,7 +6212,7 @@
   }
   // What the number means right now, in grey under the row
   function paceLive(f) {
-    const p = paceOf(f), b = baseOf(f), n = paceLeft(f), rest = b === 'fill' ? 'Only on days that are still light' : b === 'rebook' && optsOf(f).late !== 'no' ? 'Due clients first, then the ones already late' : f.id === 'older' ? 'Newest first' : '';
+    const p = paceOf(f), b = baseOf(f), n = paceLeft(f), rest = b === 'fill' ? 'Only on days that are still light' : b === 'rebook' && optsOf(f).late !== 'no' ? 'Due clients first, then the ones already late' : '';
     if (isLead(f) || (b === 'lead' && !queued(f))) return p ? 'If more come in, the rest wait until the next morning' : 'Each one hears from me as they come in';
     if (b === 'review') return p ? 'If more visits finish, the rest wait until the next weekday, longest waiting first' : 'Each one hears from me after the visit';
     if (!n) return rest;
@@ -6299,7 +6328,7 @@
     const b = baseOf(f), p = egOf(f), first = p.owner.split(' ')[0], pet = p.pet, n = silentRun(f, x.n), g = p.groomer && !/record/.test(p.groomer) ? p.groomer : '', we = g ? `${g} has` : 'We have', yes = ((apT(f).who || {}).talked || [])[0] === 'yes';
     const kind = !x.side ? 'first' : x.side === 'r' ? 'r' : n > 2 || allSteps(rootOf(f)).some(y => y.side === 'r' && y.n === x.from) ? 'last' : 's';
     const T = {
-      lead: { first: yes ? [`Still looking for a groomer for ${pet}?`, `You asked us about a groom for ${pet} a while ago, and we never found a time. Would you like to try again?`] : isFresh(f) ? [`A groom for ${pet}`, `Thanks for reaching out about a groom for ${pet}. Which day suits you?`] : [`Sorry for the late reply`, `You asked us about a groom for ${pet}, and nobody got back to you. I’m sorry about that. Do you still need one?`],
+      lead: { first: yes ? [`Still looking for a groomer for ${pet}?`, `You asked us about a groom for ${pet} a while ago, and we never found a time. Would you like to try again?`] : isFresh(f) ? [`A groom for ${pet}`, `Thanks for reaching out about a groom for ${pet}. Which day suits you?`] : [`Still need a groom for ${pet}?`, `You asked us about a groom for ${pet} a while ago, and we never got you booked. I’m sorry about that. Do you still need one?`],
         s: [`Does ${pet} still need a groom?`, `Does ${pet} still need a groom? We have an opening Tuesday at 2:00 PM.`], r: [`A time for ${pet}`, `No rush at all. Did you get a chance to think about ${pet}’s groom? We still have openings this week.`], last: [`We’d still love to meet ${pet}`, `We’d still love to meet ${pet}. Tell me a day that works and I’ll find an opening.`] },
       winback: { first: [`Is ${pet} ready for a freshen-up?`, `It’s been a while since ${pet}’s last groom, and ${g || 'our team'} would love to see ${pet} again. Would you like a time this week?`], s: [`A spot for ${pet}`, `${g ? `${g} still has` : 'We still have'} an opening this week. Shall I keep it for ${pet}?`], r: [`A time for ${pet}`, `No rush at all. Would another day or time work better for ${pet}?`], last: [`Whenever ${pet} is ready`, `We’d love to see ${pet} again whenever you’re ready. Tell me a day and I’ll find a time.`] },
       rebook: { first: [`${pet} is due for a groom`, `${pet} is about due for a groom. ${we} openings Tuesday at 2:00 PM and Saturday at 10:30 AM. Does one of those work?`], s: [`A spot for ${pet} on Saturday`, `${we} an opening Saturday. Want me to save it for ${pet}?`], r: [`A time for ${pet}`, `Did you find a day that works for ${pet}? I can look for another time${g ? ` with ${g}` : ''}.`], last: [`${pet} is overdue for a groom`, `It’s been a while since ${pet}’s last groom${g ? ` with ${g}` : ''}. Longer gaps can mean matting and a longer appointment.`] },
@@ -6314,7 +6343,7 @@
   }
 
   /* ── The flow on the left ── */
-  const ICO2 = { date: '<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5V5M10.5 2.5V5"/>', who: '<circle cx="8" cy="5.2" r="2.5"/><path d="M3.2 13.4c.5-2.7 2.4-4.2 4.8-4.2s4.3 1.5 4.8 4.2"/>', team: '<circle cx="6" cy="5.4" r="2.1"/><path d="M2 12.8c.4-2.3 2-3.5 4-3.5s3.6 1.2 4 3.5M10.4 3.5a2.1 2.1 0 0 1 0 3.9M11.6 9.6c1.3.5 2.1 1.6 2.4 3.2"/>', same: '<path d="M3 8a5 5 0 0 1 8.6-3.4L13 6M13 3v3h-3M13 8a5 5 0 0 1-8.6 3.4L3 10M3 13v-3h3"/>' };
+  const ICO2 = { plus: '<path d="M8 3v10M3 8h10"/>', date: '<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5V5M10.5 2.5V5"/>', who: '<circle cx="8" cy="5.2" r="2.5"/><path d="M3.2 13.4c.5-2.7 2.4-4.2 4.8-4.2s4.3 1.5 4.8 4.2"/>', team: '<circle cx="6" cy="5.4" r="2.1"/><path d="M2 12.8c.4-2.3 2-3.5 4-3.5s3.6 1.2 4 3.5M10.4 3.5a2.1 2.1 0 0 1 0 3.9M11.6 9.6c1.3.5 2.1 1.6 2.4 3.2"/>', same: '<path d="M3 8a5 5 0 0 1 8.6-3.4L13 6M13 3v3h-3M13 8a5 5 0 0 1-8.6 3.4L3 10M3 13v-3h3"/>' };
   const blkIco = k => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO2[k] || FLOW_ICO[k]}</svg>`;
   // Who is on the list, as the task's own settings say it, before any tag
   function whoBase(f) {
@@ -6322,7 +6351,7 @@
     return { winback: () => (o.lapsed === 'year' ? 'Away twice their usual gap, under a year' : 'Away twice their usual gap'), recurring: () => (f.blk ? '' : o.after === 'reg' ? 'Every regular' : 'Comes like clockwork'), fill: () => (o.who === 'due' ? 'Due this week' : 'Due or overdue'), holiday: () => (o.who === 'regulars' ? 'Regulars I can contact' : 'Clients on a recurring schedule') }[baseOf(f)];
   }
   function whoSay(f, who = apT(f).who || {}, pane = 0) {
-    const pick = groupsOf(baseOf(f), pane).map(g => [g, who[g[0]] || []]).filter(x => x[1].length).map(([g, v]) => (g[2] ? g[2].filter(y => v.includes(y[0])).map(y => (g[0] === 'talked' ? (y[0] === 'no' ? 'Never talked' : 'Talked, didn’t book') : y[0] === 'all' ? (f === OLDER ? 'All older leads' : 'All leads') : y[1])) : g[0] === 'breed' && v.length > 2 ? [`${v.length} breeds`] : v).join(' or '));
+    const pick = groupsOf(baseOf(f), pane).map(g => [g, who[g[0]] || []]).filter(x => x[1].length).map(([g, v]) => (g[2] ? g[2].filter(y => v.includes(y[0])).map(y => (g[0] === 'talked' ? (y[0] === 'yes' ? 'Talked, didn’t book' : 'No conversation yet') : y[1])) : g[0] === 'breed' && v.length > 2 ? [`${v.length} breeds`] : v).join(' or '));
     if (!pane && whoBase(f) && whoBase(f)()) pick.unshift(whoBase(f)());
     return pick.length ? pick.join(' · ') : pane ? (baseOf(f) === 'holiday' ? 'Every holiday' : 'Any day with room') : 'Everyone';
   }
@@ -6337,7 +6366,8 @@
     // The part everyone goes through
     if (top === root) {
       if (B.start) out.push(['s2', [card(2, 'trg', b === 'holiday' ? 'date' : 'bolt', B.start, esc(whoSay(f, apT(f).who, 2))), ...under(2)], 'bk-cell']);
-      out.push(['s0', [...(B.start ? [wait('')] : []), card(0, B.start ? '' : 'trg', 'who', B.type, `${esc(whoSay(f))}`), ...under(0)], 'bk-cell']);
+      out.push(['s0', [...(B.start ? [wait('')] : []), b === 'blank' ? card(0, 'draft', 'who', 'Who', 'Not chosen yet') : card(0, B.start ? '' : 'trg', 'who', B.type, `${esc(whoSay(f))}`), ...under(0)], 'bk-cell']);
+      if (root.o.first === 'none') return [...out, [`s${root.id}`, [wait(''), card(root.id, 'draft', 'plus', WAY_NAME.none, 'Not chosen yet'), ...under(root.id)], 'bk-cell']];
       out.push([`s${root.id}`, [wait(flowWhen(f)), act(root, root.o.first === 'team' ? 'I stay quiet until they’re done' : miss || ''), ...under(root.id)], 'bk-cell']);
       if (root.o.first === 'team') return [...out, ['e', '<span>End</span>', 'bk-end']];
       if (b === 'holiday') return [...out, ['e', '<span>End</span>', 'bk-end']];      // a greeting: nothing more goes out when nobody replies
@@ -6392,7 +6422,7 @@
   function whoPane(f, rows = [], pane = 0) {
     const t = apT(f), b = baseOf(f), who = t.whoDraft || t.who, m = members(f, who), names = onList(m) + m.skipped.length + m.left.length, real = m.wait.some(x => x.real), few = PHONE.matches && !t.allNames && !real && names > 5, long = !PHONE.matches && !t.allNames && !real && names > WHO_MAX * 2;      // with real clients waiting, only they are named
     const groups = groupsOf(b, pane).map(g => {
-      const one = g[0] === 'age', on = (who[g[0]] || []).length ? who[g[0]] : one ? ['all'] : [], opts = optLabels(b, g, m.all).filter(o => !one || f !== OLDER || o[0] !== 'now'), fold = !g[2] && opts.length > 4 && !(t.openTag || {})[g[0]], shown = fold ? opts.filter(o => on.includes(o[0])) : opts;
+      const one = g[0] === 'age', on = (who[g[0]] || []).length ? who[g[0]] : one ? ['all'] : [], opts = optLabels(b, g, m.all), fold = !g[2] && opts.length > 4 && !(t.openTag || {})[g[0]], shown = fold ? opts.filter(o => on.includes(o[0])) : opts;
       if (!opts.length) return '';
       return `<div class="bk-tags"><span class="set-label">${g[1]}</span><span class="sk-chips">${shown.map(([v, l]) => `<button class="sk-chip ${on.includes(v) ? 'on' : ''}" data-bktag="${g[0]}:${esc(v)}" type="button" aria-pressed="${on.includes(v)}">${esc(l)}</button>`).join('')}${fold ? `<button class="sk-chip more" data-bktags="${g[0]}" type="button">${on.length ? 'Change' : 'Choose'} ▾</button>` : ''}</span></div>`;
     }).join('');
@@ -6430,6 +6460,8 @@
     const seg = setSeg, row = setRow, own = (key, small, label) => ownRow(f, key, small, label);
     const head = (a, c = '') => ['h', `<b>${a}</b>${c ? `<span class="set-none">${c}</span>` : ''}`, 'bk-h'];
     const says = (list, at) => list.map(([l, text], k) => [`msg${at}${k}`, panelMsg(f, `p${at}:${k}:${l}`, l, text), 'set-sec sp-msg']);
+    if (i === 0 && f.scratch) return [...last, ['h', `<b>Who</b>${b === 'blank' ? '' : `<span class="bk-n"><b>${onList(members(f, t.whoDraft || t.who))}</b> on the list</span>`}`, 'bk-h keep who'], ['name', blankName(f), 'bk-own-row'], ...(f.draft ? [['from', blankFrom(f), 'bk-own-row']] : []),
+      ...(b === 'blank' ? [] : whoPane(f, b === 'winback' ? [own('lapsed')].filter(Boolean) : []))];
     if (i === 0) return [...last, ['h', `<b>Who</b><span class="bk-n"><b>${onList(members(f, t.whoDraft || t.who))}</b> on the list</span>`, 'bk-h keep who'], ...whoPane(f, b === 'lead' || (f.blk && b === 'recurring') ? [] : ['lapsed', 'after', 'who'].filter(k => STEP_SETS[b][0].includes(k)).map(k => own(k)).filter(Boolean))];
     if (i === 2) return [...last, head(B.start), ...whoPane(f, b === 'fill' ? [own('light')].filter(Boolean) : [], 2)];
     if (i === 5) return [...last, head('4–5 stars'), ['set', [own('site'), own('c2when'), own('c2by')].filter(Boolean), 'set-sec'], ...says(STEP_MSGS.review[2](t.opts), 5)];
@@ -6440,6 +6472,7 @@
     const num = (k, label) => `<label><input class="sp-amt" data-bkwhen="${k}" type="number" min="0" step="1" value="${n[k]}" aria-label="${label}">${label}</label>`;
     const ways = share ? [['call', 'Call'], ['text', 'Text']] : first && !f.blk ? f.settings.find(y => y.key === 'c1by').options : [['text', 'Text'], ['call', 'Call'], ['email', 'Email'], ...(b === 'review' || b === 'fill' || b === 'holiday' ? [] : [['team', 'Pass to the team']])].filter(y => b !== 'holiday' || y[0] !== 'call');
     // The hours of the day sit next to the days. Leads don't have them: a new lead hears back at once
+    if (by === 'none') return [...last, head('First action'), ['set', [row('how', 'How', seg(ways, by, v => `data-bkhow="${i}:${v}"`))], 'set-sec']];
     const tod = hasTod(f, n) ? `<select data-bktod="${i}" aria-label="Time of day">${[['any', '9 AM–7 PM'], ['am', '9 AM–noon'], ['pm', 'Noon–4 PM'], ['eve', '4–7 PM']].map(([v, l]) => `<option value="${v}"${o.c1tod === v ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '';
     const when = first && b === 'rebook' ? `${num('d', 'days')}${n.d ? seg([['1', 'before'], ['0', 'after']], n.before ? '1' : '0', v => `data-bkbefore="${i}:${v}"`) : ''}<span>the due date</span>`
       : first && b === 'holiday' ? `${num('d', 'days')}<span>before the holiday</span>`
@@ -6473,7 +6506,7 @@
     const cap = `${val(f.message.label || '', f)} · example for ${f.message.who}`, usual = share || (first && ownMessage(baseF(f), 1, o)), msgs = share || (first && by !== 'team') ? STEP_MSGS[b][1](o).map(([l, text], k) => [`1:${k}:${by}`, l, text]) : [[`n${i}:${by}`, ...stepText(f, x)]];
     return [...last, head(WAY_NAME[by]), ['set', rows.filter(Boolean), 'set-sec'],
       ...(usual ? [['say', panelSay(f, t.say, o, cap), 'set-sec sp-msg']] : []),
-      ...msgs.map(([key, l, text], k) => [`msg${k}`, panelMsg(f, key, l, text), 'set-sec sp-msg']),
+      ...(f.scratch && by !== 'team' ? [['msg0', blankMsg(f, `n${i}:${by}`, by === 'call' ? 'What I say on the call' : by === 'email' ? 'Email' : 'Text'), 'set-sec sp-msg']] : msgs.map(([key, l, text], k) => [`msg${k}`, panelMsg(f, key, l, text), 'set-sec sp-msg'])),
       ...(first && by !== 'team' && STEP_MSGS[b][3] ? [['bookh', foldBtn('data-bkbooked', 'Once they’re booked', t.booked), 'bk-part'], ...(t.booked ? [['bookset', [own('c3when'), own('c3by')].filter(Boolean), 'set-sec'], ...says(STEP_MSGS[b][3](t.opts), 4)] : [])] : []),
       ...(x.side ? [['cut', `<button class="btn btn-text btn-sm" data-bkcut="${i}" type="button">Remove this step</button>`]] : [])];
   }
@@ -6488,22 +6521,22 @@
     const t = apT(f), b = baseOf(f), on = t.on, list = PHONE.matches, has = i => (i === 2 ? !!BLK[b].start : i === 5 || i === 6 ? b === 'review' : !!findStep(f, i));
     if (state.panelStep > 0 && !has(state.panelStep)) state.panelStep = list ? -1 : 1;
     if (state.panelStep < 0 && !list) state.panelStep = BLK[b].start ? 2 : 0;
-    const sel = state.panelStep, pane = i => blkPane(f, i), rules = extraRules(f.id), conv = state.chat.convo && state.chat.convo.id === f.id;
+    const needs = blankNeeds(f), sel = state.panelStep, pane = i => blkPane(f, i), rules = extraRules(f.id), conv = state.chat.convo && state.chat.convo.id === f.id;
     const limits = [...(b === 'holiday' ? [] : [`Usually ${days(isFresh(f) ? GAPS.other : gapOf(f, 's'))} apart, ${days(GAPS.replied)} once they’ve replied. You can set any time for each step`, `At most ${GAPS.most} contacts with no reply`]), '9 AM–7 PM only', 'Calls and texts only to clients who can get marketing texts, emails to the email-only ones. The rest go on the front desk’s list', 'Every message has an opt-out', 'AI calls say they’re AI', ...(b === 'review' ? [] : ['No offer unless you set one', 'One offer per client, used once']), ...f.settings.filter(x => x.fixed).flatMap(x => x.fixed.split(' · ')).filter(x => !/^(one per client|skips anyone your (mass texts|text campaigns)|only clients who can get)/.test(x)).map(cap)];
     const body = k => back.querySelector(k), at = ['.bk-col', '.bk-pane', '.set-body', '.sp-pop'].map(k => [k, body(k) && body(k).scrollTop]), was = back.sel;
     const key = back.contains(document.activeElement) && ['pstep', 'setopt', 'setamt', 'bkhow', 'bkset', 'bktod', 'bkbefore', 'bktag', 'bkr', 'bkwhen', 'bkpace', 'bkpacen'].map(k => [k, document.activeElement.dataset[k]]).find(x => x[1] !== undefined);
     const rulesPart = ['rules', `<span class="set-cap">Extra rules</span>${rules.length ? rules.map((r, i) => `<span class="set-rule"><span>${esc(r.text)}</span><button class="x-btn" data-delrule="${i}" type="button" aria-label="Remove this rule">✕</button></span>`).join('') : ''}`, 'set-sec sp-rules'];
     patch(back.firstElementChild, [
-      ['head', `<span class="fd-ico ${f.find.tone}">${icon(f.find.icon)}</span><div class="set-id"><h2 class="panel-title">${esc(f.name)}${on ? '<span class="tag success">On</span>' : f.draft ? '<span class="tag neutral">Not on yet</span>' : ''}</h2></div><button class="x-btn" data-panelclose="1" type="button" aria-label="Close">✕</button>`, 'set-head'],
+      ['head', `<span class="fd-ico ${f.find.tone}">${icon(f.find.icon)}</span><div class="set-id"><h2 class="panel-title">${esc(f.name || SCRATCH_NAME)}${on ? '<span class="tag success">On</span>' : f.draft ? '<span class="tag neutral">Not on yet</span>' : ''}</h2></div><button class="x-btn" data-panelclose="1" type="button" aria-label="Close">✕</button>`, 'set-head'],
       ['body', [['col', [...(list && t.last && t.last.at === -1 ? [['last', savedLine(t.last, 1), 'bk-last pin']] : [])/* a phone, with every block folded: no pane to say it in */, ...blkFlow(f, pane), ...(rules.length ? [rulesPart] : [])], 'bk-col'], ...(list ? [] : [[`pane${sel}`, pane(sel), 'bk-pane']])], 'set-body bk'],
-      ['foot', [['left', `<button class="sp-lim" data-plim="1" type="button" aria-expanded="${state.panelLim}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Always-on rules</button>${isAdded(f) && !f.draft && t.from != null ? `<button class="link" data-bkremove="${f.id}" type="button">Remove</button>` : ''}${on ? '' : '<span class="foot-note">Nothing is sent until you turn it on.</span>'}`, 'sp-left'],
+      ['foot', [['left', `<button class="sp-lim" data-plim="1" type="button" aria-expanded="${state.panelLim}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Always-on rules</button>${isAdded(f) && !f.draft && t.from != null ? `<button class="link" data-bkremove="${f.id}" type="button">Remove</button>` : ''}${on ? '' : needs.length ? `<span class="foot-note">Still needed: <b>${needs.join(', ')}</b></span>` : '<span class="foot-note">Nothing is sent until you turn it on.</span>'}`, 'sp-left'],
         ...(state.panelLim ? [['pop', [
           ['share', '<b class="bk-h2">The same in every Autopilot</b>'],
           ...((apT(leadF()).last || {}).at === 'share' ? [['saved', savedLine(apT(leadF()).last, 'share'), 'bk-last']] : []),
           ['set', [ownRow(f, 'book'), ownRow(f, 'askto')].filter(Boolean), 'set-sec'],
           ['limits', `<ul>${limits.map(x => `<li>${x}</li>`).join('')}</ul>`, 'bk-part'],
           ['always', `${foldBtn('data-bkalways', 'What I always do', t.always)}${t.always ? `<ul>${ALWAYS_DO.map(([a, c]) => `<li><b>${a}:</b> ${c}</li>`).join('')}</ul>` : ''}`, 'bk-always']], 'sp-pop']] : []),
-        ['btns', `${askGA()}${on || (f.id === 'older' && started(f)) ? '<button class="btn btn-primary" data-panelclose="1" type="button">Done</button>' : `<button class="btn btn-text" data-panelclose="1" type="button">Not now</button><button class="btn btn-primary" data-panelgo="${f.id}" type="button">Turn on</button>`}`, 'btn-row']], 'set-foot']
+        ['btns', `${askGA()}${on ? '<button class="btn btn-primary" data-panelclose="1" type="button">Done</button>' : `<button class="btn btn-text" data-panelclose="1" type="button">Not now</button><button class="btn btn-primary" data-panelgo="${f.id}" type="button"${needs.length ? ' disabled' : ''}>Turn on</button>`}`, 'btn-row']], 'set-foot']
     ]);
     at.forEach(([k, y]) => { const el = body(k); if (el && y && (k !== '.bk-pane' || was === sel)) el.scrollTop = y; });
     if (key && !back.contains(document.activeElement)) { const el = back.querySelector(`[data-${key[0]}="${CSS.escape(key[1])}"]`); if (el) el.focus({ preventScroll: true }); }
@@ -6530,10 +6563,10 @@
   const PICK_EG = 'Win back clients who see Vlad';
   function pickPanel(back) {
     if (back.dataset.id !== 'pick') { back.dataset.id = 'pick'; back.innerHTML = '<div class="set blocks pick" role="dialog" aria-modal="true" aria-label="New Autopilot"></div>'; }
-    const count = id => blkFlows().filter(f => baseOf(f) === id && !f.draft && apT(f).on).length;
+    const count = id => blkFlows().filter(f => (f.scratch ? 'blank' : baseOf(f)) === id && !f.draft && apT(f).on).length, own = count('blank');
     patch(back.firstElementChild, [
       ['head', '<div class="set-id"><h2 class="panel-title">What do you want to get done?</h2></div><button class="x-btn" data-panelclose="1" type="button" aria-label="Close">✕</button>', 'set-head'],
-      ['body', [['list', TASKS7.map(([id, label]) => { const n = count(id); return `<button class="bk-task" data-bkpick="${id}" type="button"><span class="fd-ico ${flowById(id).find.tone}">${icon(flowById(id).find.icon)}</span><b>${label}</b><small>${n ? `${n} on now` : ''}</small></button>`; }).join(''), 'bk-tasks'],
+      ['body', [['list', TASKS7.map(([id, label]) => { const n = count(id); return `<button class="bk-task" data-bkpick="${id}" type="button"><span class="fd-ico ${flowById(id).find.tone}">${icon(flowById(id).find.icon)}</span><b>${label}</b><small>${n ? `${n} on now` : ''}</small></button>`; }).join('') + `<button class="bk-task" data-bkblank="1" type="button"><span class="fd-ico slate">${icon('plus')}</span><b>Start from scratch</b><small>${own ? `${own} on now` : ''}</small></button>`, 'bk-tasks'],
         ['say', `<span class="set-none">Or say it in the chat:</span><button class="sk-chip" data-bksay="1" type="button">“${PICK_EG}”</button>`, 'bk-eg']], 'set-body']
     ]);
   }
@@ -6578,7 +6611,7 @@
     return `${start} No reply: ${more.length ? more.map(x => pl(x.n)).join(', then ') : 'I stop there'}. ${B.r}: ${r ? pl(r) : 'I stop there'}.`;
   }
   const listOr = l => (l.length > 3 ? 'each holiday' : l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l[0]);
-  // The page of an Autopilot that only holds its list (Older leads, the ones made by chat, openings and holidays): the same numbers and columns as the others
+  // The page of an Autopilot that only holds its list (the ones made by chat, openings and holidays): the same numbers and columns as the others
   function blkParts(f) {
     const t = apT(f), m = members(f), b = baseOf(f), ui = taskUi(`ap:${f.id}`), root = rootOf(f), fin = ui.tab === 'done';
     const nums = [['', 'Waiting', m.wait.length + m.later.length, 'wait', 'Not contacted yet'], ...stepNums(f, { 0: m.in.length }), ...(m.team.length ? [['side', `With ${teamNameOf(f)}`, m.team.length, 'team', 'Your team has them']] : []), ['won', flowById(b).score ? flowById(b).score.done : 'Booked', 0, b === 'review' ? 'star' : 'booked', wonSay(f, 0)]];      // nobody in the script books from these lists
@@ -6597,11 +6630,11 @@
   }
   const teamNameOf = f => (baseOf(f) === 'review' ? lowTeam(optsOf(f)) : optsOf(leadF()).askto === 'me' ? BIZ.owner : BIZ.office), lowTeam = o => (o.low === 'office' ? BIZ.office : BIZ.owner);
   function subTabs(x, tab) {
-    return [OLDER, ...made()].filter(f => f.base === x.id && !f.draft && (f.id !== 'older' || started(leadF()))).map(f => { const st = flowStatus(f).label; return tab(f, st === 'Running' ? '' : st); }).join('');
+    return made().filter(f => f.base === x.id && !f.draft).map(f => { const st = flowStatus(f).label; return tab(f, st === 'Running' ? '' : st); }).join('');
   }
   // The list of the seven tasks. Opened by "+ New Autopilot" on the Autopilot page and by the chat, at every step
   function openPick() {
-    Object.assign(state, { panel: 'pick', drawer: null }); Object.assign(state.chat, { convo: null, talk: null, replies: [] }); talkPrune();
+    dropBlank(); Object.assign(state, { panel: 'pick', drawer: null }); Object.assign(state.chat, { convo: null, talk: null, replies: [] }); talkPrune();
     if (PHONE.matches) state.chat.open = false;      // on a phone the chat would cover the list
   }
   /* The ones he added (made by chat, Fill light days, Holiday greetings) are only lists: nothing in the script books from them, so they never change
@@ -6632,14 +6665,7 @@
       state.taught = [...rules, ...state.taught]; state.apFlow = f.id; state.gone = null;
     } };
   }
-  function blkSwitch(f) {
-    if (f.id === 'older') {
-      if (!started(leadF())) return;
-      if (OLDER_T().on) planEnd('old', 'end');
-      else { state.tasks.lead.opts.old = 'yes'; ideaState.old.over = null; }
-    } else { const t = apT(f); t.on = !t.on; }
-  }
-  const OLDER_T = () => state.tasks.older;
+  function blkSwitch(f) { const t = apT(f); t.on = !t.on; }
 
   /* ── Clicks and typed values ── */
   function blkClick(el) {
@@ -6648,6 +6674,8 @@
     if (d.bknew) { openPick(); render(); return; }
     if (d.bkremove) { removeAdded(flowById(d.bkremove)); render(); return; }
     if (d.bkpick) { pickTask(d.bkpick); render(); return; }
+    if (d.bkblank) { startBlank(); render(); return; }
+    if (d.bkbase) { blankWho(f, d.bkbase); render(); return; }
     if (d.bksay) { openChat(); chatMe(PICK_EG); buildHear(PICK_EG); render(); return; }      // it says this in the chat for him
     if (d.bkundo === 'gone') { state.gone.undo(); render(); return; }
     if (d.bkundo) { const T = d.bkundo === 'share' ? apT(leadF()) : t; T.last.undo(); T.last = { text: PUT_BACK, at: d.bkundo === 'share' ? 'share' : state.panelStep }; }
@@ -6682,8 +6710,15 @@
     blkNote(f, 'who', whoNote(f));
     return `${text} ${BLK[baseOf(f)].start && state.panelStep === 2 ? `It’s for: <b>${esc(whoSay(f, apT(f).who, 2))}</b>.` : `The list is now: <b>${esc(whoSay(f))}</b>.`}`;
   }
+  // The name he types: kept letter by letter. The box itself is only drawn again once he leaves it (nameAt)
+  document.addEventListener('input', e => {
+    const f = flowById(state.panel);
+    if (!f || !f.scratch || !(e.target.dataset || {}).bkname) return;
+    if (f.draft || e.target.value.trim()) { f.name = e.target.value.trimStart(); render(); }
+  });
   document.addEventListener('change', e => {
     const d = e.target.dataset || {}, f = isBlk(flowById(state.panel)) ? flowById(state.panel) : null;
+    if (f && d.bkname) { f.name = f.name.trim(); f.nameAt = f.name; return; }
     if (!f || !(d.bkwhen || d.bkamt || d.bktod || d.bkpacen)) return;
     if (d.bkpacen) { const n = Math.round(Number(e.target.value)); if (Number.isSafeInteger(n) && n > 0) setPace(f, n); e.target.value = paceOf(f) || ''; render(); return; }
     if (d.bktod) { const id = Number(d.bktod), v = e.target.value; blkChange(f, id, 'Saved.', () => { findStep(f, id).n.o.c1tod = v; }); stepNote(f, id); render(); return; }
@@ -6707,7 +6742,7 @@
   function whoIn(b, t) {      // the tags in his words
     const w = {}, put = (k, v) => { w[k] = [...new Set([...(w[k] || []), v])]; };
     if (b === 'lead') {
-      if (/\bolder\b|\bold leads?\b|\bmonths ago\b/.test(t)) put('age', 'all');
+      if (/\bolder\b|\bold leads?\b|\bmonths ago\b|\b(?:last|past) (?:3|three) months\b/.test(t)) put('age', 'all');
       else if (/\b(?:last|past) (?:30 days|month|few weeks)\b/.test(t)) put('age', '30');
       else if (/\bjust (?:came|come) in\b|\bnew leads?\b|\bthis week\b/.test(t)) put('age', 'now');
       if (/\bnever (?:talked|heard|got|been)\b|\bnobody (?:answered|replied|called)\b|\bno one (?:answered|replied|called)\b/.test(t)) put('talked', 'no');
@@ -6731,8 +6766,8 @@
   const offerOk = m => !OFFER_MAX[m[0]] || (m[1] >= OFFER_MAX[m[0]][0] && m[1] <= OFFER_MAX[m[0]][1]);
   const offerNo = m => `An offer can be ${m[0] === 'usd' ? `$${OFFER_MAX.usd.join(' to $')}` : `${OFFER_MAX.pct.join('% to ')}%`}, so I didn’t set that one.`;
   function nameIt(f) {
-    if (isSug(f)) return;      // it has its name
-    const w = apT(f).who, age = (w.age || []).map(v => ({ now: 'New leads', 30: 'Recent leads', all: 'All leads' }[v])), more = BLK[f.base].groups.filter(g => g[0] !== 'age').flatMap(g => (g[0] === 'breed' && (w.breed || []).length > 2 ? [`${w.breed.length} breeds`] : w[g[0]] || []).map(v => (g[0] === 'holi' ? HOLIDAYS.find(h => h.key === v).name : g[0] === 'talked' ? (v === 'yes' ? 'talked before' : '') : g[2] ? lowFirst(g[2].find(x => x[0] === v)[1]) : v))).filter(Boolean);
+    if (isSug(f) || f.scratch) return;      // it has its name, or he names it
+    const w = apT(f).who, age = (w.age || []).map(v => ({ now: 'New leads', 30: 'Recent leads', all: 'Leads, last 3 months' }[v])), more = BLK[f.base].groups.filter(g => g[0] !== 'age').flatMap(g => (g[0] === 'breed' && (w.breed || []).length > 2 ? [`${w.breed.length} breeds`] : w[g[0]] || []).map(v => (g[0] === 'holi' ? HOLIDAYS.find(h => h.key === v).name : g[0] === 'talked' ? (v === 'yes' ? 'talked before' : '') : g[2] ? lowFirst(g[2].find(x => x[0] === v)[1]) : v))).filter(Boolean);
     const name = `${f.base === 'lead' ? (age.length === 1 ? age[0] : 'Leads') : { winback: 'Win back', rebook: 'Due reminder', recurring: 'Recurring invite', review: 'Review', fill: 'Fill openings', holiday: 'Holiday greetings' }[f.base]}${more.length ? ` · ${more.join(', ')}` : ''}`;
     const twin = n => blkFlows().concat(FLOWS).some(x => x !== f && x.name === n); let k = 2;
     f.name = twin(name) ? (() => { while (twin(`${name} ${k}`)) k++; return `${name} ${k}`; })() : name;
@@ -6740,6 +6775,7 @@
   const isBuild = () => state.chat.build && flowById(state.chat.build.id);
   function pickTask(id, said = '') {
     if (isBuild()) buildDrop(true);      // one draft at a time
+    dropBlank();
     const t = said, who = whoIn(id, t), src = flowById(id), sug = isSug(src) && !state.tasks[id].on;
     let f = src;
     if (sug) { Object.assign(state.tasks[id], sugFresh(src), { who }); state.chat.build = { id }; }      // the one the weekly report proposes is set up here: no second one next to it
@@ -6780,8 +6816,8 @@
       { key: 'full', at: 1, q: 'If their usual groomer is full that day?', opts: [['Offer another light day', put('full', 'day', 1), 'Good.'], ['Offer another groomer', put('full', 'groomer', 1), 'OK.']] }
     ];
     return [
-      ...(b === 'lead' && !has('age') ? [{ key: 'age', q: 'Which leads?', opts: [['Last 30 days', set('age', ['30']), 'Good.'], ['All', set('age', ['all']), 'OK.'], ['Just came in', set('age', ['now']), 'OK.']] }] : []),
-      ...(b === 'lead' && !has('talked') && !(w.age || []).includes('now') && count({ talked: ['no'] }) && count({ talked: ['yes'] }) ? [{ key: 'talked', q: `There are two kinds here, and they need different words: ${count({ talked: ['no'] })} nobody ever answered, and ${count({ talked: ['yes'] })} who talked with you but didn’t book. Which ones?`, opts: [['Nobody answered', set('talked', ['no']), 'OK. I start with a sorry for the late reply.'], ['Talked, didn’t book', set('talked', ['yes']), 'Good. I pick up where you left off.']] }] : []),
+      ...(b === 'lead' && !has('age') ? [{ key: 'age', q: 'Which leads?', opts: [['Last 30 days', set('age', ['30']), 'Good.'], ['Last 3 months', set('age', ['all']), 'OK.'], ['Just came in', set('age', ['now']), 'OK.']] }] : []),
+      ...(b === 'lead' && !has('talked') && !(w.age || []).includes('now') && count({ talked: ['no'] }) && count({ talked: ['yes'] }) ? [{ key: 'talked', q: `There are two kinds here, and they need different words: ${count({ talked: ['no'] })} with no conversation yet, and ${count({ talked: ['yes'] })} who talked with you but didn’t book. Which ones?`, opts: [['No conversation yet', set('talked', ['no']), 'OK. I start by asking if they still need a groom.'], ['Talked, didn’t book', set('talked', ['yes']), 'Good. I pick up where you left off.']] }] : []),
       ...(b === 'winback' && !has('away') ? [{ key: 'away', q: 'How long since their last visit?', opts: [['4 to 6 months', set('away', ['6']), 'Good.'], ['Up to 3 months', set('away', ['3']), 'OK.'], ['Everyone', () => {}, 'OK, everyone.']] }] : []),
       ...(b === 'review' && !has('visit') ? [{ key: 'visit', q: 'After which visits?', opts: [['First visits', set('visit', ['first']), 'Good. Post-visit review leaves those out.'], ['Regular visits', set('visit', ['reg']), 'OK.']] }] : []),
       ...(b === 'recurring' && !has('n') ? [{ key: 'n', q: 'Which regulars?', opts: [['10 visits or more', set('n', ['10']), 'Good. They know you best.'], ['Under 10 visits', set('n', ['9']), 'OK.']] }] : []),
@@ -6820,6 +6856,7 @@
       { label: 'Turn on', main: true, go: () => buildOn(f, true) }, { label: 'Change something', go: () => talkSay(PHONE.matches ? 'Sure. Tap any block, or tell me here.' : 'Sure. Click any block on the left, or tell me here.', [{ label: 'Turn on', main: true, go: () => buildOn(f, true) }, buildNo]) }, buildNo], plan);
   }
   function buildOn(f, chat) {
+    if (blankNeeds(f).length) return;
     const t = apT(f), ov = overlap(f), m = members(f), n = m.wait.length + m.later.length;
     t.took = tookOf(ov); t.on = true; f.draft = false; addedAt(t);
     if (isSug(f)) Object.assign(t, { later: false }); else t.since = state.week;
@@ -6839,6 +6876,7 @@
     const sug = isSug(f), t = sug ? { ...state.tasks[f.id] } : state.tasks[f.id];
     if (sug) Object.assign(state.tasks[f.id], sugFresh(f));
     state.panel = null; state.made = made().filter(x => x !== f); state.taught = state.taught.filter(x => x.task !== f.id);
+    if (f.scratch) { if (!quiet) chatSay('OK. I didn’t save it, so nothing is sent.'); return; }
     if (!quiet) chatSay('OK. I didn’t turn it on, so nothing is sent.', [{ label: 'Bring it back', go: () => { if (sug) Object.assign(state.tasks[f.id], t); else { state.made = [...made(), f]; state.tasks[f.id] = t; } state.panel = f.id; state.panelStep = PHONE.matches ? -1 : startAt(f); state.chat.build = { id: f.id, asked: {}, n: 3, base: talkBase(f) }; buildCheck('Here it is again. '); } }]);
   }
   // A sentence that asks for a new Autopilot. true = it was one, and it's handled
@@ -6852,8 +6890,9 @@
     const wish = /^(?:i(?:'d like| want| need)(?: you)? to )?(?:write|reach out|contact|text|call|email|invite|win|remind|ask|send|follow up|greet|fill)\b/.test(t) && !!id && !NOT.test(t) && !/\b(?:always|every|first,? then|instead|again)\b/.test(t);
     if (!picking && !asks && !(wish && (['holiday', 'fill'].includes(id) || Object.keys(whoIn(id, t)).length))) return false;
     if (dry) return true;
-    if (id) pickTask(id, t);
-    else if (picking) chatSay('Which one is closest? Autopilot can do these seven. Pick one, or say who you want to reach and why.');
+    if (picking && /\bfrom scratch\b|\bblank\b|\bcustom\b/.test(t)) startBlank();
+    else if (id) pickTask(id, t);
+    else if (picking) chatSay('Which one is closest? Pick one, say who you want to reach and why, or start from scratch.');
     else { openPick(); chatSay('Sure. What do you want to get done?'); }
     return true;
   }
@@ -6921,7 +6960,7 @@
     return m ? numOfWord(m[1]) : null;
   }
   // The Autopilot a number of people a day is for: the one he names, else the one on screen. Neither: 'which'. Not about that at all: null
-  const PACE_NAMES = [['older', /\bold(?:er)? leads?\b/], ['winback', /\bwin[ -]?backs?\b|\blapsed\b/], ['rebook', /\brebook|\boverdue\b|\bdue\b/], ['recurring', /\brecurring\b|\binvites\b/], ['lead', /\bleads?\b/], ['review', /\breviews?\b/], ['fill', /\blight days?\b/], ['holiday', /\bholidays?\b|\bgreetings?\b/]];
+  const PACE_NAMES = [['winback', /\bwin[ -]?backs?\b|\blapsed\b/], ['rebook', /\brebook|\boverdue\b|\bdue\b/], ['recurring', /\brecurring\b|\binvites\b/], ['lead', /\bleads?\b/], ['review', /\breviews?\b/], ['fill', /\blight days?\b/], ['holiday', /\bholidays?\b|\bgreetings?\b/]];
   function paceTask(text) {
     const t = plainSay(text);
     if (state.phase !== 'ready' || ASKING.test(t) || paceIn(t) === null) return null;
@@ -7094,7 +7133,7 @@
       turnTo(0);
       return ask(`The list would be <b>${esc(whoSay(f, next))}</b>: ${n} on it${go ? `, ${go} would leave` : ''}.${was.in.length ? ` The ${was.in.length} in progress finish their steps.` : ''} ${overSayText(ov)}`, 'Change the list', save);
     }
-    if (/\bolder than\b|\bmonths?\b|\bweeks? old\b/.test(t) && b === 'lead' && d !== null) return tell('I can filter leads by Just came in, Last 30 days or All. I can’t use another number of days, so I didn’t change the list.');
+    if (/\bolder than\b|\bmonths?\b|\bweeks? old\b/.test(t) && b === 'lead' && d !== null) return tell('I can filter leads by Just came in, Last 30 days or Last 3 months. I can’t use another number of days, so I didn’t change the list.');
     if (/\btoo (?:many|much|often)\b|\b(?:fewer|less) (?:messages|texts|calls|e-?mails|contact)/.test(t)) {
       const off = line.slice(1);
       if (!off.length) return tell('There’s only the first contact left. To stop that too, use the On switch on its page.');
@@ -7406,13 +7445,13 @@
 
   // Line icons (24 × 24, stroke = currentColor)
   const ICON = {
+    plus: '<path d="M12 5v14M5 12h14"/>',
     call: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
     text: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
     star: '<path d="M12 2.8l2.85 5.9 6.45.9-4.7 4.5 1.15 6.4L12 17.4l-5.75 3.1 1.15-6.4-4.7-4.5 6.45-.9z"/>',
     booked: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
     ok: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
-    older: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',      // Older leads
     wait: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     team: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
     lead: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
@@ -7945,7 +7984,7 @@
     const t = state.tasks[f.id];
     const st = flowStatus(f);
     // Results exist only one week in, and only for a task that ran.
-    const note = f.id === 'older' && !state.tasks.lead.on ? '<b>Runs while New lead follow-up is on.</b> Turn that on first.' : state.week === 1 && t.ran ? `<b>This week:</b> ${f.result}`
+    const note = state.week === 1 && t.ran ? `<b>This week:</b> ${f.result}`
       : t.on ? `<b>${(t.at == null ? dayOf(state.sim.now) === 0 : dayOf(t.at) === dayOf(state.sim.now)) ? 'Starts today' : `Started ${t.at == null ? 'Monday' : dowOf(t.at)}`}.</b> First results come in your weekly report.`
       : '';      // paused or not on: the status tag and the switch already say it
     const parts = view ? taskParts(view) : DAILY.includes(f) || (isSug(f) && !sugTasks[f.id].on) ? [['plan0', `<div class="ln-plan">${leadLine(f)}</div>`]] : blkParts(f);
@@ -8125,6 +8164,8 @@
   const FINDINGS = () => {
     const n = x => x.toLocaleString('en-US'), img = label => `role="img" aria-label="${label}"`;
     const rows = list => { const top = Math.max(...list.map(x => x[1])); return `<div class="gv-plot gv-bars line" ${img(list.map(x => `${x[2]}: ${n(x[1])}`).join('; '))}>${list.map(([cls, v, label]) => `<span>${label}<b>${n(v)}</b><i class="${cls}" style="width:${(v / top * 100).toFixed(1)}%"></i></span>`).join('')}</div>`; };
+    // the same people split two ways: [label, [[cls, n, words]]], every bar the full width
+    const splits = list => `<div class="gv-plot gv-splits tnum">${list.map(([label, parts]) => `<div class="gv-split"><span>${label}</span><div ${img(`${label}: ${parts.map(x => `${x[1]} ${x[2]}`).join(', ')}`)}>${parts.map(([c, v, t]) => `<span style="flex:${v} 1 0"><i class="${c}"></i><small><b>${v}</b> ${t}</small></span>`).join('')}</div></div>`).join('')}</div>`;
     // columns with the number on top: list as in rows, tall = the highest one in px
     const cols = (list, tall, cls = '') => { const top = Math.max(...list.map(x => x[1])); return `<div class="gv-plot ${cls}" ${img(list.map(x => `${x[2]}: ${n(x[1])}`).join('; '))}><div class="gv-cols">${list.map(([c, v]) => `<span><b>${n(v)}</b><i class="${c}" style="height:${Math.max(Math.round(v / top * tall), 3)}px"></i></span>`).join('')}</div><div class="gv-x">${list.map(x => `<small>${x[2]}</small>`).join('')}</div></div>`; };
     const key = list => `<div class="gv-key">${list.map(([cls, x]) => `<span><i class="${cls}"></i>${x}</span>`).join('')}</div>`;
@@ -8134,49 +8175,40 @@
     const petSays = x => (short(x) ? `<b>Due ${longDay(x.due)}.</b> The reminder went out on ${longDay(x.sent)}, <b>${weeks(RHYTHM.rule - x.every)} weeks late</b>. Nothing since.` : `<b>Not due until ${longDay(x.due)}.</b> The reminder went out on ${longDay(x.sent)}, <b>${weeks(x.every - RHYTHM.rule)} weeks early</b>.`);
     // the next 14 days: orange only for this week. Open days further out are normal
     const top = Math.max(...DAYS.map(x => Math.max(x.full, x.booked))), px = v => Math.round(v / top * 122), tip = x => `${dayName(x.d)}: ${x.closed ? 'closed' : `${x.booked} booked, about ${x.open} open`}`;
-    const after = DAYS.filter(x => x.d > 25), afterBooked = after.reduce((a, x) => a + x.booked, 0);
     return [
       ['What holds you back', [
-        { id: 'leads', flow: 'lead', title: 'Leads your team hasn’t texted', big: N.leadsUnanswered, unit: `of the ${N.leadsNotBooked} who didn’t book`,
-          plot: rows([['data', K.leadsBooked, 'Booked'], ['data', K.leadsTexted, 'Texted, not booked'], ['act', N.leadsUnanswered, 'No text from your team']]),
-          note: `<span>${N.leads} new leads, last 8 weeks</span>`,
-          help: `<b>About ${money(K.worth.leads)} a year</b> if 1 in 10 of all ${N.leadsNotBooked} books, at this pace (estimate).`,
-          more: [`<b>The estimate.</b> It covers everyone who didn’t book, not only the ${N.leadsUnanswered}. ${N.leadsNotBooked} in 8 weeks is about ${Math.round(N.leadsNotBooked / 8 * 5.2) * 10} a year. If 1 in 10 more books (our assumption), first visit only, that’s about ${money(K.worth.leads)}.`, '<b>“We may have phoned them.”</b> Possible. Calls from the shop aren’t in the data.', `The other ${K.leadsTexted} waited ${N.leadsFirstText} for the first text (middle value). I answer within 5 minutes, or at 9 AM if they come at night.`] },
-        { id: 'nonext', flow: 'rebook', title: 'Regulars with no next visit', big: K.regularsNothing, unit: `of ${n(N.regulars)} regulars`,
+        { id: 'leads', title: 'Follow-up texts come late, and mostly once', big: N.leadsFirstText.replace('about ', '~'), unit: 'typical wait for your team’s first text',
+          plot: splits([['First text took', [['pale', N.leadsWait[0], 'in 4 hours'], ['data', N.leadsWait[1], '4–24 hours'], ['act', N.leadsWait[2], 'over a day']]],
+            ['Texts they got', [['data', K.leadsTexted - N.leadsTextedOnce, 'got 2–3'], ['act', N.leadsTextedOnce, 'got only one']]]]),
+          note: `<span>The <b>${K.leadsTexted}</b> new leads your team texted who didn’t book, last 8 weeks</span><span>Calls aren’t in this data</span>`,
+          help: `<b>I reply within minutes in the daytime, offer open times, and follow up if there’s no answer.</b> About ${money(K.worth.leads)} a year if 1 in 10 of all ${N.leadsNotBooked} who didn’t book does, at this pace (estimate).` },
+        { id: 'nonext', title: 'Regulars with no next visit', big: K.regularsNothing, unit: `of ${n(N.regulars)} regulars`,
           plot: `<div class="gv-plot gv-bar" ${img(`${K.regularsNothing} regulars have nothing booked, ${K.regularsBooked} have a next visit`)}><span style="flex:${K.regularsNothing} 1 0"><i class="act"></i><small><b>${K.regularsNothing}</b>nothing booked</small></span><span style="flex:${K.regularsBooked} 1 0"><i class="data"></i><small><b>${K.regularsBooked}</b>booked</small></span></div>`,
           note: '<span>Without a date, they come back later.</span>',
-          help: `<b>About ${money(K.worth.noDate)} a year</b> if I win back a quarter of that lost time (estimate).`,
-          more: [`<b>The estimate.</b> In the past year, regulars left ${n(K.noDate.visits)} times with nothing booked. They came back about ${Math.round(K.noDate.later)} days later than those with a date, on a usual gap of ${K.noDate.gap} days. That’s at most ${money(K.worth.noDateMost)} a year. I count one quarter of it, which is our assumption.`, '<b>“They’ll book when they’re ready.”</b> Most do. People who book ahead are also keener to begin with, so I don’t count the full difference.', `<b>Some tried.</b> ${K.lost} times in the past year, someone looked for a time online, left, and had nothing booked two weeks later. ${K.lostClients} of those were existing clients.`] },
-        { id: 'lapsed', flow: 'winback', title: 'Lapsed clients to win back', big: N.lapsed, unit: 'by how I can reach them',
+          help: `<b>About ${money(K.worth.noDate)} a year</b> if I win back a quarter of that lost time (estimate).` },
+        { id: 'lapsed', title: 'Lapsed clients to win back', big: N.lapsed, unit: 'by how I can reach them',
           plot: cols(reach, 72),
           note: `<span><b>${N.stopped}</b> of them were regulars a year ago.</span>`,
-          help: `<b>About ${money(K.worth.stopped)} a year</b> from those old regulars alone (estimate).`,
-          more: [`<b>The estimate.</b> It covers the ${N.stopped} old regulars, not all ${N.lapsed}. I can contact ${N.stoppedReach} of them. If 1 in 10 more comes back (our assumption), at 4 visits a year and ${money(N.avgVisit)} a visit, that’s about ${money(K.worth.stopped)}.`, '<b>“Some moved away, or lost their dog.”</b> True. Clients whose pets are all marked as passed away are already left out, and that’s why I count only 1 in 10.', `You also gained ${N.newRegulars} new regulars, so the total hardly moved: ${n(N.regularsBefore)} a year ago, ${n(N.regulars)} now.`, 'Lapsed means nothing booked, and away for more than twice their own usual gap.'] }
+          help: `<b>About ${money(K.worth.stopped)} a year</b> from those old regulars alone (estimate).` }
       ]],
       ['Where you can grow', [
-        { id: 'sooner', flow: 'rebook', title: 'Spot clients slipping away sooner', big: N.overdue, unit: 'regulars are past their usual time, with nothing booked',
+        { id: 'sooner', title: 'Spot clients slipping away sooner', big: N.overdue, unit: 'regulars are past their usual time, with nothing booked',
           plot: `<div class="gv-plot gv-pets">${RHYTHM.pets.map((x, k) => `<div class="gv-pet"><span><b>${x.pet}</b>about every ${weeks(x.every)} weeks</span><div class="gv-line" ${img(`${x.pet}: due ${x.every} days after the last visit. The 8-week reminder goes out at ${RHYTHM.rule} days`)}><i class="data" style="width:${at(x.every)}"></i>${short(x) ? `<i class="act" style="left:${at(x.every)};width:${at(RHYTHM.rule - x.every)}"></i>` : ''}<i class="rule" style="left:${at(RHYTHM.rule)}"></i><i class="dot" style="left:${at(x.every)}"></i>${k ? '' : `<em style="left:${at(x.every)}">Due</em><em class="rule" style="left:${at(RHYTHM.rule)}">Your 8-week reminder</em>`}</div><span>${petSays(x)}</span></div>`).join('')}</div>`,
           note: `<span>Only about <b>1 in ${Math.round(N.regulars / K.gapClose)}</b> regulars comes at the 8-week point.</span>`,
-          help: `<b>I go by each pet’s own rhythm, not one rule for all.</b> About ${money(K.worth.reminder)} at stake now (estimate).`,
-          more: [`<b>The estimate.</b> ${N.overdue} regulars are late today. In the past, ${100 - K.overdueBack}% of clients like them weren’t back 8 weeks later. One visit each at ${money(N.avgVisit)} is about ${money(K.worth.reminder)}.`, `<b>“Most of them come back anyway.”</b> Yes, ${K.overdueBack}% do, and they’re left out. I can text or email ${N.overdueReach} of the ${N.overdue} today. The front desk has to ask the rest.`, `<b>The 8-week point.</b> ${K.gapClose} of ${n(N.regulars)} regulars come every 7 to 9 weeks. ${K.gapSooner} come sooner, ${K.gapLater} come later.`, `Murphy and Joey are two of your clients’ dogs. The lines count days since the last visit. Murphy is on the lapsed list by now, not one of the ${N.overdue}.`] },
-        { id: 'standing', flow: 'recurring', title: 'Almost nobody has a standing spot', big: N.recurring, unit: 'clients are on a recurring schedule',
+          help: `<b>I go by each pet’s own rhythm, not one rule for all.</b> About ${money(K.worth.reminder)} at stake now (estimate).` },
+        { id: 'standing', title: 'Almost nobody has a standing spot', big: N.recurring, unit: 'clients are on a recurring schedule',
           plot: cols([['data', N.regulars, 'Your regulars'], ['act', N.recurring, 'Clients on a recurring schedule']], 104, 'two'),
           note: `<span>Regulars come <b>every ${K.regularsEvery} weeks</b></span><span>Clients book <b>about ${K.leadTime} days ahead</b></span>`,
-          help: '<b>A standing spot saves booking every visit one by one.</b> I offer it to the clients who already come like clockwork.',
-          more: [`<b>Why no dollar amount.</b> These clients come anyway. What you save is the booking: ${N.clockwork} clients come like clockwork and made about ${n(K.clockVisits)} visits in the past year. Only ${N.clockOn} of them are on a schedule.`, `<b>“They come anyway, so why bother?”</b> It may help them stay on time. Regulars who left with the next visit booked were back on time ${K.backBooked}% of the time, against ${K.backNot}% for the rest. That’s a comparison, not proof.`] },
-        { id: 'full', flow: 'rebook', title: 'Full now, open later', big: `${weekShare()}%`, unit: 'of the next 7 days is booked',
+          help: '<b>A standing spot saves booking every visit one by one.</b> I offer it to the clients who already come like clockwork.' },
+        { id: 'full', title: 'Full now, open later', big: `${weekShare()}%`, unit: 'of the next 7 days is booked',
           plot: `<div class="gv-plot" ${img(DAYS.map(tip).join('; '))}><div class="gv-cols days">${DAYS.map((x, k) => `<span${k > 6 ? ' class="r"' : ''} data-tip="${tip(x)}">${x.closed ? '' : `${x.open ? `<i class="${k < 7 ? 'act' : 'pale'}" style="height:${px(x.open)}px"></i>` : ''}<i class="data" style="height:${px(x.booked)}px"></i>`}</span>`).join('')}</div><div class="gv-x ends"><small>Dec ${DAYS[0].d}</small><small>Dec ${DAYS[DAYS.length - 1].d}</small></div>${key([['data', 'Booked'], ['act', 'Open this week'], ['pale', 'Later']])}</div>`,
           note: `<span>Closed December ${DAYS.filter(x => x.closed).map(x => x.d).join(' and ')}</span>`,
-          help: '<b>I offer this week’s openings first.</b> Later days are still open, and that’s normal this far ahead.',
-          more: [`<b>The openings.</b> About ${K.week1.open} are left for December 15 – 21, and about ${K.week2.open} for December 22 – 28 (estimate). MoeGo has no fixed number of dogs per groomer, so a full day here is one of your busiest days.`, `<b>“What about the days after Christmas?”</b> They’re filling at the normal pace. ${afterBooked} visits are booked for December ${after[0].d} – ${after[after.length - 1].d}, and clients book about ${K.leadTime} days ahead. That’s why there’s no dollar amount here.`] }
+          help: '<b>I offer this week’s openings first.</b> Later days are still open, and that’s normal this far ahead.' }
       ]]
     ];
   };
   function findingsCards() {
-    const open = state.findOpen || {};
-    const card = (x, i) => `<section class="px-card gv fd-rise ${i % 3 ? '' : 'main'} ${open[x.id] ? 'open' : ''}" style="--i:${i + 1}"><h3>${x.title}</h3><div class="gv-big tnum"><b>${x.big}</b><span>${x.unit}</span></div>${x.plot}<div class="gv-note">${x.note}</div><p class="gv-help">${MASCOT_SVG}<span>${x.help}</span></p>
-      <div class="gv-foot"><button class="link" data-flow="${x.flow}" type="button">See how it works →</button><button class="link" data-findmore="${x.id}" type="button" aria-expanded="${!!open[x.id]}">${open[x.id] ? 'Less' : 'Details'}</button></div>
-      ${open[x.id] ? `<div class="gv-more">${x.more.map(p => `<p>${p}</p>`).join('')}</div>` : ''}</section>`;
+    const card = (x, i) => `<section class="px-card gv fd-rise ${i % 3 ? '' : 'main'}" style="--i:${i + 1}"><h3>${x.title}</h3><div class="gv-big tnum"><b>${x.big}</b><span>${x.unit}</span></div>${x.plot}<div class="gv-note">${x.note}</div><p class="gv-help">${MASCOT_SVG}<span>${x.help}</span></p></section>`;
     return FINDINGS().map(([name, list], g) => `<div class="fx-sec"><h2>${name}</h2><div class="gv-row">${list.map((x, i) => card(x, g * 3 + i)).join('')}</div></div>`).join('');
   }
   // What MoeGo already sends (real), and where each task takes over.
@@ -8197,12 +8229,8 @@
       </div>`]];
   }
   function planRows() {
-    const leadOn = started(flowById('lead')), running = leadOn && state.tasks.lead.on, sent = oldWritten(), soon = autoVisits(15, 21);
-    const week1 = state.week === 1;
+    const soon = autoVisits(15, 21);
     const rows = [
-      ...(!oldOn() ? [] : [{ name: `Write to the ${OLD.total} older leads`, dates: `${OLD.from} – ${oldTo().replace('Dec ', '')}`,
-        line: `Part of New lead follow-up. Newest first, ${lowFirst(paceSay(paceOf(flowById('older'))))}, one message each.`, pct: sent / OLD.total * 100,
-        side: !leadOn ? 'Starts when you turn on New lead follow-up' : planOver('old') ? `<b>${sent}</b> of ${OLD.total} written to · ended by you` : !running ? `<b>${sent}</b> of ${OLD.total} written to · paused` : sent ? `<b>${sent}</b> of ${OLD.total} written to${week1 ? ' · no bookings yet' : ''}` : 'Starts tomorrow', go: `data-openflow="lead"`, link: 'See the task' }]),
       ...IDEAS.filter(x => x.mode === 'plan' && ['wait', 'on'].includes(planPhase(x.id))).map(x => ({ name: x.title, dates: x.dates, line: `Part of ${flowById(x.task).name}. ${x.part}`, pct: planPhase(x.id) === 'wait' ? 0 : null,
         side: `${planPhase(x.id) === 'wait' ? `Starts ${planDate(x.from).replace('Jan', 'January')}` : `Runs until ${planDate(x.to).replace('Jan', 'January')}`}${state.tasks[x.task].on ? '' : ' · paused'}`, go: `data-openflow="${x.task}"`, link: 'See the task' })), /* PLANS */
       { name: 'Fill the last openings this week', dates: 'Dec 15 – 21',
@@ -8245,7 +8273,6 @@
         <section class="px-card"><div class="px-h"><h3>Plans: what I said, what happened</h3></div>
           <div class="px-rows">
             <div class="px-row tnum"><div><b>Fill the last openings this week</b><small>I said: about ${K.week1.open} openings were left for Dec 15 – 21. What happened: ${soon} booked, ${when.today} of them today.</small></div><span class="tag neutral">${soon} of about ${K.week1.open}</span></div>
-            ${!oldOn() ? '' : `<div class="px-row tnum"><div><b>Write to the ${OLD.total} older leads</b><small>I said: ${OLD.perDay} a weekday from ${OLD.from}. What happened: ${OLD.byWeek1} written to by Friday, no bookings from them yet.</small></div><span class="tag ${planOver('old') ? 'neutral">Ended by you' : 'success">On track'}</span></div>`}
           </div></section>
         <section class="px-card"><div class="px-h"><h3>Your decisions so far</h3></div>
           <div class="px-rows">${decided.map(([q, a]) => `<div class="px-row"><div><b>${a}</b><small>${q}</small></div></div>`).join('') || '<p class="px-sub">Nothing needed you this week.</p>'}</div>
@@ -8261,7 +8288,6 @@
             <li><span><b>${N.dueWeek2}</b> clients come due Dec 22 – 28 with nothing booked ${srcReal}</span></li>
             <li><span><b>About ${K.week2.open}</b> openings were still left for Dec 22 – 28 on December 14. That’s normal: clients book about ${K.leadTime} days ahead ${srcReal}</span></li>
             <li><span><b>${lapsedLeft()}</b> lapsed clients still to contact</span></li>
-            ${planOver('old') || !oldOn() ? '' : `<li><span>Older leads: <b>${lowFirst(paceSay(paceOf(flowById('older'))))}</b> until ${oldTo()}, none on December 24 or 25</span></li>`}
           </ul></section>
       </div>`;
   }
@@ -8364,8 +8390,8 @@
   function renderBusiness(el) {
     const weeks = N.weeklyVisits.map(([d], i) => [d, K.leadsByWeek[i]]), after = state.week === 1, when = after ? 'last week' : 'so far this week';
     const wk = autoVisits(14, 20), ahead = autoVisits(15, 28), booked = after ? weekTotals().bookings : state.sim.totals.bookings;
-    const sched = schedAdded(), rated = apAdded('review', 'ratings', 'Rated'), old = oldWritten(), leads = after && state.tasks.lead.ran ? N.week.leads : 0, year = state.yearView !== 'w8', newBooked = apAdded('lead', 'leadsBooked', 'Booked');
-    const green = booked || old || rated || sched.n || leads;      // Autopilot's numbers are on the page too, so the mark goes
+    const sched = schedAdded(), rated = apAdded('review', 'ratings', 'Rated'), leads = after && state.tasks.lead.ran ? N.week.leads : 0, year = state.yearView !== 'w8', newBooked = apAdded('lead', 'leadsBooked', 'Booked');
+    const green = booked || rated || sched.n || leads;      // Autopilot's numbers are on the page too, so the mark goes
     const share = (n, of) => Math.round(n / of * 100), openings = K.week1.open + K.week2.open;
     const weekOf = d => (N.weeklyVisits.find(x => x[0] === d) || [d, 0])[1], busy = N.weekdayVisits.reduce((a, b) => (b[1] > a[1] ? b : a));
     el.innerHTML = `${pageHead('Business numbers', `Your last 8 weeks, and the 14 days from December 15${green ? ', as of December 14' : ''}${green ? '. In green: what Autopilot added' : ''}.`, green ? '' : srcReal)}
@@ -8387,11 +8413,10 @@
         <section class="px-card"><div class="px-h"><h2>Reviews</h2></div><p class="px-sub">${N.reviewsSent} requests in 8 weeks. ${K.stars} of the ${K.answered} ratings were 5 stars.</p>
           ${reviewDrop(N.reviewsSent, N.reviewsSilent, K.answered, K.stars)}
           ${apShare(rated, after || !rated ? N.week.asked : reachOf(apView(flowById('review')), 0).total, 'Clients who hadn’t answered the first request, and rated after a follow-up from Autopilot.', 'rated')}</section>
-        <section class="px-card"><div class="px-h"><h2>New leads by week</h2></div><p class="px-sub">${N.leads} in 8 weeks, ${share(K.leadsBooked, N.leads)}% booked. ${K.leadsOff} came in before 8 AM or after 6 PM.</p>${weekLine([...weeks, ...(leads ? [['Dec 14', leads, 0, `Week of Dec 14 · ${leads} leads, ${N.week.leadsWorked} worked on by Autopilot`, true]] : [])], 'leads', { H: old && !leads && !PHONE.matches ? 248 : 140 })}
-          ${leads ? apShare(N.week.leadsWorked, leads, `The other ${N.leadsUsualBooked} booked by themselves. Autopilot answered everyone else within minutes, or at 9 AM.`, 'new leads', 'did') : ''}</section>
-        <section class="px-card"><div class="px-h"><h2>What happened to those leads</h2></div><p class="px-sub">${share(N.leadsUnanswered, N.leads)}% have no booking and no text from your team. Calls from the shop aren’t in the data.</p>
-          ${groupFlow(N.leads, 'leads', [['Booked', K.leadsBooked, 'base'], ['Texted, not booked', K.leadsTexted, 'pale'], ['No text from your team', N.leadsUnanswered, 'deep', old, 'written to', 'did']])}
-          ${apShare(old, N.leadsUnanswered, `Leads nobody had texted now have a message from Autopilot.${newBooked ? ` From new leads, ${newBooked} booked ${when}, on top of the usual ${N.leadsUsualBooked} a week.` : ''}`, 'written to', 'did')}</section>
+        <section class="px-card"><div class="px-h"><h2>New leads by week</h2></div><p class="px-sub">${N.leads} in 8 weeks, ${share(K.leadsBooked, N.leads)}% booked. ${K.leadsOff} came in before 8 AM or after 6 PM.</p>${weekLine([...weeks, ...(leads ? [['Dec 14', leads, 0, `Week of Dec 14 · ${leads} leads, ${N.week.leadsWorked} worked on by Autopilot`, true]] : [])], 'leads')}
+          ${leads ? apShare(N.week.leadsWorked, leads, `The other ${N.leadsUsualBooked} booked by themselves. Autopilot answered everyone else within minutes, or at 9 AM.${newBooked ? ` ${newBooked} of them booked.` : ''}`, 'new leads', 'did') : ''}</section>
+        <section class="px-card"><div class="px-h"><h2>What happened to those leads</h2></div><p class="px-sub">${K.leadsTexted} got a text from your team but didn’t book. The first text usually took ${N.leadsFirstText}, and ${N.leadsTextedOnce} of them got only one. Calls from the shop aren’t in the data.</p>
+          ${groupFlow(N.leads, 'leads', [['Booked', K.leadsBooked, 'base'], ['Texted, not booked', K.leadsTexted, 'pale'], ['No text from your team', N.leadsUnanswered, 'deep']])}</section>
       </div>`;
   }
 
@@ -8430,24 +8455,17 @@
   }
   function renderClients(el) {
     const act = a => {
-      if (a[0] === '#') {      // PLANS: a plan is seen in its task; one that needs an answer, on Growth Insight
-        const x = planById(a.slice(1)), s = ideaState[x.id], open = !x.auto && s.did !== 'yes';
-        if (x.auto ? !oldOn() : !planShown(x)) return '';
-        const label = open ? (s.did ? 'You said not now' : 'Needs your yes') : planOver(x.id) ? 'You ended this plan' : `${started(flowById(x.task)) ? 'Plan in' : 'Comes with'} ${flowById(x.task).name} · ${x.dates}`;
-        return `<div class="cl-act"><div><b>${x.title}</b><small>${label}</small></div><button class="link" ${open ? `data-idea="${x.id}"` : `data-openflow="${x.task}"`} type="button">${open ? 'See the idea →' : 'See it →'}</button></div>`;
-      }
       if (a[0] !== '@') { const f = flowById(a), [label, cls, go] = taskLink(a, 1); return `<div class="cl-act"><div><b>${f.name}</b><small><span class="tag st ${cls}">${label}</span></small></div>${go}</div>`; }
       const x = IDEAS.find(i => i.id === a.slice(1)), s = ideaState[x.id];
       const label = !s.did ? 'Needs your yes' : s.did === 'no' ? 'You said not now' : 'Approved';
       return `<div class="cl-act"><div><b>${x.title}</b><small>${label}</small></div><button class="link" data-idea="${x.id}" type="button">See the idea →</button></div>`;
     };
     const win = apAdded('winback', 'winBooked', 'Booked'), { joined: joinedC } = schedAdded();
-    const after = state.week === 1, old = after ? (state.tasks.lead.ran && oldOn() ? OLD.byWeek1 : 0) : oldWritten(), moves = clientMoves();
+    const after = state.week === 1, moves = clientMoves();
     const dueC = after ? moves.filter(x => x.task === 'rebook' && x.to === 'regulars:booked').reduce((n, x) => n + x.n, 0) : apAdded('rebook', 'renewed', 'Rebooked');
-    const apOn = old || joinedC || win || dueC;      // once Autopilot's share shows, green means Autopilot
+    const apOn = joinedC || win || dueC;      // once Autopilot's share shows, green means Autopilot
     const named = CLIENT_SETS.some(c => c.segs.some(s => state.seg === `${c.id}:${s[0]}` && c.eg[s[0]]));      // a row with made-up names is open: no "Your data" over it
     const part = {
-      leads: () => apShare(old, N.leadsUnanswered, 'Leads nobody had texted now have a message from Autopilot.', 'written to', 'did'),
       regulars: () => apShare(joinedC + dueC, K.regularsNothing, `Regulars with nothing booked who now have a next date: ${[joinedC && `${joinedC} joined a recurring schedule`, dueC && `${dueC} rebooked`].filter(Boolean).join(', ')}.`, 'settled'),
       clockwork: () => apShare(joinedC, N.clockNothing, 'Clockwork clients with nothing booked who now have a standing spot.', 'on a schedule'),
       lapsed: () => apShare(win, N.lapsed, `Lapsed clients who booked after a call from Autopilot.${state.week === 1 && win ? ` It called ${N.week.called} of the ${N.lapsedReach} it can contact.` : ''}`, 'back')
@@ -8650,7 +8668,7 @@
 
   /* ── Memory: ideas the owner answered, and what never changes ── */
   const overSay = s => (s.by === 'owner' ? 'Ended when you changed the setting' : `You ended this plan on ${planDate(s.day).replace('Dec', 'December').replace('Jan', 'January')}`);
-  const memoryIdeas = () => [...ideaRules().map(({ idea, s }) => [s.rule, s.did === 'yes' && idea.mode === 'plan' && planOver(idea.id) ? overSay(s.over) : s.reason ? `Why: ${s.reason.toLowerCase()}` : '', idea.mode === 'plan' ? flowById(idea.task).name : 'Growth Insight']), ...(!oldOn() && started(flowById('lead')) ? [['Leave the older leads alone for now', '', flowById('lead').name]] : []), ...(planOver('old') ? [['Stop writing to the older leads', overSay(planOver('old')), flowById('lead').name]] : [])] /* PLANS */
+  const memoryIdeas = () => [...ideaRules().map(({ idea, s }) => [s.rule, s.did === 'yes' && idea.mode === 'plan' && planOver(idea.id) ? overSay(s.over) : s.reason ? `Why: ${s.reason.toLowerCase()}` : '', idea.mode === 'plan' ? flowById(idea.task).name : 'Growth Insight'])] /* PLANS */
     .map(([rule, sub, tag]) => `<div class="list-row"><div class="entity-body"><span class="entity-name">${rule}</span>${sub ? `<span class="entity-sub">${sub}</span>` : ''}</div><span class="tag neutral">${tag}</span></div>`).join('');
   const memoryKeep = () => `<section class="panel">${KEEP.map(([t, mark, lines]) => `<div class="sec-divider">${t} ${mark}</div>${lines.map(l => `<div class="list-row"><div class="entity-body"><span class="px-sub" style="margin:0">${l}</span></div></div>`).join('')}`).join('')}</section>`;
 
@@ -8769,7 +8787,7 @@
     if ((t = hit('[data-settings]'))) { openPanel(t.dataset.settings); render(); return; }
     if ((t = hit('[data-plim]'))) { state.panelLim = !state.panelLim; if ((apT(leadF()).last || {}).at === 'share') apT(leadF()).last = null; render(); return; }
     if (state.panelLim && !hit('.sp-pop')) { state.panelLim = false; renderPanel(); }      // any other click folds the limits, then does what it does
-    if ((t = hit('[data-bknew], [data-bkremove], [data-bkpick], [data-bksay], [data-bkundo], [data-bkalways], [data-bkbooked], [data-bknames], [data-bkfork], [data-bkadd], [data-bkr], [data-bkcut], [data-bkhow], [data-bkset], [data-bkpace], [data-bktags], [data-bktag], [data-bkwho], [data-bkbefore], [data-bkholi], [data-bktab]'))) { blkClick(t); return; } /* BLOCKS */
+    if ((t = hit('[data-bknew], [data-bkblank], [data-bkbase], [data-bkremove], [data-bkpick], [data-bksay], [data-bkundo], [data-bkalways], [data-bkbooked], [data-bknames], [data-bkfork], [data-bkadd], [data-bkr], [data-bkcut], [data-bkhow], [data-bkset], [data-bkpace], [data-bktags], [data-bktag], [data-bkwho], [data-bkbefore], [data-bkholi], [data-bktab]'))) { blkClick(t); return; } /* BLOCKS */
     if ((t = hit('[data-pstep]'))) {
       if (isBlk(flowById(state.panel))) Object.assign(apT(flowById(state.panel)), { last: null });
       const i = Number(t.dataset.pstep);
