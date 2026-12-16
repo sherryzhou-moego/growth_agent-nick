@@ -489,13 +489,14 @@
 
   /* Entrance: plays once when the screen is entered (class fd-enter is only on that first render) */
   @keyframes fdRise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes fdLift { from { transform: translateY(10px); } }      /* no fade: Findings can be read even if the animation never runs */
   @keyframes fdFade { from { opacity: 0; } }
   @keyframes fdPulse {
     0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-500) 45%, transparent); transform: scale(1); }
     35% { transform: scale(1.035); }
     100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--brand-500) 0%, transparent); transform: scale(1); }
   }
-  .fd-enter .fd-rise { animation: fdRise 440ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 120ms) backwards; }
+  .fd-enter .fd-rise { animation: fdLift 440ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 120ms) backwards; }
   .fd-enter .fd-fade { animation: fdFade 400ms ease-out calc(var(--i, 0) * 120ms) backwards; }
   .fd-enter .fd-cta { animation: fdPulse 900ms ease-out 1500ms 1; }
   /* Leaving for Set up on the main button: the list lifts away, then the Set up page comes in piece by piece */
@@ -516,7 +517,6 @@
   .dash { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
   .ds-sec { display: flex; flex-direction: column; gap: 10px; }
   .ds-sec .sec-title { margin: 0; }
-  .ds-next { display: flex; align-items: center; padding: 0 2px; }
   .ds-sum-head { padding: 12px 18px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
   .ds-sum-head h2 { margin: 0; font-size: 13px; font-weight: 700; color: var(--n-600); }
   .ds-sum-note { font-size: 12px; color: var(--n-600); }
@@ -1310,9 +1310,10 @@
   .ln-plan { padding: 12px 16px; border-radius: 12px; background: var(--n-warm); font-size: 13.5px; line-height: 20px; color: var(--n-800); }
   .bk-lit { animation: bkLit 1400ms ease-out; }
   @keyframes bkLit { 0%, 40% { background: color-mix(in srgb, var(--brand-200) 45%, white); } }
-  /* One line down the middle, then a real fork: two roads side by side */
+  /* One line down the middle, then a real fork: two roads side by side. --bk-line = the colour of every connector: the panel's warm grey, darker */
+  .blocks { --bk-line: #B8B1A4; }
   .bk-w { position: relative; min-height: 30px; padding: 5px 0; display: flex; align-items: center; justify-content: center; font-size: 12px; line-height: 16px; color: var(--n-700); text-align: center; }
-  .bk-w::before, .bk-fork::before, .bk-lh::before, .bk-lc.fin::before, .bk-end::before { content: ''; position: absolute; left: 50%; width: 2px; margin-left: -1px; background: var(--n-300); }
+  .bk-w::before, .bk-fork::before, .bk-lh::before, .bk-lc.fin::before, .bk-end::before { content: ''; position: absolute; left: 50%; width: 2px; margin-left: -1px; background: var(--bk-line); }
   .bk-w::before { top: 0; bottom: 0; }
   .bk-w span { position: relative; padding: 0 7px; background: var(--n-warm); }
   .bk-w span:empty { display: none; }
@@ -1324,12 +1325,12 @@
   .bk-good { padding: 0 6px; }
   .bk-good b { color: var(--n-900); }
   .bk-road { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
-  .bk-road::before { content: ''; position: absolute; top: 0; left: calc(25% - 4.5px); right: calc(25% - 4.5px); height: 2px; background: var(--n-300); }
+  .bk-road::before { content: ''; position: absolute; top: 0; left: calc(25% - 4.5px); right: calc(25% - 4.5px); height: 2px; background: var(--bk-line); }
   .bk-lh { position: relative; padding-top: 14px; text-align: center; }
   .bk-lh::before { top: 0; height: 14px; }
   .bk-lh b { display: block; padding: 5px 7px; border: 1px solid var(--n-200); border-radius: 10px; font-size: 13px; line-height: 18px; font-weight: 600; background: rgba(255, 255, 255, 0.7); color: var(--n-800); }
   .bk-lc { position: relative; display: flex; flex-direction: column; }
-  .bk-lc:not(.fin):not(.void)::after { content: ''; flex: 1; width: 2px; align-self: center; background: var(--n-300); }
+  .bk-lc:not(.fin):not(.void)::after { content: ''; flex: 1; width: 2px; align-self: center; background: var(--bk-line); }
   .bk-lc .bk-b { padding: 9px 10px; }
   .bk-own { padding: 5px 4px 0; font-size: 12px; line-height: 16px; text-align: center; color: var(--n-700); }
   .bk-own .link { font-size: 12px; text-align: center; }
@@ -1340,14 +1341,15 @@
   .bk-plus { height: 30px; padding: 0 13px 0 10px; border-radius: 15px; border: 1px dashed var(--n-400); background: var(--n-0); font-size: 12.5px; font-weight: 700; color: var(--n-800); }
   .bk-plus:hover { border-color: var(--brand-500); color: var(--brand-600); }
   .bk-fin, .bk-end span { margin-top: 12px; padding: 1px 12px; border-radius: 11px; background: var(--n-200); font-size: 12px; line-height: 20px; font-weight: 700; color: var(--n-700); }
-  .bk-lc.fin { justify-content: flex-start; }
+  .bk-lc.fin { justify-content: flex-start; align-self: start; }      /* as tall as its own content, not as the other side: the line stops at End */
   .bk-end { position: relative; padding-top: 14px; text-align: center; }
   .bk-end::before { top: 0; height: 14px; }
   .bk-back { padding-bottom: 10px; }
   .bk-when { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+  .bk-pace { display: inline-flex; align-items: center; gap: 10px; }
+  #setPanel .bk-pace .sp-amt { width: 72px; }
   .bk-when label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--n-800); }
   #setPanel .bk-when .sp-amt { width: 58px; }
-  .bk-warn { padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; border-radius: 10px; background: color-mix(in srgb, var(--brand-200) 40%, white); font-size: 13px; line-height: 19px; color: var(--n-900); }
   .bk-filter { display: grid; gap: 10px; }
   .bk-tags { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 6px 10px; align-items: start; }
   .bk-tags .set-label { padding-top: 6px; font-weight: 500; }
@@ -1659,107 +1661,71 @@
   .fd .fx-foot { background: var(--n-0); border-top: 1px solid var(--n-300); flex-direction: row-reverse; justify-content: flex-end; gap: 16px; }
   .fx-sec { display: flex; flex-direction: column; gap: 10px; }
   .fx-sec > h2 { margin: 4px 0 0; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--n-900); display: flex; align-items: center; gap: 10px; }
-  /* FINDINGS-CHARTS: one number, one chart and one short title a card. The wide card of each row is the one to read first. */
-  .gv-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-  .gv { position: relative; padding: 16px 18px 16px; }
-  .gv h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--n-900); }
-  .gv-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin: 4px 0 16px; font-size: 13px; line-height: 19px; color: var(--n-700); }
-  .gv-big b { font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -0.9px; color: var(--n-900); white-space: nowrap; }
+  /* FINDINGS-CHARTS: two groups of three cards, the wide card of each row is the one to read first. The cards share the rows of the grid
+     (subgrid), so title, number, chart, note and the agent's line sit at the same heights. Details adds a row under its own card only. */
+  .gv-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+  .gv { --c-act: #F47B35; --c-data: #9DB4D6; --c-pale: #E3EAF4; position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; padding: 18px 20px 14px; text-align: left; }
+  .gv.open { grid-row: span 7; }
+  .gv h3 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 700; letter-spacing: -0.1px; color: var(--n-900); }
+  .gv-big { display: flex; align-items: baseline; gap: 0 8px; margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--n-700); }
+  .gv-big b { font-size: 32px; line-height: 42px; font-weight: 800; letter-spacing: -1.1px; color: var(--n-900); white-space: nowrap; }
   .gv.main .gv-big b { font-size: 40px; line-height: 46px; letter-spacing: -1.4px; }
-  .gv-plot { margin-top: auto; }
   .gv small { font-size: 12px; line-height: 16px; color: var(--n-700); }
-  .gv small b { font-size: 14px; font-weight: 800; color: var(--n-900); }
-  .gv-key { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 12px; font-size: 12px; line-height: 17px; color: var(--n-700); }
+  /* Fog blue = what the data shows, orange = the one part that needs attention. act = that one, data = the rest, pale = the quiet part */
+  .gv .act { background: var(--c-act); } .gv .data { background: var(--c-data); } .gv .pale { background: var(--c-pale); }
+  .gv-plot { margin-top: 18px; }
+  .gv-key { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--n-700); }
   .gv-key > span { display: inline-flex; align-items: center; gap: 6px; }
-  .gv-key b { color: var(--n-900); }
   .gv-key i { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 10px; }
-  /* Light gray for everything, orange only for the one thing to look at in each chart (the user's rule). act = that one, ok = booked, mid = the rest, none = empty */
-  .gv { --c-act: #F47B35; --c-ok: #CDD0D6; --c-mid: #E6E8EB; --c-none: #F3F4F6; }
-  .gv .ok { background: var(--c-ok); } .gv .mid { background: var(--c-mid); } .gv .act { background: var(--c-act); } .gv .none { background: var(--c-none); }
   /* hover: the detail behind one mark. Every number that matters is also written on the card. */
   .gv [data-tip] { position: relative; }
   .gv [data-tip]:hover::after { content: attr(data-tip); position: absolute; z-index: 3; bottom: calc(100% + 6px); left: 0; padding: 5px 9px; border-radius: 7px; background: var(--n-900); color: var(--n-0); font: 600 12px/16px var(--font-mg); white-space: nowrap; pointer-events: none; }
   .gv [data-tip].r:hover::after { left: auto; right: 0; }
+  /* bars on one scale, the number at the end of its label */
+  .gv-bars { display: grid; align-content: start; gap: 14px; }
+  .gv-bars > span { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: baseline; font-size: 12.5px; line-height: 17px; color: var(--n-700); }
+  .gv-bars b { font-size: 15px; line-height: 18px; font-weight: 800; color: var(--n-900); }
+  .gv-bars i { grid-column: 1 / -1; display: block; height: 24px; min-width: 4px; border-radius: 4px; }
+  /* one bar in two parts */
   .gv-bar { display: flex; gap: 2px; }
-  .gv-bar > span { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-  .gv-bar i { height: 30px; border-radius: 4px; }
-  .gv-bar small b { display: block; font-size: 20px; line-height: 25px; letter-spacing: -0.4px; }
-  .gv-facts { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--n-300); font-size: 13px; line-height: 19px; color: var(--n-700); }
-  .gv-facts b { color: var(--n-900); font-weight: 800; }
-  .gv-dots { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; max-width: 260px; }
-  .gv-dots i { aspect-ratio: 1; border-radius: 50%; }
+  .gv-bar > span { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .gv-bar > span:last-child { align-items: flex-end; text-align: right; }
+  .gv-bar i { width: 100%; height: 58px; border-radius: 6px 0 0 6px; } .gv-bar > span:last-child i { border-radius: 0 6px 6px 0; }
+  .gv-bar small { white-space: nowrap; } .gv-bar small b { display: block; font-size: 20px; line-height: 25px; font-weight: 800; letter-spacing: -0.4px; color: var(--n-900); }
+  /* columns */
   .gv-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; border-bottom: 1px solid var(--n-400); }
   .gv-cols span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .gv-cols b { color: var(--n-900); }
-  .gv-cols b { font-size: 15px; line-height: 20px; font-weight: 800; }
-  .gv-cols i { width: 100%; max-width: 44px; border-radius: 4px 4px 0 0; background: var(--c-mid); }
-  .gv-cols i.act { background: var(--c-act); }
+  .gv-cols b { font-size: 15px; line-height: 20px; font-weight: 800; color: var(--n-900); }
+  .gv-cols i { width: 100%; max-width: 48px; border-radius: 4px 4px 0 0; }
+  .gv-cols.days { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; height: 132px; } .gv-cols.days span { gap: 1px; justify-content: flex-end; height: 100%; }
+  .gv-cols.days i + i { border-radius: 0; }
   .gv-x { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 5px; text-align: center; }
-  /* the agent's read of the chart: what it could be worth. What the agent does is in the table above, so it is not said again here */
-  .gv-help { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; padding: 9px 11px; border-radius: 8px; background: #F6F7F8; font-size: 13px; line-height: 18px; color: var(--n-800); }
+  .gv-x.ends { display: flex; justify-content: space-between; }
+  /* the one fact under the chart */
+  .gv-note { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin: 16px 0 0; padding-top: 10px; border-top: 1px solid var(--n-300); font-size: 13px; line-height: 18px; color: var(--n-700); }
+  .gv-note b { color: var(--n-900); font-weight: 800; }
+  /* the agent's read of the chart: what it does about it, and what it could be worth */
+  .gv-help { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 9px 11px; border-radius: 8px; background: #F6F7F8; font-size: 13px; line-height: 18px; color: var(--n-800); }
   .gv-help b { font-weight: 800; color: var(--brand-600); }
   .gv-help svg { flex: 0 0 18px; width: 18px; height: 18px; }
-  .gv-plot.gv-week { flex: 1 1 auto; margin-top: 0; }
-  .gv .gv-week .one { background: var(--c-none); } .gv .gv-week .most { background: #FFEBDF; }
-  /* Two pets on one line of days: orange = the time a fixed rule loses, dot = due by the pet's own rhythm, dashed = the fixed rule */
-  .gv-pets { display: grid; gap: 16px; padding-top: 20px; }
-  .gv-pet { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 0 14px; align-items: center; font-size: 13px; line-height: 18px; color: var(--n-700); }
+  .gv-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; line-height: 20px; }
+  .gv-foot .link { font-size: 13px; }
+  .gv-foot button[aria-expanded] { color: var(--n-700); }
+  .gv-more { display: grid; align-content: start; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--n-300); font-size: 12.5px; line-height: 18px; color: var(--n-700); }
+  .gv-more p { margin: 0; } .gv-more b { color: var(--n-900); }
+  /* Two pets on one line of days since the last visit: ring = due by the pet's own rhythm, dashed = the 8-week reminder, orange = the days it comes too late */
+  .gv-pets { display: grid; gap: 18px; padding-top: 20px; }
+  .gv-pet { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 14px; align-items: center; font-size: 13px; line-height: 18px; color: var(--n-700); }
   .gv-pet b { color: var(--n-900); font-weight: 800; }
   .gv-pet > span:first-child b { display: block; font-size: 14px; }
-  .gv-pet > span:last-child { grid-column: 2; margin-top: 7px; }
-  .gv-line { position: relative; height: 12px; border-radius: 4px; background: var(--c-none); }
+  .gv-pet > span:last-child { grid-column: 2; margin-top: 8px; }
+  .gv-line { position: relative; height: 12px; border-radius: 4px; background: var(--c-pale); }
   .gv-line i { position: absolute; top: 0; bottom: 0; }
-  .gv-line i.mid { left: 0; border-radius: 4px 0 0 4px; }
-  .gv-line i.dot { top: -2px; width: 16px; height: 16px; bottom: auto; margin-left: -8px; border-radius: 50%; background: var(--n-0); border: 4px solid var(--n-900); box-sizing: border-box; }
+  .gv-line i.data { left: 0; border-radius: 4px 0 0 4px; }
+  .gv-line i.dot { top: -2px; width: 16px; height: 16px; bottom: auto; margin: 0 0 0 -8px; border-radius: 50%; background: var(--n-0); border: 4px solid var(--n-900); box-sizing: border-box; }
   .gv-line i.rule { top: -8px; bottom: -8px; border-left: 2px dashed var(--n-700); margin-left: -1px; }
   .gv-line em { position: absolute; bottom: 22px; transform: translateX(-50%); font-style: normal; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--n-700); white-space: nowrap; }
-  /* The five findings: two wide cards, then three. Fog blue = what the data shows, orange = the one spot where it goes wrong. */
-  .fv-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-  .fv { --fv: #9DB4D6; --fv-deep: #5F82BD; --fv-pale: #E9EEF6; grid-column: span 2; padding: 18px 20px 14px; text-align: left; }
-  .fv.main { grid-column: span 3; }
-  .fv h3 { font-size: 16px; line-height: 22px; letter-spacing: -0.2px; }
-  .fv h3 b { display: block; font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -1.2px; }
-  .fv > p:not(.gv-help) { margin: 5px 0 0; font-size: 13px; line-height: 19px; color: var(--n-700); }
-  .fv-pic { margin: auto 0 0; padding-top: 20px; }
-  .fv-pic small { display: block; font-size: 12px; line-height: 16px; color: var(--n-700); }
-  .fv-pic small b { font-size: 12px; font-weight: 700; color: var(--n-900); }
-  .fv .gv-help { margin-top: 16px; }
-  .fv-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; line-height: 20px; }
-  .fv-foot .link { font-size: 13px; }
-  .fv-foot button[aria-expanded] { color: var(--n-700); }
-  .fv-more { display: grid; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--n-300); font-size: 12.5px; line-height: 18px; color: var(--n-700); }
-  .fv-more p { margin: 0; } .fv-more b { color: var(--n-900); }
-  /* visits on a line of months */
-  .vl { position: relative; height: 74px; margin: 0 6px; }
-  .vl::before { content: ''; position: absolute; left: -6px; right: -6px; top: 29px; height: 2px; background: var(--fv-pale); }
-  .vl i { position: absolute; top: 23px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--fv); box-sizing: border-box; }
-  .vl i.last { background: var(--fv-deep); }
-  .vl i.miss { background: var(--n-0); border: 2px dashed #F47B35; }
-  .vl em { position: absolute; font-style: normal; font-size: 12px; line-height: 16px; color: var(--n-700); white-space: nowrap; transform: translateX(-50%); }
-  .vl em.up { top: 0; } .vl em.dn { top: 44px; } .vl em.l { transform: none; margin-left: -7px; } .vl em.r { transform: translateX(-100%); margin-left: 7px; }
-  .vl em.hot { color: var(--brand-600); font-weight: 700; } .vl em b { color: var(--n-900); }
-  .vl u { position: absolute; top: 18px; height: 24px; border-radius: 6px; background: repeating-linear-gradient(135deg, #FFF1E8 0 5px, #FFE4D3 5px 10px); }
-  .vl.sm { height: 64px; }
-  /* how often regulars come, against the one reminder */
-  .rb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; align-items: end; text-align: center; }
-  .rb > span { display: flex; flex-direction: column; justify-content: flex-end; height: 92px; }
-  .rb > span i { display: block; border-radius: 6px 6px 0 0; background: var(--fv-pale); }
-  .rb > span.hit i { background: var(--fv-deep); }
-  .rb > span em { align-self: center; margin-bottom: 6px; padding: 2px 9px; border-radius: 999px; background: #FFF1E8; color: var(--brand-600); font-style: normal; font-size: 12px; line-height: 17px; font-weight: 700; white-space: nowrap; }
-  .rb small { padding-top: 7px; border-top: 1px solid var(--n-400); align-self: start; }
-  .rb small b { display: block; }
-  /* the online booking screen, at the time step */
-  .bs { border-radius: 12px; box-shadow: 0 0 0 1px var(--n-300), 0 4px 14px rgba(23, 27, 36, 0.06); padding: 12px 14px 13px; }
-  .bs-steps { display: flex; gap: 5px; margin-bottom: 10px; } .bs-steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--fv-pale); } .bs-steps i.on { background: var(--fv); } .bs-steps i.now { background: #F47B35; }
-  .bs > b { display: block; font-size: 13.5px; line-height: 18px; color: var(--n-900); }
-  .bs-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 9px 0 10px; }
-  .bs-times span { padding: 6px 0; border-radius: 7px; background: var(--fv-pale); text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--n-800); white-space: nowrap; }
-  .bs-out { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--brand-600); }
-  .bs-out svg { width: 14px; height: 14px; flex: 0 0 14px; }
-  /* what happened to the new leads */
-  .lb { display: grid; gap: 8px; }
-  .lb > span { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; font-size: 12px; line-height: 16px; color: var(--n-800); }
-  .lb i { display: block; height: 16px; border-radius: 4px; background: var(--fv); } .lb i.pale { background: var(--fv-pale); } .lb i.hot { background: #F47B35; }
+  .gv-line em.rule { transform: translateX(-10px); }
   /* phone: the button stays at the bottom too, with room under it for the demo dock */
   @media (max-width: 760px) { .stage:has(.ob-wizard.fd) { padding-bottom: 0; } .fd .ob-wiz-foot.fx-foot { position: sticky; bottom: 0; z-index: 2; padding: 10px 0 56px; } }
   .ho-sec { margin-top: 28px; } .ho-sec h2 { margin: 0 0 10px; font-size: 14.5px; line-height: 20px; font-weight: 700; color: var(--n-900); }
@@ -1768,14 +1734,16 @@
   @container stage (min-width: 961px) { .ob-wizard.fd { max-width: min(94%, 760px + 30cqw); } }
   @container stage (max-width: 960px) {
     .gv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .fv-row { grid-template-columns: minmax(0, 1fr); } .fv-row > .fv, .fv-row > .fv.main { grid-column: auto; }
-    .gv.main { grid-column: 1 / -1; }
+    .gv.main { grid-column: 1 / -1; margin-bottom: 16px; }
   }
   @container stage (max-width: 560px) {
-    .gv-row { grid-template-columns: minmax(0, 1fr); }
-    .gv { padding: 14px 15px; }
-    .gv.main .gv-big b { font-size: 34px; line-height: 42px; }
-    .gv-bar small { font-size: 11px; line-height: 15px; } .gv-bar > span + span small { padding-left: 7px; }
+    .gv-row { display: flex; flex-direction: column; gap: 14px; }
+    .gv { display: flex; padding: 16px 16px 12px; }
+    .gv.main { margin-bottom: 0; }
+    .gv.main .gv-big b { font-size: 36px; line-height: 42px; }
+    .gv-pet { grid-template-columns: minmax(0, 1fr); } .gv-pet > span:last-child { grid-column: auto; }
+    .gv-pet > span:first-child { display: flex; align-items: baseline; gap: 6px; margin-bottom: 30px; } .gv-pet + .gv-pet > span:first-child { margin-bottom: 12px; }
+    .gv-pets { padding-top: 0; }
   }
   .fx-grow .fd-ico, .id-top .fd-ico, .pl-ico { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px; }
   .fx-grow .fd-ico svg, .id-top .fd-ico svg { width: 15px; height: 15px; }
@@ -1924,7 +1892,7 @@
   .stage, .stage :is(.dash, .px), .stage .fd .ob-wiz-body { gap: 32px; }
   .stage :is(.ds-sec, .fx-sec) { gap: 12px; }
   @container stage (min-width: 781px) {
-    .stage :is(.ds-grid, .px-tiles, .px-two, .px-three, .gv-row, .ln) { gap: 16px; }
+    .stage :is(.ds-grid, .px-tiles, .px-two, .px-three, .ln) { gap: 16px; }
   }
 
   /* BUSINESS CHARTS (draft): the Business numbers page only. Everything sits under .bz, so no other page changes.
@@ -1933,6 +1901,7 @@
   .bz { --bz-base: #9DB4D6; --bz-deep: #5F82BD; }      /* mist blue (the user's choice, December 15) */
   .bz { --bz-pale: color-mix(in srgb, var(--bz-base) 16%, white); --bz-soft: color-mix(in srgb, var(--bz-base) 42%, white); }
   .bz .gs-sg.base, .bz .gs-leg i { background: var(--bz-base); }
+  .bz .peak .gs-sg.base { background: var(--bz-deep); }      /* the busiest weekday */
   .bz .gs-leg i.add { background: var(--success-500); }
   .bz .gs-sg.base.ghost, .bz .gs-leg i.ghost { background: var(--bz-pale); border-color: var(--bz-base); }
   .bz .ap-in-row { grid-template-columns: auto minmax(0, 1fr); }      /* the share as a number: the chart above already draws it */
@@ -1971,13 +1940,6 @@
   .bz-x .now { color: var(--n-900); font-weight: 700; }
   .bz-note { margin-top: 6px; font-size: 11.5px; line-height: 16px; color: var(--n-600); }
   /* a usual week: seven cells, darker = busier */
-  .bz-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; flex: 1 1 auto; min-height: 120px; }
-  .bz-week > div { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 10px; color: var(--n-800); }
-  .bz-week b { font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.5px; }
-  .bz-week > div:hover .gs-tip { display: block; }
-  .bz-week .gs-tip { bottom: calc(100% + 4px); }
-  .bz-week > :first-child .gs-tip { left: 0; transform: none; }
-  .bz-week > :last-child .gs-tip { left: auto; right: 0; transform: none; }
   /* one dot = one client */
   .bz-dots svg { height: auto; }
   .bz-dots circle { fill: var(--bz-soft); }
@@ -2018,7 +1980,6 @@
   @container stage (max-width: 560px) {
     .bz-flow { grid-template-columns: 60px minmax(0, 1fr) 160px; } .bz-flow .end { right: 154px; } .bz-flow .lab { width: 146px; } .bz-flow .bz-hit { left: 60px; }
     .bz-drop { grid-template-columns: 72px 32px minmax(0, 1fr); } .bz-drop .none, .bz-drop .yes { left: 104px; } .bz-drop .yes { font-size: 11px; }
-    .bz-week { gap: 3px; } .bz-week b { font-size: 17px; }
     .bz-drop .yes { font-size: 10px; } .bz-drop .yes .top { padding-right: 4px; }
     .bz-x span:nth-child(even):not(.now) { visibility: hidden; }      /* no room for every week */
     .bz-line .usual span { width: 68px; white-space: normal; }      /* two lines, so it ends before the third dot */
@@ -2214,14 +2175,14 @@
   .bk-col span.bk-good { padding: 0; background: none; }
   /* the split: the line goes straight on into the first road, and turns off to the second */
   .bk-col .bk-road { column-gap: var(--fl-gap); }
-  .bk-col .bk-road::before { left: var(--fl-x); right: calc(50% - var(--fl-gap) / 2 - var(--fl-x) - 2px); height: 14px; background: none; border: solid var(--n-300); border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+  .bk-col .bk-road::before { left: var(--fl-x); right: calc(50% - var(--fl-gap) / 2 - var(--fl-x) - 2px); height: 14px; background: none; border: solid var(--bk-line); border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
   .bk-col .bk-lh + .bk-lh::before { content: none; }
   .bk-col .bk-lh, .bk-col .bk-end { text-align: left; }
   .bk-col .bk-lh b { padding: 5px 12px; }
   .bk-col .bk-lc:not(.fin):not(.void)::after { align-self: flex-start; margin-left: var(--fl-x); }
   .bk-col .bk-own { position: relative; padding: 6px 0 0 var(--fl-text); text-align: left; }
   .bk-col .bk-own .link { text-align: left; }
-  .bk-col .bk-own::before { content: ''; position: absolute; left: var(--fl-x); top: 0; bottom: 0; width: 2px; background: var(--n-300); }      /* the line runs on beside it */
+  .bk-col .bk-own::before { content: ''; position: absolute; left: var(--fl-x); top: 0; bottom: 0; width: 2px; background: var(--bk-line); }      /* the line runs on beside it */
   .bk-col .bk-lc.fin { align-items: flex-start; padding-left: var(--fl-pill); }
   .bk-col .bk-lc.fin .set-none { margin-left: calc(var(--fl-text) - var(--fl-pill)); background: none; text-align: left; }
   .bk-col .bk-end { padding-left: var(--fl-pill); }
@@ -2240,6 +2201,7 @@
     .gs-cols, .gs-xl { gap: 3px; } .gs-chart .has-avg { padding-right: 0; } .gs-avg span { display: none; }
     .gs-leg .avg-k { display: flex; } .gs-leg .avg-k i { width: 9px; height: 0; border-radius: 0; background: none; border-top: 1.5px dashed var(--n-600); }
     .gs-xl span:last-child { display: flex; justify-content: flex-end; }
+    .bz .gs-xl.days span:last-child { display: block; }      /* short names sit under their bars */
     .gs-v { font-size: 10px; } .has-avg .gs-v { padding: 0; } .gs-sg { width: min(24px, 78%); }
     .suggest-chip { height: auto; min-height: 26px; padding-top: 4px; padding-bottom: 4px; text-align: left; }
     .bz-months .yr { display: none; }
@@ -2465,14 +2427,13 @@
     week: {
       leads: 28, leadsWorked: 12, leadsBooked: 2,        // derived: 224 ÷ 8 · 28 − the usual 16 who book by themselves · made up
       asked: 58, ratings: 12, lowScores: 1,              // derived: 467 ÷ 8 · made up
-      late: 40, reachable: 60, frontDesk: 26, renewed: 12,       // made up: 8 a weekday, out of the 56 · 20 due + 40 late · derived: 46 − 20 · made up
+      late: 40, reachable: 60, frontDesk: 26, renewed: 12,       // made up: 12 a weekday in all = 20 due + 40 late, out of the 56 late · derived: 46 − 20 · made up
       called: 40, winBooked: 4,                          // made up: 8 a weekday, out of the 398
       regulars: 40, joined: 6                            // made up: 8 a weekday, out of the 66
     },
-    perDay: 8,                           // made up: the pace of Rebooking’s late clients and of the invites (Win back has a setting for it)
     later: { lead: 2, rebook: 6, winback: 3 },     // made up: bookings a week after Week 1
     // Midweek: what clients who are not on the sample lists added by Wednesday afternoon (made up, so that the middle of the week is in
-    // proportion to Week 1; Rebooking reached 30 by then: 8 late ones on each of 3 days, and the 6 due Dec 15 and 16 who can be contacted) — per task: the step they sit at and how many, how many finished, what they count as.
+    // proportion to Week 1; Rebooking reached 30 by then, at 12 a weekday: 12 + 12, and 6 so far today. 24 are late ones, 6 were due Dec 15 and 16) — per task: the step they sit at and how many, how many finished, what they count as.
     // winback adds nobody: its queue already counts every unlisted call as finished, so 10 of those move back to waiting for a reply.
     mid: {
       lead: { at: [[1, 1]], done: 0, as: 'Booked', n: 0 }, review: { at: [[1, 14]], done: 4, as: 'Rated', n: 4 }, rebook: { at: [[1, 22]], done: 4, as: 'Rebooked', n: 4 },
@@ -2496,12 +2457,15 @@
     lapsedReach: [364, 34, 343],                         // derived: of the 741 lapsed, can text · email only · neither
     // The 8-week reminder against the regulars’ own gaps. derived: under 7 weeks · 7 to 9 · over 9
     gapSooner: 329, gapClose: 244, gapLater: 588, rebookSent: 3383,  // real: rebook reminders sent in the past year
-    // Online booking, past year. real: reached the time step, nothing booked 14 days later · existing clients · outside 9–5 · got MoeGo’s text · no visit in 8 weeks
-    lost: 639, lostClients: 523, lostNew: 116, lostOff: 316, lostTexted: 617, lostNoVisit: 357, recoveryTexts: 2896,
+    // Online booking, past year. real: reached the time step, nothing booked 14 days later · existing clients · new people · MoeGo’s automatic texts sent
+    lost: 639, lostClients: 523, lostNew: 116, recoveryTexts: 2896,
     clockVisits: 1140,                                   // real: visits the 125 made in the past year
     nextBooked: 6.8, nextPeers: 9.7, backBooked: 93, backNot: 68,    // real: % of visits that leave with the next one booked, here and at the middle one of 32 Illinois salons of similar size · % back on time, with and without
-    // ESTIMATES, $ (how each is worked out: FINDINGS, and facts.md). Never add them together: the same clients are in several
-    worth: { stopped: 5800, reminder: 4800, lost: 8000, leads: 5700 }
+    overdueBack: 57,                                     // derived: % of regulars already late who were back 8 weeks later
+    // What leaving with no date costs. real: regular visits in the past year that left with nothing booked · derived: days later they came back · their usual gap in days
+    noDate: { visits: 5408, later: 8.2, gap: 59 },
+    // ESTIMATES, $ (how each is worked out: FINDINGS, and facts.md). Never add them together: the same clients are in several. noDate = one quarter of noDateMost, the ceiling
+    worth: { stopped: 5800, reminder: 4800, leads: 5700, noDate: 17000, noDateMost: 67000 }
   };
 
   // SCHEDULE: the past year, what is booked, and the forecast. Copied from schedule-facts.json (its paths are in data-map.md), as of the end of December 14. No step changes it.
@@ -2541,8 +2505,8 @@
   const dayName = d => `${DAYS.find(x => x.d === d).dow}, Dec ${d}`;
   const weekShare = () => Math.round(K.week1.booked / K.week1.full * 100);
 
-  // The old leads: part of New lead follow-up, not a second task. 45 at 5 a weekday from Tue Dec 15, none on Dec 24 or 25 → the last 5 go out on Tue Dec 29.
-  const OLD = { total: N.leadsUnanswered, perDay: 5, from: 'Dec 15', to: 'Dec 29', byWeek1: 20 };
+  // The old leads: part of New lead follow-up, not a second task. 45 at 5 a weekday from Tue Dec 15, none on Dec 24 or 25 → the last 5 go out on Tue Dec 29 (oldTo() when he changes the number).
+  const OLD = { total: N.leadsUnanswered, perDay: 5, from: 'Dec 15', byWeek1: 20 };
   const PROTECTED_REASONS = [
     `clients whose pets have all passed away (${N.petPassedClients})`,
     `anyone who unsubscribed (${N.unsubscribed})`
@@ -2555,13 +2519,12 @@
   const SAY_MAX = 4;            // wordings in all, the first one included
   const SAY_LEARN_MS = 900;     // how long "Learning…" shows
   const weeksOf = o => (o.offer === 'own' ? N.clockWeeks : Number(o.offer));      // the gap in a schedule invite: their own (the middle one is 6 weeks), or the one he set
-  const GUARD = 'Always on: one contact per client every 7 days · 9 AM–7 PM only · every message has an opt-out · AI calls say they’re AI.';
   /* BLOCKS */
-  // Days between two contacts with the same client, and the most contacts with no reply at all. NOT CONFIRMED by the user: change them here only.
+  // The days a new step starts with, and the most contacts with no reply at all. The days are only a start: the owner can set any time for each step. NOT CONFIRMED by the user: change them here only.
   const GAPS = { fresh: 1, review: 3, other: 7, replied: 2, most: 5 };      // fresh = leads who just came in · review = reminding someone about a rating · replied = after "Replied, not booked", for everyone else
   const days = n => `${n} day${n === 1 ? '' : 's'}`;
   // A card of the Findings popup: the follow-up number k of a task, as its flow is now (was = the day to show when it is off)
-  const cardDay = (id, k, was) => { const x = silentLine(flowById(id))[k]; return `Day ${x ? x.day : was}`; };
+  const cardDay = (id, k, was) => { const x = silentLine(flowById(id))[k]; return x ? sinceSay(x.at) : `Day ${was}`; };
   const cardLine = (id, k, lead) => { const x = silentLine(flowById(id))[k]; return x ? `${lead} · ${WAY_NAME[x.n.o.first]}${offerOf(x.n.o, 1) ? ` · ${offerOf(x.n.o, 1).replace(/^a free/, 'Free')}` : ''}` : 'Off · nothing is sent'; };
 
   const lapsedCount = o => (o.lapsed === 'year' ? N.lapsedYear : N.lapsed);
@@ -2586,7 +2549,7 @@
   //              more(listed, good) = what the names under it leave out (see reportPeople)
   // card.pool  = the people who qualify and are still waiting their turn · card.batch(o) = how many of them are contacted a day
   //              (the card then only holds today's batch — see QUEUE)
-  const TASK_ORDER = ['winback', 'rebook', 'recurring', 'lead', 'review'];      // the order of the findings; reviews stay last
+  const TASK_ORDER = ['winback', 'rebook', 'recurring', 'lead', 'review'];      // the order of the hand-off table on Findings; reviews stay last
   const FLOWS = [
     {
       id: 'lead', name: 'New lead follow-up', aim: 'Get every prospect to a first appointment',
@@ -2615,7 +2578,7 @@
         } },
         { key: 'old', label: 'Older leads', options: [['yes', 'Write to them'], ['no', 'Leave them for now']], live: () => (N.leadsUnanswered ? `Now: ${N.leadsUnanswered} not booked, with no text from your team` : ''), ask: {      // OLD_ASK: asked once, before the task is on. After that, End now in the task stops it
           q: `You also have ${N.leadsUnanswered} older leads: not booked, and no text from your team. Should I write to them too? ${OLD.perDay} a weekday, one message each.`,
-          a: { yes: ['Yes, write to them', 'Good — I’ll start tomorrow, newest first. They get their own Autopilot: <b>Older leads</b>.', `write to the ${N.leadsUnanswered} older leads, ${OLD.perDay} a weekday, one message each`], no: ['Leave them for now', 'OK — I’ll leave them alone.', `leave the ${N.leadsUnanswered} older leads alone for now`] }
+          a: { yes: ['Yes, write to them', 'Good — I’ll start tomorrow, newest first. They get their own Autopilot: <b>Older leads</b>.', () => `write to the ${N.leadsUnanswered} older leads, ${lowFirst(paceSay(paceOf(flowById('older'))))}, one message each`], no: ['Leave them for now', 'OK — I’ll leave them alone.', `leave the ${N.leadsUnanswered} older leads alone for now`] }
         } },
         { key: 'askto', label: 'Questions I can’t answer go to', options: [['office', 'The front desk'], ['me', 'Me']] }      // BLOCKS: shared by every Autopilot
       ],
@@ -2650,7 +2613,7 @@
         // BLOCKS: the first three steps of the flow as it is now (the Findings popup draws these)
         { name: 'Who', cond: o => `New leads, just came in${o.lost === 'yes' ? ' · or looked for a time online and left' : ''}` },
         { name: 'Step 1', cond: o => `${firstWhen(leadF())}, 9 AM–7 PM · ${BY_NAME[o.first]}${stepTail(o, 1)}`, here: 6 },
-        ...[1, 2].map(i => ({ name: () => { const x = silentLine(leadF())[i]; return `Day ${x ? x.day : [0, 7, 30][i]}`; }, cond: () => { const x = silentLine(leadF())[i]; return x ? `${i === 1 ? 'No reply' : 'Still no reply'} · ${WAY_NAME[x.n.o.first]}` : 'Off · nothing is sent'; }, here: 0 }))
+        ...[1, 2].map(i => ({ name: () => { const x = silentLine(leadF())[i]; return x ? sinceSay(x.at) : `Day ${[0, 7, 30][i]}`; }, cond: () => { const x = silentLine(leadF())[i]; return x ? `${i === 1 ? 'No reply' : 'Still no reply'} · ${WAY_NAME[x.n.o.first]}` : 'Off · nothing is sent'; }, here: 0 }))
       ],
       report: {
         label: 'New leads', n: N.week.leadsBooked, unit: 'booked', from: [N.week.leadsWorked, 'contacted'], what: 'extra new clients booked',
@@ -2728,9 +2691,9 @@
           q: 'Which openings should I offer them?',
           a: { usual: ['Their usual groomer first', 'Good — their usual groomer comes first.', 'offer their usual groomer first'], any: ['Any opening', 'OK — any opening.', 'offer any opening'] }
         } },
-        { key: 'late', label: 'Regulars already past their usual time', options: [['8', '8 a weekday'], ['15', '15 a weekday'], ['no', 'Leave them for now']], live: () => (N.overdueReach ? `On December 14: ${N.overdueReach} I can text or email` : ''), ask: {
-          q: 'Some regulars are already past their usual time with nothing booked. Should I write to them too, a few a day?',
-          a: { 8: ['Yes, 8 a weekday', 'Good — 8 a weekday, the longest waiting first.', 'write to 8 regulars a weekday who are already late'], 15: ['Yes, 15 a weekday', 'OK — 15 a weekday.', 'write to 15 regulars a weekday who are already late'], no: ['Leave them for now', 'OK — only the ones who come due from today.', 'leave regulars who are already late alone'] }
+        { key: 'late', label: 'Regulars already past their usual time', options: [['yes', 'Contact them too'], ['no', 'Leave them for now']], live: () => (N.overdueReach ? `On December 14: ${N.overdueReach} I can text or email` : ''), ask: {
+          q: 'Some regulars are already past their usual time with nothing booked. Should I write to them too, after the ones who are due?',
+          a: { yes: ['Yes, write to them', 'Good. The ones who are due go first, then the longest waiting.', 'also write to regulars who are already late, after the ones who are due'], no: ['Leave them for now', 'OK — only the ones who come due from today.', 'leave regulars who are already late alone'] }
         } },
         { key: 'lost', label: 'A client looks for a time online and leaves', options: [['yes', 'Text them real openings'], ['no', 'Leave it to MoeGo’s text']], live: () => (K.lostClients ? `Past year: ${K.lostClients} times, by existing clients` : ''), ask: {
           q: 'When a client looks for a time online and leaves, MoeGo texts them to call the shop. Should I offer them two or three real openings too?',
@@ -2783,9 +2746,9 @@
           q: 'A client counts as lapsed after twice their own usual gap. How far back should I go?',
           a: { all: ['Up to 18 months', `Got it — up to 18 months. I can contact ${N.lapsedReach} of them.`, 'contact clients who lapsed up to 18 months ago'], year: ['Under a year', `Got it — under a year. I can contact ${N.lapsedReachYear} of them.`, 'contact clients who lapsed less than a year ago'] }
         } },
-        { key: 'calls', label: 'How many a day', options: [['8', '8'], ['15', '15']], ask: {
-          q: 'How many calls a day is OK?',
-          a: { 8: ['8 a day', 'OK — up to 8 calls a day.', 'up to 8 calls a day'], 15: ['15 a day', 'OK — up to 15 calls a day.', 'up to 15 calls a day'] }
+        { key: 'pace', num: true, label: 'New people a day', options: [['8', '8'], ['15', '15'], ['0', 'No limit']], ask: {
+          q: 'How many new people may I contact a day? Pick one, or type any number.',
+          a: { 8: ['8 a day', 'OK — up to 8 a weekday.'], 15: ['15 a day', 'OK — up to 15 a weekday.'], 0: ['No limit', 'OK — no limit.'] }, sum: v => (v ? `up to ${v} new people a weekday` : 'no limit on new people a day')
         } },
         { key: 'order', label: 'Who to call first', options: [['often', 'Came most often'], ['longest', 'Longest since last visit']] },      // the order only: everyone on the list still gets a call
         { key: 'noanswer', label: 'If they don’t pick up', options: [['vm', 'Voicemail, then text'], ['text', 'Text only']] },
@@ -2814,7 +2777,7 @@
       },
       cards: [
         { name: 'Who', cond: o => `Away twice their usual gap${o.lapsed === 'year' ? ', under a year' : ''}${skipHas('winback', 'blast') ? ' · no mass text this week' : ''}`, stat: o => ({ n: reachCount(o), label: 'waiting', backlog: true }), pool: true, here: o => reachCount(o) - N.week.called, hereLabel: 'waiting' },
-        { name: 'Step 1', cond: o => `Up to ${o.calls} a day · ${BY_NAME[o.c1by]} · ${o.order === 'often' ? 'past regulars' : 'longest away'} first${stepTail(o, 1)}`, batch: o => Number(o.calls) },
+        { name: 'Step 1', cond: o => `${Number(o.pace) ? `Up to ${o.pace} a weekday · ` : ''}${BY_NAME[o.c1by]} · ${o.order === 'often' ? 'past regulars' : 'longest away'} first${stepTail(o, 1)}`, batch: o => Number(o.pace) || 1e6 },
         { name: 'Same day', cond: o => (o.c1by === 'call' ? `No answer · ${o.noanswer === 'vm' ? 'Voicemail + text' : 'Text only'}${o.c2when === 'now' ? '' : ' · later that day'}` : 'Not needed · only after a missed call'), here: 22, hereLabel: 'waiting on a reply' },
         { name: () => cardDay('winback', 1, 7), cond: () => cardLine('winback', 1, 'No reply') },
         { name: 'Booked', cond: o => `Straight into the calendar${confirmCond(o, 3)}` }
@@ -2840,7 +2803,7 @@
           q: 'And what should I offer them?',
           a: { own: ['Their usual gap', 'Good — the same gap they already keep.', 'offer a standing spot at their own usual gap'], 6: ['Every 6 weeks', 'OK — a standing 6-week spot.', 'offer a standing 6-week spot'], 4: ['Every 4 weeks', 'OK — a standing 4-week spot.', 'offer a standing 4-week spot'] }
         } },
-        { label: 'Always', fixed: 'At the start I invite 8 a weekday of those who already fit. After that, each new one after a visit' }
+        { label: 'Always', fixed: 'I start with those who already fit. After that, each new one after a visit' }
       ],
       chat: {
         plan: (parts, walked) => `${walked ? 'For your regulars I’ll:' : 'Here’s what I’ll do for your regulars:'} ${parts.join(' · ')}.`,
@@ -2849,12 +2812,12 @@
       },
       cards: [
         { name: 'Who', cond: o => `${o.after === 'clock' ? 'Comes like clockwork' : 'A regular'}, no recurring schedule`, stat: { n: N.clockReach, label: 'ready to invite', backlog: true } },
-        { name: o => `Day ${o.c1day}`, cond: o => `After a visit · ${BY_NAME[o.c1by]}${stepTail(o, 1)}`, here: 31 },
+        { name: o => (o.wait === undefined ? `Day ${o.c1day}` : sinceSay(o.wait)), cond: o => `After a visit · ${BY_NAME[o.c1by]}${stepTail(o, 1)}`, here: 31 },
         { name: () => cardDay('recurring', 1, 14), cond: () => cardLine('recurring', 1, 'No reply'), here: 0 },
         { name: 'Done', cond: 'Joined or no response' }
       ],
       message: {
-        label: o => `Text, ${o.c1day} day${o.c1day === '1' ? '' : 's'} after a visit`,
+        label: o => `Text, ${visitSay(o)}`,
         who: 'Claudia B. · Remy',
         openers: ['Hi Claudia! We wanted to reach out personally.', `Hi Claudia — quick one from ${BIZ.name}.`, `Hello Claudia, this is the whole team at ${BIZ.name}.`],
         text: (o, hi) => `“${hi || 'Hi Claudia!'} You bring Remy in about every ${weeksOf(o)} weeks. Would you like that as a standing spot with Vlad? Same groomer, same day of the week, and you can skip or cancel anytime.${offerSay(o, 1)} Reply YES and I’ll set it up, or STOP to opt out.”`
@@ -2875,7 +2838,7 @@
       }
     }
   ];
-  // The order on every page follows the findings: who stopped coming, who is due, a standing spot, new leads. Reviews last.
+  // The order on every page: who stopped coming, who is due, a standing spot, new leads. Reviews last.
   FLOWS.sort((a, b) => TASK_ORDER.indexOf(a.id) - TASK_ORDER.indexOf(b.id));
   const DAILY = FLOWS;      // the five Autopilot tasks
   const flowById = id => FLOWS.find(f => f.id === id) || SUGGESTED.find(f => f.id === id) || (id === 'older' ? OLDER : id ? (state.made || []).find(f => f.id === id) : undefined);      // BLOCKS: the last two
@@ -2891,7 +2854,7 @@
     askWide: 20,          // made up: the same, when overdue clients are asked too
     once: 14              // made up (a rule of this task): one ask per client every 14 days
   };
-  const fillAsk = o => Math.min(Number(o.max), o.who === 'due' ? FILL_N.ask : FILL_N.askWide);
+  const fillAsk = o => Math.min(Number(o.pace) || Infinity, o.who === 'due' ? FILL_N.ask : FILL_N.askWide);
   // Shaped like a FLOWS entry, so the flow chart, the settings panel and the Autopilot task page draw it as they draw the five.
   const FILL = {
     id: 'fill', name: 'Fill light days', aim: 'Optional: ask clients in when a day is still light',
@@ -2899,15 +2862,15 @@
     settings: [
       { key: 'light', label: 'A day counts as light when', options: [['1', 'It’s under half booked'], ['2', 'It has 5 or more openings']] },
       { key: 'who', label: 'Ask', options: [['overdue', 'Clients due or overdue'], ['due', 'Only clients due this week']] },
-      { key: 'max', label: 'How many to ask per day', options: [['20', 'Up to 20'], ['10', 'Up to 10']] },
+      { key: 'pace', num: true, label: 'New people a day', options: [['20', '20'], ['10', '10'], ['0', 'No limit']] },
       { key: 'full', label: 'Their usual groomer is full that day', options: [['day', 'Offer another light day'], ['groomer', 'Offer another groomer']] },
-      { label: 'Always', fixed: `One ask per client every ${FILL_N.once} days · offers their usual groomer first · only clients who can get marketing texts or email · skips anyone your mass texts reached this week` }
+      { label: 'Always', fixed: `One new ask per client every ${FILL_N.once} days · offers their usual groomer first · only clients who can get marketing texts or email · skips anyone your mass texts reached this week` }
     ],
     chat: { rule: ['Skip anyone who came in the last 3 weeks'] },
     cards: [
       { name: 'A light day', cond: o => `Every morning · ${whoSay(FILL, state.tasks.fill.who || {}, 2) === 'Any day with room' ? 'any day in the next 7' : whoSay(FILL, state.tasks.fill.who, 2)} · ${o.light === '1' ? 'under half booked' : '5 or more openings'}` },
       { name: 'Who', cond: o => `${o.who === 'due' ? 'Clients due this week' : 'Clients due or overdue'}, who can get marketing texts or email` },
-      { name: o => `${BY_NAME[o.c1by]} in your words`, cond: o => `Up to ${o.max} a day · two open times that day${{ now: '', 2: ' · 2 days ahead', 1: ' · the day before' }[o.c1when]}${stepTail(o, 1)}` },
+      { name: o => `${BY_NAME[o.c1by]} in your words`, cond: o => `${Number(o.pace) ? `Up to ${o.pace} a day · ` : ''}two open times that day${{ now: '', 2: ' · 2 days ahead', 1: ' · the day before' }[o.c1when]}${stepTail(o, 1)}` },
       { name: 'Book and stop', cond: o => `Books the reply · stops when the day is full${confirmCond(o, 3)}` }
     ],
     message: {
@@ -2980,9 +2943,9 @@
     lead: [['old', 'lost', 'skip'], ['first', 'with', 'c1off', 'msg'], [], [], ['book', 'askto']],      // BLOCKS: 0 Who, 1 first Action, 3 once they're booked (folded under 1), 4 the same in every Autopilot (Always-on rules). The steps after that are in state.tasks.lead.root
     review: [['skip'], ['ask', 'c1by'], [], [], [], ['site', 'c2when', 'c2by'], ['low', 'c4when', 'c4by']],
     rebook: [['late', 'lost', 'skip'], ['when', 'c1by', 'offer', 'c1off']],
-    winback: [['lapsed', 'skip'], ['calls', 'order', 'c1by', 'noanswer', 'c2when', 'c1off'], [], ['c3when', 'c3by']],
+    winback: [['lapsed', 'skip'], ['pace', 'order', 'c1by', 'noanswer', 'c2when', 'c1off'], [], ['c3when', 'c3by']],
     recurring: [['after', 'skip'], ['c1day', 'c1by', 'offer', 'c1off']],
-    fill: [['who', 'skip'], ['c1when', 'c1by', 'max', 'full', 'c1off'], ['light'], ['c3when', 'c3by']],
+    fill: [['who', 'skip'], ['c1when', 'c1by', 'pace', 'full', 'c1off'], ['light'], ['c3when', 'c3by']],
     holiday: [['who', 'skip'], ['when', 'c1by', ...HOLIDAYS.map(h => h.key)], [], ['c3when', 'c3by']]
   };
   const BY_NAME = { text: 'Text', call: 'Call', email: 'Email' };
@@ -3063,7 +3026,7 @@
       3: o => confirmMsg(o, 3, 'Alicia', 'Milo', 'Monday at 4:30 PM')
     },
     recurring: {
-      1: o => (o.c1by === 'text' ? [] : pickBy(o.c1by, `${o.c1day} day${o.c1day === '1' ? '' : 's'} after a visit`, {
+      1: o => (o.c1by === 'text' ? [] : pickBy(o.c1by, visitSay(o), {
         call: `Hi Claudia, it’s the AI assistant at ${BIZ.name}. Would you like a standing spot for Remy every ${weeksOf(o)} weeks with Vlad?${offerSay(o, 1)} You can skip or cancel any time.`,
         email: mailed('A standing spot for Remy', `Hi Claudia, would you like a standing spot every ${weeksOf(o)} weeks with Vlad? Same groomer, same day of the week, and you can skip or cancel any time.${offerSay(o, 1)} Reply YES and I’ll set it up.`) }))
     },
@@ -3168,7 +3131,7 @@
        Clients      every change from Week 1 on (clientMoves) · the names in "A client in this group" (their visit pattern is real)
        Memory       "New leads book most when I name a day and a groomer" */
 
-  // Findings: drawn from N and K (FIND5). Nothing is typed a second time.
+  // Findings: drawn from N, K, DAYS and RHYTHM (FINDINGS). Nothing is typed a second time.
   // Passed on to you: the agent shows the numbers and stops there.
   const SIGNALS = [
     { title: 'Nearly half your regulars can’t get a marketing text or email', data: `${N.regularNoChannel} of ${N.regulars.toLocaleString('en-US')} have no channel on file.`, note: 'Only they can agree. The front desk can ask at checkout.' },
@@ -3179,10 +3142,19 @@
   function oldWritten() { const s = planOver('old'); return s ? s.sent : oldCount(); } /* PLANS */
   function oldCount() {      // made up, in step with the clock: how many were written to so far
     if (!oldOn()) return 0;
-    const d = dayOf(state.sim.now);
-    if (state.week === 1) return state.tasks.lead.ran ? Math.min(OLD.byWeek1 + OLD.perDay * Math.min(Math.max(d, 0), 3), OLD.total) : 0;
-    return started(flowById('lead')) ? OLD.perDay * Math.min(Math.max(d, 0), 4) : 0;
+    if (!(state.week === 1 ? state.tasks.lead.ran : started(flowById('lead')))) return 0;
+    const x = oldFrom();
+    return Math.min(x.n + x.per * (oldBatches() - x.b), OLD.total);
   }
+  // Days on which a batch has gone out so far. The first four are in week 0
+  const oldBatches = () => { const d = Math.max(dayOf(state.sim.now), 0); return state.week === 1 ? 4 + Math.min(d, 3) : Math.min(d, 4); };
+  // His number counts from the moment he changed it: what was already sent stays. Week 1 always starts from its own result
+  const oldFrom = () => { const p = paceOf(flowById('older')) || 1e6, x = apT(flowById('older')).opts.paceFrom, w = state.week; return !x || x.week > w ? { b: 0, n: 0, per: OLD.perDay } : x.week < w ? { b: 4, n: OLD.byWeek1, per: p } : { ...x, per: p }; };
+  const oldBatchOf = k => { const x = oldFrom(); return k < x.n ? Math.min(Math.floor(k / OLD.perDay), x.b - 1) : x.b + Math.floor((k - x.n) / x.per); };      // the batch the k-th one is in
+  const oldDay = i => { let d = OLD_DAYS[Math.min(i, OLD_DAYS.length - 1)]; for (let k = OLD_DAYS.length - 1; k < i; k++) do d++; while ([0, 6].includes(new Date(2026, 11, d).getDay()) || d === 32); return d; };      // days of December: 32 = January 1, closed
+  const oldLast = () => oldDay(oldBatchOf(OLD.total - 1));
+  const oldTo = (month = 'short') => new Date(2026, 11, oldLast()).toLocaleDateString('en-US', { month, day: 'numeric' });
+
   // When the Week 1 bookings happen: before Monday, December 21 · that day · later
   const visitsWhen = () => ({ done: autoVisits(15, 20), today: autoVisits(21, 21), later: autoVisits(22, 28) });
 
@@ -3251,11 +3223,11 @@
      Answers live in ideaState: did, reason, rule, plus over = { by: 'end' (End now) | 'owner' (changed the same setting), week, day, sent }
      and kept = the answer to "keep it as your setting?" once a timing plan has run out.
      No booking is ever added because of a plan: the Week 1 results stay as they are. */
-  const OLD_PLAN = { id: 'old', task: 'lead', auto: true, from: -6, to: 8, dates: `${OLD.from} – ${OLD.to.replace('Dec ', '')}`, title: `Write to the ${OLD.total} older leads`, line: `Write to the ${OLD.total} older leads, ${OLD.perDay} a weekday` };
+  const OLD_PLAN = { id: 'old', task: 'lead', auto: true, from: -6, get to() { return oldLast() - 21; }, get dates() { return `${OLD.from} – ${oldTo().replace('Dec ', '')}`; }, title: `Write to the ${OLD.total} older leads`, get line() { return `Write to the ${OLD.total} older leads, ${lowFirst(paceSay(paceOf(flowById('older'))))}`; } };
   ideaReset();
   const planById = id => (id === 'old' ? OLD_PLAN : IDEAS.find(x => x.id === id && x.mode === 'plan'));
   const planToday = () => dayOf(state.sim.now) - (state.week === 1 ? 0 : 7);      // 0 = Monday, December 21
-  const planDate = d => (d > 10 ? `Jan ${d - 10}` : `Dec ${21 + d}`);
+  const planDate = d => new Date(2026, 11, 21 + d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const planOver = id => { const s = ideaState[id].over; return s && s.week === state.week ? s : null; };
   // null = not there · wait = approved, not begun · on · over = ended by the owner · done = ran out
   function planPhase(id) {
@@ -3349,7 +3321,7 @@
         silent: ['No text yet', (m, now) => !oldOn() ? `You asked me to leave these ${now('silent')} alone for now, so none has a message.` : `Autopilot wrote to ${m('silent')} of the ${N.leadsUnanswered}, December 15 to 18. ${now('silent')} have had no message yet.`]
       },
       next: { lead: (on, o, now) => (on
-        ? `${!oldOn() ? `I leave the ${now('silent')} older leads alone, as you asked.` : planOver('old') ? 'You ended the plan for the older leads, so the rest get no message.' : `Write to the ${now('silent')} older leads left, ${OLD.perDay} a weekday, none on December 24 or 25. The last go out ${OLD.to.replace('Dec', 'December')}.`} Each new lead gets ${A_BY[o.first]} ${lowFirst(firstWhen(leadF())).replace(/ min$/, ' minutes')}. After 7 PM, at 9 the next morning.`
+        ? `${!oldOn() ? `I leave the ${now('silent')} older leads alone, as you asked.` : planOver('old') ? 'You ended the plan for the older leads, so the rest get no message.' : `Write to the ${now('silent')} older leads left, ${lowFirst(paceSay(paceOf(flowById('older'))))}, none on December 24 or 25. The last go out ${oldTo('long')}.`} Each new lead gets ${A_BY[o.first]} ${lowFirst(firstWhen(leadF()))}. After 7 PM, at 9 the next morning.`
         : `New lead follow-up is paused. ${planOver('old') || !oldOn() ? 'New leads' : `The ${now('silent')} older leads left and any new lead`} get no message until you turn it back on.`) }
     },
     regulars: {
@@ -3361,7 +3333,7 @@
         later: [null, m => `${m('later', 'booked')} fewer: they joined a recurring schedule, so their next visit is on the calendar.`]
       },
       next: {
-        rebook: (on, o) => (on ? `Each one I can contact gets ${A_BY[o.c1by]} ${o.when === 'due' ? 'on the day their pet is due' : dueSay(o).replace('the due date', 'their pet is due')}${planPhase('xmas') === 'on' ? ' until January 3, then on the due date' : ''}.${o.late === 'no' ? '' : ` The ${N.overdueReach - N.week.late} late ones left follow, ${o.late} a weekday.`}` : 'Rebooking is paused, so nobody here gets a message.')
+        rebook: (on, o) => (on ? `Each one I can contact gets ${A_BY[o.c1by]} ${o.when === 'due' ? 'on the day their pet is due' : dueSay(o).replace('the due date', 'their pet is due')}${planPhase('xmas') === 'on' ? ' until January 3, then on the due date' : ''}.${o.late === 'no' ? '' : ` The ${N.overdueReach - N.week.late} late ones left follow after the ones who are due${paceOf(flowById('rebook')) ? `, ${paceOf(flowById('rebook'))} a weekday in all` : ''}.`}` : 'Rebooking is paused, so nobody here gets a message.')
       }
     },
     reach: {
@@ -3375,7 +3347,7 @@
         sched: [null, m => `${m('nothing', 'sched')} more, after an invite from Autopilot.`],
         nothing: [null, m => `${m('nothing', 'sched')} fewer: they have a standing spot now.`]
       },
-      next: { recurring: (on, o) => (on ? `${N.clockReach - N.week.regulars} more I can contact get an invite, ${N.perDay} a weekday.${(l => (!l.length ? '' : ` One reminder ${days(l[0].day - Number(o.c1day))} later, then I stop.`))(silentLine(flowById('recurring')).slice(1))}` : 'Recurring invites are paused.') }
+      next: { recurring: (on, o) => (on ? `${N.clockReach - N.week.regulars} more I can contact get an invite, ${paceTail('recurring')}.${(l => (!l.length ? '' : ` One reminder ${waitOf(l[0].n) ? `${waitSay(l[0].n)} later` : 'right after'}, then I stop.`))(silentLine(flowById('recurring')).slice(1))}` : 'Recurring invites are paused.') }
     },
     lapsed: {
       sees: m => `${m('m3') + m('m6') + m('m12')} booked after a call. Autopilot called ${N.week.called} of the ${N.lapsedReach} I can contact, and ${CALLS.waiting} haven’t answered yet.`,
@@ -3383,9 +3355,9 @@
       next: { winback: (on, o) => {
         const left = reachCount(o) - N.week.called;
         if (!on) return `Win back is paused: no calls to the ${left} still to reach, or to the ${CALLS.waiting} who haven’t answered.`;
-        const first = o.lapsed === 'year' ? `Now only clients away under a year: those still to reach get ${A_BY[o.c1by]}, up to ${o.calls} a day.`
-          : `The ${left} still to reach get ${A_BY[o.c1by]}, up to ${o.calls} a day. The ones who can only get email get an email.`;
-        return `${first} The ${CALLS.waiting} who didn’t answer ${(l => (!l.length ? 'get nothing more' : `get ${l.map((x, i) => `${i ? A_WAY[x.n.o.first] : `one more ${{ call: 'call', text: 'text', email: 'email', team: 'look from your team' }[x.n.o.first]}`}, ${days(x.day)} after the first`).join(', then ')}. Then I stop`))(silentLine(flowById('winback')).slice(1))}.`;
+        const first = o.lapsed === 'year' ? `Now only clients away under a year: those still to reach get ${A_BY[o.c1by]}, ${paceTail('winback')}.`
+          : `The ${left} still to reach get ${A_BY[o.c1by]}, ${paceTail('winback')}. The ones who can only get email get an email.`;
+        return `${first} The ${CALLS.waiting} who didn’t answer ${(l => (!l.length ? 'get nothing more' : `get ${l.map((x, i) => `${i ? A_WAY[x.n.o.first] : `one more ${{ call: 'call', text: 'text', email: 'email', team: 'look from your team' }[x.n.o.first]}`}, ${x.at ? `${waitSay(dhm(x.at))} after` : 'right after'} the first`).join(', then ')}. Then I stop`))(silentLine(flowById('winback')).slice(1))}.`;
       } }
     }
   };
@@ -3420,7 +3392,7 @@
       `<b>Reminders</b> (${K.reminderTexts.toLocaleString('en-US')}), with the 8-week one: they stay as they are. I pick up the clients who don’t book.`,
       `<b>Booking-recovery text</b> (${K.recoveryTexts.toLocaleString('en-US')} in the past year): it asks people to call the shop. I follow with real openings.`,
       `<b>Review Booster</b> (${N.reviewsSent} requests): it asks first. I follow up when nobody answers.`]],
-    ['I always keep to these', '', [`One contact per client every 7 days. New leads: at least ${days(GAPS.fresh)} apart, review requests ${days(GAPS.review)} · 9 AM–7 PM only`, 'Every message has an opt-out · AI calls say they’re AI', 'I call or text only clients who can get marketing texts', 'No time offered unless the calendar has an opening', 'No discount unless you set one']]
+    ['I always keep to these', '', [`9 AM–7 PM only · at most ${GAPS.most} contacts with no reply. Contacts are usually ${days(GAPS.other)} apart, and you can set any time for each step`, 'Every message has an opt-out · AI calls say they’re AI', 'I call or text only clients who can get marketing texts', 'No time offered unless the calendar has an opening', 'No discount unless you set one']]
   ];
   // Made up, true to the sample clients on the Win back list (Lou: not now, Earl: opted out, Joan: wants a person): what the 40 calls came to.
   const CALLS = { booked: N.week.winBooked, waiting: 22, closed: [['Not now, maybe later', 7], ['Grooms at home or somewhere else now', 4], ['Asked for a person · sent to your team', 1], ['Moved away', 1], ['Opted out', 1]] };
@@ -3434,8 +3406,8 @@
   ];
   const SCAN_FOUND = [
     { cls: 'warm', text: `${N.stopped} of last year’s regulars stopped coming` },
-    { cls: 'discover', text: `${K.lost} times, someone looked for a time online and left` },
-    { cls: 'discover', text: `${N.clockwork} clients come like clockwork, ${N.clockOn} are on a schedule` },
+    { cls: 'discover', text: `${K.regularsNothing} of ${N.regulars.toLocaleString('en-US')} regulars have no next visit` },
+    { cls: 'discover', text: `Only ${N.recurring} clients are on a recurring schedule` },
     { cls: 'neutral', text: `${N.petPassedClients} clients whose pets have passed — I’ll never contact them` }
   ];
   // [ms, scanStep, percent, capsule index or null] — about 8 seconds in total
@@ -3566,7 +3538,7 @@
     protect: {
       show: () => true,
       q: 'Who will you never contact?',
-      a: `<span><strong>Two groups</strong>: ${PROTECTED_REASONS.join(', and ')}. And nobody hears from me more than once every 7 days, except leads who just came in (at least ${days(GAPS.fresh)} apart) and review requests (${days(GAPS.review)}).</span>`,
+      a: `<span><strong>Two groups</strong>: ${PROTECTED_REASONS.join(', and ')}. For everyone else, contacts are usually ${days(GAPS.other)} apart. You can set any time for each step. I stop after ${GAPS.most} with no reply.</span>`,
       goto: ['autopilot', 'Open Autopilot']
     }
   };
@@ -4594,7 +4566,7 @@
   function settingSay(f, key) {
     const o = optsOf(f), s = f.settings.find(x => x.key === key), card = s.step === undefined ? '' : `${['Who', 'First contact', cap((BLK[baseOf(f)].start || ' ').replace(/^An? /, '')), 'Once they’re booked', 'Every Autopilot', '4–5 stars', '1–3 stars'][s.step]} · `;
     const offer = /^c\doff/.test(key) && o[key.slice(0, 5)] !== 'none' && `${card}Offer: ${offerOf(o, s.step)}, good for ${o[`${key.slice(0, 5)}good`]} days`;
-    const is = s.options.find(x => x[0] === o[key])[1];
+    const is = s.num ? paceSay(paceOf(f)) : s.options.find(x => x[0] === o[key])[1];
     return offer || (`${is} · ` === card ? `Follow-up on ${is}` : `${card}${s.label}: ${is}`);
   }
 
@@ -4628,7 +4600,7 @@
   function planOf(f, walked) {
     const o = optsOf(f);
     const all = settingsOf(f);
-    const parts = all.filter(s => s.ask).map(s => val(s.ask.a[o[s.key]][2], f)).filter(Boolean);
+    const parts = all.filter(s => s.ask).map(s => (s.num ? s.ask.sum(paceOf(f)) : val(s.ask.a[o[s.key]][2], f))).filter(Boolean);
     rulesOf(f.id).slice().reverse().forEach(r => parts.push(r.sum || `“${esc(r.text)}”`));
     const rest = all.filter(s => !s.ask);
     const tail = !rest.length ? '' : rest.some(s => o[s.key] !== (s.def || s.options[0][0])) || Object.keys(state.tasks[f.id].words).length || state.taught.some(x => `${x.apk}`.startsWith(`${f.id}:`)) ? ' The rest is as you set it in the panel.'
@@ -4664,7 +4636,7 @@
       if (!stay) turnToSet(f, s.key);
       chatSay(lead + s.ask.q, s.options.map(([v], i) => ({
         label: s.ask.a[v][0], rec: i === 0,
-        go: () => { setOpt(c.id, s.key, v); c.asked[s.key] = true; convoNext(s.ask.a[v][1]); }
+        go: () => { if (s.num) setPace(f, Number(v)); else setOpt(c.id, s.key, v); c.asked[s.key] = true; convoNext(s.ask.a[v][1]); }
       })));
     } else if (!c.rules) {
       const [example, sum] = chatOf(f).rule;
@@ -4797,10 +4769,12 @@
     if (buildHear.wants(text)) { chatMe(text); buildHear(text); return; } /* BLOCKS */
     const id = c.convo ? c.convo.id : state.panel;
     if (c.talk) { chatMe(text); chatSay('Pick whichever option is closest — you can still change it before I save anything.'); return; }
-    if (!id && needsTalk(text)) { ruleTalkStart(text); return; }
+    const paced = id || c.replies.some(r => r.prop) ? null : paceTask(text);
+    if (!id && !paced && !leadMeant(text) && needsTalk(text)) { ruleTalkStart(text); return; }
     chatMe(text);
     /* BLOCKS */
-    const blk = id ? flowById(id) : c.replies.some(r => r.prop) || leadMeant(text) ? flowById(state.apFlow) : null;
+    if (paced === 'which') { chatSay('Which Autopilot is that for?', blkFlows().filter(started).map(f => ({ label: f.name, go: () => blkHear(f, text, 'steps') }))); return; }
+    const blk = id ? flowById(id) : paced || c.replies.some(r => r.prop) || leadMeant(text) ? flowById(state.apFlow) : null;
     if (blk && blkHear(blk, text, 'steps')) return;
     if (id && skipHear(flowById(id), text)) return;
     if (id && blk) { blkHear(blk, text, 'rest'); return; }
@@ -4992,32 +4966,42 @@
     const day = dayOf(now);
     const per = cards[b].batch(view.opts);
     const at = i => view.data.people.filter(p => s.people[p.id].step === i);
+    const hours = Math.min(1, Math.max(0, (17 * 60 - (now - day * 1440)) / 480));      // with no listed call today, the unlisted ones simply go out between 9 AM and 5 PM
+    const share = () => (q.listed ? fresh() / q.listed : hours), restNow = () => (q.f0 ? Math.round(q.rest * Math.min(1, share() / q.f0)) : 0);
     const fresh = () => at(b).filter(p => !q.called[p.id]).length;       // listed, in today's batch, not contacted yet
     if (q.listed0 === undefined) q.listed0 = view.data.people.filter(p => p.step === pool || p.step === b).length;
+    const held = q.held = q.held || {};      // listed clients today's number has no room for: 1 = back in line, 2 = their script has gone by without them
+    const fit = room => {
+      const turn = p => view.data.events.findIndex((e, i) => i >= s.i - 1 && e.who === p.id);
+      view.data.people.filter(p => held[p.id] === 1 || (s.people[p.id].step === b && !q.called[p.id])).sort((x, y) => turn(x) - turn(y))
+        .forEach((p, k) => { held[p.id] = k < room ? 0 : 1; s.people[p.id].step = k < room ? b : pool; });
+    };
     const unlisted = () => Math.max(0, view.data.base(pool, view.opts) - q.listed0 - q.taken);      // the list is short: never call more clients than it has
     if (q.day !== day) {
       // A new day: yesterday's calls are all made, and the listed clients the script calls today join the batch.
       q.gone += q.rest;
       const due = new Set(view.data.events.slice(Math.max(0, s.i - 1)).map(e => e.who));
-      at(pool).forEach(p => { const n = s.people[p.id].next; if (n && n.t !== null && dayOf(n.t) <= day && due.has(p.id)) s.people[p.id].step = b; });
-      q.listed = fresh();
+      at(pool).forEach(p => { const n = s.people[p.id].next; if (!held[p.id] && n && n.t !== null && dayOf(n.t) <= day && due.has(p.id)) s.people[p.id].step = b; });
+      fit(per); q.listed = fresh();
       q.rest = Math.min(Math.max(0, per - q.listed), unlisted()); q.taken += q.rest;
-      q.day = day; q.per = per;
+      q.day = day; q.per = per; q.did = 0; q.f0 = 1;
     } else if (q.per !== per) {
-      const rest = Math.min(Math.max(0, q.rest + per - q.per), q.rest + unlisted());     // the daily limit was changed: today's batch follows
-      q.taken += rest - q.rest; q.rest = rest; q.per = per;
+      // The number was changed: the calls already made today stay, and what is left of today follows it
+      const left = restNow(), made = q.rest - left, called = q.listed - fresh();
+      q.did += made; q.gone += made;
+      fit(Math.max(0, per - q.did - called)); q.listed = called + fresh();
+      const f0 = share();
+      const rest = f0 ? Math.min(Math.max(0, per - q.listed - q.did), left + unlisted()) : 0;
+      q.taken += rest - left; q.rest = rest; q.f0 = f0; q.per = per;
     }
-    const left = fresh();
-    // With no listed call today, the unlisted ones simply go out between 9 AM and 5 PM.
-    const hours = Math.min(1, Math.max(0, (17 * 60 - (now - day * 1440)) / 480));
-    const restLeft = Math.round(q.rest * (q.listed ? left / q.listed : hours));
+    const left = fresh(), restLeft = restNow();
     const toCall = left + restLeft;
     const today = at(b).length + restLeft;        // still to call + called and yet to reply
     return {
       pool, batch: b, today, toCall,
       waiting: Math.max(0, view.data.base(pool, view.opts) - q.listed0 - q.taken) + at(pool).length,
       made: q.gone + q.rest - restLeft,           // calls made to clients who are not listed
-      label: today === 0 ? 'Done for today' : toCall === 0 ? 'waiting on a reply' : left === q.listed && restLeft === q.rest ? 'today' : 'left today'
+      label: today === 0 ? 'Done for today' : toCall === 0 ? 'waiting on a reply' : left === q.listed && restLeft === q.rest && !q.did ? 'today' : 'left today'
     };
   }
   // "15 today · 264 waiting": a queue in one line, for the task list and the Dashboard card.
@@ -5393,6 +5377,7 @@
     g.now = event.t >= g.now ? event.t : g.now + (event.gap === undefined ? SIM_CATCH_UP : 0);
     if (event.only && !event.only(view.opts)) return null; /* BLOCKS: its step is off, or on another day now */
     queueOf(view);                                  // a new day draws the day's batch before anything else happens
+    if (s.q.held && s.q.held[event.who]) { s.q.held[event.who] = 2; return null; }      // no room for them in today's number
     const from = ps.step;
     if (view.flow.cards[from] && view.flow.cards[from].batch) s.q.called[event.who] = true;      // today's batch: this one is contacted
     if (event.e) ps.hist.push({ t: g.now, e: event.e });
@@ -5855,7 +5840,7 @@
        state.tasks[id].who   = the tag filter { group key: [values] }, none chosen = everyone · whoDraft = a change he hasn't saved yet
        state.tasks[id].root  = the first Action. A step = { id, o: how (o.first) and the offer, d/h/m: the When, r: what follows "Replied, not booked", s: what follows "No reply" }.
                                r or s is null (End), a step, or { same: id } ("Same as before"). The first step shares its `o` with the settings of the Autopilot (ownOpts), but for leads made by chat
-       .fork = the step whose two sides are drawn (none = the first contact) · .last = the line with Undo · .warn = a When that is too close · .took = people it takes over from another Autopilot
+       .fork = the step whose two sides are drawn (none = the first contact) · .last = the line with Undo · .took = people it takes over from another Autopilot
      What other pages read from the settings (o.when, o.ask, o.c1day) follows the first step: toOpts, and the other way round when a question or a plan sets them: fromOpts.
      panelStep = the pane: 0 Who · 1 first Action · 2 the light day or the holiday · 5 4–5 stars · 6 1–3 stars · 10+ the other steps · -1 all folded (phones). STEP_SETS says which settings sit in which pane */
   const DAYM = 1440, SHARED = ['book', 'askto'];      // SHARED = set once for every Autopilot, kept with New lead follow-up, shown in Always-on rules
@@ -5947,7 +5932,7 @@
     const gone = takenFrom('older'), has = started(OLDER), written = has ? oldWritten() : 0;
     let k = 0;
     for (let i = 0; i < N.leadsUnanswered; i++) {
-      const ago = Math.round(8 + i * 47 / Math.max(1, N.leadsUnanswered - 1)), x = madePerson(90 + i, `Asked ${ago <= 30 ? `${ago} days` : `${Math.round(ago / 7)} weeks`} ago`), mine = has && !gone.has(x.owner), batch = Math.floor(k / OLD.perDay), sent = mine && k++ < written ? OLD_DAYS[Math.min(batch, OLD_DAYS.length - 1)] : 0;
+      const ago = Math.round(8 + i * 47 / Math.max(1, N.leadsUnanswered - 1)), x = madePerson(90 + i, `Asked ${ago <= 30 ? `${ago} days` : `${Math.round(ago / 7)} weeks`} ago`), mine = has && !gone.has(x.owner), batch = oldBatchOf(k), sent = mine && k++ < written ? oldDay(batch) : 0;
       out.push({ ...x, age: ago <= 30 ? '30' : 'old', talked: 'no', at: mine ? 'older' : null, st: !sent ? 'wait' : sent + 7 <= todayNum() ? 'left' : 'in', note: !sent ? 'No text yet' : sent + 7 <= todayNum() ? 'No reply' : `${WAY_SENT[rootOf(OLDER).o.first]} Dec ${sent}` });
     }
     TALKED.forEach(([owner, pet, breed, groomer, ago]) => out.push({ owner, pet, breed, groomer, tags: [], lb: lbOf(breed), visits: 0, info: `Asked ${ago}`, age: /month|week/.test(ago) ? 'old' : '30', talked: 'yes', st: 'wait', at: null, note: 'Talked, didn’t book' }));
@@ -6077,7 +6062,7 @@
   function rootOf(f) {
     const t = apT(f), b = baseOf(f), o = t.opts;
     if (t.root) return t.root;
-    t.fork = null; t.last = t.warn = t.whoDraft = null;
+    t.fork = null; t.last = t.whoDraft = null;
     if (!t.who) t.who = {};
     if (isLead(f)) {
       t.who = { age: ['now'] };
@@ -6095,6 +6080,7 @@
   }
   /* The settings other pages read, and the first step, say the same thing */
   const whenKey = f => ({ rebook: 'when', review: 'ask', recurring: 'c1day', holiday: 'when' }[baseOf(f)]);
+  // o.wait = the first step's wait in minutes, for the pages that say it exactly
   function fromOpts(f) {
     const n = apT(f).root, o = apT(f).opts, b = baseOf(f);
     if (!n || !ownOpts(f)) return;
@@ -6102,6 +6088,7 @@
     if (b === 'review') Object.assign(n, { d: o.ask === 'am' ? 1 : o.ask === 'now' ? 0 : Number(o.askN) || 2, h: o.ask === 'now' ? n.h : 0, m: o.ask === 'now' ? n.m : 0 });
     if (b === 'recurring') Object.assign(n, { d: f.blk ? 0 : Number(o.c1day), h: 0, m: 0 });
     if (b === 'holiday') Object.assign(n, { d: Number(o.when), h: 0, m: 0 });
+    o.wait = waitOf(n);
   }
   function toOpts(f) {
     const n = apT(f).root, o = apT(f).opts, b = baseOf(f);
@@ -6110,17 +6097,24 @@
     if (b === 'review') Object.assign(o, { ask: n.d === 1 && !n.h && !n.m ? 'am' : n.d ? '2d' : 'now', askN: `${n.d}` });
     if (b === 'recurring' && !f.blk) o.c1day = `${n.d}`;
     if (b === 'holiday') o.when = `${n.d}`;
+    o.wait = waitOf(n);
   }
   // "on the due date", "3 days before the due date": for the pages that only have the settings
   const dueSay = o => (o.when === 'due' ? 'on the due date' : `${days(Number(o.whenN) || 3)} ${o.when === 'late' ? 'after' : 'before'} the due date`);
-  const askSay = o => (o.ask === 'am' ? 'the next morning' : o.ask === 'now' ? 'the same day' : `${days(Number(o.askN) || 2)} after the visit`), askDay = o => (o.ask === 'am' ? 'yesterday' : o.ask === 'now' ? 'today' : 'the other day');
+  const askSay = o => (o.wait === undefined ? (o.ask === 'am' ? 'the next morning' : o.ask === 'now' ? 'the same day' : `${days(Number(o.askN) || 2)} after the visit`) : o.wait === DAYM ? 'the next morning' : o.wait ? `${waitSay(dhm(o.wait))} after the visit` : 'right after the visit');
+  const askDay = o => { const w = o.wait === undefined ? { am: DAYM, now: 0 }[o.ask] : o.wait; return w < DAYM ? 'today' : w < 2 * DAYM ? 'yesterday' : 'the other day'; };
+  const visitSay = o => (o.wait === undefined ? `${days(Number(o.c1day))} after a visit` : o.wait ? `${waitSay(dhm(o.wait))} after a visit` : 'right after a visit');      // a recurring invite
   const allSteps = (n, from = null, side = null, out = []) => { if (n && !n.same) { out.push({ n, from, side }); allSteps(n.r, n, 'r', out); allSteps(n.s, n, 's', out); } return out; };
   const findStep = (f, id) => allSteps(rootOf(f)).find(x => x.n.id === id);
   const nextStep = (f, n, side) => { const x = n[side]; return !x ? null : x.same ? (findStep(f, x.same) || {}).n || null : x; };
   const isFresh = f => { const w = apT(f).who; return baseOf(f) === 'lead' && (w.age || []).length === 1 && w.age[0] === 'now'; };
+  // The usual days between two contacts: what a new step starts with. Nothing holds him to it
   const gapOf = (f, side) => (!side ? 0 : isFresh(f) ? GAPS.fresh : side === 'r' ? GAPS.replied : { review: GAPS.review, fill: FILL_N.once }[baseOf(f)] || GAPS.other);      // in days
   const waitOf = n => n.d * DAYM + n.h * 60 + n.m;
-  const waitSay = n => [n.d ? days(n.d) : '', n.h ? `${n.h} hour${n.h === 1 ? '' : 's'}` : '', n.m ? `${n.m} min` : ''].filter(Boolean).join(' ');
+  const waitSay = n => [n.d ? days(n.d) : '', n.h ? `${n.h} hour${n.h === 1 ? '' : 's'}` : '', n.m ? `${n.m} minute${n.m === 1 ? '' : 's'}` : ''].filter(Boolean).join(' ');
+  const dhm = w => ({ d: Math.floor(w / DAYM), h: Math.floor(w % DAYM / 60), m: w % 60 });      // minutes → a readable wait: 48 hours = 2 days
+  const afterSay = n => (waitOf(n) ? `after ${waitSay(n)}` : 'right away');
+  const sinceSay = at => (!at ? 'Right away' : at % DAYM ? `After ${waitSay(dhm(at))}` : `Day ${at / DAYM}`);      // a step by its time from the first contact: "Day 7", or "After 2 hours"
   const queued = f => { const b = baseOf(f); return b === 'winback' || (b === 'lead' && !isFresh(f)) || (b === 'recurring' && !!f.blk); };      // a list of people who are already waiting goes out a few a day
   const asWhen = { now: 'As soon as I see it', 2: '2 days ahead', 1: 'The day before' };
   function firstWhen(f) {
@@ -6129,9 +6123,37 @@
     if (b === 'holiday') return n.d ? `${days(n.d)} before` : 'On the day';
     if (b === 'fill') return asWhen[apT(f).opts.c1when];
     if (b === 'review' || (b === 'recurring' && !f.blk)) return !w ? 'Right after the visit' : b === 'review' && w === DAYM ? 'The next morning' : `${cap(waitSay(n))} after the visit`;
-    return !w ? (queued(f) ? `${paceOf(f)} a weekday` : 'Right away') : w < DAYM ? `Within ${waitSay(n)}` : `After ${waitSay(n)}`;
+    return !w ? (queued(f) ? (paceOf(f) ? paceSay(paceOf(f)) : 'No daily limit') : 'Right away') : w < DAYM ? `Within ${waitSay(n)}` : `After ${waitSay(n)}`;
   }
-  const paceOf = f => (f.id === 'older' ? OLD.perDay : baseOf(f) === 'winback' ? Number(apT(f).opts.calls) : Number(apT(f).pace || 10));
+  // New people a day: first contacts only, one number per Autopilot, 0 = no limit. These are the numbers it starts with: the made-up weeks follow them
+  const PACE0 = { winback: 8, rebook: 12, recurring: 8, older: OLD.perDay };
+  const paceOf = f => { const v = apT(f).opts.pace; return v === undefined ? (f.id in PACE0 ? PACE0[f.id] : f.blk && queued(f) ? 10 : 0) : Number(v); };
+  const flowWhen = f => { const p = paceOf(f), q = queued(f) && !waitOf(rootOf(f)); return [q ? '' : firstWhen(f), p ? paceSay(p) : ''].filter(Boolean).join(' · '); };      // on the line above the first step
+  const paceSay = p => (p ? `${p.toLocaleString('en-US')} a weekday` : 'No limit');
+  const paceTail = id => { const p = paceOf(flowById(id)); return p ? `up to ${paceSay(p)}` : 'all on the next weekday'; };
+  function setPace(f, v) {
+    const n = Math.round(v), t = apT(f);
+    if (n === paceOf(f)) return;
+    const from = f.id === 'older' ? { week: state.week, b: oldBatches(), n: oldCount() } : null;
+    blkChange(f, 1, 'Saved.', () => { t.opts.pace = `${n}`; if (from) t.opts.paceFrom = from; });
+    blkNote(f, 'pace', `New people a day: ${lowFirst(paceSay(n))}`);
+  }
+  // How many are still to contact. Rebooking and the invites hold more clients than their lists name, so theirs come from the limits in the data
+  function paceLeft(f) {
+    const o = optsOf(f), narrow = Object.values(apT(f).who || {}).some(x => x && x.length), all = narrow ? 0 : f.id === 'rebook' ? N.dueReach + (o.late === 'no' ? 0 : N.overdueReach) : f.id === 'recurring' && o.after === 'clock' ? N.clockReach : 0;
+    if (all) { const view = apView(f); return Math.max(0, all - (view ? reachOf(view, 0).total : 0)); }
+    const m = members(f);
+    return m.wait.length + m.later.length;
+  }
+  // What the number means right now, in grey under the row
+  function paceLive(f) {
+    const p = paceOf(f), b = baseOf(f), n = paceLeft(f), rest = b === 'fill' ? 'Only on days that are still light' : b === 'rebook' && optsOf(f).late !== 'no' ? 'Due clients first, then the ones already late' : f.id === 'older' ? 'Newest first' : '';
+    if (isLead(f) || (b === 'lead' && !queued(f))) return p ? 'If more come in, the rest wait until the next morning' : 'Each one hears from me as they come in';
+    if (b === 'review') return p ? 'If more visits finish, the rest wait until the next weekday, longest waiting first' : 'Each one hears from me after the visit';
+    if (!n) return rest;
+    const d = p ? Math.ceil(n / p) : 0, k = Math.round(d / 5), long = d < 2 ? 'one weekday' : d < 11 ? `about ${d} weekdays` : `about ${k} weeks`;
+    return [p ? `${n.toLocaleString('en-US')} to contact: ${long} at ${paceSay(p)}` : `${n.toLocaleString('en-US')} to contact, with no daily limit`, rest].filter(Boolean).join('. ');
+  }
   const silentRun = (f, n) => { let k = 1, x = findStep(f, n.id); while (x && x.side === 's') { k++; x = findStep(f, x.from.id); } return k; };      // contacts in a row with no reply, this one included
   // The "No reply" line from the first contact on, with the day each one falls on
   const silentLine = f => { const out = []; let n = rootOf(f), at = f.id === 'recurring' ? waitOf(n) : 0; while (n) { if (out.length) at += waitOf(n); out.push({ n, at, day: Math.floor(at / DAYM) }); n = n.s; } return out; };      // Recurring counts its days from the visit
@@ -6140,31 +6162,36 @@
   const stopAt = (t, gap = 7) => ({ t: t + gap * DAYM, what: 'Done if no reply' });
   // t0 = when the first contact went out · done = the day, counted from then, up to which they have been contacted
   function flowNext(f, t0, done) {
-    const all = silentLine(f), line = all.slice(1).map(y => ({ ...y, t: clockIn(t0 + y.at - all[0].at) })), x = line.find(y => y.day - all[0].day > done && y.t > state.sim.now);
+    const all = silentLine(f), dayOf = y => Math.floor((y.at - all[0].at) / DAYM); let t = t0;
+    const line = all.slice(1).map(y => ({ ...y, t: t = clockIn(t + waitOf(y.n)) })), had = done ? line.findIndex(y => dayOf(y) >= done) : -1;      // had = the step that day stands for; one later the same day is still to come
+    const x = line.slice(had < 0 ? (done ? line.length : 0) : dayOf(line[had]) === done ? had + 1 : had).find(y => y.t > state.sim.now);
     return x ? { t: x.t, what: WAY_NAME[x.n.o.first] } : stopAt(Math.max(line.length ? line[line.length - 1].t : t0, state.sim.now - 6 * DAYM), gapOf(f, 's'));
   }
   const leadNext = (o, t0, done) => flowNext(leadF(), t0, done);
-  const afterReply = t => { const n = nextStep(leadF(), rootOf(leadF()), 'r'); return n ? { t: clockIn(t + waitOf(n)), what: WAY_NAME[n.o.first] } : stopAt(t); };
-  const afterSecond = t => { const n = nextStep(leadF(), rootOf(leadF()), 'r'), m = n && nextStep(leadF(), n, 's'); return m ? { t: clockIn(t + waitOf(m)), what: WAY_NAME[m.o.first] } : stopAt(t); };
+  const afterMsg = (n, t) => { const at = n && clockIn(t + waitOf(n)); return n && at >= state.sim.now ? { t: at, what: WAY_NAME[n.o.first] } : stopAt(Math.max(t, state.sim.now - 6 * DAYM)); };
+  const afterReply = t => afterMsg(nextStep(leadF(), rootOf(leadF()), 'r'), t);
+  const afterSecond = t => { const n = nextStep(leadF(), rootOf(leadF()), 'r'); return afterMsg(n && nextStep(leadF(), n, 's'), t); };
   const weekStep = () => silentLine(leadF()).slice(1).find(x => x.day === 7);      // the script only plays its Day 7 messages while a step is there
   // The same for the other tasks: n = days after the first contact. Their scripts ask this before a second contact plays, and how it goes out
-  const stepOn = (id, n) => { const l = silentLine(flowById(id)); return l.slice(1).find(x => x.day - l[0].day === n); };
+  const stepOn = (id, n) => { const l = silentLine(flowById(id)); return l.slice(1).find(x => Math.floor((x.at - l[0].at) / DAYM) === n); };
   const wayOn = (id, n) => (stepOn(id, n) || { n: { o: { first: 'text' } } }).n.o.first;
   const nextOf = (view, ps) => (typeof ps.next === 'function' ? ps.next(view.opts) : ps.next);
 
   // Every change keeps what there was, for Undo
   const copyStep = (n, t) => (!n || n.same ? n && { ...n } : { ...n, o: n.o === t.opts ? n.o : { ...n.o }, r: copyStep(n.r, t), s: copyStep(n.s, t) });
   function blkChange(f, at, text, fn) {
-    const t = apT(f), root = copyStep(rootOf(f), t), was = { root, opts: { ...t.opts }, who: t.who, words: { ...t.words }, took: t.took, pace: t.pace }, taught = [...state.taught], sel = state.panelStep;
-    fn(t); t.warn = null; toOpts(f);
-    t.last = { text, at: at === undefined ? state.panelStep : at, undo: () => { Object.assign(t.opts, was.opts); Object.assign(t, { root: was.root, who: was.who, words: was.words, took: was.took, pace: was.pace, last: null, warn: null }); state.taught = taught; state.panelStep = sel; } };
+    const t = apT(f), root = copyStep(rootOf(f), t), was = { root, opts: { ...t.opts }, who: t.who, words: { ...t.words }, took: t.took }, taught = [...state.taught], sel = state.panelStep;
+    fn(t); toOpts(f);
+    t.last = { text, at: at === undefined ? state.panelStep : at, undo: () => { Object.keys(t.opts).forEach(k => { if (!(k in was.opts)) delete t.opts[k]; }); Object.assign(t.opts, was.opts); Object.assign(t, { root: was.root, who: was.who, words: was.words, took: was.took, last: null }); state.taught = taught; state.panelStep = sel; } };
     return text;
   }
   // Memory keeps one line per thing he changed
   function blkNote(f, key, text) { if (f.draft) return; const apk = `${f.id}:${key}`; state.taught = state.taught.filter(x => x.apk !== apk); if (text) state.taught.unshift({ task: null, text, tag: f.name, apk }); }
   const sideSay = (f, x) => (!x.side ? 'First contact' : `${BLK[baseOf(f)][x.side]}${x.from.id === 1 ? '' : ' again'}`);
   const TOD = { any: '9 AM to 7 PM', am: '9 AM to noon', pm: 'noon to 4 PM', eve: '4 to 7 PM' };
-  const stepNote = (f, id) => { const x = findStep(f, id); blkNote(f, id, x && `${sideSay(f, x)}: ${lowFirst(WAY_NAME[x.n.o.first])}${x.side ? ` after ${waitSay(x.n)}` : ` ${lowFirst(firstWhen(f))}`}${x.n.o.c1tod && x.n.o.c1tod !== 'any' ? `, ${TOD[x.n.o.c1tod]}` : ''}${offerOf(x.n.o, 1) ? `, ${offerOf(x.n.o, 1)}` : ''}`); };
+  // Time of day goes with a wait of a day or more. Leads don't have it, nor does a first contact counted from the visit
+  const hasTod = (f, n) => { const b = baseOf(f), first = n === rootOf(f) && ownOpts(f); return b !== 'lead' && n.o.first !== 'team' && (waitOf(n) >= DAYM || (first && !(b === 'review' || (b === 'recurring' && !f.blk)))); };
+  const stepNote = (f, id) => { const x = findStep(f, id); blkNote(f, id, x && `${sideSay(f, x)}: ${lowFirst(WAY_NAME[x.n.o.first])}${x.side ? ` ${afterSay(x.n)}` : ` ${lowFirst(firstWhen(f))}`}${hasTod(f, x.n) && x.n.o.c1tod && x.n.o.c1tod !== 'any' ? `, ${TOD[x.n.o.c1tod]}` : ''}${offerOf(x.n.o, 1) ? `, ${offerOf(x.n.o, 1)}` : ''}`); };
   const liveSay = f => (started(f) && !f.draft ? ' It also applies to people in progress.' : '');
   function addStep(f, parent, side) {
     const b = baseOf(f), t = apT(f), by = side === 'r' ? (parent.o.first === 'email' ? 'email' : 'text') : { call: 'text', text: 'email', email: 'call' }[parent.o.first] || 'text';
@@ -6211,21 +6238,20 @@
     const x = findStep(f, id), name = WAY_NAME[x.n.o.first];
     return blkChange(f, undefined, `Removed the ${lowFirst(name)}.${started(f) && !f.draft && x.n.s ? ' Anyone waiting for it goes on to the next step.' : ''}`, () => {
       const p = findStep(f, x.from.id).n, n = p[x.side];
-      if (x.side === 's' && n.s) { const w = waitOf(n) + waitOf(n.s); Object.assign(n.s, { d: Math.floor(w / DAYM), h: Math.floor(w % DAYM / 60), m: w % 60 }); }
+      if (x.side === 's' && n.s) { const w = waitOf(n) + waitOf(n.s); Object.assign(n.s, dhm(w)); }
       p[x.side] = x.side === 's' ? n.s : null;
       allSteps(rootOf(f)).forEach(y => ['r', 's'].forEach(k => { if (y.n[k] && y.n[k].same && !findStep(f, y.n[k].same)) y.n[k] = null; }));
       blkNote(f, id, '');
       state.panelStep = PHONE.matches ? -1 : p.id;
     });
   }
-  // The When he typed. Too close: nothing is saved, the earliest time is offered right there
+  // The When he typed: any time, saved at once
   function setWhen(f, id, d, h, m, yes, before) {
-    const x = findStep(f, id), t = apT(f), min = gapOf(f, x.side) * DAYM, w = d * DAYM + h * 60 + m;
-    if (w < min) { t.warn = { id, d, h, m, min: gapOf(f, x.side) }; return false; }
+    const x = findStep(f, id), w = d * DAYM + h * 60 + m;
     const due = !x.side && baseOf(f) === 'rebook', side = due && d ? (before === undefined ? x.n.before : before) : true;
-    if (w === waitOf(x.n) && (!due || side === x.n.before || !d)) { t.warn = null; return true; }
+    if (w === waitOf(x.n) && (!due || side === x.n.before || !d)) return true;
     if (due && !f.blk && planPhase('xmas') === 'on') planEnd('xmas', 'owner');      // his own choice wins, and the Christmas plan ends
-    const text = blkChange(f, id, yes || 'Saved.', () => { Object.assign(findStep(f, id).n, { d: Math.floor(w / DAYM), h: Math.floor(w % DAYM / 60), m: w % 60, ...(due ? { before: side } : {}) }); });
+    const text = blkChange(f, id, yes || 'Saved.', () => { Object.assign(findStep(f, id).n, { ...dhm(w), ...(due ? { before: side } : {}) }); });
     stepNote(f, id);
     return text;
   }
@@ -6264,17 +6290,17 @@
   }
   // The holidays he picked, and the day each greeting goes out
   const holiPicks = o => { const t = state.tasks[o.of || 'holiday'], w = (t.whoDraft || t.who || {}).holi || []; return HOLIDAYS.filter(h => !w.length || w.includes(h.key)); };
-  const holiGo = (h, o) => { const d = new Date(`${h.date}, ${h.date.startsWith('Dec') ? 2026 : 2027} 12:00`); d.setDate(d.getDate() - Number(o.when)); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+  const holiGo = (h, o) => { const d = new Date(`${h.date}, ${h.date.startsWith('Dec') ? 2026 : 2027} 12:00`); d.setDate(d.getDate() - Number(o.when)); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', ...(Number(o.when) > 300 ? { year: 'numeric' } : {}) }); };
   function blkFlow(f, pane) {
     const t = apT(f), b = baseOf(f), B = BLK[b], root = rootOf(f), top = forkOf(f), sel = state.panelStep, out = [], miss = root.o.first === 'call' && (root.o.noanswer === 'text' ? 'Text if missed' : 'Voicemail and text if missed');
     const card = (i, look, ico, title, line) => ['btn', `<button class="bk-b ${look} ${i === sel ? 'sel' : ''}" data-pstep="${i}" type="button" aria-pressed="${i === sel}"><span class="sp-ico">${blkIco(ico)}</span><span><span class="bk-t">${title}</span>${line ? `<span class="sp-line">${line}</span>` : ''}</span></button>`];
     const under = i => (PHONE.matches && i === sel ? [['in', pane(i), 'bk-in']] : []), wait = text => ['w', `<span>${text}</span>`, 'bk-w'];
-    const act = (n, line) => { const by = n.o.first, off = offerOf(n.o, 1), h = { am: '9 AM–noon', pm: 'Noon–4 PM', eve: '4–7 PM' }[n.o.c1tod]; return card(n.id, '', WAY_ICO[by], WAY_NAME[by], [line, h, off && off.replace(/^a free/, 'Free')].filter(Boolean).join(' · ')); };
+    const act = (n, line) => { const by = n.o.first, off = offerOf(n.o, 1), h = hasTod(f, n) && { am: '9 AM–noon', pm: 'Noon–4 PM', eve: '4–7 PM' }[n.o.c1tod]; return card(n.id, '', WAY_ICO[by], WAY_NAME[by], [line, h, off && off.replace(/^a free/, 'Free')].filter(Boolean).join(' · ')); };
     // The part everyone goes through
     if (top === root) {
       if (B.start) out.push(['s2', [card(2, 'trg', b === 'holiday' ? 'date' : 'bolt', B.start, esc(whoSay(f, apT(f).who, 2))), ...under(2)], 'bk-cell']);
       out.push(['s0', [...(B.start ? [wait('')] : []), card(0, B.start ? '' : 'trg', 'who', B.type, `${esc(whoSay(f))}`), ...under(0)], 'bk-cell']);
-      out.push([`s${root.id}`, [wait(firstWhen(f)), act(root, root.o.first === 'team' ? 'I stay quiet until they’re done' : miss || ''), ...under(root.id)], 'bk-cell']);
+      out.push([`s${root.id}`, [wait(flowWhen(f)), act(root, root.o.first === 'team' ? 'I stay quiet until they’re done' : miss || ''), ...under(root.id)], 'bk-cell']);
       if (root.o.first === 'team') return [...out, ['e', '<span>End</span>', 'bk-end']];
       if (b === 'holiday') return [...out, ['e', '<span>End</span>', 'bk-end']];      // a greeting: nothing more goes out when nobody replies
     } else {
@@ -6293,7 +6319,7 @@
         const lane = lanes[j], n = lane[i], prev = i ? lane[i - 1] : top;
         if (n) {
           const own = k === 's' && ownReply(n), stop = k === 's' && n.o.first !== 'team' && !n.r && firstReply(f), also = k === 'r' && ownReply(n);
-          road.push([`s${n.id}`, [wait(`${i ? (k === 's' ? 'Still no reply, after' : 'No reply, after') : 'After'} ${waitSay(n)}`), act(n, n.o.first === 'team' ? 'Then I stay quiet' : ''),
+          road.push([`s${n.id}`, [wait(i ? `${k === 's' ? 'Still no reply' : 'No reply'}, ${afterSay(n)}` : cap(afterSay(n))), act(n, n.o.first === 'team' ? 'Then I stay quiet' : ''),
             ...(own || also ? [['own', `<button class="link" data-bkfork="${n.id}" type="button">${k === 's' ? 'If they reply' : 'If they reply again'}: ${lowFirst(DO_WAY[n.r.o.first])} →</button>`, 'bk-own']] : stop ? [['own', 'If they reply, then go quiet: I stop', 'bk-own']] : [])], 'bk-lc']);
           if (n.id === sel) open = n.id;
         } else if (i === lane.length) {
@@ -6372,27 +6398,24 @@
     if (i === 6) return [...last, head('1–3 stars'), ['set', [own('low'), own('c4when'), own('c4by')].filter(Boolean), 'set-sec'], ...says(STEP_MSGS.review[4](t.opts), 6)];
     const x = findStep(f, i);
     if (!x) return [];
-    const n = x.n, o = n.o, w = t.warn && t.warn.id === i ? t.warn : n, share = isLead(f) && o === lo, by = o.first, first = !x.side && ownOpts(f), visit = first && (b === 'review' || (b === 'recurring' && !f.blk));
-    const num = (k, label) => `<label><input class="sp-amt" data-bkwhen="${k}" type="number" min="0" max="${{ d: 365, h: 23, m: 59 }[k]}" step="1" value="${w[k]}" aria-label="${label}">${label}</label>`;
-    const from = !x.side ? 'after they join the list' : x.side === 's' ? 'after the last contact' : 'after their last message';
+    const n = x.n, o = n.o, share = isLead(f) && o === lo, by = o.first, first = !x.side && ownOpts(f), visit = first && (b === 'review' || (b === 'recurring' && !f.blk));
+    const num = (k, label) => `<label><input class="sp-amt" data-bkwhen="${k}" type="number" min="0" step="1" value="${n[k]}" aria-label="${label}">${label}</label>`;
     const ways = share ? [['call', 'Call'], ['text', 'Text']] : first && !f.blk ? f.settings.find(y => y.key === 'c1by').options : [['text', 'Text'], ['call', 'Call'], ['email', 'Email'], ...(b === 'review' || b === 'fill' || b === 'holiday' ? [] : [['team', 'Pass to the team']])].filter(y => b !== 'holiday' || y[0] !== 'call');
     // The hours of the day sit next to the days. Leads don't have them: a new lead hears back at once
-    const tod = b !== 'lead' && by !== 'team' && (waitOf(w) >= DAYM || (first && !visit)) ? `<select data-bktod="${i}" aria-label="Time of day">${[['any', '9 AM–7 PM'], ['am', '9 AM–noon'], ['pm', 'Noon–4 PM'], ['eve', '4–7 PM']].map(([v, l]) => `<option value="${v}"${o.c1tod === v ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '';
-    const when = first && b === 'rebook' ? `${num('d', 'days')}${w.d ? seg([['1', 'before'], ['0', 'after']], n.before ? '1' : '0', v => `data-bkbefore="${i}:${v}"`) : ''}<span>the due date</span>`
+    const tod = hasTod(f, n) ? `<select data-bktod="${i}" aria-label="Time of day">${[['any', '9 AM–7 PM'], ['am', '9 AM–noon'], ['pm', 'Noon–4 PM'], ['eve', '4–7 PM']].map(([v, l]) => `<option value="${v}"${o.c1tod === v ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '';
+    const when = first && b === 'rebook' ? `${num('d', 'days')}${n.d ? seg([['1', 'before'], ['0', 'after']], n.before ? '1' : '0', v => `data-bkbefore="${i}:${v}"`) : ''}<span>the due date</span>`
       : first && b === 'holiday' ? `${num('d', 'days')}<span>before the holiday</span>`
       : first && b === 'fill' ? f.settings.find(y => y.key === 'c1when').options.map(([v, l]) => `<button class="seg-btn ${o.c1when === v ? 'active' : ''}" data-setopt="c1when:${v}" type="button" aria-pressed="${o.c1when === v}">${l}</button>`).join('')
       : `${num('d', 'days')}${num('h', 'hours')}${num('m', 'min')}${visit ? '<span>after the visit</span>' : ''}`;
     const plan = first && f.id === 'rebook' && planPhase('xmas') === 'on' ? 'Your Christmas plan: 3 days before, until Jan 3. A change here ends it' : '';
     const rows = first && b === 'winback' ? [row('tod', 'Time of day', `<span class="bk-when">${tod}</span>`)]      // it works down its list a few a day: there is no wait to set
-      : [row('when', 'When', first && b === 'fill' ? `<span class="seg-group">${when}</span>${tod}` : `<span class="bk-when" data-step="${i}">${when}${tod}</span>`, plan || (first && ['rebook', 'holiday'].includes(b) && !w.d ? '0 = on the day' : !x.side && queued(f) && !waitOf(w) ? '0 = when it’s their turn' : ''))];
-    if (t.warn && t.warn.id === i) rows.push(['warn', `<span role="alert"><b>Too close.</b> ${x.side ? `The earliest is ${days(t.warn.min)} ${from}.` : ''}</span><button class="btn btn-secondary btn-sm" data-bkearly="${i}" type="button">Use ${days(t.warn.min)}</button>`, 'bk-warn']);
-    if (!x.side && f.id === 'older') rows.push(row('pace', 'How many', `<span class="set-none">${OLD.perDay} a weekday, newest first</span>`));
-    else if (first && b === 'winback') rows.push(row('pace', 'How many', seg([['8', '8 a weekday'], ['15', '15'], ...(f.blk ? [['20', '20']] : [])], o.calls, v => `data-bkpace="${v}"`), liveOf(f.settings.find(y => y.key === 'calls'))), own('order'));
-    else if (!x.side && queued(f)) rows.push(row('pace', 'How many', seg([['5', '5 a weekday'], ['10', '10'], ['20', '20']], String(paceOf(f)), v => `data-bkpace="${v}"`)));
+      : [row('when', 'When', first && b === 'fill' ? `<span class="seg-group">${when}</span>${tod}` : `<span class="bk-when" data-step="${i}">${when}${tod}</span>`, plan || (first && ['rebook', 'holiday'].includes(b) ? (n.d ? '' : '0 = on the day') : !x.side && queued(f) && !waitOf(n) ? '0 = when it’s their turn' : by !== 'team' && waitOf(n) < DAYM ? 'Outside 9 AM–7 PM, it waits until 9 AM' : ''))];
+    if (!x.side) { const p = paceOf(f); rows.push(row('pace', 'New people a day', `<span class="bk-pace"><input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p || ''}" aria-label="New people a day">${setSeg([['0', 'No limit']], p ? '' : '0', v => `data-bkpace="${v}"`)}</span>`, `First contacts only, not follow-ups<br>${paceLive(f)}`)); }
+    if (first && b === 'winback') rows.push(own('order'));
     rows.push(row(share ? 'first' : 'how', 'How', seg(ways, by, v => (share ? `data-setopt="first:${v}"` : `data-bkhow="${i}:${v}"`))));
     if (share) rows.push(own('with'));
     if (first && b === 'winback' && by === 'call') rows.push(own('noanswer', '', 'If they don’t pick up'), own('c2when', '', 'That text goes out'));
-    if (first) ['offer', 'max', 'full'].filter(k => STEP_SETS[b][1].includes(k)).forEach(k => rows.push(own(k)));
+    if (first) ['offer', 'full'].filter(k => STEP_SETS[b][1].includes(k)).forEach(k => rows.push(own(k)));
     if (by !== 'team') {
       if (b === 'review') rows.push(row('offer', 'Offer', '<span class="set-none">None. Review sites don’t allow rewards for reviews</span>'));
       else if (b === 'holiday') { const all = holiPicks(o), few = all.length > 2 && !t.allHoli; (few ? all.slice(0, 1) : all).forEach(h => rows.push(row(`h${h.key}`, `${h.name} offer`, seg(HOLI_OFFERS, o[h.key], v => `data-setopt="${h.key}:${v}"`)))); if (few) rows.push(['allh', '<button class="bk-toggle" data-bkholi="1" type="button">The other holidays’ offers ▾</button>']); }
@@ -6422,15 +6445,15 @@
 
   /* ── The panel itself: the flow on the left, the chosen block on the right ── */
   function blkPanel(back, f) {
-    if (back.dataset.id !== f.id) { back.dataset.id = f.id; back.said = null; back.sel = null; const t = apT(f); Object.assign(t.skip, { list: false, add: false, show: null, read: null, last: null }); Object.assign(t, { last: t.keep || null, keep: null, warn: null, whoDraft: null }); back.innerHTML = '<div class="set blocks" role="dialog" aria-modal="true" aria-label="Settings"></div>'; }
+    if (back.dataset.id !== f.id) { back.dataset.id = f.id; back.said = null; back.sel = null; const t = apT(f); Object.assign(t.skip, { list: false, add: false, show: null, read: null, last: null }); Object.assign(t, { last: t.keep || null, keep: null, whoDraft: null }); back.innerHTML = '<div class="set blocks" role="dialog" aria-modal="true" aria-label="Settings"></div>'; }
     rootOf(f);
     const t = apT(f), b = baseOf(f), on = t.on, list = PHONE.matches, has = i => (i === 2 ? !!BLK[b].start : i === 5 || i === 6 ? b === 'review' : !!findStep(f, i));
     if (state.panelStep > 0 && !has(state.panelStep)) state.panelStep = list ? -1 : 1;
     if (state.panelStep < 0 && !list) state.panelStep = BLK[b].start ? 2 : 0;
     const sel = state.panelStep, pane = i => blkPane(f, i), rules = extraRules(f.id), conv = state.chat.convo && state.chat.convo.id === f.id;
-    const limits = [...(b === 'holiday' ? [] : [isFresh(f) ? `Leads who just came in: at least ${days(GAPS.fresh)} between contacts` : `At least ${gapOf(f, 's')} days between contacts, ${days(GAPS.replied)} once they’ve replied`, `At most ${GAPS.most} contacts with no reply`]), '9 AM–7 PM only', 'Calls and texts only to clients who can get marketing texts, emails to the email-only ones. The rest go on the front desk’s list', 'Every message has an opt-out', 'AI calls say they’re AI', ...(b === 'review' ? [] : ['No offer unless you set one', 'One offer per client, used once']), ...f.settings.filter(x => x.fixed).flatMap(x => x.fixed.split(' · ')).filter(x => !/^(one per client|skips anyone your (mass texts|text campaigns)|only clients who can get)/.test(x)).map(cap)];
+    const limits = [...(b === 'holiday' ? [] : [`Usually ${days(isFresh(f) ? GAPS.other : gapOf(f, 's'))} apart, ${days(GAPS.replied)} once they’ve replied. You can set any time for each step`, `At most ${GAPS.most} contacts with no reply`]), '9 AM–7 PM only', 'Calls and texts only to clients who can get marketing texts, emails to the email-only ones. The rest go on the front desk’s list', 'Every message has an opt-out', 'AI calls say they’re AI', ...(b === 'review' ? [] : ['No offer unless you set one', 'One offer per client, used once']), ...f.settings.filter(x => x.fixed).flatMap(x => x.fixed.split(' · ')).filter(x => !/^(one per client|skips anyone your (mass texts|text campaigns)|only clients who can get)/.test(x)).map(cap)];
     const body = k => back.querySelector(k), at = ['.bk-col', '.bk-pane', '.set-body', '.sp-pop'].map(k => [k, body(k) && body(k).scrollTop]), was = back.sel;
-    const key = back.contains(document.activeElement) && ['pstep', 'setopt', 'setamt', 'bkhow', 'bkset', 'bktod', 'bkbefore', 'bktag', 'bkr', 'bkwhen'].map(k => [k, document.activeElement.dataset[k]]).find(x => x[1] !== undefined);
+    const key = back.contains(document.activeElement) && ['pstep', 'setopt', 'setamt', 'bkhow', 'bkset', 'bktod', 'bkbefore', 'bktag', 'bkr', 'bkwhen', 'bkpace', 'bkpacen'].map(k => [k, document.activeElement.dataset[k]]).find(x => x[1] !== undefined);
     const rulesPart = ['rules', `<span class="set-cap">Extra rules</span>${rules.length ? rules.map((r, i) => `<span class="set-rule"><span>${esc(r.text)}</span><button class="x-btn" data-delrule="${i}" type="button" aria-label="Remove this rule">✕</button></span>`).join('') : ''}`, 'set-sec sp-rules'];
     patch(back.firstElementChild, [
       ['head', `<span class="fd-ico ${f.find.tone}">${icon(f.find.icon)}</span><div class="set-id"><h2 class="panel-title">${esc(f.name)}${on ? '<span class="tag success">On</span>' : f.draft ? '<span class="tag neutral">Not on yet</span>' : ''}</h2></div><button class="x-btn" data-panelclose="1" type="button" aria-label="Close">✕</button>`, 'set-head'],
@@ -6483,10 +6506,10 @@
   const CARD_AT = { lead: { 2: 7, 3: 30 }, review: { 3: 3 }, rebook: { 2: 7, 3: 30 }, winback: { 3: 7 }, recurring: { 2: 11 } };
   function lineAt(f, card) {
     const l = silentLine(f), day = (CARD_AT[f.id] || {})[card] || 0;
-    return l.reduce((at, x, i) => (x.day - l[0].day <= day ? i : at), 0);
+    return day ? l.reduce((at, x, i) => (Math.floor((x.at - l[0].at) / DAYM) <= day ? i : at), 0) : 0;
   }
-  const stepLabel = (f, x, i, n) => (i ? `Day ${x.day} · ${x.n.o.first === 'team' ? 'your team' : WAY_NAME[x.n.o.first]}` : x.n.o.first === 'team' ? 'Your team' : n > 1 ? `First ${DO_WAY[x.n.o.first]}` : WAY_NAME[x.n.o.first]);
-  const stepNums = (f, at) => { const l = silentLine(f); return l.map((x, i) => [`s${i}`, stepLabel(f, x, i, l.length), at[i] || 0, x.n.o.first, i ? `If ${i > 1 ? 'still' : 'there’s'} no ${baseOf(f) === 'review' ? 'rating' : 'reply'}` : firstWhen(f)]); };
+  const stepLabel = (f, x, i, n) => (i ? `${sinceSay(x.at)} · ${x.n.o.first === 'team' ? 'your team' : WAY_NAME[x.n.o.first]}` : x.n.o.first === 'team' ? 'Your team' : n > 1 ? `First ${DO_WAY[x.n.o.first]}` : WAY_NAME[x.n.o.first]);
+  const stepNums = (f, at) => { const l = silentLine(f); return l.map((x, i) => [`s${i}`, stepLabel(f, x, i, l.length), at[i] || 0, x.n.o.first, i ? `If ${i > 1 ? 'still' : 'there’s'} no ${baseOf(f) === 'review' ? 'rating' : 'reply'}` : flowWhen(f)]); };
   // What the result is worth, in one line. Money only where the Reports count it the same way: one average visit per booking
   function wonSay(f, n) {
     const b = baseOf(f), o = optsOf(f);
@@ -6508,11 +6531,11 @@
   const renderNums = view => numsHtml(leadNums(view), (x, unit) => { const on = taskUi(view.key).num === x[0]; return `<button class="ln-b ${{ won: 'won', with: 'side' }[x[0]] || ''} ${on ? 'sel' : ''}" data-num="${x[0]}" data-task="${view.key}" type="button" aria-pressed="${on}" title="Show who">${numIn(view.flow, x, unit)}</button>`; });
   // The whole plan in two sentences
   function leadLine(f = leadF()) {
-    const b = baseOf(f), B = BLK[b], root = rootOf(f), o = root.o, by = o.first, r = nextStep(f, root, 'r'), more = silentLine(f).slice(1), pl = x => `${A_WAY[x.o.first]} after ${waitSay(x)}`, when = firstWhen(f);
-    if (b === 'holiday') return `${when === 'On the day' ? 'On the day of' : when} ${listOr(holiPicks(o).map(h => h.name))}, I ${DO_WAY[by]} each client. No reply: nothing more goes out.`;
-    const start = b === 'fill' ? `${{ now: 'As soon as I see a light day', 2: '2 days before a light day', 1: 'The day before a light day' }[o.c1when]}, I ${DO_WAY[by]} up to ${o.max} clients who are due. The first yes gets each opening.`
-      : queued(f) && !waitOf(root) ? `${paceOf(f)} people a weekday: one ${{ text: 'text', call: 'call', email: 'email', team: 'note to your team' }[by]} each.`
-      : `${when}${['rebook', 'review', 'recurring'].includes(b) && !queued(f) ? ',' : ''} I ${DO_WAY[by]} each ${isLead(f) ? 'new lead' : 'client'}.`;
+    const b = baseOf(f), B = BLK[b], root = rootOf(f), o = root.o, by = o.first, r = nextStep(f, root, 'r'), more = silentLine(f).slice(1), pl = x => `${A_WAY[x.o.first]} ${afterSay(x)}`, when = firstWhen(f);
+    if (b === 'holiday') return `${when === 'On the day' ? 'On the day of' : when} ${listOr(holiPicks(o).map(h => h.name))}, I ${DO_WAY[by]} each client${paceOf(f) ? `, up to ${paceSay(paceOf(f))}` : ''}. No reply: nothing more goes out.`;
+    const start = b === 'fill' ? `${{ now: 'As soon as I see a light day', 2: '2 days before a light day', 1: 'The day before a light day' }[o.c1when]}, I ${DO_WAY[by]} ${paceOf(f) ? `up to ${paceOf(f)} ` : ''}clients who are due. The first yes gets each opening.`
+      : queued(f) && !waitOf(root) && paceOf(f) ? `${paceOf(f)} new people a weekday: one ${{ text: 'text', call: 'call', email: 'email', team: 'note to your team' }[by]} each.`
+      : `${when}${['rebook', 'review', 'recurring'].includes(b) && !queued(f) ? ',' : ''} I ${DO_WAY[by]} each ${isLead(f) ? 'new lead' : 'client'}${paceOf(f) ? `, up to ${paceSay(paceOf(f))}` : ''}.`;
     return `${start} No reply: ${more.length ? more.map(x => pl(x.n)).join(', then ') : 'I stop there'}. ${B.r}: ${r ? pl(r) : 'I stop there'}.`;
   }
   const listOr = l => (l.length > 3 ? 'each holiday' : l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : l[0]);
@@ -6564,10 +6587,9 @@
     else if (d.bkadd) { const [id, k] = d.bkadd.split(':'); chatSay(addStep(f, findStep(f, Number(id)).n, k)); }
     else if (d.bkr) { const [id, k] = d.bkr.split(':'), say = setReply(f, Number(id), k); if (say) chatSay(say); }
     else if (d.bkcut) { const text = cutStep(f, Number(d.bkcut)); t.last.at = state.panelStep; chatSay(text); }
-    else if (d.bkearly) { const x = findStep(f, Number(d.bkearly)), say = setWhen(f, x.n.id, t.warn.min, 0, 0); chatSay(`OK. ${sideSay(f, x)}: after ${waitSay(findStep(f, x.n.id).n)}.`); return say, render(); }
     else if (d.bkhow) { const [id, v] = d.bkhow.split(':'), i = Number(id); if (findStep(f, i).n.o.first !== v) { blkChange(f, i, 'Saved.', () => { const n = findStep(f, i).n; n.o.first = v; if (v === 'team') { n.r = null; n.s = null; } }); stepNote(f, i); chatSay(`Got it. ${sideSay(f, findStep(f, i))}: ${lowFirst(WAY_NAME[v])}.`); } }
     else if (d.bkset) { const [id, k, v] = d.bkset.split(':'); findStep(f, Number(id)).n.o[k] = v; toOpts(f); stepNote(f, Number(id)); chatSay(v === 'none' ? 'Got it. No offer in this step.' : `Got it. ${cap(offerOf(findStep(f, Number(id)).n.o, 1))}, good for ${findStep(f, Number(id)).n.o.c1offgood} days.`); }
-    else if (d.bkpace) { if (baseOf(f) === 'winback') { blkChange(f, 1, 'Saved.', () => { t.opts.calls = d.bkpace; }); stepNote(f, 1); } else t.pace = d.bkpace; chatSay(`Got it. ${d.bkpace} a weekday.`); }
+    else if (d.bkpace) { setPace(f, Number(d.bkpace)); chatSay(`Got it. New people a day: ${lowFirst(paceSay(paceOf(f)))}.`); }
     else if (d.bktags) (t.openTag = t.openTag || {})[d.bktags] = true;
     else if (d.bktag) {
       const k = d.bktag.slice(0, d.bktag.indexOf(':')), v = d.bktag.slice(k.length + 1), base = t.whoDraft || t.who, has = base[k] || [], who = { ...base, [k]: has.includes(v) ? has.filter(x => x !== v) : [...has, v] };
@@ -6584,20 +6606,19 @@
   function saveWho(f, who) {
     const ov = overlap(f, who);
     const text = blkChange(f, state.panelStep === 2 ? 2 : 0, 'Saved.', t => { const was = t.took || {}, now = tookOf(ov); t.took = Object.fromEntries([...new Set([...Object.keys(was), ...Object.keys(now)])].map(id => [id, [...new Set([...(was[id] || []), ...(now[id] || [])])]])); t.who = who; t.whoDraft = null; });
-    // A list that no longer holds only leads who just came in has a longer gap: anything closer moves up to it
-    const moved = allSteps(rootOf(f)).filter(x => x.side && waitOf(x.n) < gapOf(f, x.side) * DAYM);
-    moved.forEach(x => Object.assign(x.n, { d: gapOf(f, x.side), h: 0, m: 0 }));
-    apT(f).last.text = `Saved.${moved.length ? ` ${moved.length === 1 ? 'One step was' : `${moved.length} steps were`} too close for this list, so I moved ${moved.length === 1 ? 'it' : 'them'} later.` : ''}`;
     blkNote(f, 'who', whoNote(f));
-    return `${text} ${BLK[baseOf(f)].start && state.panelStep === 2 ? `It’s for: <b>${esc(whoSay(f, apT(f).who, 2))}</b>.` : `The list is now: <b>${esc(whoSay(f))}</b>.`}${moved.length ? ` ${apT(f).last.text.slice(7)}` : ''}`;
+    return `${text} ${BLK[baseOf(f)].start && state.panelStep === 2 ? `It’s for: <b>${esc(whoSay(f, apT(f).who, 2))}</b>.` : `The list is now: <b>${esc(whoSay(f))}</b>.`}`;
   }
   document.addEventListener('change', e => {
     const d = e.target.dataset || {}, f = isBlk(flowById(state.panel)) ? flowById(state.panel) : null;
-    if (!f || !(d.bkwhen || d.bkamt || d.bktod)) return;
+    if (!f || !(d.bkwhen || d.bkamt || d.bktod || d.bkpacen)) return;
+    if (d.bkpacen) { const n = Math.round(Number(e.target.value)); if (Number.isSafeInteger(n) && n > 0) { setPace(f, n); chatSay(`Got it. New people a day: ${paceSay(paceOf(f))}.`); } e.target.value = paceOf(f) || ''; render(); return; }
     if (d.bktod) { const id = Number(d.bktod), v = e.target.value; blkChange(f, id, 'Saved.', () => { findStep(f, id).n.o.c1tod = v; }); stepNote(f, id); chatSay(`Got it. ${sideSay(f, findStep(f, id))}: ${TOD[v]}.`); render(); return; }
     if (d.bkwhen) {
-      const box = e.target.closest('.bk-when'), v = k => { const el = box.querySelector(`[data-bkwhen="${k}"]`); return el ? Math.min(Math.max(Math.round(Number(el.value)) || 0, 0), Number(el.max)) : 0; }, id = Number(box.dataset.step);
-      if (setWhen(f, id, v('d'), v('h'), v('m')) && !apT(f).warn) { const x = findStep(f, id); chatSay(`Got it. ${sideSay(f, x)}: ${x.side ? `after ${waitSay(x.n)}` : lowFirst(firstWhen(f))}.`); }
+      const box = e.target.closest('.bk-when'), v = k => { const el = box.querySelector(`[data-bkwhen="${k}"]`); const n = el ? Math.round(Number(el.value)) : 0; return Number.isSafeInteger(n) && n > 0 ? n : 0; }, id = Number(box.dataset.step);
+      setWhen(f, id, v('d'), v('h'), v('m'));
+      const x = findStep(f, id); chatSay(`Got it. ${sideSay(f, x)}: ${x.side ? afterSay(x.n) : lowFirst(firstWhen(f))}.`);
+      box.querySelectorAll('[data-bkwhen]').forEach(el => { el.value = x.n[el.dataset.bkwhen]; });      // an empty or negative box shows the 0 it counts as
     } else {
       const [id, key] = d.bkamt.split(':'), o = findStep(f, Number(id)).n.o, lim = OFFER_MAX[key.slice(5)], raw = e.target.value.trim(), n = Math.round(Number(raw));
       o[key] = !raw || (lim && !Number.isFinite(n)) ? o[key] : lim ? `${Math.min(Math.max(n, lim[0]), lim[1])}` : raw;
@@ -6672,7 +6693,7 @@
   function buildAsks(f) {
     const b = baseOf(f), t = apT(f), w = t.who, root = rootOf(f), has = k => (w[k] || []).length > 0, turn = i => { state.panelStep = PHONE.matches ? -1 : i; }, set = (k, v) => () => { t.who = { ...t.who, [k]: v }; nameIt(f); turn(['holi', 'day'].includes(k) ? 2 : 0); }, put = (k, v, i) => () => { t.opts[k] = v; fromOpts(f); turn(i); };
     const count = who => { const m = members(f, { ...w, ...who }); return m.wait.length + m.later.length + m.theirs.length; };
-    const pace = v => { if (b === 'winback') t.opts.calls = v; else t.pace = v; turn(1); };
+    const pace = v => { t.opts.pace = v; turn(1); };
     const tries = k => () => { root.s = null; let p = root; for (let i = 0; i < k; i++) { const n = step(t, b, { call: 'text', text: 'email', email: 'call' }[p.o.first], isFresh(f) ? GAPS.other : gapOf(f, 's'), { r: root.r ? { same: root.r.id } : null }); p.s = n; p = n; } t.fork = null; state.panelStep = PHONE.matches ? -1 : (root.s || root).id; };
     if (b === 'holiday') return [
       ...(!has('holi') ? [{ key: 'holi', at: 2, q: 'Which holiday?', opts: [['Christmas', set('holi', ['xmas']), 'Good.'], ['New Year’s', set('holi', ['newyear']), 'OK.'], ['Every holiday', () => {}, 'OK, all of them.']] }] : []),
@@ -6692,7 +6713,7 @@
       ...(b === 'recurring' && !has('n') ? [{ key: 'n', q: 'Which regulars?', opts: [['10 visits or more', set('n', ['10']), 'Good. They know you best.'], ['Under 10 visits', set('n', ['9']), 'OK.']] }] : []),
       ...(b === 'rebook' && !has('groomer') ? [{ key: 'groomer', q: 'Everyone who is due, or one groomer’s clients?', opts: [...['Jenna', 'Vlad', 'Alyssa'].map(g => [`${g}’s clients`, set('groomer', [g]), 'OK.']), ['Everyone', () => {}, 'OK, everyone.']] }] : []),
       { key: 'tries', q: 'If there’s no reply, should I try again?', opts: [['Once more', tries(1), b === 'review' ? 'Good. Once more, a few days later.' : 'Good. Once more, a week later, another way.'], ['No, once is enough', tries(0), 'OK. One contact each.'], ['Twice more', tries(2), b === 'review' ? 'OK. Twice more.' : 'OK. Twice more, a week apart.']] },
-      ...(queued(f) && members(f).wait.length > 10 ? [{ key: 'pace', q: `${members(f).wait.length} people are waiting already. How many a weekday?`, opts: (b === 'winback' ? ['8', '15', '20'] : ['10', '5', '20']).map((v, i) => [`${v} a weekday`, () => pace(v), i ? 'OK.' : 'Good.']) }] : [])
+      ...(queued(f) && members(f).wait.length > 10 ? [{ key: 'pace', q: `${members(f).wait.length} people are waiting already. How many new people a weekday? Pick one, or type any number.`, opts: (b === 'winback' ? ['8', '15', '0'] : ['10', '20', '0']).map((v, i) => [paceSay(Number(v)), () => pace(v), i ? 'OK.' : 'Good.']) }] : [])
     ];
   }
   function buildNext(pre = '') {
@@ -6733,7 +6754,7 @@
     state.chat.build = null; state.chat.replies = [];
     chatSay(`<b>${esc(f.name)}</b> is on. ${n} ${n === 1 ? 'person is' : 'people are'} on the list. ${startSay(f)}`, []);
   }
-  const startSay = f => { const b = baseOf(f), o = apT(f).opts; return queued(f) ? `I contact ${paceOf(f)} a weekday.` : b === 'holiday' ? `The first greeting goes out ${holiGo(holiPicks(o)[0], o)}.` : b === 'fill' ? 'I check the days ahead every morning.' : b === 'rebook' ? `Each one hears from me ${dueSay(o)}.` : b === 'review' ? `Each one hears from me ${askSay(o)}.` : 'I start right away, 9 AM to 7 PM.'; };
+  const startSay = f => { const b = baseOf(f), o = apT(f).opts; const p = paceOf(f); return queued(f) ? `I contact ${p ? `${p} new people a weekday` : 'everyone on it, 9 AM to 7 PM'}.` : b === 'holiday' ? `The first greeting goes out ${holiGo(holiPicks(o)[0], o)}.` : b === 'fill' ? 'I check the days ahead every morning.' : b === 'rebook' ? `Each one hears from me ${dueSay(o)}.` : b === 'review' ? `Each one hears from me ${askSay(o)}.` : 'I start right away, 9 AM to 7 PM.'; };
   const sugFresh = f => ({ on: false, later: false, opts: sugDefaults(f), ...panelExtras(f), who: {}, root: null, took: null, last: null, whoDraft: null });
   function buildDrop(quiet) {
     const f = isBuild() || (flowById(state.panel) && flowById(state.panel).draft ? flowById(state.panel) : null);
@@ -6761,14 +6782,22 @@
 
   /* ── What he types while one of these Settings is open. Every sentence becomes a change he can confirm, or an honest no: nothing is
      saved that I can't act on. Skip sentences are read by skipHear, between the two passes ('steps', then 'rest') ── */
-  const COUNT = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10, fourteen: 14, couple: 2 };
+  const COUNT = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, ten: 10, twelve: 12, fourteen: 14, fifteen: 15, twenty: 20, thirty: 30, couple: 2 };
   function daysIn(t) {
-    let m = t.match(/\bday\s*(\d{1,3})\b/);
+    let m = t.match(/\bday\s*(\d{1,4})\b/);
     if (m) return Number(m[1]);
-    m = t.match(/\b(\d{1,3}|an?|one|two|three|four|five|six|seven|ten|fourteen|couple)(?:\s+(?:of|more|full))*[\s-]+(day|week|month)s?\b/);
+    m = t.match(/(?<![\d.])\b(\d{1,4}(?:\.\d+)?|an?|one|two|three|four|five|six|seven|eight|ten|twelve|fourteen|fifteen|twenty|thirty|couple)(?:\s+(?:of|more|full))*[\s-]+(day|week|month)s?\b/);
     if (m) return (Number(m[1]) || COUNT[m[1]]) * { day: 1, week: 7, month: 30 }[m[2]];
     return /\btomorrow\b|\bnext day\b/.test(t) ? 1 : /\bnext week\b/.test(t) ? 7 : /\bnext month\b/.test(t) ? 30 : null;
   }
+  // A wait in his words, in minutes: "2 hours", "half an hour", "1 day and 3 hours", "day 7", "right away". No time in it: null
+  function hmIn(t) {
+    let sum = null;
+    for (const [, n, u, half] of t.matchAll(/(?<![\d.])\b(\d{1,5}(?:\.\d+)?|half an?|an?|one|two|three|four|five|six|seven|eight|ten|twelve|fifteen|twenty|thirty|couple)(?:\s+(?:of|more|full))*[\s-]*(min|minute|hour|hr)s?\b(\s+and a half\b)?/g)) { const k = /^h/.test(u) ? 60 : 1; sum = (sum || 0) + (/^half/.test(n) ? k / 2 : Number(n) || COUNT[n] || 0) * k ** (/^half/.test(n) ? 0 : 1) + (half ? k / 2 : 0); }
+    return sum === null ? null : Math.round(sum);
+  }
+  const SOON = /\bright away\b|\bimmediately\b|\bat once\b|\bstraight away\b/;
+  const minsIn = t => { const d = daysIn(t), hm = hmIn(t); return d !== null || hm !== null ? Math.round((d || 0) * DAYM) + (hm || 0) : SOON.test(t) ? 0 : null; };
   const mainPart = t => t.replace(/\b(?:if|when|in case|unless|once they)\b[^,]*(?:,|$)/g, ' ');      // "if they haven't booked…" is the condition, not the wish
   const NOT = /\b(?:don'?t|do not|stop|never|no more|no|without|turn off|remove|delete|drop|cancel|quit|less|fewer)\b/;
   function wayIn(t) {      // the channel he wants: the first one named that he isn't replacing
@@ -6778,7 +6807,7 @@
   const MORE = /\b(?:once more|one more|again|another|extra|second (?:call|text|e-?mail|time|try)|third (?:call|text|e-?mail|time|try)|follow(?:ing)?[ -]?up|keep trying|try (?:them|harder)|add an? (?:step|call|text|e-?mail)|also (?:call|text|e-?mail))\b/;
   const ASKING = /\?\s*$|^(?:what|why|who|how|which|when (?:do|does|will|is|are)|did|does|do (?:i|we|you|they)|is|are|will)\b/;
   const plainSay = raw => (/^\W*(?:please\s+)?(?:can|could|would) you\b/i.test(raw) ? raw.replace(/\?\s*$/, '') : raw).toLowerCase().replace(/[’‘]/g, "'").replace(/^\W*(?:(?:please|can you|could you|would you|i want you to|i'd like you to|also|and)\s+)+/, '').trim();
-  const wantsStep = t => { const m = mainPart(t); return !NOT.test(m) && !/\binstead\b|\bmove\b|\bchange\b/.test(m) && (MORE.test(m) || (daysIn(t) !== null && !!wayIn(m) && /\b(?:on|after|in)\b/.test(t))); };
+  const wantsStep = t => { const m = mainPart(t); return !NOT.test(m) && !/\binstead\b|\bmove\b|\bchange\b/.test(m) && (MORE.test(m) || (!!wayIn(m) && /\b(?:on|after|in|later)\b/.test(t) && (daysIn(t) !== null || (hmIn(t) !== null && !/\bfirst\b|\bnew leads?\b|\bcomes? in\b|\bwithin\b/.test(m))))); };
   // "replied but didn't book": the conversation is open, so that is a check-back and never a new step. "If they don't reply…" is not.
   const REPLY = "(?:repl(?:y|ies|ied|ying)|answer(?:s|ed|ing)?|respond(?:s|ed|ing)?|(?:gets?|got|texts?|texted|writes?|wrote|calls?|called) back)";
   const REPLIED = new RegExp(`\\b(?:some(?:one|body)|any(?:one|body)|they|who|leads?|people|persons?|clients?|customers?|he|she)\\s+(?:(?:has|have|had|already|just|did|do|does)\\s+)*${REPLY}\\b|^(?:(?:if|when|once|after)\\s+)?(?:replied|answered|responded)\\b|\\bafter (?:replying|answering|responding)\\b`);
@@ -6798,15 +6827,45 @@
 
   const leadMeant = text => {
     const t = plainSay(text), f = flowById(state.apFlow);
-    return state.nav === 'autopilot' && isBlk(f) && started(f) && !ASKING.test(t) && (wantsStep(t) || replied(t)) && /\b(?:call|text|e-?mail|try|contact|message)\s+(?:them|him|her|leads?|new leads?|every (?:new )?lead)\b/.test(t);
+    return state.nav === 'autopilot' && isBlk(f) && started(f) && !ASKING.test(t) && (paceIn(t) !== null || ((wantsStep(t) || replied(t)) && /\b(?:call|text|e-?mail|try|contact|message)\s+(?:them|him|her|leads?|new leads?|every (?:new )?lead)\b/.test(t)));
   };
+  // A number of new people a day in his words: "contact 12 a day", "call twenty-five people a day", "no limit" (0). None of these: null
+  const NUM1 = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], NUM10 = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const NUMS = `(\\d[\\d,]*|(?:${NUM10.slice(2).join('|')})(?:[ -](?:${NUM1.slice(1, 10).join('|')}))?|${NUM1.slice(2).reverse().join('|')}|(?:a|one) hundred)`;
+  const numOfWord = w => (/^\d/.test(w) ? Number(w.replace(/,/g, '')) : /hundred/.test(w) ? 100 : w.split(/[ -]/).reduce((n, x) => n + (NUM10.indexOf(x) > 1 ? NUM10.indexOf(x) * 10 : NUM1.indexOf(x)), 0));
+  const PACE_RE = [`(?<![$\\d.])\\b${NUMS}(?:\\s+(?!times?\\b|days?\\b|hours?\\b|min\\w*\\b|weeks?\\b|months?\\b|steps?\\b)[a-z'-]+){0,3}\\s+(?:a|per|each|every)\\s+(?:week|working )?day\\b`,
+    `\\b(?:contact|call|text|e-?mail|ask|invite|reach)\\s+(?:only |just |up to |at most |no more than )?${NUMS}\\s+(?:new )?(?:people|clients|leads|regulars)\\b`, `\\b(?:limit|cap|max(?:imum)?)\\b[a-z ]*\\b${NUMS}(?:\\s+(?:new |people|clients|leads)+)?[.! ]*$`, `^(?:just |only |about |up to |maybe |make it )*${NUMS}[.! ]*$`].map(x => new RegExp(x));
+  function paceIn(t) {
+    if (/\bno (?:daily |day )?limits?\b|\bunlimited\b|\bas many as (?:you can|possible)\b|\b(?:remove|drop|without|lift|turn off)\b[^.]*\blimit\b/.test(t)) return 0;
+    if (/\b(?:discounts?|offers?|off)\b/.test(t)) return null;
+    const m = PACE_RE.map(re => re.exec(t)).find(Boolean);
+    return m ? numOfWord(m[1]) : null;
+  }
+  // The Autopilot a number of people a day is for: the one he names, else the one on screen. Neither: 'which'. Not about that at all: null
+  const PACE_NAMES = [['older', /\bold(?:er)? leads?\b/], ['winback', /\bwin[ -]?backs?\b|\blapsed\b/], ['rebook', /\brebook|\boverdue\b|\bdue\b/], ['recurring', /\brecurring\b|\binvites\b/], ['lead', /\bleads?\b/], ['review', /\breviews?\b/], ['fill', /\blight days?\b/], ['holiday', /\bholidays?\b|\bgreetings?\b/]];
+  function paceTask(text) {
+    const t = plainSay(text);
+    if (state.phase !== 'ready' || ASKING.test(t) || paceIn(t) === null) return null;
+    const own = made().find(f => !f.draft && t.includes(f.name.toLowerCase())), named = own || PACE_NAMES.filter(x => x[1].test(t)).map(x => flowById(x[0]))[0];
+    if (named && started(named)) return named;
+    return state.nav === 'autopilot' ? null : /\b(?:contact|call|text|e-?mail|invite|reach|limit)\b/.test(t) && onCount() ? 'which' : null;
+  }
   // What belongs to one task: its days, its list, its own settings. true = it was one of them
   function taskHear(f, t, m, { raw, d, ask, opt, tell, turnTo }) {
+    const pace = paceIn(t);
+    if (pace !== null) {
+      const c = state.chat.convo, say = p => (p ? `up to <b>${p.toLocaleString('en-US')} new ${p === 1 ? 'person' : 'people'} a weekday</b>` : 'new people with <b>no daily limit</b>');
+      if (!pace && !/limit|as many as/.test(t)) return tell('To contact nobody, use the On switch on its page. I didn’t change that.');
+      if (c && c.id === f.id && c.at === 'pace') { setPace(f, pace); c.asked.pace = true; convoNext(`OK — ${lowFirst(paceSay(pace))}.`); return true; }
+      if (isBuild() === f && state.chat.replies.some(r => r.label === paceSay(0))) { setPace(f, pace); buildNext(`OK — ${lowFirst(paceSay(pace))}. `); return true; }      // the question of a new Autopilot
+      if (pace === paceOf(f)) return tell('That’s already how it works. Nothing to change.');
+      return ask(`${state.nav === 'autopilot' && state.apFlow === f.id ? '' : `<b>${esc(f.name)}</b>: `}I contact ${say(pace)}. Follow-ups don’t count.`, 'Change it', () => { setPace(f, pace); turnTo(1); return `Done. New people a day: ${lowFirst(paceSay(pace))}.`; });
+    }
     const b = baseOf(f), not = NOT.test(m), o = apT(f).opts, two = /\b(?:60|90)\b/.exec(t);
-    const start = (n, before) => {
-      const was = firstWhen(f), next = b === 'rebook' ? dueSay({ when: !n ? 'due' : before ? 'early' : 'late', whenN: n }) : b === 'holiday' ? (n ? `${days(n)} before the holiday` : 'on the day') : n === 1 && b === 'review' ? 'the next morning' : `${days(n)} after the visit`;
+    const start = (n, before, w = n * DAYM) => {      // n = days · w = the same in minutes, where he can say hours
+      const was = firstWhen(f), next = b === 'rebook' ? dueSay({ when: !n ? 'due' : before ? 'early' : 'late', whenN: n }) : b === 'holiday' ? (n ? `${days(n)} before the holiday` : 'on the day') : w === DAYM && b === 'review' ? 'the next morning' : w ? `${waitSay(dhm(w))} after the visit` : 'right after the visit';
       if (lowFirst(was) === next || (b === 'holiday' && n === rootOf(f).d)) return tell('That’s already how it works. Nothing to change.');
-      return ask(`The first contact goes out <b>${next}</b>.`, 'Change it', () => { setWhen(f, 1, n, 0, 0, 'Saved.', before); turnTo(1); return `Done. First contact: ${next}.`; });
+      return ask(`The first contact goes out <b>${next}</b>.`, 'Change it', () => { setWhen(f, 1, 0, 0, w, 'Saved.', before); turnTo(1); return `Done. First contact: ${next}.`; });
     };
     if ((b !== 'fill' || not || /\bnever\b/.test(t)) && /\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bweekends?\b/.test(t) && !/\b(?:say|mention|tag)/.test(t)) return tell(`I can’t ${b === 'fill' ? 'block' : 'set'} days of the week here, so I didn’t save that.`);
     const tod = /\bevery morning|\bnext morning/.test(t) ? null : hoursIn(t), band = tod && tod[0] === 9 && tod[1] === 12 ? 'am' : tod && tod[0] === 12 && tod[1] > 13 ? 'pm' : tod && tod[0] === 16 ? 'eve' : null;
@@ -6818,12 +6877,11 @@
     }
     if (b === 'review' || (b === 'recurring' && !f.blk)) {
       if (/\bnext morning\b|\bmorning after\b/.test(t) && !not) return start(1);
-      if (d !== null && !not && /\b(?:after|from) (?:the|their|a|each|every|his|her)?\s*(?:\w+ )?(?:visit|groom|appointment)\b/.test(t)) return start(d);
+      const w = /\b(?:right|straight|soon) after\b/.test(t) ? 0 : minsIn(t);
+      if (w !== null && !not && /\b(?:after|from) (?:the|their|a|each|every|his|her)?\s*(?:\w+ )?(?:visit|groom|appointment)\b/.test(t)) return start(0, undefined, w);
     }
     if (b === 'winback') {
       if (two && /\bdays?\b/.test(t) && !not) return opt('lapsed', two[0], `Lapsed means <b>${two[0]} days</b> without a visit.`);
-      const n = /\b(\d{1,3}|eight|ten|fifteen|twenty)\b(?: \w+){0,2} (?:a|per|each|every) (?:week)?day\b/.exec(t);
-      if (n) { const v = String({ eight: 8, ten: 10, fifteen: 15, twenty: 20 }[n[1]] || n[1]), ok = f.blk ? ['8', '15', '20'] : ['8', '15']; return !ok.includes(v) ? tell(`I can do ${ok.slice(0, -1).join(', ')} or ${ok[ok.length - 1]} a weekday, so I didn’t set ${v}.`) : o.calls === v ? tell('That’s already how it works. Nothing to change.') : ask(`I contact <b>${v} a weekday</b>.`, 'Change it', () => { blkChange(f, 1, 'Saved.', () => { o.calls = v; }); stepNote(f, 1); turnTo(1); return `Done. ${v} a weekday.`; }); }
       if (/\blongest\b|\boldest\b/.test(t) && !not) return opt('order', 'longest', 'I start with <b>the longest since their last visit</b>.');
       if (/\bregulars?\b|\bmost visits\b|\b(?:came|come) (?:most |more )?often\b/.test(t) && !not) return opt('order', 'often', 'I start with <b>the ones who came most often</b>.');
       if (/\bvoicemails?\b/.test(t)) return opt('noanswer', not ? 'text' : 'vm', not ? 'If they don’t pick up, I <b>only text</b>.' : 'If they don’t pick up, I <b>leave a voicemail, then text</b>.');
@@ -6845,8 +6903,6 @@
       if (ahead === 'no') return tell('I can ask as soon as I see the opening, 2 days ahead, or the day before. I didn’t change that.');
       if (ahead) return opt('c1when', ahead, `I ask <b>${lowFirst(asWhen[ahead])}</b>.`);
       if (/\b(?:stop|end)\b.*\b(?:taken|filled|full|booked)\b/.test(t)) return tell('I already do: once the day is full, it ends for everyone. Nothing to change.');
-      const n = /\b(10|20|ten|twenty)\b/.exec(t);
-      if (n && /\b(?:day|ask|clients?|people)\b/.test(t) && !not) return opt('max', /20|twenty/.test(n[1]) ? '20' : '10', `I ask up to <b>${/20|twenty/.test(n[1]) ? 20 : 10} clients a day</b>.`);
       if (/\boverdue\b/.test(t)) return opt('who', not ? 'due' : 'overdue', `I ask <b>clients ${not ? 'due this week' : 'due or overdue'}</b>.`);
       if (/\bonly\b.*\bdue\b/.test(t)) return opt('who', 'due', 'I ask <b>clients due this week</b>.');
       if (/\b(?:another|different|any) groomer\b/.test(t) && !not) return opt('full', 'groomer', 'If their usual groomer is full, I offer <b>another groomer</b>.');
@@ -6883,7 +6939,7 @@
       return ask(html, 'Change it', doIt);
     };
     const sure = /^(?:yes|yeah|yep|sure|ok|okay|do it|add it|go ahead|please do|yes please|turn it on)[.! ]*$/.test(t), nope = /^(?:no|nope|no thanks|never ?mind|leave it|cancel|nothing|nothing else|that'?s (?:it|all)|all good)[.! ]*$/.test(t);
-    const line = silentLine(f), gap = gapOf(f, 's'), firstSay = x => (x.n === root ? `the first ${DO_WAY[x.n.o.first]}` : `the Day ${x.day} ${x.n.o.first === 'team' ? 'note' : DO_WAY[x.n.o.first]}`);
+    const line = silentLine(f), w = minsIn(t), thing = x => (x.n.o.first === 'team' ? 'note' : DO_WAY[x.n.o.first]), firstSay = x => (x.n === root ? `the first ${DO_WAY[x.n.o.first]}` : x.at === line[0].at ? `the ${thing(x)} right after the first` : x.at % DAYM ? `the ${thing(x)} ${lowFirst(sinceSay(x.at))}` : `the Day ${x.day} ${thing(x)}`);
 
     if (pass === 'steps') {
       const mainR = c.replies.find(r => r.main), quietR = c.replies.find(r => r.quiet);
@@ -6895,47 +6951,51 @@
       // They answered, then nothing: the "Replied, not booked" side
       if (replied(t) || /\bgo(?:es)? quiet\b|\bcheck(?:ing)?\s+(?:back|in)\b/.test(t)) {
         const rest = t.replace(/\b(?:do|does|did|has|have)(?:n't| not)\s+(?:\w+\s+)?book\w*/g, ' '), r = nextStep(f, root, 'r'), by = way || wayIn(t.replace(/\b(?:calls?|called|texts?|texted) back\b/g, ' ')), side = `the <b>${B.r}</b> side`;
-        if (NOT.test(mainPart(rest))) return r ? ask(`If they reply but don’t book, I <b>stop there</b>: no ${lowFirst(WAY_NAME[r.o.first])} after ${waitSay(r)}.`, 'Stop there', () => { cutStep(f, r.id); return 'Done. Nothing more goes out after a reply.'; }) : tell('I already stop there after a reply. Nothing to change.');
-        if (d === null && !by && !MORE.test(t) && !/\bcheck|\b(?:contact|write|try|remind)\b/.test(t)) return false;
-        const min = gapOf(f, 'r'), want = d === null ? (r ? r.d : 2) : d, near = want < min, use = near ? min : want, how = by || (r ? r.o.first : 'text');
-        if (r && !near && use * DAYM === waitOf(r) && how === r.o.first) return tell(`I already do this: ${A_WAY[how]}, ${waitSay(r)} after their last message. It’s on ${side}.`);
+        if (NOT.test(mainPart(rest))) return r ? ask(`If they reply but don’t book, I <b>stop there</b>: no ${lowFirst(WAY_NAME[r.o.first])} ${afterSay(r)}.`, 'Stop there', () => { cutStep(f, r.id); return 'Done. Nothing more goes out after a reply.'; }) : tell('I already stop there after a reply. Nothing to change.');
+        if (w === null && !by && !MORE.test(t) && !/\bcheck|\b(?:contact|write|try|remind)\b/.test(t)) return false;
+        const use = w === null ? (r ? waitOf(r) : GAPS.replied * DAYM) : w, how = by || (r ? r.o.first : 'text'), when = v => (v ? `${waitSay(dhm(v))} after` : 'right after');
+        if (r && use === waitOf(r) && how === r.o.first) return tell(`I already do this: ${A_WAY[how]}, ${when(use)} their last message. It’s on ${side}.`);
         const doIt = () => {
-          if (!r) { addStep(f, root, 'r'); const n = nextStep(f, findStep(f, 1).n, 'r'); Object.assign(n, { d: use, h: 0, m: 0 }); n.o.first = how; stepNote(f, n.id); }
-          else { blkChange(f, r.id, 'Saved.', () => { Object.assign(findStep(f, r.id).n, { d: use, h: 0, m: 0 }); findStep(f, r.id).n.o.first = how; }); stepNote(f, r.id); turnTo(r.id); }
+          if (!r) { addStep(f, root, 'r'); const n = nextStep(f, findStep(f, 1).n, 'r'); Object.assign(n, dhm(use)); n.o.first = how; stepNote(f, n.id); }
+          else { blkChange(f, r.id, 'Saved.', () => { Object.assign(findStep(f, r.id).n, dhm(use)); findStep(f, r.id).n.o.first = how; }); stepNote(f, r.id); turnTo(r.id); }
           return `Done. It’s on ${side}.`;
         };
-        return ask(`${near ? `${days(want)} is too close. The earliest is ${days(min)}. ` : ''}That goes on ${side}: <b>${A_WAY[how]}, ${days(use)} after their last message</b>${r ? `, instead of ${A_WAY[r.o.first]} after ${waitSay(r)}` : ''}.`, near ? `Use ${days(min)}` : r ? 'Change it' : 'Add it', doIt);
+        return ask(`That goes on ${side}: <b>${A_WAY[how]}, ${when(use)} their last message</b>${r ? `, instead of ${A_WAY[r.o.first]} ${afterSay(r)}` : ''}.`, r ? 'Change it' : 'Add it', doIt);
       }
-      // One step, named by its day
-      const day = (t.match(/\bday\s*(\d{1,3})/) || [])[1], named = day && line.find(x => x.day === Number(day) && x.n !== root);
+      // The steps in their new order, each at its own time: he can move one past another
+      const inOrder = list => { let p = findStep(f, root.id).n; list.sort((x, y) => x.at - y.at).forEach((x, i) => { Object.assign(x.n, dhm(x.at - (i ? list[i - 1].at : line[0].at))); p.s = x.n; p = x.n; }); p.s = null; };
+      const early = at => at < line[0].at && tell(`The first contact goes out ${lowFirst(firstWhen(f))}, so nothing can follow it on Day ${at / DAYM}. I didn’t change that.`);
+      // One step, named by its day ("day 7"), or by its time when it isn't on a whole day ("the 2-hour text")
+      const day = (t.match(/\bday\s*(\d{1,4})/) || [])[1], timed = t.match(/\bthe\s+(\d{1,5})[\s-]*(min|minute|hour|hr)s?\s+(?:text|call|e-?mail|step|one|note)\b/), at0 = timed && line[0].at + Number(timed[1]) * (/^h/.test(timed[2]) ? 60 : 1);
+      const named = day ? line.find(x => x.n !== root && x.at === Number(day) * DAYM) || line.find(x => x.n !== root && x.day === Number(day)) : timed && line.find(x => x.n !== root && x.at === at0);
       if (named) {
-        const n = named.n, to = Number((t.match(/\bto\s+day\s*(\d{1,3})/) || [])[1]);
-        if (to) {
-          const k = line.indexOf(named), lo = line[k - 1], hi = line[k + 1], fits = v => v - lo.day >= gap && (!hi || hi.day - v >= gap);
-          const go = v => () => { blkChange(f, n.id, 'Saved.', () => { const x = findStep(f, n.id).n; Object.assign(x, { d: v - lo.day, h: 0, m: 0 }); if (x.s) Object.assign(x.s, { d: hi.day - v, h: 0, m: 0 }); }); stepNote(f, n.id); turnTo(n.id); return `Done. It’s on Day ${v} now.`; };
-          if (fits(to)) return ask(`Move ${firstSay(named)} to <b>Day ${to}</b>?`, 'Move it', go(to));
-          const near = Math.max(lo.day + gap, Math.min(to, hi ? hi.day - gap : to));
-          return fits(near) && near !== named.day ? ask(`Day ${to} is too close to another contact: they stay ${days(gap)} apart. Use <b>Day ${near}</b>?`, `Use Day ${near}`, go(near)) : tell(`Day ${to} is too close to another contact: they stay ${days(gap)} apart. I didn’t change it.`);
+        const n = named.n, tail = (t.match(/\b(?:to|after)\s+(?!day\b.*\bday\b)(.*)$/) || [])[1] || '', toDay = (t.match(/\bto\s+day\s*(\d{1,4})/) || [])[1], span = !NOT.test(m) && /\b(?:to|after)\b/.test(t) && !/\bday\s*\d/.test(tail) ? minsIn(tail) : null;
+        if (toDay || span !== null) {      // "to day 5" is a day of the flow · "to 2 hours" is how long after the contact before it
+          const before = line[line.indexOf(named) - 1], at = toDay ? Number(toDay) * DAYM : before.at + span;
+          if (early(at)) return true;
+          const last = line[line.length - 1];
+          if (last.n.o.first === 'team' && (n === last.n ? line.some(x => x !== last && x.at > at) : at > last.at)) return tell('Nothing goes out after the step for your team, so it has to stay last. I didn’t change that.');
+          if (at === named.at) return tell('That’s already how it works. Nothing to change.');
+          return ask(`Move ${firstSay(named)} to <b>${toDay ? `Day ${Number(toDay)}` : span ? `${waitSay(dhm(span))} after ${firstSay(before)}` : `right after ${firstSay(before)}`}</b>?`, 'Move it', () => { blkChange(f, n.id, 'Saved.', () => inOrder(silentLine(f).slice(1).map(x => (x.n.id === n.id ? { ...x, at } : x)))); stepNote(f, n.id); turnTo(n.id); return `Done. It goes out ${lowFirst(sinceSay(at)).replace(/^day /, 'on Day ')} now.`; });
         }
-        if ((NOT.test(m) && !/\binstead\b/.test(m)) || /^skip\b/.test(t)) return ask(`Remove ${firstSay(named)}? The other steps stay on their days.`, 'Remove it', () => { cutStep(f, n.id); return `Done. Nothing goes out on Day ${named.day}.`; });
-        if (way && way !== n.o.first && !/\bagain\b|once more|one more/.test(t)) return ask(`Make the Day ${named.day} step ${A_WAY[way]} instead of ${A_WAY[n.o.first]}?`, 'Change it', () => { blkChange(f, n.id, 'Saved.', () => { findStep(f, n.id).n.o.first = way; }); stepNote(f, n.id); turnTo(n.id); return `Done. Day ${named.day} is ${A_WAY[way]}.`; });
+        if ((NOT.test(m) && !/\binstead\b/.test(m)) || /^skip\b/.test(t)) return ask(`Remove ${firstSay(named)}? The other steps stay on their days.`, 'Remove it', () => { const it = firstSay(named); cutStep(f, n.id); return `Done. I removed ${it}.`; });
+        if (way && way !== n.o.first && !/\bagain\b|once more|one more/.test(t)) return ask(`Make ${firstSay(named)} ${A_WAY[way]} instead?`, 'Change it', () => { blkChange(f, n.id, 'Saved.', () => { findStep(f, n.id).n.o.first = way; }); stepNote(f, n.id); turnTo(n.id); return `Done. It’s ${A_WAY[way]} now.`; });
       }
       if (!wantsStep(t)) return false;
       if (/\b(?:say|mention|quote|discount)\b|\boffer\b|\bvips?\b|\btag(?:ged)?\b/.test(m) || SKIP_BREEDS.test(m)) return false;
       // A new step on the "No reply" side
       if (line.some(x => x.n.o.first === 'team')) return tell('The No reply side ends with your team, so I don’t contact them after that. Remove that step first.');
       if (line.length >= GAPS.most) return tell(`That side already has ${GAPS.most} contacts with no reply. That’s the most I send. Remove one first.`);
-      const lastDay = line[line.length - 1].day, want = d === null ? lastDay + GAPS.other : /\bafter (?:the )?last\b|\blater\b/.test(t) ? lastDay + d : d, fits = v => line.every(x => Math.abs(x.day - v) >= gap);
-      let use = want; while (!fits(use) && use < 400) use++;
-      const prev = line.filter(x => x.day < use).pop(), next = line.find(x => x.day > use), by = way || { call: 'text', text: 'email', email: 'call' }[prev.n.o.first], clash = line.find(x => Math.abs(x.day - want) < gap);
+      const end = line[line.length - 1].at, at = w === null ? end + GAPS.other * DAYM : /\bafter (?:the )?last\b|\blater\b/.test(t) ? end + w : /\bday\s*\d/.test(t) ? w : line[0].at + w;      // "on day 7" is a day of the flow, "after 2 hours" counts from the first contact
+      if (early(at)) return true;
+      const prev = line.filter(x => x.at <= at).pop(), next = line.find(x => x.at > at), by = way || { call: 'text', text: 'email', email: 'call' }[prev.n.o.first];
       const add = () => {
         const keep = firstReply(f); let id = 0;
-        const text = blkChange(f, undefined, `Added.${liveSay(f)}`, () => { const p = findStep(f, prev.n.id).n, n = step(T, b, by, use - prev.day, { s: p.s, r: keep ? { same: keep.id } : null }); if (p.s) Object.assign(p.s, { d: next.day - use, h: 0, m: 0 }); p.s = n; id = n.id; });
+        const text = blkChange(f, undefined, `Added.${liveSay(f)}`, () => { const n = step(T, b, by, 0, { r: keep ? { same: keep.id } : null }), list = silentLine(f).slice(1); list.splice(list.filter(x => x.at <= at).length, 0, { n, at }); inOrder(list); id = n.id; });
         stepNote(f, id); T.last.at = id; turnTo(id);
         return text;
       };
-      const why = clash ? `Day ${want} is too close to ${firstSay(clash)}: contacts stay ${days(gap)} apart. The next open day is ${use}. ` : '';
-      return offer(`${why}I’ll add <b>Day ${use} · ${WAY_NAME[by]}</b>${state.panel === f.id ? '' : ` to <b>${esc(f.name)}</b>`}, if there’s no reply. That’s ${days(use - prev.day)} after ${firstSay(prev)}${next ? ` and ${days(next.day - use)} before ${firstSay(next)}` : ''}.`, [{ label: clash ? `Use Day ${use}` : 'Add step', main: true, go: () => { const text = add(); if (conv && conv.at === 'rules') ended(text); else chatSay(text, [...(state.panel === f.id ? [] : [{ label: 'See it', go: () => { const i = T.last.at; T.keep = T.last; openPanel(f.id); state.panelStep = i; } }]), { label: 'Undo', quiet: true, go: () => { if (T.last) T.last.undo(); chatSay('OK. I took that step out again.', back); } }]); } }, { ...no, label: 'Never mind' }]);
+      return offer(`I’ll add <b>${sinceSay(at)} · ${WAY_NAME[by]}</b>${state.panel === f.id ? '' : ` to <b>${esc(f.name)}</b>`}, if there’s no reply. That’s ${at > prev.at ? `${waitSay(dhm(at - prev.at))} after` : 'right after'} ${firstSay(prev)}${next ? ` and ${waitSay(dhm(next.at - at))} before ${firstSay(next)}` : ''}.`, [{ label: 'Add step', main: true, go: () => { const text = add(); if (conv && conv.at === 'rules') ended(text); else chatSay(text, [...(state.panel === f.id ? [] : [{ label: 'See it', go: () => { const i = T.last.at; T.keep = T.last; openPanel(f.id); state.panelStep = i; } }]), { label: 'Undo', quiet: true, go: () => { if (T.last) T.last.undo(); chatSay('OK. I took that step out again.', back); } }]); } }, { ...no, label: 'Never mind' }]);
     }
 
     /* pass 'rest' */
@@ -6959,21 +7019,21 @@
     if (/\btoo (?:many|much|often)\b|\b(?:fewer|less) (?:messages|texts|calls|e-?mails|contact)/.test(t)) {
       const off = line.slice(1);
       if (!off.length) return tell('There’s only the first contact left. To stop that too, use the On switch on its page.');
-      return offer('Which one should I remove?', [...off.map(x => ({ label: `Day ${x.day} · ${WAY_NAME[x.n.o.first]}`, go: () => { cutStep(f, x.n.id); ended(`Done. Nothing goes out on Day ${x.day}.`); } })), no]);
+      return offer('Which one should I remove?', [...off.map(x => ({ label: `${sinceSay(x.at)} · ${WAY_NAME[x.n.o.first]}`, go: () => { const it = firstSay(x); cutStep(f, x.n.id); ended(`Done. I removed ${it}.`); } })), no]);
     }
-    if (/\b(?:every|each|twice|times|once) (?:a )?(?:day|week)\b|\bdaily\b|\bevery other day\b/.test(t)) return tell(`I leave at least ${days(gap)} between contacts here, and stop after ${GAPS.most} with no reply. I didn’t save that. You can add one step at a time.`);
+    if (/\b(?:every|each|twice|times|once) (?:a )?(?:day|week)\b|\bdaily\b|\bevery other day\b/.test(t)) return tell(`I can’t repeat a step by itself, so I didn’t save that. You can add one step at a time, at any time you like. I stop after ${GAPS.most} with no reply.`);
     if (/\b(?:pause|turn (?:it |this )?off|shut off|stop (?:it|this|everything|the task|for))\b|\buntil\b/.test(t) && !hoursIn(t)) return tell('I can’t set a pause from here. The On switch on its page stops it, and starts it again when you want.');
     const deal = moneyIn(t);
     if (deal && (deal[0] !== 'add' || /\boffer|\bgive|\badd/.test(t))) {
       if (b === 'review') return tell('Review sites don’t allow rewards for reviews, so I didn’t add an offer.');
       if (!offerOk(deal)) return tell(offerNo(deal));
       const put = x => () => { const o = x.n.o; if (isLead(f) && o === T.opts) { o[`c1off${deal[0]}`] = String(deal[1]); setOpt('lead', 'c1off', deal[0]); } else { blkChange(f, x.n.id, 'Saved.', () => { const y = findStep(f, x.n.id).n.o; y.c1off = deal[0]; y[`c1off${deal[0]}`] = String(deal[1]); }); stepNote(f, x.n.id); } turnTo(x.n.id); ended(`Done. ${cap(offerOf(findStep(f, x.n.id).n.o, 1))} in that step.`); };
-      return offer(`${deal[0] === 'usd' ? `$${deal[1]} off` : deal[0] === 'pct' ? `${deal[1]}% off` : `A free ${esc(deal[1])}`}: in which step?`, [...line.filter(x => x.n.o.first !== 'team').map(x => ({ label: x.n === root ? 'First contact' : `Day ${x.day}`, go: put(x) })), no]);
+      return offer(`${deal[0] === 'usd' ? `$${deal[1]} off` : deal[0] === 'pct' ? `${deal[1]}% off` : `A free ${esc(deal[1])}`}: in which step?`, [...line.filter(x => x.n.o.first !== 'team').map(x => ({ label: x.n === root ? 'First contact' : sinceSay(x.at), go: put(x) })), no]);
     }
     if (/\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bweekends?\b|\bweekdays?\b|\bat night\b|\bovernight\b/.test(t) || hoursIn(t)) return tell('I contact people from 9 AM to 7 PM. I can’t set other hours or days of the week here, so I didn’t save that.');
     // When the first contact goes out
-    const mins = (t.match(/\b(\d{1,3}|an?|one|half an)\s*(min\w*|hours?|hrs?)\b/) || []), soonest = /\bright away\b|\bimmediately\b|\bas soon as\b/.test(t) && !way;
-    if ((mins[1] || soonest) && b === 'lead' && !queued(f)) { const k = /^h/.test(mins[2] || '') ? 60 : 1, v = soonest ? 0 : mins[1] === 'half an' ? 30 : (Number(mins[1]) || 1) * k; return ask(`The first contact goes out <b>${v ? `within ${waitSay({ d: 0, h: Math.floor(v / 60), m: v % 60 })}` : 'right away'}</b>.`, 'Change it', () => { setWhen(f, 1, 0, Math.floor(v / 60), v % 60); turnTo(1); return `Done. ${firstWhen(f)}.`; }); }
+    const hm = hmIn(t), soonest = (SOON.test(t) || /\bas soon as\b/.test(t)) && !way;
+    if ((hm !== null || soonest) && b === 'lead' && !queued(f)) { const v = soonest ? 0 : w; return ask(`The first contact goes out <b>${!v ? 'right away' : `${v < DAYM ? 'within' : 'after'} ${waitSay(dhm(v))}`}</b>.`, 'Change it', () => { setWhen(f, 1, 0, 0, v); turnTo(1); return `Done. ${firstWhen(f)}.`; }); }
     if (isLead(f) && /\bno preference\b|\bany groomer\b|\bwhoever\b|\bdoesn'?t matter who\b/.test(t)) return opt('with', 'any', 'I’ll offer <b>whoever has the first opening</b>.');
     if (isLead(f) && (/\bmost (?:openings|room)\b/.test(t) || false) && !NOT.test(m)) return opt('with', 'room', 'I’ll offer <b>the groomers with the most openings</b> first.');
     if (/\bvips?\b|\btag(?:ged)?\b|\b(?:big|small|large) dogs?\b|\bcats?\b|\bpupp/.test(t) || SKIP_BREEDS.test(t)) return tell('That’s about which clients, so it belongs in <b>Who</b>, not in a step. To treat some clients differently, make a second Autopilot for them. To leave them out, start with “Skip”.');
@@ -7332,7 +7392,7 @@
             <div class="ob-mascot-wrap sm">${MASCOT_SVG}</div>
             <div>
               <h1 class="h-page">Your shop is busy. But regulars keep slipping away.</h1>
-              <p class="panel-sub">I read a year of visits, your online booking, your new leads and the messages MoeGo sends. Five things stood out.</p>
+              <p class="panel-sub">I read a year of visits, your online booking, your new leads and the messages MoeGo sends. Here’s what holds you back, and where you can grow.</p>
             </div>
           </div>
 
@@ -7648,7 +7708,7 @@
     const rows = SUM_TASKS.map(flowById).filter(started).map(f => { const view = apView(f); return { f, q: queueOf(view), s: taskStats(view), rc: reachOf(view, 0) }; });      // the same count as on the task cards
     const doing = rows.reduce((n, r) => n + r.rc.going, 0);
     const lapsed = rows.reduce((n, r) => n + (r.q ? r.q.waiting + r.q.toCall : 0), 0);
-    const rb = rows.find(r => r.f.id === 'rebook'), due = !rb ? 0 : state.week === 1 ? N.dueWeek2 : Math.max(N.week.reachable - rb.rc.going - rb.s.done - withCount(apView(rb.f)), 0);
+    const rb = rows.find(r => r.f.id === 'rebook'), due = !rb ? 0 : state.week === 1 ? N.dueWeek2 : paceLeft(rb.f);      // the same count as in its settings
     const off = DAILY.filter(f => !started(f)).length;
     const last = state.sim.feed.find(e => e.gain === 'booking');
     const done = t.bookings ? `
@@ -7739,7 +7799,7 @@
   // One page that grows over time, top to bottom: Needs you (only while something is open) · Handed to your team (one
   // line, once something was) · weekly report (week 1) ·
   // live numbers (from the first task turned on, always above the cards) ·
-  // the five task cards (during set-up a card turns live in place; after it they are "What's running") · a note that the first weekly report comes in a week (once all five are on). It is patched part by part, so a live event only rewrites the number
+  // the five task cards (during set-up a card turns live in place; after it they are "What's running"). It is patched part by part, so a live event only rewrites the number
   // or the card it changed and never touches an open weekly report.
   function renderDashboard(el) {
     let host = el.querySelector(':scope > [data-dash]');
@@ -7770,7 +7830,6 @@
     const sum = ['sum', dashSummary(), state.week === 1 ? 'panel' : 'ds-strip'];
     if (live) parts.push(sum);
     if (tasks.length) parts.push(run);
-    if (state.week === 0 && state.setupDone) parts.push(['next', `<div class="ds-next"><span class="foot-note">Your first weekly report comes in a week.</span></div>`]);
     parts.push(...dashExtra());
     patch(host, parts, calm || state.week === 0);      // the numbers card can change height with its text: what is below glides too
     if (calm && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) shape().forEach(x => {
@@ -7946,12 +8005,12 @@
   const pageHead = (title, sub, mark = '') => `<div class="page-head"><div><div class="title-row"><h1 class="h-page">${title}</h1>${mark}</div><p class="panel-sub">${sub}</p></div></div>`;
   // ap = the part of the bar that is Autopilot's, in green at its end
   const bars = (rows, max, total) => rows.map(([label, n, cls = '', extra, ap = 0]) => `<div class="px-bar tnum"><span>${label}</span><span>${n ? `<i class="${ap && cls === 'good' ? '' : cls}" style="width:${((n - ap) / max * 100).toFixed(1)}%"></i>${ap ? `<i class="ap" style="width:${(ap / max * 100).toFixed(1)}%" title="${ap} by Autopilot"></i>` : ''}` : ''}</span><span><b>${n}</b>${total ? ` · ${Math.round(n / total * 100)}%` : extra || ''}</span></div>`).join('');
-  // rows: [label, n] or, for the week Autopilot worked in, [label, usual (dashed), what Autopilot added, its tooltip]
+  // rows: [label, n] or, for the week Autopilot worked in, [label, usual (dashed), what Autopilot added, its tooltip]. A fifth value marks the highest bar
   const columns = (rows, unit, mark) => {
     const max = Math.max(...rows.map(x => x[1] + (x[2] || 0))), px = n => Math.round(n / max * 108);
-    return `<div class="gs-cols">${rows.map(([d, n, add, tip]) => `<div class="gs-col"><div class="gs-tip tnum">${tip || `Week of ${d} · ${n} ${unit}${mark && mark[0] === d ? ` · ${mark[1]}` : ''}`}</div>${add ? `<span class="gs-v tnum">${n ? '+' : ''}${add}</span><div class="gs-sg add" style="height:${Math.max(px(add), 4)}px"></div>${n ? `<div class="gs-sg base ghost" style="height:${px(n)}px"></div>` : ''}`
+    return `<div class="gs-cols">${rows.map(([d, n, add, tip, peak]) => `<div class="gs-col${peak ? ' peak' : ''}"><div class="gs-tip tnum">${tip || `Week of ${d} · ${n} ${unit}${mark && mark[0] === d ? ` · ${mark[1]}` : ''}`}</div>${add ? `<span class="gs-v tnum">${n ? '+' : ''}${add}</span><div class="gs-sg add" style="height:${Math.max(px(add), 4)}px"></div>${n ? `<div class="gs-sg base ghost" style="height:${px(n)}px"></div>` : ''}`
       : `<span class="gs-v q tnum">${n}</span><div class="gs-sg base top" style="height:${px(n)}px"></div>`}</div>`).join('')}</div>
-      <div class="gs-xl tnum">${rows.map(([d, , add]) => `<span class="${add ? 'now' : ''}">${d}</span>`).join('')}</div>`;
+      <div class="gs-xl tnum${rows.some(x => x[4]) ? ' days' : ''}">${rows.map(([d, , add]) => `<span class="${add ? 'now' : ''}">${d}</span>`).join('')}</div>`;
   };
   // Where a task stands, and the one thing to do about it: set it up, or see it at work.
   function taskLink(id, short) {
@@ -7974,51 +8033,69 @@
       <div class="ap-in-row"><b>${pct}%</b><div class="ap-in-bar" role="img" aria-label="${pct}% by Autopilot"><i style="width:${Math.min(pct, 100)}%"></i></div><span>${n} of ${cls === 'about' ? 'about ' : ''}${of}${unit ? ` ${unit}` : ''}</span></div><p>${text}</p></div>`;
   };
   const apLine = (n, text) => (n ? `<span class="ap-line"><i></i>${text}</span>` : '');
-  const feeds = list => `<div class="px-feeds"><span>Feeds</span>${list.map(([label, attr]) => `<button class="link" ${attr} type="button">${label}</button>`).join('')}</div>`;
 
-  /* ── Findings: five cards, in the order of facts.md ── */
-  // LUCY and MAX are REAL clients (facts.json > lists). Only their visit dates are shown, and only what the data says.
-  const LUCY = { pet: 'Lucy', who: 'Lori Lemme', visits: ['2025-01-19', '2025-03-16', '2025-05-04', '2025-07-06', '2025-09-20', '2025-11-22', '2026-02-07', '2026-04-11', '2026-06-13'], due: '2026-08-15', every: 9 };
-  const MAX = { pet: 'Max', who: 'Mandy Mengyan', visits: ['2025-12-22', '2026-02-18', '2026-04-15', '2026-06-11', '2026-08-06', '2026-10-01', '2026-11-24'], due: '2027-01-19', every: 8 };
-  const TODAY = '2026-12-14';
-  // What each finding could be worth. ESTIMATES (facts.md): the shares in the text are our assumptions. Never added together: the same clients are in several findings.
-  const FIND5 = [
-    { flow: 'winback', head: `<b>${N.stopped}</b>of last year’s regulars stopped coming`, line: `You also gained ${N.newRegulars} new ones, so the total hardly moved. That’s why it’s easy to miss.`,
-      help: `I watch each pet’s own rhythm and call when they fall behind. About <b>${money(K.worth.stopped)}</b> a year (estimate).`,
-      more: [`<b>The estimate.</b> I can contact ${N.stoppedReach} of them. If 1 in 10 more comes back, at 4 visits a year and ${money(N.avgVisit)} a visit, that’s about ${money(K.worth.stopped)}. The 1 in 10 is our assumption.`, '<b>“Some moved away, or lost their dog.”</b> True. Pets marked as passed away are already left out, and that’s why I count only 1 in 10.', `Last year ${N.regularsBefore.toLocaleString('en-US')} regulars, now ${N.regulars.toLocaleString('en-US')}. A regular came at least 3 times in 12 months, and in the last 4 months.`] },
-    { flow: 'rebook', head: `<b>1 in 5</b>regulars comes when your 8-week reminder goes out`, line: 'Almost everyone gets the same one. For most regulars it comes too late or too early.',
-      help: `I write at each dog’s own time, with real openings. About <b>${money(K.worth.reminder)}</b> at stake now (estimate).`,
-      more: [`<b>The numbers.</b> ${K.gapClose} of ${N.regulars.toLocaleString('en-US')} regulars come every 7 to 9 weeks. ${K.gapSooner} come sooner, ${K.gapLater} come later.`, `<b>The estimate.</b> ${N.overdue} regulars are past their usual time today. In the past, 43% of clients like them weren’t back 8 weeks later. One visit each at ${money(N.avgVisit)} is about ${money(K.worth.reminder)}.`, `<b>“Most of them come back anyway.”</b> Yes, 57% do, and they’re left out. I can text or email ${N.overdueReach} of the ${N.overdue} today. The front desk has to ask the rest.`] },
-    { flow: 'rebook', also: 'lead', head: `<b>${K.lost}</b>times, someone looked for a time online and left`, line: `${K.lostClients} were clients you already have. Two weeks later they still had nothing booked.`,
-      help: `MoeGo asks them to call the shop. I text back two real openings. About <b>${money(K.worth.lost)}</b> a year (estimate).`,
-      more: [`<b>The estimate.</b> ${K.lostNoVisit} had no visit in the next 8 weeks. If 1 in 4 books (our assumption) at ${money(N.avgVisit)}, that’s about ${money(K.worth.lost)}.`, '<b>“Some were only looking.”</b> Yes. Everyone who already had a visit booked is left out, and I count only 1 in 4.', `${K.lostOff} of the ${K.lost} left when the shop was closed. The data doesn’t say which day they wanted, or why they left.`] },
-    { flow: 'recurring', head: `<b>${N.clockwork}</b>clients come like clockwork. Only ${N.clockOn} are on a schedule`, line: `${N.clockNothing} of them have nothing booked today.`,
-      help: 'I offer each one a standing spot, at the gap they already keep.',
-      more: ['<b>No dollar amount.</b> These clients come anyway.', `<b>“So why bother?”</b> A standing spot keeps them coming, and saves booking about ${K.clockVisits.toLocaleString('en-US')} visits a year one by one.`, `Regulars who left with the next visit booked were back on time ${K.backBooked}% of the time, against ${K.backNot}% for the rest. That’s a comparison, not proof.`] },
-    { flow: 'lead', head: `<b>${N.leadsNotBooked}</b>new leads didn’t book in 8 weeks`, line: `${N.leadsUnanswered} of them never got a text from your team.`,
-      help: `I answer every lead within 5 minutes, or at 9 AM if they come at night. About <b>${money(K.worth.leads)}</b> a year (estimate).`,
-      more: [`<b>The estimate.</b> ${N.leadsNotBooked} in 8 weeks is about ${Math.round(N.leadsNotBooked / 8 * 52)} a year. If 1 in 10 more books (our assumption), first visit only, that’s about ${money(K.worth.leads)}.`, '<b>“We may have phoned them.”</b> Possible. Calls from the shop aren’t in the data.', `The others waited ${N.leadsFirstText} for the first text (middle value). ${K.leadsBooked} of the ${N.leads} leads did book.`] }
-  ];
-  const dayNo = s => Date.parse(`${s}T00:00:00Z`) / 864e5, dateSay = s => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  function visitLine(x, from, to, marks) {
-    const a = dayNo(from), w = dayNo(to) - a, at = s => `${((dayNo(s) - a) / w * 100).toFixed(1)}%`;
-    return marks(at, x.visits.map((v, i) => `<i class="${i === x.visits.length - 1 ? 'last' : ''}" style="left:${at(v)}"></i>`).join(''));
-  }
-  const FIND_PICS = [
-    () => `<div class="fv-pic"><small><b>${LUCY.pet}</b>, a real client’s dog. Came about every ${LUCY.every} weeks.</small>${visitLine(LUCY, LUCY.visits[0], TODAY, (at, dots) => `<div class="vl" style="margin-top:10px" role="img" aria-label="Lucy: 9 visits about 9 weeks apart, the last on June 13. Due August 15. Nothing since.">
-      <u style="left:${at(LUCY.due)};right:-6px"></u>${dots}<i class="miss" style="left:${at(LUCY.due)}"></i><em class="dn l" style="left:0">Jan 2025</em><em class="dn r" style="left:${at(LUCY.visits[8])}">Last visit <b>${dateSay(LUCY.visits[8])}</b></em><em class="up hot r" style="left:100%">Nothing since</em><em class="dn r" style="left:100%">Today</em></div>`)}</div>`,
-    () => { const list = [['', K.gapSooner, 'Come sooner', 'reminder is late'], ['hit', K.gapClose, 'About 8 weeks', 'reminder fits'], ['', K.gapLater, 'Come later', 'reminder is early']], top = Math.max(...list.map(x => x[1]));
-      return `<div class="fv-pic"><div class="rb" role="img" aria-label="${list.map(x => `${x[2]}: ${x[1]} regulars, ${x[3]}`).join('; ')}">${list.map(([c, n]) => `<span class="${c}">${c ? '<em>8-week reminder</em>' : ''}<i style="height:${Math.round(n / top * 92)}px"></i></span>`).join('')}${list.map(x => `<small><b>${x[2]}</b>${x[3]}</small>`).join('')}</div></div>`; },
-    () => `<div class="fv-pic"><div class="bs" role="img" aria-label="The online booking screen at the step: pick a time"><div class="bs-steps"><i class="on"></i><i class="on"></i><i class="now"></i><i></i></div><b>Pick a time</b><div class="bs-times">${['9:00 AM', '10:30 AM', '1:00 PM'].map(t => `<span>${t}</span>`).join('')}</div><div class="bs-out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>Left here</div></div></div>`,
-    () => `<div class="fv-pic"><small><b>${MAX.pet}</b>, a real client’s dog. About every ${MAX.every} weeks.</small>${visitLine(MAX, MAX.visits[0], MAX.due, (at, dots) => `<div class="vl sm" style="margin-top:6px" role="img" aria-label="Max: 7 visits about 8 weeks apart, from December 2025 to November 24, 2026. Due January 19, 2027, nothing booked.">${dots}<i class="miss" style="left:100%"></i><em class="dn l" style="left:0">Dec 2025</em><em class="up hot r" style="left:100%">Nothing booked</em><em class="dn r" style="left:100%">Due <b>Jan 19</b></em></div>`)}</div>`,
-    () => { const list = [['', K.leadsBooked, 'Booked'], ['pale', K.leadsTexted, 'Texted, not booked'], ['hot', N.leadsUnanswered, 'Never texted']], top = K.leadsBooked;
-      return `<div class="fv-pic"><div class="lb" role="img" aria-label="${list.map(x => `${x[2]}: ${x[1]}`).join('; ')}">${list.map(([c, n, t]) => `<span>${t}<i class="${c}" style="width:${(n / top * 100).toFixed(1)}%"></i></span>`).join('')}</div></div>`; }
-  ];
+  /* ── Findings: two groups of three cards, the first one of each group wide ── */
+  // MURPHY and JOEY are REAL clients' dogs. Only the dog's name and dates are shown. Days are counted from the last visit; due = last visit + the usual gap.
+  // real: last visit, the day MoeGo's 8-week reminder went out (06_messages.csv) · derived: every, due. Nothing booked for either on December 14.
+  const RHYTHM = { rule: 56, pets: [
+    { pet: 'Murphy', every: 41, last: '2026-01-14', due: '2026-02-24', sent: '2026-03-11' },      // facts.json > lists.slipping_away. Has not been back, so on the lapsed list by now
+    { pet: 'Joey', every: 91, last: '2026-10-17', due: '2027-01-16', sent: '2026-12-12' }         // 04_appointments.csv, same rules as facts.json > lists
+  ] };
+  const longDay = s => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const FINDINGS = () => {
+    const n = x => x.toLocaleString('en-US'), img = label => `role="img" aria-label="${label}"`;
+    const rows = list => { const top = Math.max(...list.map(x => x[1])); return `<div class="gv-plot gv-bars" ${img(list.map(x => `${x[2]}: ${n(x[1])}`).join('; '))}>${list.map(([cls, v, label]) => `<span>${label}<b>${n(v)}</b><i class="${cls}" style="width:${(v / top * 100).toFixed(1)}%"></i></span>`).join('')}</div>`; };
+    const key = list => `<div class="gv-key">${list.map(([cls, x]) => `<span><i class="${cls}"></i>${x}</span>`).join('')}</div>`;
+    const reach = [['act', K.lapsedReach[0], 'Texts'], ['data', K.lapsedReach[1], 'Email only'], ['data', K.lapsedReach[2], 'Neither']], most = Math.max(...K.lapsedReach);
+    // the two pets: a little past the longer rhythm
+    const span = Math.max(...RHYTHM.pets.map(x => x.every)) * 1.07, at = d => `${(d / span * 100).toFixed(1)}%`, weeks = d => Math.round(d / 7), short = x => x.every < RHYTHM.rule;
+    const petSays = x => (short(x) ? `<b>Due ${longDay(x.due)}.</b> The reminder went out on ${longDay(x.sent)}, <b>${weeks(RHYTHM.rule - x.every)} weeks late</b>. Nothing since.` : `<b>Not due until ${longDay(x.due)}.</b> The reminder went out on ${longDay(x.sent)}, <b>${weeks(x.every - RHYTHM.rule)} weeks early</b>.`);
+    // the next 14 days: orange only for this week. Open days further out are normal
+    const top = Math.max(...DAYS.map(x => Math.max(x.full, x.booked))), px = v => Math.round(v / top * 122), tip = x => `${dayName(x.d)}: ${x.closed ? 'closed' : `${x.booked} booked, about ${x.open} open`}`;
+    const after = DAYS.filter(x => x.d > 25), afterBooked = after.reduce((a, x) => a + x.booked, 0);
+    return [
+      ['What holds you back', [
+        { id: 'standing', flow: 'recurring', title: 'Almost nobody has a standing spot', big: N.recurring, unit: 'clients are on a recurring schedule',
+          plot: rows([['data', N.regulars, 'Your regulars'], ['act', N.recurring, 'Clients on a recurring schedule']]),
+          note: `<span><b>Every ${K.regularsEvery} weeks</b> is how often regulars come</span><span><b>About ${K.leadTime} days ahead</b> is when clients book</span>`,
+          help: '<b>A standing spot saves booking every visit one by one.</b> I offer it to the clients who already come like clockwork.',
+          more: [`<b>Why no dollar amount.</b> These clients come anyway. What you save is the booking: ${N.clockwork} clients come like clockwork and made about ${n(K.clockVisits)} visits in the past year. Only ${N.clockOn} of them are on a schedule.`, `<b>“They come anyway, so why bother?”</b> It may help them stay on time. Regulars who left with the next visit booked were back on time ${K.backBooked}% of the time, against ${K.backNot}% for the rest. That’s a comparison, not proof.`] },
+        { id: 'nonext', flow: 'rebook', title: 'Regulars with no next visit', big: K.regularsNothing, unit: `of ${n(N.regulars)} regulars`,
+          plot: `<div class="gv-plot gv-bar" ${img(`${K.regularsNothing} regulars have nothing booked, ${K.regularsBooked} have a next visit`)}><span style="flex:${K.regularsNothing} 1 0"><i class="act"></i><small><b>${K.regularsNothing}</b>nothing booked</small></span><span style="flex:${K.regularsBooked} 1 0"><i class="data"></i><small><b>${K.regularsBooked}</b>booked</small></span></div>`,
+          note: '<span>Without a date, they come back later.</span>',
+          help: `<b>About ${money(K.worth.noDate)} a year</b> if I win back a quarter of that lost time (estimate).`,
+          more: [`<b>The estimate.</b> In the past year, regulars left ${n(K.noDate.visits)} times with nothing booked. They came back about ${Math.round(K.noDate.later)} days later than those with a date, on a usual gap of ${K.noDate.gap} days. That’s at most ${money(K.worth.noDateMost)} a year. I count one quarter of it, which is our assumption.`, '<b>“They’ll book when they’re ready.”</b> Most do. People who book ahead are also keener to begin with, so I don’t count the full difference.', `<b>Some tried.</b> ${K.lost} times in the past year, someone looked for a time online, left, and had nothing booked two weeks later. ${K.lostClients} of those were existing clients.`] },
+        { id: 'lapsed', flow: 'winback', title: 'Lapsed clients to win back', big: N.lapsed, unit: 'by how I can reach them',
+          plot: `<div class="gv-plot" ${img(reach.map(x => `${x[2]}: ${x[1]}`).join('; '))}><div class="gv-cols">${reach.map(([cls, v]) => `<span><b>${v}</b><i class="${cls}" style="height:${Math.round(v / most * 72)}px"></i></span>`).join('')}</div><div class="gv-x">${reach.map(x => `<small>${x[2]}</small>`).join('')}</div></div>`,
+          note: `<span><b>${N.stopped}</b> of them were regulars a year ago.</span>`,
+          help: `<b>About ${money(K.worth.stopped)} a year</b> from those old regulars alone (estimate).`,
+          more: [`<b>The estimate.</b> It covers the ${N.stopped} old regulars, not all ${N.lapsed}. I can contact ${N.stoppedReach} of them. If 1 in 10 more comes back (our assumption), at 4 visits a year and ${money(N.avgVisit)} a visit, that’s about ${money(K.worth.stopped)}.`, '<b>“Some moved away, or lost their dog.”</b> True. Clients whose pets are all marked as passed away are already left out, and that’s why I count only 1 in 10.', `You also gained ${N.newRegulars} new regulars, so the total hardly moved: ${n(N.regularsBefore)} a year ago, ${n(N.regulars)} now.`, 'Lapsed means nothing booked, and away for more than twice their own usual gap.'] }
+      ]],
+      ['Where you can grow', [
+        { id: 'sooner', flow: 'rebook', title: 'Spot clients slipping away sooner', big: N.overdue, unit: 'regulars are past their usual time, with nothing booked',
+          plot: `<div class="gv-plot gv-pets">${RHYTHM.pets.map((x, k) => `<div class="gv-pet"><span><b>${x.pet}</b>about every ${weeks(x.every)} weeks</span><div class="gv-line" ${img(`${x.pet}: due ${x.every} days after the last visit. The 8-week reminder goes out at ${RHYTHM.rule} days`)}><i class="data" style="width:${at(x.every)}"></i>${short(x) ? `<i class="act" style="left:${at(x.every)};width:${at(RHYTHM.rule - x.every)}"></i>` : ''}<i class="rule" style="left:${at(RHYTHM.rule)}"></i><i class="dot" style="left:${at(x.every)}"></i>${k ? '' : `<em style="left:${at(x.every)}">Due</em><em class="rule" style="left:${at(RHYTHM.rule)}">Your 8-week reminder</em>`}</div><span>${petSays(x)}</span></div>`).join('')}</div>`,
+          note: `<span>Only about <b>1 in ${Math.round(N.regulars / K.gapClose)}</b> regulars comes at the 8-week point.</span>`,
+          help: `<b>I go by each pet’s own rhythm, not one rule for all.</b> About ${money(K.worth.reminder)} at stake now (estimate).`,
+          more: [`<b>The estimate.</b> ${N.overdue} regulars are late today. In the past, ${100 - K.overdueBack}% of clients like them weren’t back 8 weeks later. One visit each at ${money(N.avgVisit)} is about ${money(K.worth.reminder)}.`, `<b>“Most of them come back anyway.”</b> Yes, ${K.overdueBack}% do, and they’re left out. I can text or email ${N.overdueReach} of the ${N.overdue} today. The front desk has to ask the rest.`, `<b>The 8-week point.</b> ${K.gapClose} of ${n(N.regulars)} regulars come every 7 to 9 weeks. ${K.gapSooner} come sooner, ${K.gapLater} come later.`, `Murphy and Joey are two of your clients’ dogs. The lines count days since the last visit. Murphy is on the lapsed list by now, not one of the ${N.overdue}.`] },
+        { id: 'full', flow: 'rebook', title: 'Full now, open later', big: `${weekShare()}%`, unit: 'of the next 7 days is booked',
+          plot: `<div class="gv-plot" ${img(DAYS.map(tip).join('; '))}><div class="gv-cols days">${DAYS.map((x, k) => `<span${k > 6 ? ' class="r"' : ''} data-tip="${tip(x)}">${x.closed ? '' : `${x.open ? `<i class="${k < 7 ? 'act' : 'pale'}" style="height:${px(x.open)}px"></i>` : ''}<i class="data" style="height:${px(x.booked)}px"></i>`}</span>`).join('')}</div><div class="gv-x ends"><small>Dec ${DAYS[0].d}</small><small>Dec ${DAYS[DAYS.length - 1].d}</small></div>${key([['data', 'Booked'], ['act', 'Open this week'], ['pale', 'Later']])}</div>`,
+          note: `<span>Closed December ${DAYS.filter(x => x.closed).map(x => x.d).join(' and ')}</span>`,
+          help: '<b>I offer this week’s openings first.</b> Later days are still open, and that’s normal this far ahead.',
+          more: [`<b>The openings.</b> About ${K.week1.open} are left for December 15 – 21, and about ${K.week2.open} for December 22 – 28 (estimate). MoeGo has no fixed number of dogs per groomer, so a full day here is one of your busiest days.`, `<b>“What about the days after Christmas?”</b> They’re filling at the normal pace. ${afterBooked} visits are booked for December ${after[0].d} – ${after[after.length - 1].d}, and clients book about ${K.leadTime} days ahead. That’s why there’s no dollar amount here.`] },
+        { id: 'leads', flow: 'lead', title: 'Leads your team hasn’t texted', big: N.leadsUnanswered, unit: `of the ${N.leadsNotBooked} who didn’t book`,
+          plot: rows([['data', K.leadsBooked, 'Booked'], ['data', K.leadsTexted, 'Texted, not booked'], ['act', N.leadsUnanswered, 'No text from your team']]),
+          note: `<span>${N.leads} new leads, last 8 weeks</span>`,
+          help: `<b>About ${money(K.worth.leads)} a year</b> if 1 in 10 of all ${N.leadsNotBooked} books, at this pace (estimate).`,
+          more: [`<b>The estimate.</b> It covers everyone who didn’t book, not only the ${N.leadsUnanswered}. ${N.leadsNotBooked} in 8 weeks is about ${Math.round(N.leadsNotBooked / 8 * 5.2) * 10} a year. If 1 in 10 more books (our assumption), first visit only, that’s about ${money(K.worth.leads)}.`, '<b>“We may have phoned them.”</b> Possible. Calls from the shop aren’t in the data.', `The other ${K.leadsTexted} waited ${N.leadsFirstText} for the first text (middle value). I answer within 5 minutes, or at 9 AM if they come at night.`] }
+      ]]
+    ];
+  };
   function findingsCards() {
     const open = state.findOpen || {};
-    return `<div class="fv-row">${FIND5.map((x, i) => `<section class="px-card gv fv fd-rise ${i < 2 ? 'main' : ''}" style="--i:${i + 1}"><h3>${x.head}</h3><p>${x.line}</p>${FIND_PICS[i]()}<p class="gv-help">${MASCOT_SVG}<span>${x.help}</span></p>
-      <div class="fv-foot"><button class="link" data-flow="${x.flow}" type="button">See how it works →</button><button class="link" data-findmore="${i}" type="button" aria-expanded="${!!open[i]}">${open[i] ? 'Less' : 'Details'}</button></div>
-      ${open[i] ? `<div class="fv-more">${x.more.map(p => `<p>${p}</p>`).join('')}</div>` : ''}</section>`).join('')}</div>`;
+    const card = (x, i) => `<section class="px-card gv fd-rise ${i % 3 ? '' : 'main'} ${open[x.id] ? 'open' : ''}" style="--i:${i + 1}"><h3>${x.title}</h3><div class="gv-big tnum"><b>${x.big}</b><span>${x.unit}</span></div>${x.plot}<div class="gv-note">${x.note}</div><p class="gv-help">${MASCOT_SVG}<span>${x.help}</span></p>
+      <div class="gv-foot"><button class="link" data-flow="${x.flow}" type="button">See how it works →</button><button class="link" data-findmore="${x.id}" type="button" aria-expanded="${!!open[x.id]}">${open[x.id] ? 'Less' : 'Details'}</button></div>
+      ${open[x.id] ? `<div class="gv-more">${x.more.map(p => `<p>${p}</p>`).join('')}</div>` : ''}</section>`;
+    return FINDINGS().map(([name, list], g) => `<div class="fx-sec"><h2>${name}</h2><div class="gv-row">${list.map((x, i) => card(x, g * 3 + i)).join('')}</div></div>`).join('');
   }
   // What MoeGo already sends (real), and where each task takes over.
   function handTable() {
@@ -8041,8 +8118,8 @@
     const leadOn = started(flowById('lead')), running = leadOn && state.tasks.lead.on, sent = oldWritten(), soon = autoVisits(15, 21);
     const week1 = state.week === 1;
     const rows = [
-      ...(!oldOn() ? [] : [{ name: `Write to the ${OLD.total} older leads`, dates: `${OLD.from} – ${OLD.to.replace('Dec ', '')}`,
-        line: `Part of New lead follow-up. Newest first, ${OLD.perDay} a weekday, one message each.`, pct: sent / OLD.total * 100,
+      ...(!oldOn() ? [] : [{ name: `Write to the ${OLD.total} older leads`, dates: `${OLD.from} – ${oldTo().replace('Dec ', '')}`,
+        line: `Part of New lead follow-up. Newest first, ${lowFirst(paceSay(paceOf(flowById('older'))))}, one message each.`, pct: sent / OLD.total * 100,
         side: !leadOn ? 'Starts when you turn on New lead follow-up' : planOver('old') ? `<b>${sent}</b> of ${OLD.total} written to · ended by you` : !running ? `<b>${sent}</b> of ${OLD.total} written to · paused` : sent ? `<b>${sent}</b> of ${OLD.total} written to${week1 ? ' · no bookings yet' : ''}` : 'Starts tomorrow', go: `data-openflow="lead"`, link: 'See the task' }]),
       ...IDEAS.filter(x => x.mode === 'plan' && ['wait', 'on'].includes(planPhase(x.id))).map(x => ({ name: x.title, dates: x.dates, line: `Part of ${flowById(x.task).name}. ${x.part}`, pct: planPhase(x.id) === 'wait' ? 0 : null,
         side: `${planPhase(x.id) === 'wait' ? `Starts ${planDate(x.from).replace('Jan', 'January')}` : `Runs until ${planDate(x.to).replace('Jan', 'January')}`}${state.tasks[x.task].on ? '' : ' · paused'}`, go: `data-openflow="${x.task}"`, link: 'See the task' })), /* PLANS */
@@ -8102,7 +8179,7 @@
             <li><span><b>${N.dueWeek2}</b> clients come due Dec 22 – 28 with nothing booked ${srcReal}</span></li>
             <li><span><b>About ${K.week2.open}</b> openings were still left for Dec 22 – 28 on December 14. That’s normal: clients book about ${K.leadTime} days ahead ${srcReal}</span></li>
             <li><span><b>${lapsedLeft()}</b> lapsed clients still to contact</span></li>
-            ${planOver('old') || !oldOn() ? '' : `<li><span>Older leads: <b>${OLD.perDay}</b> a weekday until ${OLD.to}, none on December 24 or 25</span></li>`}
+            ${planOver('old') || !oldOn() ? '' : `<li><span>Older leads: <b>${lowFirst(paceSay(paceOf(flowById('older'))))}</b> until ${oldTo()}, none on December 24 or 25</span></li>`}
           </ul></section>
       </div>`;
   }
@@ -8144,8 +8221,8 @@
   const bzImg = label => `role="img" aria-label="${label}"`;
   // Weeks as a line. rows = [label, n, added by Autopilot, tooltip, latest week]. usual = a typical week: a dashed line, and Autopilot's part stands on it.
   // Without usual the scale starts at 0 and the line has a wash; with it the scale starts just under the lowest week, and the card says so.
-  const weekLine = (rows, unit, { mark, usual } = {}) => {
-    const H = 140, TOP = 24, n = rows.length, tall = Math.max(...rows.map(x => x[1] + (x[2] || 0))), past = rows.filter(x => !x[2]);
+  const weekLine = (rows, unit, { mark, usual, H = 140 } = {}) => {
+    const TOP = 24, n = rows.length, tall = Math.max(...rows.map(x => x[1] + (x[2] || 0))), past = rows.filter(x => !x[2]);
     const lo = usual ? Math.floor((Math.min(...past.map(x => x[1])) - 10) / 10) * 10 : 0;
     const x = i => (i + 0.5) / n * 100, y = v => H - (v - lo) / (tall - lo) * (H - TOP), val = r => r[1] + (r[2] || 0);
     const pts = (usual ? past : rows).map((r, i) => [x(i), y(val(r))]), path = p => `M${p.map(([a, b]) => `${a.toFixed(2)} ${b.toFixed(1)}`).join('L')}`;
@@ -8157,18 +8234,13 @@
       let up = val(r) >= mean; if (hits(up) && !hits(!up)) up = !up;
       return `<span class="v tnum" style="left:${x(i)}%;top:${(up ? at - 21 : at + 8).toFixed(1)}px">${r[1]}</span>`;
     };
-    return `<div class="bz-plot bz-line" ${bzImg(rows.map(tip).join('; '))}>
+    return `<div class="bz-plot bz-line" style="height:${H}px" ${bzImg(rows.map(tip).join('; '))}>
         <svg viewBox="0 0 100 ${H}" preserveAspectRatio="none">${usual ? '' : `<path class="wash" d="${wash(own)}"/>${last.length > 1 ? `<path class="wash add" d="${wash(last)}"/>` : ''}`}<path d="${path(own)}"/>${!usual && last.length > 1 ? `<path class="add" d="${path(last)}"/>` : ''}</svg>
         ${usual ? `<div class="usual" style="top:${y(usual).toFixed(1)}px"><span class="tnum">Typical week ${usual}</span></div>` : ''}
         ${rows.map((r, i) => (usual && r[2] ? `<i class="plus" style="left:${x(i)}%;top:${y(val(r)).toFixed(1)}px;height:${(y(r[1]) - y(val(r))).toFixed(1)}px"></i><span class="v add tnum" style="left:${x(i)}%;top:${(y(val(r)) - 18).toFixed(1)}px">+${r[2]}</span>`
           : `<i class="dot ${r[2] ? 'add' : ''}" style="left:${x(i)}%;top:${y(val(r)).toFixed(1)}px"></i>${r[2] ? `<span class="v add tnum" style="left:${x(i)}%;top:${(y(r[2]) - 21).toFixed(1)}px">${r[2]}</span>` : label(r, i)}`)).join('')}
         ${rows.map((r, i) => `<div class="bz-hit${i ? '' : ' first'}" style="left:${i / n * 100}%;width:${100 / n}%"><div class="gs-tip tnum">${tip(r)}</div></div>`).join('')}</div>
       <div class="bz-x tnum">${rows.map(r => `<span class="${r[2] || r[4] ? 'now' : ''}">${r[0]}</span>`).join('')}</div>${usual ? `<div class="bz-note">The scale starts at ${lo}, so the weeks are easier to tell apart.</div>` : ''}`;
-  };
-  // A usual week as seven cells: the busier the day, the darker the cell.
-  const weekCells = rows => {
-    const all = rows.map(x => x[1]), lo = Math.min(...all), hi = Math.max(...all);
-    return `<div class="bz-plot bz-week">${rows.map(([d, n, tip]) => `<div style="background:color-mix(in srgb, var(--bz-base) ${Math.round(18 + (n - lo) / (hi - lo) * 82)}%, white)"><div class="gs-tip tnum">${tip}</div><b>${n}</b><span>${d}</span></div>`).join('')}</div>`;
   };
   // A year of weeks as one clean line: a label a month, the typical week dashed, Autopilot's part of the last week in green. add = [visits, label]
   const YEAR_FROM = Date.UTC(2025, 11, 15), weekDay = i => new Date(YEAR_FROM + i * 7 * 864e5), daySay = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -8214,7 +8286,7 @@
     const green = booked || old || rated || sched.n || leads;      // Autopilot's numbers are on the page too, so the mark goes
     const share = (n, of) => Math.round(n / of * 100), openings = K.week1.open + K.week2.open;
     const weekOf = d => (N.weeklyVisits.find(x => x[0] === d) || [d, 0])[1], busy = N.weekdayVisits.reduce((a, b) => (b[1] > a[1] ? b : a));
-    el.innerHTML = `${pageHead('Business numbers', `Your last 8 weeks, and the 14 days from December 15${green ? ', as of December 14' : ''}. Each chart shows what it feeds${green ? ', and in green what Autopilot added' : ''}.`, green ? '' : srcReal)}
+    el.innerHTML = `${pageHead('Business numbers', `Your last 8 weeks, and the 14 days from December 15${green ? ', as of December 14' : ''}${green ? '. In green: what Autopilot added' : ''}.`, green ? '' : srcReal)}
       <div class="px-tiles tnum">
         <div class="px-tile"><small>Finished visits a week</small><b>${N.visitsPerWeek}</b><span>average, last 8 weeks</span>${apLine(wk, after ? `+${wk} by Autopilot last week` : `+${wk} booked by Autopilot this week`)}</div>
         <div class="px-tile"><small>Average visit</small><b>${money(N.avgVisit)}</b><span>before tip, last 90 days</span>${apLine(booked, `${count(booked, 'booking')}, ${money(booked * N.avgVisit)} by Autopilot`)}</div>
@@ -8223,22 +8295,21 @@
       </div>
       <div class="px-two bz">
         <section class="px-card wide"><div class="px-h"><h2>Booked against a full day, Dec 15 – 28</h2></div><p class="px-sub">Dec 15 – 21 was nearly full on December 14: ${weekShare()}% booked, about ${K.week1.open} openings left. The days after Christmas are still open. That’s normal: clients book about ${K.leadTime} days ahead.</p>${daysChart()}
-          ${apShare(ahead, openings, `${count(ahead, 'visit')} added for Dec 15 – 28. These days had about ${openings} openings on December 14. Other new bookings since then aren’t shown.`, 'openings', 'about')}${feeds([[flowById('rebook').name, 'data-openflow="rebook"'], ['Schedule', 'data-goto="schedule"']])}</section>
-        <section class="px-card"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${yearAbout()} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`}</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
-          ${apShare(wk, N.visitsPerWeek + wk, `${count(wk, 'visit')} for Dec 14 – 20, on top of a typical week of ${N.visitsPerWeek}.${booked > wk ? ` ${booked - wk} more ${booked - wk === 1 ? 'is' : 'are'} booked for later days.` : ''}`, 'visits')}${feeds([['Weekly report', 'data-goto="reports"'], ['Schedule', 'data-goto="schedule"']])}</section>
-        <section class="px-card"><div class="px-h"><h2>Usual visits by weekday</h2></div><p class="px-sub">${DAY_FULL[busy[0]]} is your busiest day. A usual day here is the middle one of the last 13 weeks.</p>${weekCells(N.weekdayVisits.map(([d, n]) => [d, n, `${DAY_FULL[d]} · usually ${n} visits`]))}
-          ${feeds([[flowById('rebook').name, 'data-openflow="rebook"']])}</section>
+          ${apShare(ahead, openings, `${count(ahead, 'visit')} added for Dec 15 – 28. These days had about ${openings} openings on December 14. Other new bookings since then aren’t shown.`, 'openings', 'about')}</section>
+        <section class="px-card wide"><div class="px-h"><h2>Usual visits by weekday</h2></div><p class="px-sub">${DAY_FULL[busy[0]]} is your busiest day. A usual day here is the middle one of the last 13 weeks.</p>${columns(N.weekdayVisits.map(([d, n]) => [d, n, 0, `${DAY_FULL[d]} · usually ${n} visits`, d === busy[0]]))}</section>
+        <section class="px-card wide"><div class="px-h"><h2>Finished visits by week</h2></div><p class="px-sub">${year ? `About ${yearAbout()} visits in a year. The weeks go up and down, but the level stays the same.` : `Thanksgiving week had ${weekOf('Nov 23')} visits, against ${weekOf('Nov 16')} the week before.`}</p>${year ? yearLine(N.yearVisits, N.visitsPerWeek, wk) : weekLine([...N.weeklyVisits.map(([d, n]) => [d, n]), ...(wk ? [['Dec 14', N.visitsPerWeek, wk, `Week of Dec 14 · a typical ${N.visitsPerWeek} visits + ${wk} by Autopilot`]] : [])], 'visits', { mark: ['Nov 23', 'Thanksgiving week'], usual: N.visitsPerWeek })}<div class="px-feeds"><button class="link" data-yearview="${year ? 'w8' : 'year'}" type="button">${year ? 'Show the last 8 weeks' : 'Show the full year'}</button></div>
+          ${apShare(wk, N.visitsPerWeek + wk, `${count(wk, 'visit')} for Dec 14 – 20, on top of a typical week of ${N.visitsPerWeek}.${booked > wk ? ` ${booked - wk} more ${booked - wk === 1 ? 'is' : 'are'} booked for later days.` : ''}`, 'visits')}</section>
         <section class="px-card"><div class="px-h"><h2>Clients who come like clockwork</h2></div><p class="px-sub">They come about every ${N.clockWeeks} weeks. Only ${N.clockOn} are on a schedule, and ${N.clockNothing} have nothing booked.</p>
           ${groupFlow(N.clockwork, 'clients', [['On a schedule', N.clockOn + sched.n, 'deep', sched.n, 'added'], ['Next visit booked', N.clockwork - N.clockOn - N.clockNothing, 'base'], ['Nothing booked', N.clockNothing - sched.n, 'pale']])}
-          ${apShare(sched.n, N.clockwork, `${count(sched.n, 'client')} said yes to a standing spot. Their visits are now booked ahead for the year.`, 'clockwork clients')}${feeds([[flowById('recurring').name, 'data-openflow="recurring"'], ['Clients', 'data-goto="clients"']])}</section>
+          ${apShare(sched.n, N.clockwork, `${count(sched.n, 'client')} said yes to a standing spot. Their visits are now booked ahead for the year.`, 'clockwork clients')}</section>
         <section class="px-card"><div class="px-h"><h2>Reviews</h2></div><p class="px-sub">${N.reviewsSent} requests in 8 weeks. ${K.stars} of the ${K.answered} ratings were 5 stars.</p>
           ${reviewDrop(N.reviewsSent, N.reviewsSilent, K.answered, K.stars)}
-          ${apShare(after ? rated : 0, N.week.asked, 'Clients who hadn’t answered the first request, and rated after a follow-up from Autopilot.', 'rated')}${feeds([[flowById('review').name, 'data-openflow="review"']])}</section>
-        <section class="px-card"><div class="px-h"><h2>New leads by week</h2></div><p class="px-sub">${N.leads} in 8 weeks, ${share(K.leadsBooked, N.leads)}% booked. ${K.leadsOff} came in before 8 AM or after 6 PM.</p>${weekLine([...weeks, ...(leads ? [['Dec 14', leads, 0, `Week of Dec 14 · ${leads} leads, ${N.week.leadsWorked} worked on by Autopilot`, true]] : [])], 'leads')}
-          ${leads ? apShare(N.week.leadsWorked, leads, `The other ${N.leadsUsualBooked} booked by themselves. Autopilot answered everyone else within minutes, or at 9 AM.`, 'new leads', 'did') : ''}${feeds([[flowById('lead').name, 'data-openflow="lead"']])}</section>
+          ${apShare(rated, after || !rated ? N.week.asked : reachOf(apView(flowById('review')), 0).total, 'Clients who hadn’t answered the first request, and rated after a follow-up from Autopilot.', 'rated')}</section>
+        <section class="px-card"><div class="px-h"><h2>New leads by week</h2></div><p class="px-sub">${N.leads} in 8 weeks, ${share(K.leadsBooked, N.leads)}% booked. ${K.leadsOff} came in before 8 AM or after 6 PM.</p>${weekLine([...weeks, ...(leads ? [['Dec 14', leads, 0, `Week of Dec 14 · ${leads} leads, ${N.week.leadsWorked} worked on by Autopilot`, true]] : [])], 'leads', { H: old && !leads && !PHONE.matches ? 248 : 140 })}
+          ${leads ? apShare(N.week.leadsWorked, leads, `The other ${N.leadsUsualBooked} booked by themselves. Autopilot answered everyone else within minutes, or at 9 AM.`, 'new leads', 'did') : ''}</section>
         <section class="px-card"><div class="px-h"><h2>What happened to those leads</h2></div><p class="px-sub">${share(N.leadsUnanswered, N.leads)}% have no booking and no text from your team. Calls from the shop aren’t in the data.</p>
           ${groupFlow(N.leads, 'leads', [['Booked', K.leadsBooked, 'base'], ['Texted, not booked', K.leadsTexted, 'pale'], ['No text from your team', N.leadsUnanswered, 'deep', old, 'written to', 'did']])}
-          ${apShare(old, N.leadsUnanswered, `Leads nobody had texted now have a message from Autopilot.${newBooked ? ` From new leads, ${newBooked} booked ${when}, on top of the usual ${N.leadsUsualBooked} a week.` : ''}`, 'written to', 'did')}${feeds([[oldOn() ? 'Older leads' : flowById('lead').name, 'data-openflow="lead"'], ['Clients', 'data-goto="clients"']])}</section>
+          ${apShare(old, N.leadsUnanswered, `Leads nobody had texted now have a message from Autopilot.${newBooked ? ` From new leads, ${newBooked} booked ${when}, on top of the usual ${N.leadsUsualBooked} a week.` : ''}`, 'written to', 'did')}</section>
       </div>`;
   }
 
@@ -8616,9 +8687,9 @@
     if ((t = hit('[data-settings]'))) { openPanel(t.dataset.settings); render(); return; }
     if ((t = hit('[data-plim]'))) { state.panelLim = !state.panelLim; render(); return; }
     if (state.panelLim && !hit('.sp-pop')) { state.panelLim = false; renderPanel(); }      // any other click folds the limits, then does what it does
-    if ((t = hit('[data-bknew], [data-bkpick], [data-bksay], [data-bkundo], [data-bkalways], [data-bkbooked], [data-bknames], [data-bkfork], [data-bkadd], [data-bkr], [data-bkcut], [data-bkearly], [data-bkhow], [data-bkset], [data-bkpace], [data-bktags], [data-bktag], [data-bkwho], [data-bkbefore], [data-bkholi], [data-bktab]'))) { blkClick(t); return; } /* BLOCKS */
+    if ((t = hit('[data-bknew], [data-bkpick], [data-bksay], [data-bkundo], [data-bkalways], [data-bkbooked], [data-bknames], [data-bkfork], [data-bkadd], [data-bkr], [data-bkcut], [data-bkhow], [data-bkset], [data-bkpace], [data-bktags], [data-bktag], [data-bkwho], [data-bkbefore], [data-bkholi], [data-bktab]'))) { blkClick(t); return; } /* BLOCKS */
     if ((t = hit('[data-pstep]'))) {
-      if (isBlk(flowById(state.panel))) Object.assign(apT(flowById(state.panel)), { last: null, warn: null });
+      if (isBlk(flowById(state.panel))) Object.assign(apT(flowById(state.panel)), { last: null });
       const i = Number(t.dataset.pstep);
       state.panelStep = PHONE.matches && state.panelStep === i ? -1 : i; state.panelEdit = null;
       render(); return;
