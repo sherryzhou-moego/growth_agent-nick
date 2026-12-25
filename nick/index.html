@@ -134,29 +134,6 @@
   .mate-meta:empty { display: none; }
   .mate-meta.live { color: var(--success-600); }
 
-  /* The way to talk to the agent, on every page: orange like the main buttons, with a chat bubble (the agent's face is already in the title on the left). */
-  .ask-btn {
-    height: 38px; padding: 0 20px 0 15px; margin-right: 6px; border-radius: 999px;
-    border: 1.5px solid var(--brand-500); background: var(--brand-500);
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 15px; font-weight: 800; color: var(--n-0); white-space: nowrap;
-    position: relative;
-    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
-  }
-  .ask-btn:hover { background: var(--brand-600); border-color: var(--brand-600); }
-  .ask-btn:active { background: #D45510; border-color: #D45510; }
-  .ask-btn:focus-visible { outline: 2px solid var(--n-900); outline-offset: 2px; }
-  .ask-ico, .ask-x { width: 20px; height: 20px; flex: 0 0 20px; display: block; }
-  .ask-x { display: none; }
-  /* chat open: the button steps back, and the bubble turns into a cross (same size, so nothing moves) */
-  .ask-btn.on { background: var(--n-0); color: var(--n-900); }
-  .ask-btn.on:hover { background: var(--brand-50); border-color: var(--brand-500); }
-  .ask-btn.on:active { background: #FFE5CE; }
-  .ask-btn.on .ask-ico { display: none; }
-  .ask-btn.on .ask-x { display: block; }
-  /* unread messages while the chat is folded */
-  .ask-new { position: absolute; top: -6px; right: -4px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 999px; background: var(--n-900); border: 2px solid var(--n-0); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 11.5px; line-height: 1; font-weight: 800; color: var(--n-0); animation: askNew 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-  @keyframes askNew { from { transform: scale(0); } }
 
   .owner { display: flex; align-items: center; gap: 8px; padding-left: 8px; border-left: 1px solid var(--n-300); }
   .owner-ini { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--n-200); color: var(--n-900); font-size: 13px; font-weight: 700; }
@@ -235,6 +212,10 @@
     border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap;
   }
   .tag.neutral { background: var(--n-200); color: var(--n-700); }
+  /* COMING SOON: every task but New lead follow-up is grey and can't be opened or turned on */
+  .soon { filter: grayscale(1); opacity: 0.55; cursor: default !important; }
+  .soon-tag { margin-left: 8px; white-space: nowrap; flex: 0 0 auto; }
+  .ap-tab.soon .soon-tag { font-size: 10.5px; padding: 1px 6px; }
   .tag.success { background: var(--success-50); color: var(--success-600); }
   .tag.danger { background: var(--danger-50); color: var(--danger-700); }
   .tag.discover { background: var(--discover-50); color: var(--discover-700); }
@@ -1363,7 +1344,9 @@
   .bk-back { padding-bottom: 10px; }
   .bk-when { display: inline-flex; gap: 10px; flex-wrap: wrap; }
   .bk-pace { display: inline-flex; align-items: center; gap: 10px; }
-  #setPanel .bk-pace .sp-amt { width: 72px; }
+  #setPanel .bk-pace .sp-amt { width: 64px; }
+  .bk-pace-n { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--n-700); white-space: nowrap; }
+  .bk-pace { flex-wrap: wrap; justify-content: flex-end; }
   .bk-when label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--n-800); }
   #setPanel .bk-when .sp-amt { width: 58px; }
   .bk-filter { display: grid; gap: 10px; }
@@ -1402,12 +1385,17 @@
   button.bk-good:hover { border-color: var(--n-400); }
   button.bk-good.sel { border-color: var(--brand-500); box-shadow: 0 0 0 1px var(--brand-500); }
   .bk-when { align-items: center; font-size: 13px; color: var(--n-800); }
+  .bk-hours { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--n-700); }
+  #setPanel select[data-bkhr] { height: 34px; padding: 0 8px; border: 1px solid var(--n-300); border-radius: 8px; background: var(--n-0); font: inherit; font-size: 14px; font-weight: 600; color: var(--n-900); }
+  .bk-wdays { display: inline-flex; flex: 0 0 auto; gap: 4px; }
+  .bk-day { min-width: 40px; height: 34px; padding: 0 4px; border: 1px solid var(--n-300); border-radius: 8px; background: var(--n-0); font-size: 13px; font-weight: 600; color: var(--n-600); cursor: pointer; }
+  .bk-day.on { background: var(--brand-50); border-color: var(--brand-500); color: var(--n-900); }
   #setPanel select[data-bktod] { height: 32px; padding: 0 6px; border: 1px solid var(--n-300); border-radius: 8px; background: var(--n-0); font: inherit; font-size: 13px; color: var(--n-900); }
   .bk-days { display: grid; gap: 2px; }
   .bk-people div.pp-row { cursor: default; }
   /* ═══ BLOCKS · end ═══ */
 
-  /* ── Chat: nothing when folded (the top bar's "Ask" button opens it), a side bar when open (see renderChat) ──
+  /* ── Chat: nothing when folded (a set-up opens it), a side bar when open (see renderChat) ──
      --chat-w is the room the chat takes from the page: the dock, the client drawer and the settings panel keep clear of it. */
   .app-shell { --chat-w: 0px; }
   .app-shell.has-chat.chat-open { --chat-w: 380px; }
@@ -1532,7 +1520,7 @@
     .stat-num.ds-bump, .ds-card.ds-flash, .wr-in { animation: none; }
     .ny-row, .ny-ok, .wc-people, .wr-in .wh-bar .add, .wr-in .wh-up, .wr-in .wh-pace, .wr-in .wc-box, .wr-in .wc-share i { animation: none; }
     .td, .chat, .chat-box, .set-back, .demo-dock { transition: none; }
-    .sp-bump .sp-line, .cm, .cr, .set, .set-row.hl, .cm-dots i, .ask-new, .chat-open .chat { animation: none; }
+    .sp-bump .sp-line, .cm, .cr, .set, .set-row.hl, .cm-dots i, .chat-open .chat { animation: none; }
   }
 
   @media (max-width: 1179px) {
@@ -1566,7 +1554,6 @@
   }
   @media (max-width: 480px) {
     .has-chat .mate-meta { display: none; }      /* room for the chat button */
-    .ask-btn { margin-right: 0; }
   }
   @media (max-width: 600px) {
     .rail { display: none; }
@@ -2293,12 +2280,6 @@
         </div>
 
         <div class="topnav-right">
-          <button class="ask-btn" id="openAskBtn" type="button" aria-label="Ask · Growth Agent chat" aria-pressed="false">
-            <svg class="ask-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6 2.5h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-5.2l-4.6 3.7a.75.75 0 0 1-1.2-.6v-3.1H6a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4zm6 3.4l-1.25 3.35L7.4 10.5l3.35 1.25L12 15.1l1.25-3.35 3.35-1.25-3.35-1.25z"/></svg>
-            <svg class="ask-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            <span>Ask</span>
-            <span class="ask-new tnum hidden" id="askNew"></span>
-          </button>
           <div class="owner">
             <span class="owner-ini" aria-hidden="true">N</span>
             <div class="owner-info">
@@ -2312,12 +2293,7 @@
       <div class="mobile-nav" id="mobileNav">
         <button class="moe-tab" data-nav="dashboard" type="button">Dashboard <span class="pill-num tnum hidden" data-dashbadge></span></button>
         <button class="moe-tab" data-nav="autopilot" type="button">Autopilot</button>
-        <button class="moe-tab" data-nav="reports" type="button">Reports</button>
         <button class="moe-tab" data-nav="memory" type="button">Memory</button>
-        <button class="moe-tab" data-nav="insight" type="button">Growth Insight</button>
-        <button class="moe-tab" data-nav="business" type="button">Business numbers</button>
-        <button class="moe-tab" data-nav="schedule" type="button">Schedule</button>
-        <button class="moe-tab" data-nav="clients" type="button">Clients</button>
         <button class="moe-tab" data-nav="can" type="button">What it can do</button>
       </div>
 
@@ -2337,41 +2313,10 @@
               Autopilot
             </span>
           </button>
-          <button class="subnav-btn" data-nav="reports" type="button">
-            <span class="subnav-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
-              Reports
-            </span>
-          </button>
           <button class="subnav-btn" data-nav="memory" type="button">
             <span class="subnav-left">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 0 2 2h13v-4"/></svg>
               Memory
-            </span>
-          </button>
-          <span class="subnav-h">Your business</span>
-          <button class="subnav-btn" data-nav="insight" type="button">
-            <span class="subnav-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
-              Growth Insight
-            </span>
-          </button>
-          <button class="subnav-btn" data-nav="business" type="button">
-            <span class="subnav-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>
-              Business numbers
-            </span>
-          </button>
-          <button class="subnav-btn" data-nav="schedule" type="button">
-            <span class="subnav-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg>
-              Schedule
-            </span>
-          </button>
-          <button class="subnav-btn" data-nav="clients" type="button">
-            <span class="subnav-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              Clients
             </span>
           </button>
           <div class="subnav-foot">
@@ -2604,13 +2549,13 @@
     {
       id: 'lead', name: 'New lead follow-up', aim: 'Get every prospect to a first appointment',
       find: { title: 'Follow up with every new lead', benefit: 'So no inquiry goes cold.', icon: 'lead', tone: 'orange', big: `${N.leadsNotBooked}`, small: 'new leads didn’t book in the last 8 weeks',
-        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'If a new lead doesn’t book, I follow up right away with a call.' } },
+        hand: { name: 'New leads', wf: 'Booking-recovery text', does: 'Only if they left mid-booking', gap: `${N.leadsNotBooked}`, gapLabel: 'didn’t book in 8 weeks', me: 'If a new lead doesn’t book, I follow up right away with a text.' } },
       score: { done: 'Booked', unit: 'booked', week: N.week.leadsBooked },
       result: `${N.week.leadsWorked} leads worked on · ${N.week.leadsBooked} extra booked`,
       week: { bookings: N.week.leadsBooked, revenue: N.week.leadsBooked * N.avgVisit },
       team: o => (o.askto === 'me' ? BIZ.owner : BIZ.office),      // BLOCKS: who gets the questions I can't answer
       settings: [
-        { key: 'first', label: 'How', options: [['call', 'Call'], ['text', 'Text'], ['email', 'Email'], ['team', 'Pass to the team']], ask: {
+        { key: 'first', label: 'How', options: [['text', 'Text'], ['email', 'Email'], ['team', 'Pass to the team']], ask: {
           q: 'About 3 in 10 of your new leads come in before 8 AM or after 6 PM. When a new one comes in, how should I reach out first?',
           a: { call: ['Call first', 'Got it — call first. If one comes in after 7 PM, I call at 9 the next morning.', 'call within 5 minutes, or at 9 the next morning if it’s after 7 PM, and text if there’s no answer'], text: ['Text first', 'Got it — text first. If one comes in after 7 PM, I text at 9 the next morning.', 'text within 5 minutes, or at 9 the next morning if it’s after 7 PM'], email: ['Email first', 'Got it — email first. If one comes in after 7 PM, I email at 9 the next morning.', 'email within 5 minutes, or at 9 the next morning if it’s after 7 PM'], team: ['Pass to my team', 'Got it — I pass each new lead to your team and stay quiet.', 'pass each new lead to your team'] }
         } },
@@ -2885,6 +2830,11 @@
   // The order on every page (see TASK_ORDER)
   FLOWS.sort((a, b) => TASK_ORDER.indexOf(a.id) - TASK_ORDER.indexOf(b.id));
   const DAILY = FLOWS;      // the five Autopilot tasks
+  // COMING SOON: only New lead follow-up can be turned on; the rest are shown grey.
+  const SOON_IDS = ['review', 'rebook', 'recurring', 'winback', 'fill', 'holiday'];
+  const soon = x => SOON_IDS.includes(typeof x === 'string' ? x : x.id);
+  const LIVE = DAILY.filter(f => !soon(f));
+  const SOON_TAG = '<span class="tag neutral soon-tag">Coming soon</span>';
   const flowById = id => FLOWS.find(f => f.id === id) || SUGGESTED.find(f => f.id === id) || (id ? (state.made || []).find(f => f.id === id) : undefined);      // BLOCKS: the last one
 
   /* ── FILL LIGHT DAYS — an Autopilot task the owner can pick himself under "+ New Autopilot". Never proposed: his data does not support it (schedule-facts.md).
@@ -3395,22 +3345,14 @@
   const CAN = [
     ['Understands your business', [
       ['hold', 'Names what holds you back', 'Reads a year of visits and finds the main problem.', 'Reads', ['Names one problem, in plain words.', 'Shows where clients slip away: new leads, regulars, lapsed clients.', 'Says what to work on first.']],
-      ['rhythm', 'Knows when each pet is due', 'Uses each pet’s own rhythm, not one rule for all.', 'Predicts', ['Learns a pet’s usual gap from its past visits.', 'Late when that time has passed. Lapsed at more than twice the gap.', 'A client who comes every 12 weeks is left alone at 11.']],
-      ['groups', 'Sees patterns across your clients', 'Sorts them into groups, with a next step for each.', 'Reads', ['Groups clients by how far they got, or how long they’ve been away.', 'Says what the number means, and which Autopilot takes it on.']],
-      ['ahead', 'Looks six months ahead', 'Forecasts your visits from your own past year.', 'Predicts', ['Uses your last 26 weeks without a holiday.', 'Gives a likely range, not just one number.', 'Shows what’s already booked next to what’s expected.']]]],
+      ['rhythm', 'Knows when each pet is due', 'Uses each pet’s own rhythm, not one rule for all.', 'Predicts', ['Learns a pet’s usual gap from its past visits.', 'Late when that time has passed. Lapsed at more than twice the gap.', 'A client who comes every 12 weeks is left alone at 11.']]]],
     ['Works every day', [
       ['tasks', `Runs ${['zero', 'one', 'two', 'three', 'four', 'five'][FLOWS.length]} Autopilots every day`, 'From new leads to lapsed clients.', '', ['One for each stage, each with its own settings.', 'Starts by itself. No lists to build.', 'Switch any of them off whenever you like.']],
       ['own', 'Lets you add your own', 'Pick a goal, or start from scratch.', '', ['You choose who it’s for, the steps and the messages.', 'Nothing goes out until you turn it on.']],
-      ['match', 'Matches people to the right opening', 'Looks at the days ahead and who is due.', 'Decides', ['Looks at every day of the next two weeks against a full day.', 'Offers each client the days that still have room.', 'Their usual groomer comes first.', 'Leaves full days alone.']],
       ['writes', 'Writes to one client at a time', 'About their pet, with a real opening.', 'Writes', ['Names the pet, the groomer and the open time.', 'Uses your own wording. You can teach it more.', 'The reply turns into a booking.']],
-      ['holds', 'Knows when not to send', 'Checks permissions, bookings and your rules first.', 'Decides', ['Contacts only clients who can get marketing texts or email.', 'Doesn’t call a lapsed client who got your mass text this week.', 'Never contacts a client whose pets have passed away.']],
       ['replies', 'Reads replies, brings in a person', 'When a question needs the front desk.', 'Reads', ['Sees that this one needs a person, and says why.', 'Tells the client what happens next.', 'Keeps the answer, so it can help the next client itself.']]]],
     ['Brings you decisions', [
-      ['options', 'Brings you ideas to grow', 'Says what it saw, and what it could bring.', 'Reads', ['Finds them in your own data.', 'Says which numbers are estimates.', 'Asks for your yes before it starts anything new.', 'Can change a running Autopilot until a set date, then puts it back.']],
-      ['passes', 'Passes on what’s yours to decide', 'Spots policy and front desk matters, leaves the call to you.', 'Reads', ['Brings you the numbers.', 'Stops there. The decision is yours.']]]],
-    ['Shows its work and learns', [
-      ['counts', 'Counts only what it started', 'A weekly report, with how every booking was counted.', 'Measures', ['Counts a booking only if it started with its call, text or email.', `For new leads, only the ones on top of the ${N.leadsUsualBooked} a week who book by themselves.`, 'Says plainly that some bookings might have come anyway.']],
-      ['remembers', 'Remembers what you tell it', 'Your rules, your reasons and your decisions.', 'Learns', ['You set a rule once. It keeps to it every time.', 'It keeps your “not now” and your reason, so it doesn’t ask again too soon.']]]]
+      ['passes', 'Passes on what’s yours to decide', 'Spots policy and front desk matters, leaves the call to you.', 'Reads', ['Brings you the numbers.', 'Stops there. The decision is yours.']]]]
   ];
 
   // Memory: what never changes, whatever you teach it.
@@ -3471,7 +3413,7 @@
     recurringYear: o => Math.round(N.week.joined * 52 / weeksOf(o))
   };
 
-  const STEPS = ['Start', 'Findings', 'Set up', 'Midweek', 'Week 1', 'Memory'];
+  const STEPS = ['Start', 'Findings', 'Set up', 'Midweek', 'Week 1'];
 
   const LEARNED = [
     { title: 'Offer the next visit before a regular is late', sub: `${K.regularsNothing} of ${N.regulars.toLocaleString('en-US')} regulars have nothing booked`, tag: 'Clients' },
@@ -3558,12 +3500,6 @@
         return `<span>${cap(parts.join(', plus '))}.${state.tasks.rebook.ran ? ' The biggest share came from clients who were due.' : ''} The weekly report is at the top of your dashboard.</span>`;
       },
       goto: ['dashboard', 'Open the dashboard']
-    },
-    schedule: {
-      show: () => state.phase === 'ready',
-      q: 'What will the next six months look like?',
-      a: () => `<span>Steady. About <strong>${SCHED.six[0].toLocaleString('en-US')} visits</strong>, likely ${SCHED.six[1].toLocaleString('en-US')} to ${SCHED.six[2].toLocaleString('en-US')}, if nothing changes. The same weeks last year had ${SCHED.sixBefore.toLocaleString('en-US')}. What’s missing is new clients: ${SCHED.first} in the past year, ${SCHED.firstBefore} the year before.</span>`,
-      goto: ['schedule', 'Open Schedule']
     },
     protect: {
       show: () => true,
@@ -3712,11 +3648,11 @@
     const hallie = c('Hallie N.', 'Jasper', 'Havanese', 'Vlad', { ask: form, came: '3 months ago' });
     const ray = c('Ray C.', 'Winnie', 'Bichon Frise', 'Jenna', { ask: 'Full groom · phone', came: '4 months ago' });
     const tanya = c('Tanya F.', 'Duke', 'Standard Poodle', 'Zoe', { ask: form, came: '2 months ago' });
-    const ryan = c('Ryan C.', 'Cooper', 'Golden Retriever', 'Alyssa', { ask: 'Full groom · looked for a time online, then left', came: 'Tuesday 6:37 PM', pref: 'Call' });
+    const ryan = c('Ryan C.', 'Cooper', 'Golden Retriever', 'Alyssa', { ask: 'Full groom · looked for a time online, then left', came: 'Tuesday 6:37 PM' });
     const irene = c('Irene V.', 'Pickles', 'Persian cat', 'Alyssa', { ask: 'Cat grooming · website form', came: 'Last Friday 4:10 PM' });
     const miguel = c('Miguel O.', 'Bruno', 'Boxer', 'Zoe', { ask: 'Bath · website form', came: 'Last Friday 10:01 AM' });
     const paige = c('Paige K.', 'Mango', 'Havanese', 'Zoe', { ask: form, came: 'Monday 9:14 AM' });
-    const nate = c('Nate J.', 'Clover', 'Bernedoodle', 'Alyssa', { ask: 'Missed call', came: 'Monday 1:05 PM', pref: 'Call' });
+    const nate = c('Nate J.', 'Clover', 'Bernedoodle', 'Alyssa', { ask: 'Missed call', came: 'Monday 1:05 PM' });
     const becca = c('Becca S.', 'Archie', 'Cockapoo', 'Zoe', { ask: form, came: 'Monday 9:52 AM' });
     const troy = c('Troy N.', 'Sunny', 'Golden Retriever', 'Alyssa', { ask: form, came: 'Monday 11:15 AM' });
     const marcus = c('Marcus T.', 'Bear', 'Bernese Mountain Dog · 115 lb', 'Alyssa', { ask: form, came: 'Monday 12:18 PM' });
@@ -4371,7 +4307,7 @@
       }
     });
     state.panel = null;
-    const all = DAILY.every(started);
+    const all = LIVE.every(started);
     state.anim = [...fresh.map(id => 'on:' + id), ...(first ? ['live'] : [])].join(' ');
     if (!guide) return;
     if (all) schedule(() => { state.setupDone = true; render(); }, SETUP_DONE_MS);
@@ -4417,7 +4353,7 @@
   // Jumping straight to a later step assumes the usual path: all five tasks on with defaults, set-up done —
   // and from Week 1 on, both Needs-you questions decided in week 0 (see weekNeeds).
   function presetTasks(ran) {
-    DAILY.forEach(f => Object.assign(state.tasks[f.id], { on: true, since: 0, ran }));
+    LIVE.forEach(f => Object.assign(state.tasks[f.id], { on: true, since: 0, ran }));
     state.setupDone = true; state.allOn = true;
   }
 
@@ -4464,7 +4400,6 @@
       if (step === 3) { state.mid = true; skipTo(T_MID); midExtra(); }
       if (step >= 4) { state.week = 1; state.sim = weekSim(); weekNeeds(picked); chatNote(weekNote(), step === 4); }
       if (step === 4) { state.reportIntro = true; state.anim = 'week'; }
-      if (step >= 5) state.nav = 'memory';
     }
     if (step >= 1) carryAdded(before, step);
     state.taught.unshift(...mine);
@@ -4474,7 +4409,6 @@
   function currentStep() {
     if (state.phase === 'welcome' || state.phase === 'scanning') return 0;
     if (state.phase !== 'ready') return 1;
-    if (state.nav === 'memory') return 5;
     if (state.week === 1) return 4;
     return state.mid ? 3 : 2;            // Midweek is reached by a jump, like Week 1; until then the Dashboard is still the Monday of set-up
   }
@@ -4502,7 +4436,7 @@
   // What the chat already says when a step is reached without the conversation (the demo dock, the first visit).
   const CHAT_NOTE = {
     welcome: 'Pick a task and I’ll walk you through setting it up.',
-    allOn: 'Autopilot is on — all five tasks are running. Your first weekly report comes in a week.',
+    allOn: 'Autopilot is on — New lead follow-up is running. Your first weekly report comes in a week.',
     week: 'Your weekly report is ready.'
   };
   // Week 1 arrives: the report and whatever is waiting for the owner.
@@ -4702,6 +4636,7 @@
 
   // Turn on: the chat opens, the settings panel opens, and the agent speaks first.
   function startConvo(id) {
+    if (soon(id)) return;
     const f = flowById(id);
     const ch = chatOf(f);
     openChat();
@@ -4765,11 +4700,11 @@
   function convoGo(id, chat) {
     state.chat.convo = null; state.chat.replies = []; talkPrune();
     turnOn([id]);
-    if (DAILY.every(f => state.tasks[f.id].on)) {
-      if (!state.allOn) { state.allOn = true; chatSay('That’s all five — Autopilot is on. Your first weekly report comes in a week.', []); }
+    if (LIVE.every(f => state.tasks[f.id].on)) {
+      if (!state.allOn) { state.allOn = true; chatSay('Autopilot is on. Your first weekly report comes in a week.', []); }
       return;
     }
-    const next = DAILY.find(f => !started(f));
+    const next = LIVE.find(f => !started(f));
     if (chat && next) state.chat.replies = [
       { label: `Next: ${next.name}`, go: () => startConvo(next.id) },
       { label: 'Later', quiet: true, go: () => chatSay('No problem. Pick any task when you’re ready.', []) }
@@ -4876,7 +4811,6 @@
     let key = kind;
     if (!key && /\?\s*$|^(what|why|who|how|which|when|did|does|do|is|are|can|show|tell)\b/.test(lower.trim())) {
       if (/turn .*off|switch .*off|stop it|pause/.test(lower)) key = 'off';
-      else if (/forecast|next (?:\w+ )?months?\b|\bmy schedule\b|\bthe schedule\b/.test(lower)) key = 'schedule';
       else if (/protect|never|skip|who/.test(lower)) key = 'protect';
       else if (onCount() > 0 && /running|right now|doing now|going on/.test(lower)) key = 'running';
       else if (state.week === 0 && /turn on|set ?up|happens|how (does|do|will) (it|this|autopilot)/.test(lower)) key = 'setup';
@@ -4894,7 +4828,7 @@
       chatSay(`${typeof ask.a === 'function' ? ask.a() : ask.a}${state.nav === ask.goto[0] ? '' : open(...ask.goto)}`, []);
     } else {
       const saved = applyRule(raw);
-      chatSay(`<span>${saved.startsWith('Saved:') ? 'Got it, I’ll remember that. You can see it in Memory.' : saved}</span>${state.nav === 'memory' ? '' : open('memory', 'View Memory')}`, []);
+      chatSay(`<span>${saved.startsWith('Saved:') ? 'Got it, I’ll remember that.' : saved}</span>`, []);
     }
   }
 
@@ -5946,19 +5880,17 @@
   const BLK = {
     blank: { type: 'People', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [] },      // Start from scratch, before he says who it is for
     lead: { type: 'Leads', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
-      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Just came in']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, widest first. 'all' = the whole pool, three months
-      ['talked', 'Talked before', [['no', 'No'], ['yes', 'Yes, didn’t book']], (x, v) => x.talked === v],
-      G_SIZE] },
+      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Just came in']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)]] },      // one at a time, widest first. 'all' = the whole pool, three months
     winback: { type: 'Lapsed clients', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
-      ['away', 'Last visit', [['3', 'Up to 3 months ago'], ['6', '4 to 6 months ago'], ['12', 'Longer ago']], (x, v) => x.away === v], G_REACH, G_GROOM, G_SIZE, G_BREED, G_TAG] },
-    rebook: { type: 'Clients due, nothing booked', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [G_GROOM, G_SIZE, G_BREED, G_TAG] },
+      ['away', 'Last visit', [['3', 'Up to 3 months ago'], ['6', '4 to 6 months ago'], ['12', 'Longer ago']], (x, v) => x.away === v], G_REACH, G_GROOM, G_BREED, G_TAG] },
+    rebook: { type: 'Clients due, nothing booked', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [G_GROOM, G_BREED, G_TAG] },
     recurring: { type: 'Regulars without a schedule', done: 'Joined a schedule', r: 'Replied, not joined', s: 'No reply', groups: [
-      ['n', 'Visits', [['9', 'Under 10 visits'], ['10', '10 or more']], (x, v) => (v === '10' ? x.visits > 9 : x.visits <= 9)], G_GROOM, G_SIZE, G_BREED, G_TAG] },
+      ['n', 'Visits', [['9', 'Under 10 visits'], ['10', '10 or more']], (x, v) => (v === '10' ? x.visits > 9 : x.visits <= 9)], G_GROOM, G_BREED, G_TAG] },
     review: { type: 'Finished visits, no rating yet', done: 'Rated', r: 'Replied, no rating', s: 'No reply', groups: [
-      ['visit', 'Visit', [['first', 'First visit'], ['reg', 'Regular']], (x, v) => (v === 'first') === /first visit/.test(x.info)], G_GROOM, G_SIZE] },
+      ['visit', 'Visit', [['first', 'First visit'], ['reg', 'Regular']], (x, v) => (v === 'first') === /first visit/.test(x.info)], G_GROOM] },
     // A group with a 5th value belongs to the pane before Who: which light day, which holiday
-    fill: { type: 'Clients to ask', start: 'A light day', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [['day', 'Which day', null, isDay, 2], G_GROOM, G_SIZE] },
-    holiday: { type: 'Who gets it', start: 'A holiday', done: 'Booked', r: 'They replied', s: 'No reply', groups: [['holi', 'Which holiday', HOLIDAYS.map(h => [h.key, h.name]), () => true, 2], G_GROOM, G_SIZE] }
+    fill: { type: 'Clients to ask', start: 'A light day', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [['day', 'Which day', null, isDay, 2], G_GROOM] },
+    holiday: { type: 'Who gets it', start: 'A holiday', done: 'Booked', r: 'They replied', s: 'No reply', groups: [['holi', 'Which holiday', HOLIDAYS.map(h => [h.key, h.name]), () => true, 2], G_GROOM] }
   };
   const leadWide = () => { const a = (apT(leadF()).who || {}).age || ['now']; return started(leadF()) && a[0] !== 'now'; };      // he widened New lead follow-up beyond the ones who just came in
   const groupsOf = (b, pane) => BLK[b].groups.filter(g => (g[4] || 0) === pane);
@@ -6321,7 +6253,7 @@
   const stepNote = (f, id) => { const x = findStep(f, id); blkNote(f, id, x && `${sideSay(f, x)}: ${lowFirst(WAY_NAME[x.n.o.first])}${x.side ? ` ${afterSay(x.n)}` : ` ${lowFirst(firstWhen(f))}`}${hasTod(f, x.n) && x.n.o.c1tod && x.n.o.c1tod !== 'any' ? `, ${TOD[x.n.o.c1tod]}` : ''}${offerOf(x.n.o, 1) ? `, ${offerOf(x.n.o, 1)}` : ''}`); };
   const liveSay = f => (started(f) && !f.draft ? ' It also applies to people in progress.' : '');
   function addStep(f, parent, side) {
-    const b = baseOf(f), t = apT(f), by = side === 'r' ? (parent.o.first === 'email' ? 'email' : 'text') : { call: 'text', text: 'email', email: 'call' }[parent.o.first] || 'text';
+    const b = baseOf(f), t = apT(f), by = side === 'r' ? (parent.o.first === 'email' ? 'email' : 'text') : { text: 'email', email: 'text' }[parent.o.first] || 'text';      // Call is off
     const old = side === 's' && parent.s, first = firstReply(f);
     let id = null;
     const text = blkChange(f, undefined, `Added.${liveSay(f)}`, () => {
@@ -6499,7 +6431,6 @@
     return [
       ...top,
       ...(f.draft && overlap(f).list.length ? [['over', `<span>${overSayText(overlap(f))}</span>`, 'bk-bar']] : []),
-      ['skip', panelSkip(f, t.skip).filter(p => p[0] !== 'list').map(p => (p[0] === 'cap' ? ['cap', '<b>Skip</b>', 'bk-h2'] : p[0] === 'bar' ? ['bar', `<button class="btn btn-secondary btn-sm" data-skadd="1" type="button" aria-expanded="${t.skip.add}">${t.skip.add ? 'Close' : `+ ${SKIP_SAY.add}`}</button>`, 'sk-bar'] : p)), 'set-sec bk-part'],
       ['list', `<b class="bk-h2">${t.whoDraft ? 'The list after this change' : 'On the list'}</b>${t.skip.last ? `<div class="bk-last bk-stick"><span>${esc(t.skip.last.text)}</span>${t.skip.last.undo ? '<button class="link" data-skundo="1" type="button">Undo</button>' : ''}</div>` : ''}${whoList(f, m, !t.whoDraft, few && 5, long ? WHO_MAX : Infinity)}${few || long ? `<button class="bk-toggle" data-bknames="1" type="button">See everyone ▾</button>` : ''}`, 'bk-list bk-part']
     ];
   }
@@ -6510,6 +6441,9 @@
   ];
   // One setting as a row: its name, its choices
   const setSeg = (opts, now, attr) => `<span class="seg-group">${opts.map(([v, l]) => `<button class="seg-btn ${now === v ? 'active' : ''}" ${attr(v)} type="button" aria-pressed="${now === v}">${l}</button>`).join('')}</span>`;
+  // CONTACT WINDOW: the hours of the day and the days of the week an Autopilot may contact people. Kept on its task; the made-up week does not follow it.
+  const HR_SAY = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`, DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const hoursOf = f => apT(f).hours || [9, 19], daysOf = f => apT(f).days || [0, 1, 2, 3, 4, 5, 6];
   const setRow = (key, label, body, small = '') => [key, `<span class="set-label">${label}${small ? `<small>${small}</small>` : ''}</span>${body}`, 'set-row'];
   // A setting with `live` says what it means right now in the grey line under its name. Nothing to say: the setting isn't there, and ownRow gives null
   const liveOf = s => (s && s.live ? s.live() : ''), hiddenSet = s => !!s && !!s.live && !s.live();
@@ -6530,7 +6464,7 @@
     if (!x) return [];
     const n = x.n, o = n.o, share = isLead(f) && o === lo, by = o.first, first = !x.side && ownOpts(f), visit = first && (b === 'review' || (b === 'recurring' && !f.blk));
     const num = (k, label) => `<label><input class="sp-amt" data-bkwhen="${k}" type="number" min="0" step="1" value="${n[k]}" aria-label="${label}">${label}</label>`;
-    const ways = share ? f.settings.find(y => y.key === 'first').options : first && !f.blk ? f.settings.find(y => y.key === 'c1by').options : [['text', 'Text'], ['call', 'Call'], ['email', 'Email'], ...(b === 'review' || b === 'fill' || b === 'holiday' ? [] : [['team', 'Pass to the team']])].filter(y => b !== 'holiday' || y[0] !== 'call');
+    const ways = share ? f.settings.find(y => y.key === 'first').options : first && !f.blk ? f.settings.find(y => y.key === 'c1by').options : [['text', 'Text'], ['email', 'Email'], ...(b === 'review' || b === 'fill' || b === 'holiday' ? [] : [['team', 'Pass to the team']])].filter(y => b !== 'holiday' || y[0] !== 'call');
     // The hours of the day sit next to the days. Leads don't have them: a new lead hears back at once
     if (by === 'none') return [...last, head('First action'), ['set', [row('how', 'How', seg(ways, by, v => `data-bkhow="${i}:${v}"`))], 'set-sec']];
     const tod = hasTod(f, n) ? `<select data-bktod="${i}" aria-label="Time of day">${[['any', '9 AM–7 PM'], ['am', '9 AM–noon'], ['pm', 'Noon–4 PM'], ['eve', '4–7 PM']].map(([v, l]) => `<option value="${v}"${o.c1tod === v ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '';
@@ -6540,16 +6474,21 @@
       : `${num('d', 'days')}${num('h', 'hours')}${num('m', 'min')}${visit ? '<span>after the visit</span>' : ''}`;
     const plan = first && f.id === 'rebook' && planPhase('xmas') === 'on' ? 'Your Christmas plan: 3 days before, until Jan 3. A change here ends it' : '';
     const rows = first && b === 'winback' ? [row('tod', 'Time of day', `<span class="bk-when">${tod}</span>`)]      // it works down its list a few a day: there is no wait to set
-      : [row('when', 'When', first && b === 'fill' ? `<span class="seg-group">${when}</span>${tod}` : `<span class="bk-when" data-step="${i}">${when}${tod}</span>`, plan || (first && ['rebook', 'holiday'].includes(b) ? (n.d ? '' : '0 = on the day') : !x.side && queued(f) && !waitOf(n) ? '0 = when it’s their turn' : by !== 'team' && waitOf(n) < DAYM ? 'Outside 9 AM–7 PM, it waits until 9 AM' : ''))];
-    if (!x.side) { const p = paceOf(f); rows.push(row('pace', 'New people a day', `<span class="bk-pace"><input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p || ''}" aria-label="New people a day">${setSeg([['0', 'No limit']], p ? '' : '0', v => `data-bkpace="${v}"`)}</span>`, `First contacts only, not follow-ups<br>${paceLive(f)}`)); }
+      : [row('when', 'When', first && b === 'fill' ? `<span class="seg-group">${when}</span>${tod}` : `<span class="bk-when" data-step="${i}">${when}${tod}</span>`, plan || (first && ['rebook', 'holiday'].includes(b) ? (n.d ? '' : '0 = on the day') : !x.side && queued(f) && !waitOf(n) ? '0 = when it’s their turn' : by !== 'team' && waitOf(n) < DAYM ? `Outside ${HR_SAY(hoursOf(f)[0])}–${HR_SAY(hoursOf(f)[1])}, it waits until ${HR_SAY(hoursOf(f)[0])}` : ''))];
+    if (!x.side) { const p = paceOf(f); rows.push(row('pace', 'Daily limit', `<span class="bk-pace">${setSeg([['0', 'No limit'], ['n', 'Set a limit']], p ? 'n' : '0', v => `data-bkpace="${v}"`)}${p ? `<label class="bk-pace-n">Up to<input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p}" aria-label="Most new people a weekday">a weekday</label>` : ''}</span>`, p ? '' : `I contact every new ${isLead(f) ? 'lead' : 'person'} right away, however many come in.`)); }
+    if (!x.side) {
+      const [h0, h1] = hoursOf(f), on = daysOf(f), pick = (k, now, lo, hi) => `<select data-bkhr="${k}" aria-label="${k === 'from' ? 'Earliest time' : 'Latest time'}">${Array.from({ length: hi - lo + 1 }, (_, j) => lo + j).map(h => `<option value="${h}"${h === now ? ' selected' : ''}>${HR_SAY(h)}</option>`).join('')}</select>`;
+      rows.push(row('hours', 'Contact hours', `<span class="bk-hours">${pick('from', h0, 6, h1 - 1)}<span>to</span>${pick('to', h1, h0 + 1, 22)}</span>`, 'The time of day I can reach out'));
+      rows.push(row('days', 'Contact days', `<span class="bk-wdays">${DAY_NAMES.map((d, j) => `<button class="bk-day ${on.includes(j) ? 'on' : ''}" data-bkday="${j}" type="button" aria-pressed="${on.includes(j)}">${d}</button>`).join('')}</span>`, 'The days of the week I can reach out'));
+    }
     if (first && b === 'winback') rows.push(own('order'));
-    rows.push(row(share ? 'first' : 'how', 'How', seg(ways, by, v => (share ? `data-setopt="first:${v}"` : `data-bkhow="${i}:${v}"`))));
+    rows.unshift(row(share ? 'first' : 'how', 'How', seg(ways, by, v => (share ? `data-setopt="first:${v}"` : `data-bkhow="${i}:${v}"`))));
     if (first && b === 'winback' && by === 'call') rows.push(own('noanswer', '', 'If they don’t pick up'), own('c2when', '', 'That text goes out'));
     if (first) ['offer', 'full'].filter(k => STEP_SETS[b][1].includes(k)).forEach(k => rows.push(own(k)));
     if (by !== 'team') {
       if (b === 'review') rows.push(row('offer', 'Offer', '<span class="set-none">None. Review sites don’t allow rewards for reviews</span>'));
       else if (b === 'holiday') { const all = holiPicks(o), few = all.length > 2 && !t.allHoli; (few ? all.slice(0, 1) : all).forEach(h => rows.push(row(`h${h.key}`, `${h.name} offer`, seg(HOLI_OFFERS, o[h.key], v => `data-setopt="${h.key}:${v}"`)))); if (few) rows.push(['allh', '<button class="bk-toggle" data-bkholi="1" type="button">The other holidays’ offers ▾</button>']); }
-      else {
+      else if (false) {      // the Offer row is off the page
         rows.push(row('c1off', 'Offer', seg([['none', 'None'], ['usd', '$ off'], ['pct', '% off'], ['add', 'Free add-on']], o.c1off, v => (share ? `data-setopt="c1off:${v}"` : `data-bkset="${i}:c1off:${v}"`))));
         if (o.c1off !== 'none') {
           const k = o.c1off, a = share ? `data-setamt="c1off${k}"` : `data-bkamt="${i}:c1off${k}"`;
@@ -6571,7 +6510,6 @@
   }
 
   // Next to Done / Turn on in every task's settings: the way to the chat, where he can say a change or a rule. Gone while the chat is open
-  const askGA = () => (state.chat.open ? '' : '<button class="btn btn-secondary ask-ga" data-chat="open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>Ask Growth Agent</button>');
 
   /* ── The panel itself: the flow on the left, the chosen block on the right ── */
   function blkPanel(back, f) {
@@ -6583,7 +6521,7 @@
     const needs = blankNeeds(f), sel = state.panelStep, pane = i => blkPane(f, i), rules = extraRules(f.id), conv = state.chat.convo && state.chat.convo.id === f.id;
     const limits = [...(b === 'holiday' ? [] : [`Usually ${days(isFresh(f) ? GAPS.other : gapOf(f, 's'))} apart, ${days(GAPS.replied)} once they’ve replied. You can set any time for each step`, `At most ${GAPS.most} contacts with no reply`]), '9 AM–7 PM only', 'Calls and texts only to clients who can get marketing texts, emails to the email-only ones. The rest go on the front desk’s list', 'Every message has an opt-out', 'AI calls say they’re AI', ...(b === 'review' ? [] : ['No offer unless you set one', 'One offer per client, used once']), ...f.settings.filter(x => x.fixed).flatMap(x => x.fixed.split(' · ')).filter(x => !/^(one per client|skips anyone your (mass texts|text campaigns)|only clients who can get)/.test(x)).map(cap)];
     const body = k => back.querySelector(k), at = ['.bk-col', '.bk-pane', '.set-body', '.sp-pop'].map(k => [k, body(k) && body(k).scrollTop]), was = back.sel;
-    const key = back.contains(document.activeElement) && ['pstep', 'setopt', 'setamt', 'bkhow', 'bkset', 'bktod', 'bkbefore', 'bktag', 'bkr', 'bkwhen', 'bkpace', 'bkpacen'].map(k => [k, document.activeElement.dataset[k]]).find(x => x[1] !== undefined);
+    const key = back.contains(document.activeElement) && ['pstep', 'setopt', 'setamt', 'bkhow', 'bkset', 'bkhr', 'bkday', 'bktod', 'bkbefore', 'bktag', 'bkr', 'bkwhen', 'bkpace', 'bkpacen'].map(k => [k, document.activeElement.dataset[k]]).find(x => x[1] !== undefined);
     const rulesPart = ['rules', `<span class="set-cap">Extra rules</span>${rules.length ? rules.map((r, i) => `<span class="set-rule"><span>${esc(r.text)}</span><button class="x-btn" data-delrule="${i}" type="button" aria-label="Remove this rule">✕</button></span>`).join('') : ''}`, 'set-sec sp-rules'];
     patch(back.firstElementChild, [
       ['head', `<span class="fd-ico ${f.find.tone}">${icon(f.find.icon)}</span><div class="set-id"><h2 class="panel-title">${esc(f.name || SCRATCH_NAME)}${on ? '<span class="tag success">On</span>' : f.draft ? '<span class="tag neutral">Not on yet</span>' : ''}</h2></div><button class="x-btn" data-panelclose="1" type="button" aria-label="Close">✕</button>`, 'set-head'],
@@ -6595,7 +6533,7 @@
           ['set', [ownRow(f, 'book'), ownRow(f, 'askto')].filter(Boolean), 'set-sec'],
           ['limits', `<ul>${limits.map(x => `<li>${x}</li>`).join('')}</ul>`, 'bk-part'],
           ['always', `${foldBtn('data-bkalways', 'What I always do', t.always)}${t.always ? `<ul>${ALWAYS_DO.map(([a, c]) => `<li><b>${a}:</b> ${c}</li>`).join('')}</ul>` : ''}`, 'bk-always']], 'sp-pop']] : []),
-        ['btns', `${askGA()}${on ? '<button class="btn btn-primary" data-panelclose="1" type="button">Done</button>' : `<button class="btn btn-text" data-panelclose="1" type="button">Not now</button><button class="btn btn-primary" data-panelgo="${f.id}" type="button"${needs.length ? ' disabled' : ''}>Turn on</button>`}`, 'btn-row']], 'set-foot']
+        ['btns', `${on ? '<button class="btn btn-primary" data-panelclose="1" type="button">Done</button>' : `<button class="btn btn-text" data-panelclose="1" type="button">Not now</button><button class="btn btn-primary" data-panelgo="${f.id}" type="button"${needs.length ? ' disabled' : ''}>Turn on</button>`}`, 'btn-row']], 'set-foot']
     ]);
     at.forEach(([k, y]) => { const el = body(k); if (el && y && (k !== '.bk-pane' || was === sel)) el.scrollTop = y; });
     if (key && !back.contains(document.activeElement)) { const el = back.querySelector(`[data-${key[0]}="${CSS.escape(key[1])}"]`); if (el) el.focus({ preventScroll: true }); }
@@ -6625,8 +6563,8 @@
     const count = id => blkFlows().filter(f => (f.scratch ? 'blank' : baseOf(f)) === id && !f.draft && apT(f).on).length, own = count('blank');
     patch(back.firstElementChild, [
       ['head', '<div class="set-id"><h2 class="panel-title">What do you want to get done?</h2></div><button class="x-btn" data-panelclose="1" type="button" aria-label="Close">✕</button>', 'set-head'],
-      ['body', [['list', TASKS7.map(([id, label]) => { const n = count(id); return `<button class="bk-task" data-bkpick="${id}" type="button"><span class="fd-ico ${flowById(id).find.tone}">${icon(flowById(id).find.icon)}</span><b>${label}</b><small>${n ? `${n} on now` : ''}</small></button>`; }).join('') + `<button class="bk-task" data-bkblank="1" type="button"><span class="fd-ico slate">${icon('plus')}</span><b>Start from scratch</b><small>${own ? `${own} on now` : ''}</small></button>`, 'bk-tasks'],
-        ['say', `<span class="set-none">Or say it in the chat:</span><button class="sk-chip" data-bksay="1" type="button">“${PICK_EG}”</button>`, 'bk-eg']], 'set-body']
+      ['body', [['list', TASKS7.map(([id, label]) => { const n = count(id); return `<button class="bk-task ${soon(id) ? 'soon' : ''}" ${soon(id) ? 'disabled' : `data-bkpick="${id}"`} type="button"><span class="fd-ico ${flowById(id).find.tone}">${icon(flowById(id).find.icon)}</span><b>${label}</b><small>${soon(id) ? 'Coming soon' : n ? `${n} on now` : ''}</small></button>`; }).join('') + `<button class="bk-task" data-bkblank="1" type="button"><span class="fd-ico slate">${icon('plus')}</span><b>Start from scratch</b><small>${own ? `${own} on now` : ''}</small></button>`, 'bk-tasks'],
+], 'set-body']
     ]);
   }
 
@@ -6750,7 +6688,7 @@
     else if (d.bkcut) { cutStep(f, Number(d.bkcut)); t.last.at = state.panelStep; }
     else if (d.bkhow) { const [id, v] = d.bkhow.split(':'), i = Number(id); if (findStep(f, i).n.o.first !== v) { blkChange(f, i, 'Saved.', () => { const n = findStep(f, i).n; n.o.first = v; if (v === 'team') { n.r = null; n.s = null; } }); stepNote(f, i); } }
     else if (d.bkset) { const [id, k, v] = d.bkset.split(':'), i = Number(id); if (findStep(f, i).n.o[k] !== v) { blkChange(f, i, 'Saved.', () => { findStep(f, i).n.o[k] = v; }); stepNote(f, i); } }
-    else if (d.bkpace) setPace(f, Number(d.bkpace));
+    else if (d.bkpace) setPace(f, d.bkpace === 'n' ? (paceOf(f) || 10) : Number(d.bkpace));
     else if (d.bktags) (t.openTag = t.openTag || {})[d.bktags] = true;
     else if (d.bktag) {
       const k = d.bktag.slice(0, d.bktag.indexOf(':')), v = d.bktag.slice(k.length + 1), base = t.whoDraft || t.who, has = base[k] || [], who = { ...base, [k]: k === 'age' ? [v] : has.includes(v) ? has.filter(x => x !== v) : [...has, v] };
@@ -6779,6 +6717,7 @@
   document.addEventListener('change', e => {
     const d = e.target.dataset || {}, f = isBlk(flowById(state.panel)) ? flowById(state.panel) : null;
     if (f && d.bkname) { f.name = f.name.trim(); f.nameAt = f.name; return; }
+    if (f && d.bkhr) { const t = apT(f), h = [...hoursOf(f)]; h[d.bkhr === 'from' ? 0 : 1] = Number(e.target.value); t.hours = h; render(); return; }
     if (!f || !(d.bkwhen || d.bkamt || d.bktod || d.bkpacen)) return;
     if (d.bkpacen) { const n = Math.round(Number(e.target.value)); if (Number.isSafeInteger(n) && n > 0) setPace(f, n); e.target.value = paceOf(f) || ''; render(); return; }
     if (d.bktod) { const id = Number(d.bktod), v = e.target.value; blkChange(f, id, 'Saved.', () => { findStep(f, id).n.o.c1tod = v; }); stepNote(f, id); render(); return; }
@@ -6834,6 +6773,7 @@
   }
   const isBuild = () => state.chat.build && flowById(state.chat.build.id);
   function pickTask(id, said = '') {
+    if (soon(id)) { chatSay('That one is coming soon. For now I can set up <b>New lead follow-up</b>.', []); return; }
     if (isBuild()) buildDrop(true);      // one draft at a time
     dropBlank();
     const t = said, who = whoIn(id, t), src = flowById(id), sug = isSug(src) && !state.tasks[id].on;
@@ -6864,7 +6804,7 @@
     const b = baseOf(f), t = apT(f), w = t.who, root = rootOf(f), has = k => (w[k] || []).length > 0, turn = i => { state.panelStep = PHONE.matches ? -1 : i; }, set = (k, v) => () => { t.who = { ...t.who, [k]: v }; nameIt(f); turn(['holi', 'day'].includes(k) ? 2 : 0); }, put = (k, v, i) => () => { t.opts[k] = v; fromOpts(f); turn(i); };
     const count = who => { const m = members(f, { ...w, ...who }); return m.wait.length + m.later.length + m.theirs.length; };
     const pace = v => { t.opts.pace = v; turn(1); };
-    const tries = k => () => { root.s = null; let p = root; for (let i = 0; i < k; i++) { const n = step(t, b, { call: 'text', text: 'email', email: 'call' }[p.o.first], isFresh(f) ? GAPS.other : gapOf(f, 's'), { r: root.r ? { same: root.r.id } : null }); p.s = n; p = n; } t.fork = null; state.panelStep = PHONE.matches ? -1 : (root.s || root).id; };
+    const tries = k => () => { root.s = null; let p = root; for (let i = 0; i < k; i++) { const n = step(t, b, { text: 'email', email: 'text' }[p.o.first] || 'text', isFresh(f) ? GAPS.other : gapOf(f, 's'), { r: root.r ? { same: root.r.id } : null }); p.s = n; p = n; } t.fork = null; state.panelStep = PHONE.matches ? -1 : (root.s || root).id; };
     if (b === 'holiday') return [
       ...(!has('holi') ? [{ key: 'holi', at: 2, q: 'Which holiday?', opts: [['Christmas', set('holi', ['xmas']), 'Good.'], ['New Year’s', set('holi', ['newyear']), 'OK.'], ['Every holiday', () => {}, 'OK, all of them.']] }] : []),
       { key: 'who', at: 0, q: 'Who gets it?', opts: [['Regulars not on a schedule', put('who', 'regulars', 0), 'Good.'], ['Clients on a recurring schedule', put('who', 'recurring', 0), 'OK.']] },
@@ -6877,7 +6817,7 @@
     ];
     return [
       ...(b === 'lead' && !has('age') ? [{ key: 'age', q: 'Which leads?', opts: [['Last 30 days', set('age', ['30']), 'Good.'], ['Last 3 months', set('age', ['all']), 'OK.'], ['Just came in', set('age', ['now']), 'OK.']] }] : []),
-      ...(b === 'lead' && !has('talked') && !(w.age || []).includes('now') && count({ talked: ['no'] }) && count({ talked: ['yes'] }) ? [{ key: 'talked', q: `There are two kinds here, and they need different words: ${count({ talked: ['no'] })} with no conversation yet, and ${count({ talked: ['yes'] })} who talked with you but didn’t book. Which ones?`, opts: [['No conversation yet', set('talked', ['no']), 'OK. I start by asking if they still need a groom.'], ['Talked, didn’t book', set('talked', ['yes']), 'Good. I pick up where you left off.']] }] : []),
+      ...(false && b === 'lead' && !has('talked') && !(w.age || []).includes('now') && count({ talked: ['no'] }) && count({ talked: ['yes'] }) ? [{ key: 'talked', q: `There are two kinds here, and they need different words: ${count({ talked: ['no'] })} with no conversation yet, and ${count({ talked: ['yes'] })} who talked with you but didn’t book. Which ones?`, opts: [['No conversation yet', set('talked', ['no']), 'OK. I start by asking if they still need a groom.'], ['Talked, didn’t book', set('talked', ['yes']), 'Good. I pick up where you left off.']] }] : []),
       ...(b === 'winback' && !has('away') ? [{ key: 'away', q: 'How long since their last visit?', opts: [['4 to 6 months', set('away', ['6']), 'Good.'], ['Up to 3 months', set('away', ['3']), 'OK.'], ['Everyone', () => {}, 'OK, everyone.']] }] : []),
       ...(b === 'review' && !has('visit') ? [{ key: 'visit', q: 'After which visits?', opts: [['First visits', set('visit', ['first']), 'Good. Post-visit review leaves those out.'], ['Regular visits', set('visit', ['reg']), 'OK.']] }] : []),
       ...(b === 'recurring' && !has('n') ? [{ key: 'n', q: 'Which regulars?', opts: [['10 visits or more', set('n', ['10']), 'Good. They know you best.'], ['Under 10 visits', set('n', ['9']), 'OK.']] }] : []),
@@ -7277,16 +7217,6 @@
     shell.classList.toggle('has-chat', ready);
     shell.classList.toggle('chat-open', ready && c.open);
     shell.classList.toggle('panel-open', ready && !!state.panel);
-    // The button in the top bar ("Ask") opens and folds the chat: light with a cross while the chat is open, with a dark count of what is unread.
-    const ask = document.getElementById('openAskBtn');
-    const unread = ready && !c.open ? c.unread : 0;
-    ask.classList.toggle('hidden', !ready);
-    ask.classList.toggle('on', ready && c.open);
-    ask.setAttribute('aria-pressed', String(ready && c.open));
-    ask.setAttribute('aria-label', `Ask · Growth Agent chat${unread ? ` · ${unread} new` : ''}`);
-    const dot = document.getElementById('askNew');
-    if (dot.textContent !== String(unread || '')) dot.textContent = unread || '';
-    dot.classList.toggle('hidden', !unread);
     box.classList.toggle('hidden', !ready);
     if (!ready) return;
     if (!box.firstElementChild) {
@@ -7526,8 +7456,8 @@
   function renderFindRow(f, i) {
     const d = f.find, h = d.hand;
     return `
-      <button class="ho-row fd-rise" style="--i:${i + 1}" data-flow="${f.id}" type="button">
-        <span class="ho-task"><span class="fd-ico ${d.tone}">${icon(d.icon)}</span><span class="fd-t">${h.name}</span></span>
+      <button class="ho-row fd-rise ${soon(f) ? 'soon' : ''}" style="--i:${i + 1}" ${soon(f) ? 'disabled' : `data-flow="${f.id}"`} type="button">
+        <span class="ho-task"><span class="fd-ico ${d.tone}">${icon(d.icon)}</span><span class="fd-t">${h.name}${soon(f) ? SOON_TAG : ''}</span></span>
         <span class="ho-wf ${h.wf ? '' : 'none'}"><b>${h.wf || h.does}</b>${h.wf ? `<small>${h.does}</small>` : ''}</span>
         <span class="ho-gap"><b class="fd-num tnum" data-count="${i * 120 + 150}">${val(h.gap, f)}</b><span class="fd-small">${h.gapLabel}</span></span>
         <span class="ho-me">${h.me}</span>
@@ -7607,11 +7537,11 @@
     const top = `<span class="wc-top"><span class="fd-ico slate">${icon(f.find.icon)}</span><span class="wc-name">${r.label}</span>`;
     if (!t.ran) {
       return `
-        <div class="wc-box" style="--i:${i}">
+        <div class="wc-box ${soon(f) ? 'soon' : ''}" style="--i:${i}">
           ${top}</span>
-          <span class="wc-off">${t.on ? 'On since today' : 'Not on'}</span>
+          <span class="wc-off">${t.on ? 'On since today' : soon(f) ? 'Coming soon' : 'Not on'}</span>
           <span class="wc-note">${t.on ? 'First results in next week’s report' : 'Nothing was sent this week'}</span>
-          ${t.on ? '' : `<button class="btn btn-tonal btn-sm" data-turnon="${f.id}" type="button">Turn on</button>`}
+          ${t.on || soon(f) ? '' : `<button class="btn btn-tonal btn-sm" data-turnon="${f.id}" type="button">Turn on</button>`}
         </div>
       `;
     }
@@ -7686,7 +7616,7 @@
             <b class="wh-num tnum" data-count="0" data-count-ms="1100">+${money(w.revenue)}</b>
             <span class="wh-up tnum"><b>+${REPORT_MATH.lift(w.revenue)}%</b><span>on top of a typical ${money(typical)} week · ${visitsWhen().done} of the ${w.bookings} visits are done</span></span>
           </div>
-          <p class="wh-say tnum"><b>${plural(w.bookings, 'booking')}</b> added to your calendar. Each one started with a call, text or email from Growth Agent.</p>
+          <p class="wh-say tnum"><b>${plural(w.bookings, 'booking')}</b> added to your calendar. Each one started with a text or email from Growth Agent.</p>
         </div>
         <div class="wh-pace tnum"><span>At this pace</span><b>~${money(REPORT_MATH.monthly(w.revenue))} <small>a month</small></b><span>I count later weeks lower than Week 1</span></div>
       ` : `
@@ -7724,6 +7654,7 @@
       </div>`;
     const one = f => {
       const t = state.tasks[f.id], x = f.next, o = t.opts;
+      if (soon(f)) return [f.id, `<span class="wn-row-name">${f.name}</span><span class="wn-row-say">${val(f.aim, f)}</span>${SOON_TAG}`, 'wn-row later soon'];
       if (t.on) return [f.id, `<span class="wn-row-name">${f.name}</span><span class="tag st success">${val(x.on, f)}</span><span class="wn-row-say">${x.onLine(o)}</span><button class="link" data-openflow="${f.id}" type="button">See it in Autopilot →</button>`, 'wn-row'];
       if (t.later) return [f.id, `<span class="wn-row-name">${f.name}</span><span class="wn-row-say">${val(f.aim, f)}</span><button class="link" data-sug="${f.id}:show" type="button">${SUG.back}</button>`, 'wn-row later'];
       return [f.id, x.learned ? `
@@ -7759,7 +7690,7 @@
           </button>
           <h3 class="ny-q">${x.q}</h3>
           <ul class="ny-facts">${x.facts.map(f => `<li>${f}</li>`).join('')}</ul>
-          <span class="ny-acts">${n.did ? `<span class="ny-did" role="status">${icon('check', 2.4)}${n.did}</span><span class="ny-say">${n.say} It’s in Memory now.</span>`
+          <span class="ny-acts">${n.did ? `<span class="ny-did" role="status">${icon('check', 2.4)}${n.did}</span><span class="ny-say">${n.say}</span>`
             : x.actions.map((a, i) => `<button class="btn btn-secondary btn-sm" data-need="${n.id}:${i}" type="button">${a.label}</button>`).join('')}</span>
         `, `ny-row${n.did ? ' did' : ''}`];
       }), 'ny-rows', true]
@@ -7818,8 +7749,9 @@
     const top = tag => `<div class="ds-top">${icon(f.find.icon)}<span class="ds-name">${f.name}</span>${tag}</div>`;
     const open = `data-openflow="${f.id}" role="link" tabindex="0" aria-label="${f.name}: open on the Autopilot page"`;
     const found = `<div class="ds-hero tnum">${val(f.find.big, f)}</div><div class="ds-foot"><span class="ds-desc">${val(f.find.small, f)}</span>`;
+    if (soon(f)) return `<div class="ds-card off soon">${top(SOON_TAG)}<div class="ds-body">${found}</div></div></div>`;
     if (!started(f)) {
-      const next = DAILY.find(x => !started(x)) === f;
+      const next = LIVE.find(x => !started(x)) === f;
       return `
         <div class="ds-card off${next ? ' next' : ''}" ${open}>
           ${top('')}
@@ -7874,7 +7806,7 @@
     const doing = rows.reduce((n, r) => n + r.rc.going, 0);
     const lapsed = rows.reduce((n, r) => n + (r.q ? r.q.waiting + r.q.toCall : 0), 0);
     const rb = rows.find(r => r.f.id === 'rebook'), due = !rb ? 0 : state.week === 1 ? N.dueWeek2 : paceLeft(rb.f);      // the same count as in its settings
-    const off = DAILY.filter(f => !started(f)).length;
+    const off = LIVE.filter(f => !started(f)).length, later = DAILY.filter(soon).length;
     const last = state.sim.feed.find(e => e.gain === 'booking');
     const done = t.bookings ? `
       <span class="gs-lbl">On your calendar</span>
@@ -7891,9 +7823,9 @@
       <span class="gs-lbl">Up next</span>
       <span class="gs-num tnum">${lapsed + due}<small>clients in line</small></span>
       <span class="gs-sub tnum">${[due ? `${due} due or late` : '', lapsed ? `${lapsed} lapsed` : ''].filter(Boolean).join(' · ')}</span>` : `
-      <span class="gs-lbl">Waiting for you</span>
-      <span class="gs-num tnum">${off}<small>more ${off === 1 ? 'task' : 'tasks'} to turn on</small></span>
-      <span class="gs-sub">Each one starts the moment you turn it on.</span>`;
+      <span class="gs-lbl">${off ? 'Waiting for you' : 'Coming soon'}</span>
+      <span class="gs-num tnum">${off || later}<small>more ${(off || later) === 1 ? 'task' : 'tasks'}${off ? ' to turn on' : ''}</small></span>
+      <span class="gs-sub">${off ? 'Each one starts the moment you turn it on.' : 'Reviews, rebooking, recurring schedules and win-back.'}</span>`;
     return [
       ['head', `<div class="ds-sum-head"><h2>Since you turned on Autopilot</h2></div>`],
       ['flow', [['done', done, `gs-st done${t.bookings ? '' : ' ghost'}`], ['mid', mid, 'gs-st mid'], ['next', next, 'gs-st next']], 'gs-flow']
@@ -7920,7 +7852,7 @@
     const fade = has('live') ? 'fade-in' : '';
     // A week on, every task has a card (one that was never turned on offers Turn on); before that, only the ones turned on.
     // During set-up all five are there from the start: a card turns into its live card in place.
-    const tasks = DAILY.filter(f => guide || state.week === 1 || started(f));
+    const tasks = DAILY.filter(f => guide || state.week === 1 || started(f) || soon(f));
     const live = DAILY.some(started) || state.week === 1;
     const parts = [['head', renderDashHead()]];
     const needs = renderNeeds();
@@ -8010,10 +7942,10 @@
   function renderApList(f) {
     // One tab per task: its icon and its name. Paused or not on yet: grey, and the title says which.
     const tab = (x, off = '') => `
-      <button class="ap-tab ${x.id === f.id ? 'on' : ''} ${off ? 'off' : ''}" data-apflow="${x.id}" title="${x.name}${off ? ` · ${off}` : ''}" role="tab" aria-selected="${x.id === f.id}" type="button">${icon(x.find.icon)}${x.name}</button>
+      <button class="ap-tab ${x.id === f.id ? 'on' : ''} ${off ? 'off' : ''} ${soon(x) ? 'soon' : ''}" ${soon(x) ? 'disabled' : `data-apflow="${x.id}"`} title="${x.name}${off ? ` · ${off}` : ''}" role="tab" aria-selected="${x.id === f.id}" type="button">${icon(x.find.icon)}${x.name}${soon(x) ? SOON_TAG : ''}</button>
     `;
     return `
-      ${DAILY.map(x => { const st = flowStatus(x).label; return tab(x, st === 'Running' ? '' : st) + subTabs(x, tab); }).join('')}
+      ${DAILY.map(x => { const st = soon(x) ? 'Coming soon' : flowStatus(x).label; return tab(x, st === 'Running' ? '' : st) + subTabs(x, tab); }).join('')}
       ${SUGGESTED.filter(sugTab).map(x => tab(x, sugTasks[x.id].on ? '' : flowStatus(x).label) + subTabs(x, tab)).join('')}
     `;
   }
@@ -8049,62 +7981,23 @@
 
   /* ── Memory ── */
   function renderMemory(el) {
-    // One line of what was taught: a setting the owner chose, a rule in their words, a decision, or the office's answer.
-    const taughtRow = x => {
-      const f = x.task ? flowById(x.task) : null;
-      const s = x.key ? f.settings.find(y => y.key === x.key) : null;
-      return `
-        <div class="list-row">
-          <div class="entity-body"><span class="entity-name">${s ? settingSay(f, x.key) : esc(x.text)}</span>${x.custom ? `<span class="entity-sub">${x.custom.status}</span>` : ''}</div>
-          <span class="tag ${f || x.tag ? 'neutral' : 'success'}">${x.custom && x.custom.tasks.length > 1 ? `${x.custom.tasks.length} tasks` : f ? f.name : x.tag || 'Added'}</span>
-        </div>
-      `;
-    };
-    const office = state.taught.filter(x => x.by);
+    // Only a box to ask for something custom. What it used to list (learned, taught, never changes) is off the page.
     el.innerHTML = `
       <div class="page-head">
         <div>
           <h1 class="h-page">Memory</h1>
-          <p class="panel-sub">What I know about how you run ${BIZ.name}. Teach me anything.</p>
+          <p class="panel-sub">Need something else set up your way? Tell us here and we’ll build it for you as soon as we can.</p>
         </div>
       </div>
       <section class="panel">
         <div class="coach-band">
           <form class="coach-row" id="memForm">
-            <input class="input-field" id="memInput" type="text" placeholder="Tell me a rule in your own words…" autocomplete="off" />
-            <button class="btn btn-primary btn-sm" type="submit">Teach</button>
+            <input class="input-field" id="memInput" type="text" placeholder="What would you like customized?" autocomplete="off" />
+            <button class="btn btn-primary btn-sm" type="submit">Submit</button>
           </form>
-          <div class="suggest-row">
-            <button class="suggest-chip" data-fillrule="1" type="button">Try: “${RULE_TALK.example}”</button>
-            ${QUICK_RULES.map(r => `<button class="suggest-chip" data-quickrule="${esc(r)}" type="button">${r}</button>`).join('')}
-          </div>
         </div>
         ${state.memToast ? `<div class="toast-bar"><span class="toast-msg">${state.memToast}</span><button type="button" id="clearMemToast" aria-label="Dismiss">✕</button></div>` : ''}
-
-        <div class="sec-divider">Learned automatically</div>
-        ${LEARNED.map(m => `
-          <div class="list-row">
-            <div class="entity-body">
-              <span class="entity-name">${m.title}</span>
-              <span class="entity-sub">${m.sub}</span>
-            </div>
-            <span class="tag discover">${m.tag}</span>
-          </div>
-        `).join('')}
-        ${state.week === 1 ? `<div class="list-row"><div class="entity-body"><span class="entity-name">New leads book most when I offer a day, a time and a groomer</span><span class="entity-sub">New this week, from Week 1’s replies</span></div><span class="tag discover">New leads</span></div>` : ''}
-
-        <div class="sec-divider">Taught by ${BIZ.owner}</div>
-        ${memoryIdeas()}${state.taught.filter(x => !x.by).map(taughtRow).join('')}
-        <div class="list-row">
-          <div class="entity-body">
-            <span class="entity-name">${cap(channelLabel())} · ${toneLabel()}</span>
-            <span class="entity-sub">Your defaults for every call and text</span>
-          </div>
-          <span class="tag neutral">Default</span>
-        </div>
-        ${office.length ? `<div class="sec-divider">Taught by ${BIZ.office}</div>${office.map(taughtRow).join('')}` : ''}
       </section>
-      ${memoryKeep()}
     `;
   }
 
@@ -8124,6 +8017,7 @@
   };
   // Where a task stands, and the one thing to do about it: set it up, or see it at work.
   function taskLink(id, short) {
+    if (soon(id)) return ['Coming soon', 'neutral', ''];
     const f = flowById(id);
     if (sugTasks[id]) {
       if (sugIn(id)) return [sugTasks[id].on ? 'On' : 'Paused', sugTasks[id].on ? 'success' : 'neutral', `<button class="link" data-openflow="${id}" type="button">See it in Autopilot →</button>`];
@@ -8168,7 +8062,7 @@
         { id: 'leads', title: '4 in 10 new leads don’t book', big: `${Math.round(K.leadsBooked / N.leads * 100)}%`, unit: `of ${N.leads} new leads booked, last 8 weeks`,
           plot: `<div class="gv-plot gv-bar" ${img(`${N.leadsNotBooked} not booked, ${K.leadsBooked} booked`)}><span style="flex:${N.leadsNotBooked} 1 0"><i class="act"></i><small><b>${N.leadsNotBooked}</b>not booked</small></span><span style="flex:${K.leadsBooked} 1 0"><i class="data"></i><small><b>${K.leadsBooked}</b>booked</small></span></div>`,
           note: '<span>All new leads, October 19 to December 13</span>',
-          help: `<b>If a new lead doesn’t book, I call right away.</b> After 7 PM, I call at 9 the next morning. No answer? I text. About ${money(K.worth.leads)} a year if 1 in 10 of them books, at this pace (estimate).` },
+          help: `<b>If a new lead doesn’t book, I text right away.</b> After 7 PM, I text at 9 the next morning. About ${money(K.worth.leads)} a year if 1 in 10 of them books, at this pace (estimate).` },
         { id: 'nonext', title: 'Regulars with no next visit', big: K.regularsNothing, unit: `of ${n(N.regulars)} regulars`,
           plot: `<div class="gv-plot gv-bar" ${img(`${K.regularsNothing} regulars have nothing booked, ${K.regularsBooked} have a next visit`)}><span style="flex:${K.regularsNothing} 1 0"><i class="act"></i><small><b>${K.regularsNothing}</b>nothing booked</small></span><span style="flex:${K.regularsBooked} 1 0"><i class="data"></i><small><b>${K.regularsBooked}</b>booked</small></span></div>`,
           note: '<span>Without a date, they come back later.</span>',
@@ -8209,10 +8103,9 @@
     const by = DAILY.filter(f => reportPaid(f) && state.tasks[f.id].ran).sort((a, b) => b.week.revenue - a.week.revenue);
     return [['card', `
       <div class="rc">
-        <div class="rc-top"><h2>Weekly report · ${REPORT_WEEK.name}</h2>${state.reportNew ? '<span class="tag discover">New</span>' : ''}<span class="tnum">${REPORT_WEEK.range} · ${BIZ.city}</span></div>
+        <div class="rc-top"><h2>Weekly report · ${REPORT_WEEK.name}</h2><span class="tnum">${REPORT_WEEK.range} · ${BIZ.city}</span></div>
         <b class="rc-num tnum" data-count="0" data-count-ms="1100">+${money(w.revenue)}</b>
         <span class="rc-say tnum"><b>${count(w.bookings, 'booking')}</b> added, +${REPORT_MATH.lift(w.revenue)}% on top of a typical week · ${visitsWhen().done} visits done<br>${by.map(f => `${f.report.label} ${f.week.bookings}`).join(' · ')}</span>
-        <button class="btn btn-primary" data-goto="reports" type="button">Open report →</button>
       </div>`]];
   }
   function planRows() {
@@ -8222,7 +8115,7 @@
         side: `${planPhase(x.id) === 'wait' ? `Starts ${planDate(x.from).replace('Jan', 'January')}` : `Runs until ${planDate(x.to).replace('Jan', 'January')}`}${state.tasks[x.task].on ? '' : ' · paused'}`, go: `data-openflow="${x.task}"`, link: 'See the task' })), /* PLANS */
       { name: 'Fill the last openings this week', dates: 'Dec 15 – 21',
         line: `These days were ${weekShare()}% booked on December 14, with about ${K.week1.open} openings left. No extra messages: this counts your tasks’ bookings on those days.`, pct: Math.min(soon / K.week1.open, 1) * 100,
-        side: `<b>${soon}</b> booked · about ${K.week1.open} openings`, go: 'data-goto="business"', link: 'See the days' }
+        side: `<b>${soon}</b> booked · about ${K.week1.open} openings` }
     ];
     return rows;
   }
@@ -8230,7 +8123,7 @@
     if (state.week === 0 && !state.setupDone) return [];
     return [
       ['plans', [['head', '<div class="pl-head"><h2>Plans with an end date</h2></div>'], ...planRows().map(r => [r.name, `
-        <div class="pl-row tnum"><div><b>${r.name}</b> · ${r.dates}<p>${r.line}</p></div><div class="pl-side"><small>${r.side}</small>${r.pct === null ? '' : `<div class="pl-bar"><i style="width:${r.pct.toFixed(0)}%"></i></div>`}<button class="link" ${r.go} type="button">${r.link} →</button></div></div>`])], 'panel'],
+        <div class="pl-row tnum"><div><b>${r.name}</b> · ${r.dates}<p>${r.line}</p></div><div class="pl-side"><small>${r.side}</small>${r.pct === null ? '' : `<div class="pl-bar"><i style="width:${r.pct.toFixed(0)}%"></i></div>`}${r.go ? `<button class="link" ${r.go} type="button">${r.link} →</button>` : ''}</div></div>`])], 'panel'],
       ['signals', [['head', `<div class="pl-head"><h2>Passed on to you</h2>${srcReal}</div>`], ...SIGNALS.map((x, i) => [`s${i}`, `<div class="pl-row tnum"><div><b>${x.title}</b><p>${x.data}</p></div><div class="pl-side"><small>${x.note} I’m only passing this on.</small></div></div>`])], 'panel']
     ];
   }
@@ -8242,9 +8135,9 @@
     const said = (p, x, f) => { const e = typeof x.e === 'function' ? x.e(t[f.id].opts) : x.e; return e.what.replace(/^Called · answered · /, '').replace(/ · sent to .*$/, ''); };
     return `
       <div class="px-two">
-        <section class="px-card"><div class="px-h"><h3>What the ${N.week.called} win-back calls told me</h3></div>
+        ${t.winback.ran ? `<section class="px-card"><div class="px-h"><h3>What the ${N.week.called} win-back calls told me</h3></div>
           <p class="px-sub">${CALLS.booked} booked · ${CALLS.waiting} waiting on a reply · ${CALLS.closed.reduce((n, x) => n + x[1], 0)} didn’t book:</p>
-          <div class="px-bars">${bars(CALLS.closed, Math.max(...CALLS.closed.map(x => x[1])))}</div></section>
+          <div class="px-bars">${bars(CALLS.closed, Math.max(...CALLS.closed.map(x => x[1])))}</div></section>` : ''}
         <section class="px-card"><div class="px-h"><h3>Handed to ${BIZ.office}: ${handed.length}</h3></div>
           <div class="px-rows">${handed.map(([p, x, f]) => `<div class="px-row"><div><b>${p.owner}</b> · ${p.pet}<small>${cap(said(p, x, f))}</small></div><span class="tag success">Done</span></div>`).join('')}</div></section>
         <section class="px-card" style="grid-column:1/-1"><div class="px-h"><h3>Coming up</h3></div>
@@ -8622,19 +8515,12 @@
   const CAN_OPEN = { 0: true, 1: true, 2: true, 3: true };      // a client's history, with the messages open
   const CAN_SHOW = {
     hold: { step: 1, page: 'Findings', at: '.fx-sec', cut: p => [canQ(p, '.find-hero h1'), canQ(p, '.gv-row')] },
-    rhythm: { step: 1, page: 'Findings', at: '.fx-sec + .fx-sec', also: ['See the late clients', 2, 'clients', { seg: 'regulars:late' }, '#set-regulars'], cut: p => [canAll(p, '.gv-row')[1].firstElementChild] },
-    groups: { step: 2, nav: 'clients', page: 'Clients', set: { seg: 'lapsed:m3' }, at: '#set-lapsed', cut: p => [canQ(p, '#set-lapsed')] },
-    ahead: { step: 2, nav: 'schedule', page: 'Schedule', at: '.px-card.bz', cut: p => [canQ(p, '.px-card.bz')] },
-    tasks: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'rebook' }, at: '.ap-list', cut: p => { canDrop(p, '.ap-head-right'); return [canQ(p, '.ap-list'), canQ(p, '.ap-detail-head'), canQ(p, '.ln')]; } },
+    rhythm: { step: 1, page: 'Findings', at: '.fx-sec + .fx-sec', cut: p => [canAll(p, '.gv-row')[1].firstElementChild] },
+    tasks: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, at: '.ap-list', cut: p => { canDrop(p, '.ap-head-right'); return [canQ(p, '.ap-list'), canQ(p, '.ap-detail-head'), canQ(p, '.ln')]; } },
     own: { step: 4, nav: 'autopilot', page: 'Autopilot', pick: true, cut: p => { canDrop(p, '.x-btn, [data-part="say"]'); return [p.firstElementChild]; } },
-    match: { step: 4, nav: 'business', page: 'Business numbers', at: '.bz .wide', cut: p => [canQ(p, '.bz .wide')] },
-    writes: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'rebook' }, who: 'Tina W.', cut: p => { canDrop(p, '.x-btn, .td-now, .td-info, .td-todo'); return [p]; } },
-    holds: { step: 4, nav: 'memory', page: 'Memory', at: '[data-keep]', cut: p => { const k = canQ(p, '[data-keep]'); let n = 0; [...k.children].forEach(x => { if (x.matches('.sec-divider')) n++; if (n === 3) x.remove(); }); return [k]; } },
+    writes: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Janine R.', cut: p => { canDrop(p, '.x-btn, .td-now, .td-info, .td-todo'); return [p]; } },
     replies: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Marcus T.', cut: p => { canDrop(p, '.x-btn, .td-info'); return [p]; } },
-    options: { step: 4, nav: 'insight', page: 'Growth Insight', at: '#idea-refill', cut: p => [canQ(p, '#idea-refill')] },
     passes: { step: 4, nav: 'dashboard', page: 'Dashboard', at: canPart('signals'), cut: p => [canQ(p, canPart('signals'))] },
-    counts: { step: 4, nav: 'reports', page: 'Reports', at: canPart('report'), cut: p => [canQ(p, canPart('report'))] },
-    remembers: { step: 4, nav: 'memory', page: 'Memory', at: '.stage .panel', cut: p => { canDrop(p, '.coach-band'); return [canQ(p, '.panel')]; } }
   };
   // The demo at one moment, as in jumpToStep, without the chat
   function canMoment(x) {
@@ -8706,7 +8592,7 @@
     if ((t = hit('[data-capsee]'))) { canSee(t.dataset.capsee); return true; }
     return false;
   }
-  const PLUS_PAGES = { reports: renderReports, business: renderBusiness, schedule: renderSchedule, clients: renderClients, insight: renderInsight, can: renderCan };
+  const PLUS_PAGES = { can: renderCan };      // Business numbers, Schedule, Clients and Growth Insight are off the page: their code below is unused
 
   /* ═══════════════════════════════════════════════════
      EVENTS
@@ -8774,8 +8660,8 @@
     if (hit('[data-closeflow]') || e.target.id === 'flowModal') { state.flowOpen = null; render(); return; }
 
     // The chat: open and fold, quick replies, preset questions
-    if ((t = hit('[data-chat]')) || hit('#openAskBtn')) {
-      const open = t ? t.dataset.chat === 'open' : !state.chat.open;
+    if ((t = hit('[data-chat]'))) {
+      const open = t.dataset.chat === 'open';
       if (open) openChat(); else state.chat.open = false;
       render();
       if (open) document.getElementById('chatInput').focus({ preventScroll: true });
@@ -8794,6 +8680,7 @@
     if ((t = hit('[data-settings]'))) { openPanel(t.dataset.settings); render(); return; }
     if ((t = hit('[data-plim]'))) { state.panelLim = !state.panelLim; if ((apT(leadF()).last || {}).at === 'share') apT(leadF()).last = null; render(); return; }
     if (state.panelLim && !hit('.sp-pop')) { state.panelLim = false; renderPanel(); }      // any other click folds the limits, then does what it does
+    if ((t = hit('[data-bkday]'))) { const f = flowById(state.panel), j = Number(t.dataset.bkday), on = daysOf(f), next = on.includes(j) ? on.filter(k => k !== j) : [...on, j].sort(); if (next.length) apT(f).days = next; render(); return; }
     if ((t = hit('[data-bknew], [data-bkblank], [data-bkbase], [data-bkremove], [data-bkpick], [data-bksay], [data-bkundo], [data-bkalways], [data-bkbooked], [data-bknames], [data-bkfork], [data-bkadd], [data-bkr], [data-bkcut], [data-bkhow], [data-bkset], [data-bkpace], [data-bktags], [data-bktag], [data-bkwho], [data-bkbefore], [data-bkholi], [data-bktab]'))) { blkClick(t); return; } /* BLOCKS */
     if ((t = hit('[data-pstep]'))) {
       if (isBlk(flowById(state.panel))) Object.assign(apT(flowById(state.panel)), { last: null });
@@ -8868,7 +8755,7 @@
       state.reportIntro = false;      // the entrance is over: a card that is redrawn does not rise in again
       render(); return;
     }
-    if ((t = hit('[data-openflow]'))) { goTo('autopilot'); state.apFlow = t.dataset.openflow; render(); showDetail(); return; }
+    if ((t = hit('[data-openflow]'))) { if (soon(t.dataset.openflow)) return; goTo('autopilot'); state.apFlow = t.dataset.openflow; render(); showDetail(); return; }
 
     // Needs you: an option settles it (on the Dashboard or in the drawer); the name opens the client on its task;
     // the weekly report's recap line scrolls to the block.
@@ -8919,7 +8806,7 @@
       setTimeout(() => { s.busy = false; const n = [1, 2, 3].find(i => !s.added.includes(i)); if (n) { s.added.push(n); s.sel = n; } render(); }, SAY_LEARN_MS);
       render(); return;
     }
-    if (e.target.id === 'memForm') { if (needsTalk(value)) ruleTalkStart(value); else state.memToast = applyRule(value); render(); }
+    if (e.target.id === 'memForm') { state.memToast = 'Thanks, we got it. We’ll set it up for you as soon as we can.'; render(); }
     else if (e.target.id === 'chatForm') { chatSubmit(value); render(); }
   });
 
@@ -8941,15 +8828,9 @@
   });
 
   document.addEventListener('keydown', e => {
-    // ⌘K opens and folds the chat. Esc closes one thing at a time: a popup or the settings panel, then the Sort menu
+    // Esc closes one thing at a time: a popup or the settings panel, then the Sort menu
     // or the client drawer, then the chat.
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (state.phase !== 'ready') return;
-      if (state.chat.open) state.chat.open = false; else openChat();
-      render();
-      if (state.chat.open) document.getElementById('chatInput').focus({ preventScroll: true });
-    } else if (e.key === 'Escape' && (state.flowOpen || state.panel)) {
+    if (e.key === 'Escape' && (state.flowOpen || state.panel)) {
       if (state.flowOpen) state.flowOpen = null; else if (state.panelEdit) state.panelEdit = null; else if (state.panelLim) state.panelLim = false; else closePanel();
       render();
     } else if (e.key === 'Escape' && (state.sortOpen || state.drawer)) {
@@ -8981,7 +8862,7 @@
   const qp = new URLSearchParams(window.location.search).get('step');
   const startStep = qp === null ? NaN : Number(qp);
   // ?view= opens a page directly (with ?step=2 to 4; on its own it opens the page at Week 1).
-  const viewAsked = new URLSearchParams(window.location.search).get('view'), startView = viewAsked === 'routes' ? 'business' : viewAsked;      // an old address: that page is gone
+  const viewAsked = new URLSearchParams(window.location.search).get('view'), startView = viewAsked;
   const okView = ['dashboard', 'autopilot', 'memory', ...Object.keys(PLUS_PAGES)].includes(startView);
   if (Number.isInteger(startStep) && startStep >= 0 && startStep < STEPS.length) jumpToStep(startStep);
   else if (okView) jumpToStep(4);
