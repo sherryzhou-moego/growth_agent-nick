@@ -900,6 +900,7 @@
   .ap-top .btn { margin: -4px 0; white-space: nowrap; }
   .ap-top .panel-sub { grid-column: 1 / -1; }
   .ap-grid { display: flex; flex-direction: column; gap: 14px; }
+  .ap-pool-in { padding: 0 16px 10px; } .ap-pool-in .pl-head { margin: 0 -16px; } .ap-pool:empty { display: none; }
   /* Tasks are pills across the top. Orange = the task you are on. Icon and name only. */
   .ap-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
   .ap-tab { flex: 0 0 auto; height: 36px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 999px; background: var(--n-200); font-size: 13px; font-weight: 600; color: var(--n-700); white-space: nowrap; transition: color 140ms ease-out, background-color 140ms ease-out; }
@@ -2986,7 +2987,7 @@
   const RECS = [
     { id: 'newclients', rec: true, mode: 'note', icon: 'lead', kind: 'New clients', title: 'Find out why fewer new clients come',
       when: 'This week. The drop starts in December 2025.',
-      agent: 'New lead follow-up answers every new person within minutes. The review request keeps new reviews coming.',
+      agent: 'New lead follow-up contacts every new person a day after they come in. The review request keeps new reviews coming.',
       nick: 'Remember what changed in November or December 2025: the Google listing, the booking button on your website, ads, or how many new dogs you take.',
       says: ['We’re busy enough.', `Today, yes: older clients came ${SCHED.older[1] - SCHED.older[0]} times more and filled the gap. But every year some regulars leave, and new clients replace them.`],
       math: `${SCHED.firstBefore - SCHED.first} fewer new clients, about ${SCHED.gapVisits} visits each in their first year, at ${money(N.avgVisit)} a visit: about ${money(SCHED.gap)}. That is the size of the gap, not something I promise.` },
@@ -3139,7 +3140,7 @@
       sees: m => `${m(null, 'booked')} new leads booked, on top of the ${N.leadsUsualBooked} a week who book by themselves. The other ${m(null, 'texted')} I contacted have not booked yet.`,
       rows: {
         booked: [null, m => `${m(null, 'booked')} more, from last week’s new leads. The usual ${N.leadsUsualBooked} who book by themselves aren’t added here.`],
-        texted: ['Contacted, not booked', m => `The ${m(null, 'texted')} more are new leads from last week, contacted within 5 minutes, or at 9 the next morning if they came in after 7 PM.`],
+        texted: ['Contacted, not booked', m => `The ${m(null, 'texted')} more are new leads from last week, contacted a day after they came in.`],
         silent: [null, (m, now) => (leadWide() ? `${leadF().name} covers earlier leads now, so I write to these ${now('silent')} from here.` : `No change. I work on leads as they come in, so I haven’t contacted these ${now('silent')}. To reach them too, choose Last 30 days or Last 3 months under Who in New lead follow-up.`)]
       },
       next: { lead: (on, o) => (on
@@ -5447,13 +5448,13 @@
       view.data.people.forEach(p => {
         const ps = s.people[p.id], x = person(p.owner), st = withTeam(view, p) || needsYou(view, p) ? 'team' : ps.done ? 'left' : ps.step === null ? null : isAhead(view, p) ? 'wait' : 'in';
         if (!x || !st) return;
-        n[st]--; add({ ...x, talked: ps.talk ? 'yes' : 'no' }, st, st === 'wait' ? 'Came in this week' : st === 'in' ? (isTalking(ps) ? 'Talking' : 'Reaching out') : st === 'team' ? `With ${teamOf(view, ps)}` : ps.handled ? `Handled by ${teamOf(view, ps)}` : ps.done.label);
+        n[st]--; add({ ...x, talked: ps.talk ? 'yes' : 'no' }, st, st === 'wait' ? 'No text yet' : st === 'in' ? (isTalking(ps) ? 'Talking' : 'Reaching out') : st === 'team' ? `With ${teamOf(view, ps)}` : ps.handled ? `Handled by ${teamOf(view, ps)}` : ps.done.label);
       });
       for (let i = 0; i < n.in; i++) add(madePerson(i, 'New lead'), 'in', 'Reaching out');
       for (let i = 0; i < n.left; i++) add(madePerson(60 + i, 'New lead'), 'left', 'No reply');
     } else {
-      rows.forEach(x => add(x, 'wait', 'Came in this week'));
-      for (let i = 0; out.length < N.week.leadsWorked; i++) add(madePerson(i, 'This week'), 'wait', 'Came in this week');
+      rows.forEach(x => add(x, 'wait', 'No text yet'));
+      for (let i = 0; out.length < N.week.leadsWorked; i++) add(madePerson(i, 'This week'), 'wait', 'No text yet');
     }
     // Who came in before this week and has not booked: nobody in the script contacts them, they are here for the Who filter
     const put = (x, ago, talked, note) => out.push({ ...x, age: ago <= 30 ? '30' : 'old', talked, at: null, st: 'wait', note });
@@ -5593,8 +5594,9 @@
     if (!t.who) t.who = {};
     if (isLead(f)) {
       t.who = { age: ['all'], skip: ['mass'] };
-      const email = step(t, b, 'email', 23), text = step(t, b, 'text', 7, { s: email });      // no "Replied, not booked" line: each Text step says what a reply leads to
-      t.root = { id: 1, o, d: 0, h: 0, m: 5, r: null, s: text };
+      // The default: a text after 1 day, then a text, an email and the team, each 1 day apart (the user's choice, December 25)
+      const team = step(t, b, 'team', 1), email = step(t, b, 'email', 1, { s: team }), text = step(t, b, 'text', 1, { s: email });      // no "Replied, not booked" line: each Text step says what a reply leads to
+      t.root = { id: 1, o, d: 1, h: 0, m: 0, r: null, s: text };
     } else if (ownOpts(f)) {
       // `first` = how the first contact goes out, under the name every step uses · `of` = the Autopilot these settings belong to
       Object.defineProperties(o, { first: { get() { return this.c1by; }, set(v) { this.c1by = v; }, configurable: true }, of: { value: f.id, configurable: true } });
@@ -5870,9 +5872,9 @@
   function whoList(f, m, full, few, each = Infinity) {
     let left = few || Infinity;
     const mixed = m.all.some(x => x.real);      // real clients are waiting on this list: everyone else on it is an example
-    const row = (x, st, usual, label) => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b>${mixed && !x.real ? '<span class="eg-tag">Example</span>' : ''}<span class="sk-info">${breedSay(x)}</span>${x.note && x.note !== usual && x.note !== label && x.note !== 'Came in this week' ? `<span class="bk-st">${esc(x.note)}</span>` : ''}${full && st && state.panel === f.id ? `<button class="link" data-skpick="${x.owner}" type="button" aria-label="Skip ${x.owner}">Skip</button>` : ''}</div>`;
+    const row = (x, st, usual, label) => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b>${mixed && !x.real ? '<span class="eg-tag">Example</span>' : ''}<span class="sk-info">${breedSay(x)}</span>${x.note && x.note !== usual && x.note !== label ?`<span class="bk-st">${esc(x.note)}</span>` : ''}${full && st && state.panel === f.id ? `<button class="link" data-skpick="${x.owner}" type="button" aria-label="Skip ${x.owner}">Skip</button>` : ''}</div>`;
     // What most of a group has in common isn't repeated on every row
-    const usualOf = list => { const by = {}; list.forEach(x => { by[x.note || ''] = (by[x.note || ''] || 0) + 1; }); const top = Object.keys(by).sort((p, q) => by[q] - by[p])[0]; return by[top] > 2 && by[top] > list.length / 2 ? top : null; };
+    const usualOf = list => { const by = {}; list.forEach(x => { by[x.note || ''] = (by[x.note || ''] || 0) + 1; }); const top = Object.keys(by).sort((p, q) => by[q] - by[p])[0]; return by[top] > 2 && by[top] === list.length ? top : null; };      // only when every row says the same
     const now = [m.wait, m.in, m.team, ...(m.later.length ? [m.later] : [])].filter(l => l.length).length;
     const part = (label, list, st) => { if (!list.length || left <= 0) return ''; const real = list.filter(x => x.real), show = (real.length ? real : list).slice(0, Math.min(left, each)), bare = full !== undefined && now < 2 && (list === m.wait || list === m.in); left -= show.length; return `${bare ? '' : `<div class="sk-g">${label} <i>${list.length}</i></div>`}${show.map(x => row(x, st, st ? usualOf(list) : null, label)).join('')}${(!few || real.length) && list.length > show.length ? `<div class="sk-foot set-none">and ${list.length - show.length} more</div>` : ''}`; };
     const held = [...new Set(m.later.map(x => x.at))].map(id => [id, m.later.filter(x => x.at === id)]);
@@ -5902,7 +5904,8 @@
     return [
       ...top,
       ...(f.draft && overlap(f).list.length ? [['over', `<span>${overSayText(overlap(f))}</span>`, 'bk-bar']] : []),
-      ['list', `<b class="bk-h2">On the list</b>${t.skip.last ? `<div class="bk-last bk-stick"><span>${esc(t.skip.last.text)}</span>${t.skip.last.undo ? '<button class="link" data-skundo="1" type="button">Undo</button>' : ''}</div>` : ''}${whoList(f, m, true, few && 5, long ? WHO_MAX : Infinity)}${few || long ? `<button class="bk-toggle" data-bknames="1" type="button">See everyone ▾</button>` : ''}`, 'bk-list bk-part']
+      // "On the list" is not shown (the user's choice, December 25). To put it back, remove the two slashes:
+      // ['list', `<b class="bk-h2">On the list</b>${t.skip.last ? `<div class="bk-last bk-stick"><span>${esc(t.skip.last.text)}</span>${t.skip.last.undo ? '<button class="link" data-skundo="1" type="button">Undo</button>' : ''}</div>` : ''}${whoList(f, m, true, few && 5, long ? WHO_MAX : Infinity)}${few || long ? `<button class="bk-toggle" data-bknames="1" type="button">See everyone ▾</button>` : ''}`, 'bk-list bk-part']
     ];
   }
   const ALWAYS_DO = [
@@ -5949,14 +5952,11 @@
     if (!x.side) { const p = paceOf(f); rows.push(row('pace', 'Daily limit', `<span class="bk-pace">${setSeg([['0', 'No limit'], ['n', 'Set a limit']], p ? 'n' : '0', v => `data-bkpace="${v}"`)}${p ? `<label class="bk-pace-n">Up to<input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p}" aria-label="Most new people a weekday">a weekday</label>` : ''}</span>`, p ? '' : `I contact every new ${isLead(f) ? 'lead' : 'person'} right away, however many come in.`)); }
     if (!x.side) {
       const [h0, h1] = hoursOf(f), on = daysOf(f), pick = (k, now, lo, hi) => `<select data-bkhr="${k}" aria-label="${k === 'from' ? 'Earliest time' : 'Latest time'}">${Array.from({ length: hi - lo + 1 }, (_, j) => lo + j).map(h => `<option value="${h}"${h === now ? ' selected' : ''}>${HR_SAY(h)}</option>`).join('')}</select>`;
-      rows.push(row('hours', 'Contact hours', `<span class="bk-hours">${pick('from', h0, 6, h1 - 1)}<span>to</span>${pick('to', h1, h0 + 1, 22)}</span>`, 'The time of day I can reach out'));
-      rows.push(row('days', 'Contact days', `<span class="bk-wdays">${DAY_NAMES.map((d, j) => `<button class="bk-day ${on.includes(j) ? 'on' : ''}" data-bkday="${j}" type="button" aria-pressed="${on.includes(j)}">${d}</button>`).join('')}</span>`, 'The days of the week I can reach out'));
     }
     if (first && b === 'winback') rows.push(own('order'));
     rows.unshift(row(share ? 'first' : 'how', 'How', seg(ways, by, v => (share ? `data-setopt="first:${v}"` : `data-bkhow="${i}:${v}"`))));
     if (by === 'text') {      // TEXT REPLIES: who answers a reply, and what happens when they reply but don't book. Kept on the step; the made-up week does not follow it.
       rows.splice(1, 0,
-        row('replyby', 'Replies answered by', seg([['ai', 'AI Receptionist'], ['team', 'Your team']], o.replyby || 'ai', v => `data-bkset="${i}:replyby:${v}"`), 'Who writes back when they reply to this text'),
         row('nobook', 'Replied, didn’t book', seg([['next', 'Go to the next step'], ['team', 'Pass to the team']], o.nobook || 'next', v => `data-bkset="${i}:nobook:${v}"`), 'What happens after they reply without booking'));
     }
     if (first && b === 'winback' && by === 'call') rows.push(own('noanswer', '', 'If they don’t pick up'), own('c2when', '', 'That text goes out'));
@@ -6136,6 +6136,7 @@
   /* ── Clicks and typed values ── */
   function blkClick(el) {
     const d = el.dataset, f = flowById(state.panel), t = f && apT(f);
+    if (d.poolall) { state.poolAll = !state.poolAll; render(); return; }
     if (d.bktab) { const [k, id] = d.bktab.split(':'), ui = taskUi(`ap:${id}`); if (k === 'all') ui.all = true; else Object.assign(ui, { tab: k, all: false }); render(); return; }
     if (d.bknew) { openPick(); render(); return; }
     if (d.bkremove) { removeAdded(flowById(d.bkremove)); render(); return; }
@@ -6882,7 +6883,7 @@
     const mid = `
       <span class="gs-lbl">In progress</span>
       <span class="gs-num tnum">${doing}<small>${doing === 1 ? 'client' : 'clients'}</small></span>
-      <span class="gs-sub tnum">${!t.bookings && started(flowById('lead')) ? `Leads answered within 5 min, or at 9 AM if they came after 7 PM · your team’s first text took ${N.leadsFirstText}` : `<b>${money(doing * N.avgVisit)}</b> if they all book`}</span>`;
+      <span class="gs-sub tnum">${!t.bookings && started(flowById('lead')) ? `Leads contacted a day after they come in` : `<b>${money(doing * N.avgVisit)}</b> if they all book`}</span>`;
     const next = lapsed + due ? `
       <span class="gs-lbl">Up next</span>
       <span class="gs-num tnum">${lapsed + due}<small>clients in line</small></span>
@@ -6972,7 +6973,6 @@
     const st = flowStatus(f);
     // Results exist only one week in, and only for a task that ran.
     const note = state.week === 1 && t.ran ? `<b>This week:</b> ${f.result}`
-      : t.on ? `<b>${(t.at == null ? dayOf(state.sim.now) === 0 : dayOf(t.at) === dayOf(state.sim.now)) ? 'Starts today' : `Started ${t.at == null ? 'Monday' : dowOf(t.at)}`}.</b> First results come in your weekly report.`
       : '';      // paused or not on: the status tag and the switch already say it
     const parts = view ? taskParts(view) : DAILY.includes(f) || (isSug(f) && !sugTasks[f.id].on) ? [['plan0', `<div class="ln-plan">${leadLine(f)}</div>`]] : blkParts(f);
     const rules = renderTaskRules(f), plan = planLine(f); /* PLANS */
@@ -7014,6 +7014,19 @@
     `;
   }
 
+  // Everyone the Autopilots that are on have now, in one list under the tasks: the same people as each one's own list (members),
+  // grouped by Autopilot. Nothing is on: no list (the user's choice, December 25)
+  const POOL_MAX = 10;
+  function apPool() {
+    const groups = blkFlows().filter(f => apT(f) && apT(f).on && !soon(f)).map(f => { rootOf(f); const m = members(f); return [f, [...m.in, ...m.team, ...m.wait, ...m.later]]; })      // rootOf: its Who is set there.filter(g => g[1].length);
+    const total = groups.reduce((n, g) => n + g[1].length, 0), all = state.poolAll;
+    if (!total) return '';
+    let left = all ? Infinity : POOL_MAX;
+    const say = (f, x) => (x.at && x.at !== f.id && x.st !== 'wait' ? `In ${flowById(x.at).name}` : x.st === 'wait' ? (x.note && x.note !== 'Came in this week' ? x.note : 'Waiting') : x.note || 'Reaching out');
+    const rows = groups.map(([f, list]) => { const show = list.slice(0, Math.max(0, left)); left -= show.length; return show.length ? `<div class="sk-g">${esc(f.name)} <i>${list.length}</i></div>${show.map(x => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b><span class="sk-info">${breedSay(x)}</span><span class="bk-st">${esc(say(f, x))}</span></div>`).join('')}` : ''; }).join('');
+    return `<section class="panel ap-pool-in"><div class="pl-head"><h2>Clients in Autopilot</h2><span class="set-none tnum">${total.toLocaleString('en-US')}</span></div><div class="bk-rows">${rows}</div>${total > POOL_MAX ? `<button class="bk-toggle" data-poolall="1" type="button">${all ? 'Show fewer ▴' : 'Show all ▾'}</button>` : ''}</section>`;
+  }
+
   // The page keeps its skeleton and updates part by part, so live events never make the list flicker,
   // lose the scroll position or close the Sort menu.
   function renderAutopilot(el) {
@@ -7024,17 +7037,18 @@
       el.innerHTML = `
         <div class="ap-top">
           <h1 class="h-page">Autopilot</h1>
-          <button class="btn btn-secondary" data-bknew="1" type="button">+ New Autopilot</button>
           <p class="panel-sub">Everything Growth Agent runs for you.</p>
         </div>
         <div class="ap-grid" data-ap-shell="1">
           <div class="ap-list" role="tablist"></div>
           <div class="ap-detail"></div>
+          <div class="ap-pool"></div>
         </div>
       `;
     }
 
     setHtml(el.querySelector('.ap-list'), renderApList(f));
+    setHtml(el.querySelector('.ap-pool'), apPool());
 
     const detail = el.querySelector('.ap-detail');
     patch(detail, taskDetail(f, view));
@@ -7184,12 +7198,7 @@
     return rows;
   }
   function dashExtra() {
-    if (state.week === 0 && !state.setupDone) return [];
-    return [
-      ['plans', [['head', '<div class="pl-head"><h2>Plans with an end date</h2></div>'], ...planRows().map(r => [r.name, `
-        <div class="pl-row tnum"><div><b>${r.name}</b> · ${r.dates}<p>${r.line}</p></div><div class="pl-side"><small>${r.side}</small>${r.pct === null ? '' : `<div class="pl-bar"><i style="width:${r.pct.toFixed(0)}%"></i></div>`}${r.go ? `<button class="link" ${r.go} type="button">${r.link} →</button>` : ''}</div></div>`])], 'panel'],
-      ['signals', [['head', `<div class="pl-head"><h2>Passed on to you</h2>${srcReal}</div>`], ...SIGNALS.map((x, i) => [`s${i}`, `<div class="pl-row tnum"><div><b>${x.title}</b><p>${x.data}</p></div><div class="pl-side"><small>${x.note} I’m only passing this on.</small></div></div>`])], 'panel']
-    ];
+    return [];      // "Plans with an end date" and "Passed on to you" are gone (the user's choice, December 25)
   }
 
   /* ── Reports ── */
@@ -7329,7 +7338,7 @@
           ${reviewDrop(N.reviewsSent, N.reviewsSilent, K.answered, K.stars)}
           ${apShare(rated, after || !rated ? N.week.asked : reachOf(apView(flowById('review')), 0).total, 'Clients who hadn’t answered the first request, and rated after a follow-up from Autopilot.', 'rated')}</section>
         <section class="px-card"><div class="px-h"><h2>New leads by week</h2></div><p class="px-sub">${N.leads} in 8 weeks, ${share(K.leadsBooked, N.leads)}% booked. ${K.leadsOff} came in before 8 AM or after 6 PM.</p>${weekLine([...weeks, ...(leads ? [['Dec 14', leads, 0, `Week of Dec 14 · ${leads} leads, ${N.week.leadsWorked} worked on by Autopilot`, true]] : [])], 'leads')}
-          ${leads ? apShare(N.week.leadsWorked, leads, `The other ${N.leadsUsualBooked} booked by themselves. Autopilot answered everyone else within minutes, or at 9 AM.${newBooked ? ` ${newBooked} of them booked.` : ''}`, 'new leads', 'did') : ''}</section>
+          ${leads ? apShare(N.week.leadsWorked, leads, `The other ${N.leadsUsualBooked} booked by themselves. Autopilot contacted everyone else a day after they came in.${newBooked ? ` ${newBooked} of them booked.` : ''}`, 'new leads', 'did') : ''}</section>
         <section class="px-card"><div class="px-h"><h2>What happened to those leads</h2></div><p class="px-sub">${K.leadsTexted} got a text from your team but didn’t book. The first text usually took ${N.leadsFirstText}, and ${N.leadsTextedOnce} of them got only one. Calls from the shop aren’t in the data.</p>
           ${groupFlow(N.leads, 'leads', [['Booked', K.leadsBooked, 'base'], ['Texted, not booked', K.leadsTexted, 'pale'], ['No text from your team', N.leadsUnanswered, 'deep']])}</section>
       </div>`;
@@ -7729,7 +7738,7 @@
     if ((t = hit('[data-plim]'))) { state.panelLim = !state.panelLim; if ((apT(leadF()).last || {}).at === 'share') apT(leadF()).last = null; render(); return; }
     if (state.panelLim && !hit('.sp-pop')) { state.panelLim = false; renderPanel(); }      // any other click folds the limits, then does what it does
     if ((t = hit('[data-bkday]'))) { const f = flowById(state.panel), j = Number(t.dataset.bkday), on = daysOf(f), next = on.includes(j) ? on.filter(k => k !== j) : [...on, j].sort(); if (next.length) apT(f).days = next; render(); return; }
-    if ((t = hit('[data-bknew], [data-bkblank], [data-bkbase], [data-bkremove], [data-bkpick], [data-bksay], [data-bkundo], [data-bkalways], [data-bkbooked], [data-bknames], [data-bkfork], [data-bkadd], [data-bkr], [data-bkcut], [data-bkhow], [data-bkset], [data-bkpace], [data-bktags], [data-bktag], [data-bkwho], [data-bkbefore], [data-bkholi], [data-bktab]'))) { blkClick(t); return; } /* BLOCKS */
+    if ((t = hit('[data-poolall], [data-bknew], [data-bkblank], [data-bkbase], [data-bkremove], [data-bkpick], [data-bksay], [data-bkundo], [data-bkalways], [data-bkbooked], [data-bknames], [data-bkfork], [data-bkadd], [data-bkr], [data-bkcut], [data-bkhow], [data-bkset], [data-bkpace], [data-bktags], [data-bktag], [data-bkwho], [data-bkbefore], [data-bkholi], [data-bktab]'))) { blkClick(t); return; } /* BLOCKS */
     if ((t = hit('[data-pstep]'))) {
       if (isBlk(flowById(state.panel))) Object.assign(apT(flowById(state.panel)), { last: null });
       const i = Number(t.dataset.pstep);
