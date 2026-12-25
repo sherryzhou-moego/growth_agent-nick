@@ -1322,6 +1322,8 @@
   .bk-good { padding: 0 6px; }
   .bk-good b { color: var(--n-900); }
   .bk-road { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .bk-road.one { grid-template-columns: minmax(0, 1fr); }
+  .bk-road.one::before { display: none; }
   .bk-road::before { content: ''; position: absolute; top: 0; left: calc(25% - 4.5px); right: calc(25% - 4.5px); height: 2px; background: var(--bk-line); }
   .bk-lh { position: relative; padding-top: 14px; text-align: center; }
   .bk-lh::before { top: 0; height: 14px; }
@@ -1367,7 +1369,6 @@
   .bk-stick { position: sticky; top: -18px; z-index: 2; }      /* Skip pressed far down the list: Undo stays in sight */
   #setPanel .bk-pane:has(.bk-stick) [data-part="skip"] .sk-last, #setPanel .bk-in:has(.bk-stick) [data-part="skip"] .sk-last { display: none; }
   .bk-list .bk-toggle { justify-self: start; }
-  .ask-ga svg { width: 15px; height: 15px; margin-right: 6px; color: var(--discover-700); }
   .bk-rows .sk-info { min-width: 0; flex-shrink: 3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bk-st { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--n-900); text-align: right; }
   span.ln-b { cursor: default; }
@@ -1385,6 +1386,7 @@
   button.bk-good:hover { border-color: var(--n-400); }
   button.bk-good.sel { border-color: var(--brand-500); box-shadow: 0 0 0 1px var(--brand-500); }
   .bk-when { align-items: center; font-size: 13px; color: var(--n-800); }
+  .sp-noai { padding: 10px 2px 0; }
   .bk-hours { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--n-700); }
   #setPanel select[data-bkhr] { height: 34px; padding: 0 8px; border: 1px solid var(--n-300); border-radius: 8px; background: var(--n-0); font: inherit; font-size: 14px; font-weight: 600; color: var(--n-900); }
   .bk-wdays { display: inline-flex; flex: 0 0 auto; gap: 4px; }
@@ -1395,65 +1397,8 @@
   .bk-people div.pp-row { cursor: default; }
   /* ═══ BLOCKS · end ═══ */
 
-  /* ── Chat: nothing when folded (a set-up opens it), a side bar when open (see renderChat) ──
-     --chat-w is the room the chat takes from the page: the dock, the client drawer and the settings panel keep clear of it. */
+  /* --chat-w: room once kept for a side bar; the dock, the client drawer and the settings panel still read it. */
   .app-shell { --chat-w: 0px; }
-  .app-shell.has-chat.chat-open { --chat-w: 380px; }
-  .chat {
-    flex: 0 0 var(--chat-w); width: var(--chat-w); min-width: 0; overflow: hidden;
-    position: sticky; top: 54px; align-self: flex-start; height: calc(100vh - 54px); z-index: 12;
-    background: var(--n-warm); border-left: 0 solid var(--n-300);
-    transition: flex-basis 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .chat-open .chat { border-left-width: 1px; }
-  .chat-av { position: relative; width: 30px; height: 30px; border-radius: 10px; flex: 0 0 30px; background: linear-gradient(145deg, #FFF7F0 0%, #FFE5CE 100%); border: 1px solid #FAD7BE; display: flex; align-items: center; justify-content: center; }
-  .chat-av svg { width: 82%; height: 82%; display: block; }
-  .chat-box { position: absolute; top: 0; bottom: 0; left: 0; width: 380px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity 180ms ease-out, visibility 0s linear 180ms; }
-  .chat-open .chat-box { opacity: 1; visibility: visible; transition: opacity 220ms ease-out 80ms, visibility 0s; }
-  .chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 16px; background: var(--n-0); border-bottom: 1px solid var(--n-200); }
-  .chat-id { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 17px; }
-  .chat-id b { font-size: 14px; font-weight: 700; color: var(--n-900); }
-  .chat-id span { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--success-600); }
-  .chat-id i { width: 6px; height: 6px; border-radius: 50%; background: var(--success-500); }
-  .chat-head .x-btn svg { width: 16px; height: 16px; }
-  .chat-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 14px 10px; display: flex; flex-direction: column; gap: 10px; }
-  .cm { display: flex; align-items: flex-start; gap: 8px; animation: cmIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-  @keyframes cmIn { from { opacity: 0; transform: translateY(6px); } }
-  .cm.me { justify-content: flex-end; }
-  .cm .chat-av { width: 26px; height: 26px; flex-basis: 26px; border-radius: 9px; }
-  .cm.ai + .cm.ai { margin-top: -4px; }
-  .cm.ai + .cm.ai .chat-av { visibility: hidden; }
-  .cm-b { max-width: 286px; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; line-height: 19.5px; overflow-wrap: anywhere; }
-  .cm.ai .cm-b { background: var(--n-0); border: 1px solid var(--n-300); border-top-left-radius: 4px; color: var(--n-900); }
-  .cm.me .cm-b { background: var(--n-900); color: var(--n-0); border-bottom-right-radius: 4px; }
-  .cm-b b, .cm-b strong { font-weight: 700; }
-  .cm-b .btn { display: flex; width: fit-content; margin-top: 8px; }
-  .cm-dots { display: flex; align-items: center; gap: 4px; height: 19px; padding: 0 2px; }
-  .cm-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--n-400); animation: cmDot 1s ease-in-out infinite; }
-  .cm-dots i:nth-child(2) { animation-delay: 0.15s; }
-  .cm-dots i:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes cmDot { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-3px); opacity: 1; } }
-  .chat-foot { padding: 10px 12px 12px; background: var(--n-0); border-top: 1px solid var(--n-200); display: flex; flex-direction: column; gap: 10px; }
-  .chat-replies { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chat-replies:empty { display: none; }
-  .cr { min-height: 32px; padding: 5px 12px; border-radius: 16px; display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; border: 1px solid color-mix(in srgb, var(--brand-500) 32%, white); background: var(--brand-50); font-size: 13px; line-height: 18px; font-weight: 700; color: var(--brand-600); transition: background-color 150ms ease-out; animation: cmIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .cr:hover { background: color-mix(in srgb, var(--brand-500) 16%, white); }
-  .cr.main { background: var(--brand-500); border-color: var(--brand-500); color: var(--n-0); }
-  .cr.main:hover { background: var(--brand-600); }
-  .cr.quiet { background: transparent; border-color: transparent; font-weight: 600; color: var(--n-700); }
-  .cr.quiet:hover { background: var(--n-100); color: var(--n-900); }
-  .cr.ask { background: var(--n-0); border-color: var(--discover-200); font-size: 12.5px; font-weight: 600; color: var(--discover-700); }
-  .cr.ask:hover { background: var(--discover-50); }
-  .cr-rec { padding: 0 6px; border-radius: 999px; background: var(--n-0); border: 1px solid color-mix(in srgb, var(--success-500) 35%, white); font-size: 10.5px; line-height: 16px; font-weight: 700; color: var(--success-600); }
-  .chat-form { height: 42px; padding: 0 6px 0 13px; border-radius: 12px; border: 1px solid var(--n-300); background: var(--n-0); display: flex; align-items: center; gap: 6px; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
-  .chat-form:focus-within { border-color: var(--brand-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-500) 14%, transparent); }
-  .chat-form input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: 13.5px; color: var(--n-900); }
-  .chat-form input::placeholder { color: var(--n-600); }
-  .chat-form button { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 30px; background: var(--brand-500); color: var(--n-0); display: flex; align-items: center; justify-content: center; }
-  .chat-form button:hover { background: var(--brand-600); }
-  .chat-form button svg { width: 15px; height: 15px; }
-  @keyframes chatSlide { from { transform: translateX(24px); opacity: 0; } }
-  @keyframes chatRise { from { transform: translateY(32px); opacity: 0; } }
 
   /* With the chat open the page is narrower than the window: these follow the room the page really has. */
   .stage { container: stage / inline-size; }
@@ -1519,25 +1464,10 @@
     .flow-card.bump .flow-stat b, .pp-flash > .pp-row, .seg-btn.with.bump { animation: none; }
     .stat-num.ds-bump, .ds-card.ds-flash, .wr-in { animation: none; }
     .ny-row, .ny-ok, .wc-people, .wr-in .wh-bar .add, .wr-in .wh-up, .wr-in .wh-pace, .wr-in .wc-box, .wr-in .wc-share i { animation: none; }
-    .td, .chat, .chat-box, .set-back, .demo-dock { transition: none; }
-    .sp-bump .sp-line, .cm, .cr, .set, .set-row.hl, .cm-dots i, .chat-open .chat { animation: none; }
+    .td, .set-back, .demo-dock { transition: none; }
+    .sp-bump .sp-line, .set, .set-row.hl { animation: none; }
   }
 
-  @media (max-width: 1179px) {
-    /* The open chat floats over the page instead of pushing it; the client drawer slides over the chat. */
-    .chat-open .chat { position: fixed; top: 54px; right: 0; bottom: 0; z-index: 13; box-shadow: var(--elevated); animation: chatSlide 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .chat-open .td { right: 0; }
-  }
-  @media (max-width: 1100px) {
-  }
-  @media (max-width: 900px) {
-    /* No room side by side: the settings panel on top, the chat below it. */
-    .panel-open.chat-open .chat { top: auto; left: 0; width: auto; height: 40vh; border-left: 0; border-top: 1px solid var(--n-300); border-radius: 16px 16px 0 0; animation-name: chatRise; }
-    .panel-open.chat-open .chat-box { width: 100%; }
-    .panel-open.chat-open .set-back { right: 0; bottom: 40vh; }
-    .panel-open.chat-open .demo-dock { right: 14px; bottom: calc(40vh + 10px); }
-    .panel-open.chat-open .cm-b { max-width: 78%; }
-  }
   @media (max-width: 919px) {
     .ds-grid { grid-template-columns: 1fr; }
     .rail { width: 46px; flex: 0 0 46px; }
@@ -1551,9 +1481,6 @@
     .flow-arrow { flex-basis: 20px; }
     .modal-backdrop { padding-top: 24px; }
     .ap-detail { scroll-margin-top: 104px; }
-  }
-  @media (max-width: 480px) {
-    .has-chat .mate-meta { display: none; }      /* room for the chat button */
   }
   @media (max-width: 600px) {
     .rail { display: none; }
@@ -1578,16 +1505,6 @@
     .pp-last, .pp-next { grid-column: 1 / -1; padding-left: 37px; }
     .pp-next:empty { display: none; }
     .td { top: 0; right: 0; width: 100vw; z-index: 16; }
-    /* The chat: a bottom drawer when open (shorter while the settings panel is up). */
-    .app-shell.has-chat.chat-open { --chat-w: 0px; }
-    .chat { display: none; flex: none; transition: none; }
-    .chat-open .chat, .panel-open.chat-open .chat { display: block; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 78vh; border: 0; border-top: 1px solid var(--n-300); border-radius: 16px 16px 0 0; overflow: hidden; animation-name: chatRise; }
-    .panel-open.chat-open .chat { height: 46vh; }
-    .chat-box { width: 100%; }
-    .cm-b { max-width: 78%; }
-    .chat-open .demo-dock { right: 14px; bottom: calc(78vh + 10px); }
-    .panel-open.chat-open .demo-dock { bottom: calc(46vh + 10px); }
-    .panel-open.chat-open .set-back { bottom: 46vh; }
     .set-back { padding: 10px 10px 44px; }
     #setPanel .set-body { padding: 10px 14px 14px; }
     #setPanel .set-head, .set-foot { padding-left: 14px; padding-right: 14px; }
@@ -2208,6 +2125,7 @@
   .bk-col .bk-b.sel, .bk-col .bk-b.sel:hover { border-color: var(--brand-500); box-shadow: 0 0 0 1px var(--brand-500), var(--soft-shadow); }
   .bk-col :is(.bk-w, .bk-fork, .bk-lh, .bk-lc.fin, .bk-end)::before { left: var(--fl-x); margin-left: 0; }
   .bk-col .bk-w { justify-content: flex-start; padding-left: var(--fl-text); text-align: left; }
+  .bk-col .bk-w:not(:has(span:empty)) { min-height: 46px; }      /* more air between the steps, the same everywhere */
   .bk-col .bk-w span { padding: 0; background: none; }
   .bk-col .bk-fork:not(.bare) { justify-content: flex-start; padding-left: var(--fl-text); text-align: left; }
   .bk-col span.bk-good { padding: 0; background: none; }
@@ -2331,8 +2249,6 @@
 
         <main class="stage" id="stage"></main>
 
-        <!-- The Growth Agent chat: a narrow rail when folded, a side bar when open (main pages only) -->
-        <aside class="chat hidden" id="chat" aria-label="Growth Agent chat"></aside>
       </div>
     </div>
 
@@ -2502,11 +2418,6 @@
   const dayName = d => `${DAYS.find(x => x.d === d).dow}, Dec ${d}`;
   const weekShare = () => Math.round(K.week1.booked / K.week1.full * 100);
 
-  const PROTECTED_REASONS = [
-    `clients whose pets have all passed away (${N.petPassedClients})`,
-    `anyone who unsubscribed (${N.unsubscribed})`
-  ];
-
   // The rules no setting can change: the last line of every settings panel.
   // The settings panel's wording block (the data is each task's `message.openers`). Who to skip: see SKIP.
   const SAY_COPY = { single: 'Written from your past messages', past: 'From your past messages', own: 'From what you just added', use: 'In use', add: '+ Add your own', busy: 'Learning…',
@@ -2555,42 +2466,28 @@
       week: { bookings: N.week.leadsBooked, revenue: N.week.leadsBooked * N.avgVisit },
       team: o => (o.askto === 'me' ? BIZ.owner : BIZ.office),      // BLOCKS: who gets the questions I can't answer
       settings: [
-        { key: 'first', label: 'How', options: [['text', 'Text'], ['email', 'Email'], ['team', 'Pass to the team']], ask: {
-          q: 'About 3 in 10 of your new leads come in before 8 AM or after 6 PM. When a new one comes in, how should I reach out first?',
-          a: { call: ['Call first', 'Got it — call first. If one comes in after 7 PM, I call at 9 the next morning.', 'call within 5 minutes, or at 9 the next morning if it’s after 7 PM, and text if there’s no answer'], text: ['Text first', 'Got it — text first. If one comes in after 7 PM, I text at 9 the next morning.', 'text within 5 minutes, or at 9 the next morning if it’s after 7 PM'], email: ['Email first', 'Got it — email first. If one comes in after 7 PM, I email at 9 the next morning.', 'email within 5 minutes, or at 9 the next morning if it’s after 7 PM'], team: ['Pass to my team', 'Got it — I pass each new lead to your team and stay quiet.', 'pass each new lead to your team'] }
-        } },
-        { key: 'book', label: 'When they’re ready to book', options: [['book', 'Book it'], ['team', 'Check with my team']], ask: {
-          q: 'When they’re ready to book, should I put them straight on the calendar, or check with your team first?',
-          a: { book: ['Book it', 'OK — I’ll book them straight in.', 'book them straight onto your calendar'], team: ['Check with my team', 'OK — I’ll check with your team before I book.', 'check with your team before booking'] }
-        } },
-        { key: 'lost', label: 'Someone new looks for a time online and leaves', options: [['yes', 'Text them real openings'], ['no', 'Leave it to MoeGo’s text']], live: () => (K.lostNew ? `Past year: ${K.lostNew} times, by new people` : ''), ask: {
-          q: 'When someone new looks for a time online and leaves, MoeGo texts them to call the shop. Should I offer them real openings too?',
-          a: { yes: ['Yes, offer openings', 'Good — they get two or three real openings.', 'offer real openings when someone looks for a time online and leaves'], no: ['Leave it to MoeGo', 'OK — only MoeGo’s text goes out.', 'leave online drop-offs to MoeGo’s text'] }
-        } },
+        { key: 'first', label: 'How', options: [['text', 'Text'], ['email', 'Email'], ['team', 'Pass to the team']] },
+        { key: 'book', label: 'When they’re ready to book', options: [['book', 'Book it'], ['team', 'Check with my team']] },
+        { key: 'lost', label: 'Someone new looks for a time online and leaves', options: [['yes', 'Text them real openings'], ['no', 'Leave it to MoeGo’s text']], live: () => (K.lostNew ? `Past year: ${K.lostNew} times, by new people` : '') },
         { key: 'with', label: '', options: [['room', '']] },      // not shown: always offers the first opening
         { key: 'askto', label: 'Questions I can’t answer go to', options: [['office', 'The front desk'], ['me', 'Me']] }      // BLOCKS: shared by every Autopilot
       ],
-      chat: {
-        plan: (parts, walked) => `${walked ? 'For new leads I’ll:' : 'Here’s what I’ll do for new leads:'} ${parts.join(' · ')}.`,
-        on: 'First replies go out today.',
-        rule: ['Don’t quote prices by text', 'never quote prices by text']
-      },
       message: {
         label: o => ({ call: 'Call opening', email: 'First email' }[o.first] || 'First text'),
         who: 'Maddie P. · Waffles',
         openers: o => (o.first === 'call'
-          ? [`Hi Maddie, it’s the AI assistant at ${BIZ.name} — Nick asked me to call you personally, and`, `Hi Maddie, quick call from the AI assistant at ${BIZ.name} —`, `Hello Maddie, I’m the AI assistant calling on behalf of the team at ${BIZ.name} —`]
-          : [`Hi Maddie! We wanted to reach out personally — it’s the AI assistant at ${BIZ.name}.`, `Hi Maddie — AI assistant at ${BIZ.name} here, keeping it short.`, `Hello Maddie, this is the AI assistant at ${BIZ.name}, writing on behalf of the whole team.`]),
+          ? [`Hi Maddie, it’s ${BIZ.name} — Nick asked me to call you personally, and`, `Hi Maddie, quick call from the AI assistant at ${BIZ.name} —`, `Hello Maddie, I’m the AI assistant calling on behalf of the team at ${BIZ.name} —`]
+          : [`Hi Maddie! We wanted to reach out personally — it’s ${BIZ.name}.`, `Hi Maddie — AI assistant at ${BIZ.name} here, keeping it short.`, `Hello Maddie, this is ${BIZ.name}, writing on behalf of the whole team.`]),
         text: (o, hi) => {
           const slot = o.with === 'room' ? 'We have an opening Thursday at 10:30 AM.' : 'Which day suits you best?';
           const offer = offerSay(o, 1, ' your first full groom');
-          if (o.first === 'call') return `“${hi || `Hi Maddie, this is the AI assistant at ${BIZ.name} —`} thanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? 'Want me to book it for you?' : 'Want me to hold it? Our team will confirm the time with you.'}”`;
-          if (o.first === 'email') return mailed('A groom for Waffles', `${hi || `Hi Maddie, it’s the AI assistant at ${BIZ.name}.`}\nThanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? `Pick a time here: ${LINK}` : 'Reply YES and our team will confirm your time.'}`);
-          return `“${hi || `Hi Maddie, it’s the AI assistant at ${BIZ.name}.`} Thanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? `Pick a time here: ${LINK}` : 'Reply YES and our team will confirm your time.'}”`;
+          if (o.first === 'call') return `“${hi || `Hi Maddie, this is ${BIZ.name} —`} thanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? 'Want me to book it for you?' : 'Want me to hold it? Our team will confirm the time with you.'}”`;
+          if (o.first === 'email') return mailed('A groom for Waffles', `${hi || `Hi Maddie, it’s ${BIZ.name}.`}\nThanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? `Pick a time here: ${LINK}` : 'Reply YES and our team will confirm your time.'}`);
+          return `“${hi || `Hi Maddie, it’s ${BIZ.name}.`} Thanks for reaching out about a groom for Waffles. ${slot}${offer} ${o.book === 'book' ? `Pick a time here: ${LINK}` : 'Reply YES and our team will confirm your time.'}”`;
         }
       },
       skip: {
-        on: ['wf'], more: ['missed', 'cat'], know: ['upset'], ppl: 'Leads', eg: 'Dogs over 80 lb', off: 'I don’t contact these leads.', do: 'I contact',
+        on: [], more: ['wf', 'missed', 'cat'], know: ['upset'], ppl: 'Leads', eg: 'Dogs over 80 lb', off: 'I don’t contact these leads.', do: 'I contact',
         count: () => N.week.leadsWorked, unit: ['lead', 'leads'], tail: ' this week who haven’t booked',
         rows: [
           ['Paige K.', 'Mango', 'Website form · Monday 9:14 AM'], ['Becca S.', 'Archie', 'Website form · Monday 9:52 AM'], ['Troy N.', 'Sunny', 'Website form · Monday 11:15 AM'],
@@ -2620,21 +2517,10 @@
       week: { ratings: N.week.ratings, handed: N.week.lowScores },      // the low score: the long wait at pick-up
       team: o => (o.low === 'office' ? BIZ.office : BIZ.owner),      // who gets the low scores ("Low scores go to")
       settings: [
-        { key: 'site', label: 'Send happy clients to', options: [['Google', 'Google'], ['Facebook', 'Facebook']], ask: {
-          q: 'When a client is happy, where should I send them to leave a review?',
-          a: { Google: ['Google', 'Got it — happy clients go to Google.', 'send happy clients to your Google page'], Facebook: ['Facebook', 'Got it — happy clients go to Facebook.', 'send happy clients to your Facebook page'] }
-        } },
-        { key: 'low', label: 'Low scores go to', options: [['office', 'The front desk'], ['owner', 'Me']], ask: {
-          q: 'And if someone gives a low score, who should hear about it?',
-          a: { office: ['The front desk', `OK — low scores go to ${BIZ.office} the same day.`, `hand low scores to ${BIZ.office} the same day`], owner: ['Me', 'OK — low scores come straight to you.', 'send low scores straight to you'] }
-        } },
+        { key: 'site', label: 'Send happy clients to', options: [['Google', 'Google'], ['Facebook', 'Facebook']] },
+        { key: 'low', label: 'Low scores go to', options: [['office', 'The front desk'], ['owner', 'Me']] },
         { key: 'ask', label: 'When', options: [['am', 'Next morning'], ['2d', '2 days after the visit']] }
       ],
-      chat: {
-        plan: (parts, walked) => `${walked ? 'When a review request gets no answer I’ll:' : 'Here’s what I’ll do when a review request gets no answer:'} send a personal follow-up text · ${parts.join(' · ')}.`,
-        on: 'I’ll follow up on yesterday’s visits today.',
-        rule: ['Don’t ask after a nail trim', 'skip nail-trim visits']
-      },
       message: {
         label: o => `Text, ${askSay(o)}`,
         who: 'Priya S. · Nala',
@@ -2672,29 +2558,12 @@
       result: `${N.week.reachable} contacted · ${N.week.renewed} rebooked`,
       week: { bookings: N.week.renewed, revenue: N.week.renewed * N.avgVisit },
       settings: [
-        { key: 'when', label: 'When', options: [['due', 'On the due date'], ['early', '3 days before']], ask: {
-          q: 'When a dog is due, should I reach out on the due date, or a few days before?',
-          a: { due: ['On the due date', 'Got it — on the due date.', 'text on the due date'], early: ['3 days before', 'Got it — 3 days before.', 'text 3 days before the due date'] }
-        } },
-        { key: 'offer', label: 'Openings to offer', options: [['usual', 'Their usual groomer first'], ['any', 'Any opening']], ask: {
-          q: 'Which openings should I offer them?',
-          a: { usual: ['Their usual groomer first', 'Good — their usual groomer comes first.', 'offer their usual groomer first'], any: ['Any opening', 'OK — any opening.', 'offer any opening'] }
-        } },
-        { key: 'late', label: 'Regulars already past their usual time', options: [['yes', 'Contact them too'], ['no', 'Leave them for now']], live: () => (N.overdueReach ? `On December 14: ${N.overdueReach} I can text or email` : ''), ask: {
-          q: 'Some regulars are already past their usual time with nothing booked. Should I write to them too, after the ones who are due?',
-          a: { yes: ['Yes, write to them', 'Good. The ones who are due go first, then the longest waiting.', 'also write to regulars who are already late, after the ones who are due'], no: ['Leave them for now', 'OK — only the ones who come due from today.', 'leave regulars who are already late alone'] }
-        } },
-        { key: 'lost', label: 'A client looks for a time online and leaves', options: [['yes', 'Text them real openings'], ['no', 'Leave it to MoeGo’s text']], live: () => (K.lostClients ? `Past year: ${K.lostClients} times, by existing clients` : ''), ask: {
-          q: 'When a client looks for a time online and leaves, MoeGo texts them to call the shop. Should I offer them two or three real openings too?',
-          a: { yes: ['Yes, offer openings', 'Good — they get real openings, not only a phone number.', 'offer real openings when a client looks for a time online and leaves'], no: ['Leave it to MoeGo', 'OK — only MoeGo’s text goes out.', 'leave online drop-offs to MoeGo’s text'] }
-        } },
+        { key: 'when', label: 'When', options: [['due', 'On the due date'], ['early', '3 days before']] },
+        { key: 'offer', label: 'Openings to offer', options: [['usual', 'Their usual groomer first'], ['any', 'Any opening']] },
+        { key: 'late', label: 'Regulars already past their usual time', options: [['yes', 'Contact them too'], ['no', 'Leave them for now']], live: () => (N.overdueReach ? `On December 14: ${N.overdueReach} I can text or email` : '') },
+        { key: 'lost', label: 'A client looks for a time online and leaves', options: [['yes', 'Text them real openings'], ['no', 'Leave it to MoeGo’s text']], live: () => (K.lostClients ? `Past year: ${K.lostClients} times, by existing clients` : '') },
         { label: 'Always', fixed: 'Asks 2 or 3 people for the same opening, the first yes gets it · A client who fits both Win back and Rebooking hears only from Rebooking' }
       ],
-      chat: {
-        plan: (parts, walked) => `${walked ? 'When a dog is due I’ll:' : 'Here’s what I’ll do when a dog is due:'} ${parts.join(' · ')}.`,
-        on: 'The first reminders go out today.',
-        rule: ['Skip dogs over 80 lb', 'skip dogs over 80 lb']
-      },
       message: {
         label: o => `Text, ${dueSay(o)}`,
         who: 'Paul T. · Otis',
@@ -2731,23 +2600,12 @@
       result: `${N.week.called} contacted · ${N.week.winBooked} booked`,
       week: { bookings: N.week.winBooked, revenue: N.week.winBooked * N.avgVisit },
       settings: [
-        { key: 'lapsed', label: 'How far back to go', options: [['all', 'Up to 18 months away'], ['year', 'Under a year away']], live: () => { const n = reachCount(optsOf(flowById('winback'))); return n ? `Now: ${n} lapsed clients I can contact` : ''; }, ask: {
-          q: 'A client counts as lapsed after twice their own usual gap. How far back should I go?',
-          a: { all: ['Up to 18 months', `Got it — up to 18 months. I can contact ${N.lapsedReach} of them.`, 'contact clients who lapsed up to 18 months ago'], year: ['Under a year', `Got it — under a year. I can contact ${N.lapsedReachYear} of them.`, 'contact clients who lapsed less than a year ago'] }
-        } },
-        { key: 'pace', num: true, label: 'New people a day', options: [['8', '8'], ['15', '15'], ['0', 'No limit']], ask: {
-          q: 'How many new people may I contact a day? Pick one, or type any number.',
-          a: { 8: ['8 a day', 'OK — up to 8 a weekday.'], 15: ['15 a day', 'OK — up to 15 a weekday.'], 0: ['No limit', 'OK — no limit.'] }, sum: v => (v ? `up to ${v} new people a weekday` : 'no limit on new people a day')
-        } },
+        { key: 'lapsed', label: 'How far back to go', options: [['all', 'Up to 18 months away'], ['year', 'Under a year away']], live: () => { const n = reachCount(optsOf(flowById('winback'))); return n ? `Now: ${n} lapsed clients I can contact` : ''; } },
+        { key: 'pace', num: true, label: 'New people a day', options: [['8', '8'], ['15', '15'], ['0', 'No limit']] },
         { key: 'order', label: 'Who to call first', options: [['often', 'Came most often'], ['longest', 'Longest since last visit']] },      // the order only: everyone on the list still gets a call
         { key: 'noanswer', label: 'If they don’t pick up', options: [['vm', 'Voicemail, then text'], ['text', 'Text only']] },
         { label: 'Always', fixed: 'Asks 2 or 3 people for the same opening, the first yes gets it · A client who fits both Win back and Rebooking hears only from Rebooking' }
       ],
-      chat: {
-        plan: (parts, walked) => `${walked ? 'To win clients back I’ll:' : 'Here’s what I’ll do to win clients back:'} ${parts.join(' · ')}.`,
-        on: 'The first calls go out today.',
-        rule: ['Skip clients with only 2 visits', 'skip clients with only 2 visits']
-      },
       message: {
         label: 'Call opening',
         who: 'Alicia W. · Milo',
@@ -2784,21 +2642,10 @@
       score: { done: 'Joined', unit: 'joined', week: N.week.joined },
       result: `${N.week.regulars} invited · ${N.week.joined} joined`,
       settings: [
-        { key: 'after', label: 'Who to invite', options: [['clock', 'Clients who come like clockwork'], ['reg', 'Every regular']], live: () => (N.clockReach ? `On December 14: ${N.clockReach} clockwork clients I can contact` : ''), ask: {
-          q: 'Who should I invite to a standing schedule: only clients who already come like clockwork, or every regular?',
-          a: { clock: ['Clockwork clients', 'Got it — only the ones whose visits are evenly spaced.', 'invite clients who come like clockwork'], reg: ['Every regular', 'OK — every regular.', 'invite every regular'] }
-        } },
-        { key: 'offer', label: 'Schedule to offer', options: [['own', 'Their own usual gap'], ['6', 'Every 6 weeks'], ['4', 'Every 4 weeks']], ask: {
-          q: 'And what should I offer them?',
-          a: { own: ['Their usual gap', 'Good — the same gap they already keep.', 'offer a standing spot at their own usual gap'], 6: ['Every 6 weeks', 'OK — a standing 6-week spot.', 'offer a standing 6-week spot'], 4: ['Every 4 weeks', 'OK — a standing 4-week spot.', 'offer a standing 4-week spot'] }
-        } },
+        { key: 'after', label: 'Who to invite', options: [['clock', 'Clients who come like clockwork'], ['reg', 'Every regular']], live: () => (N.clockReach ? `On December 14: ${N.clockReach} clockwork clients I can contact` : '') },
+        { key: 'offer', label: 'Schedule to offer', options: [['own', 'Their own usual gap'], ['6', 'Every 6 weeks'], ['4', 'Every 4 weeks']] },
         { label: 'Always', fixed: 'I start with those who already fit. After that, each new one after a visit' }
       ],
-      chat: {
-        plan: (parts, walked) => `${walked ? 'For your regulars I’ll:' : 'Here’s what I’ll do for your regulars:'} ${parts.join(' · ')}.`,
-        on: 'The first invites go out this week.',
-        rule: ['Skip dogs over 80 lb', 'skip dogs over 80 lb']
-      },
       cards: [
         { name: 'Who', cond: o => `${o.after === 'clock' ? 'Comes like clockwork' : 'A regular'}, no recurring schedule`, stat: { n: N.clockReach, label: 'ready to invite', backlog: true } },
         { name: o => (o.wait === undefined ? `Day ${o.c1day}` : sinceSay(o.wait)), cond: o => `After a visit · ${BY_NAME[o.c1by]}${stepTail(o, 1)}`, here: 31 },
@@ -2860,7 +2707,6 @@
       { key: 'full', label: 'Their usual groomer is full that day', options: [['day', 'Offer another light day'], ['groomer', 'Offer another groomer']] },
       { label: 'Always', fixed: `One new ask per client every ${FILL_N.once} days · offers their usual groomer first · only clients who can get marketing texts or email · skips anyone your mass texts reached this week` }
     ],
-    chat: { rule: ['Skip anyone who came in the last 3 weeks'] },
     cards: [
       { name: 'A light day', cond: o => `Every morning · ${whoSay(FILL, state.tasks.fill.who || {}, 2) === 'Any day with room' ? 'any day in the next 7' : whoSay(FILL, state.tasks.fill.who, 2)} · ${o.light === '1' ? 'under half booked' : '5 or more openings'}` },
       { name: 'Who', cond: o => `${o.who === 'due' ? 'Clients due this week' : 'Clients due or overdue'}, who can get marketing texts or email` },
@@ -2872,7 +2718,7 @@
       who: 'Faye M. · Olive',
       text: o => `“Good morning, Faye! We wanted to reach out personally: we have openings on ${FILL_N.day.name}, ${FILL_N.day.date.replace('Dec', 'December')}, right after Christmas, and Olive is about due for her next groom. Vlad can see her at 9:30 AM or 11:00 AM.${offerSay(o, 1)} Reply with the time that works and it’s yours, or STOP to opt out.”`
     },
-    next: { on: 'On · starts today', chat: 'is on. I’ll check the days ahead each morning, starting today.' }
+    next: { on: 'On · starts today' }
   };
 
   /* ── HOLIDAY GREETINGS — the task proposed at the end of the Week 1 report (same mechanics as FILL; not in FLOWS).
@@ -2905,7 +2751,6 @@
       { label: 'Always', fixed: `An offer is good for ${HOLI_N.goodDays} days · one per client · only clients who can get marketing texts · I answer the replies, so they don’t pile up for your team · skips anyone your mass texts reached that week` }
     ],
     defaults: () => ({ when: '2', who: 'regulars', ...Object.fromEntries(HOLIDAYS.map(h => [h.key, `${h.off}`])) }),
-    chat: { rule: ['No offer for clients who came in the last 2 weeks'] },
     cards: [
       { name: 'A holiday', cond: o => (o.when === '0' ? 'The morning of a holiday' : `${o.when === '1' ? 'The day' : days(Number(o.when))} before a holiday`) },
       { name: 'Greeting in your words', cond: o => `${BY_NAME[o.c1by]} · ${o.who === 'regulars' ? 'regulars I can contact' : 'clients on a recurring schedule'}${stepTail(o, 1)}` },
@@ -2921,7 +2766,6 @@
       week: o => `<b>${HOLIDAYS[0].name} is ${HOLIDAYS[0].day}.</b> I’d greet ${o.who === 'regulars' ? 'your' : 'the'} <b>${holiReach(o).toLocaleString('en-US')}</b> ${o.who === 'regulars' ? 'regulars' : 'clients on a recurring schedule'} ${o.when === '0' ? 'that morning' : `on ${HOLI_SEND[o.when] || holiGo(HOLIDAYS[0], o)}`}${o.xmas === '0' ? '' : `, with <b>$${o.xmas} off</b> a visit booked by Jan 8`}. ${o.xmas === '0' ? `It carries no offer, so it’s a greeting only. Add one for any holiday.` : 'You set the offer for each holiday.'}`,
       on: o => `On · first one ${HOLI_SEND[o.when] && holiPicks(o)[0].key === 'xmas' ? HOLI_SEND[o.when] : holiGo(holiPicks(o)[0], o)}`,
       onLine: o => `${holiPicks(o).slice(0, 2).map(h => `${h.name}: ${holiOffer(o, h)}`).join(' · then ')}.`,
-      chat: 'is on. You can change the offer for any holiday in its settings.'
     }
   };
   // The two tasks outside FLOWS, then what the report's ending proposes, and its words.
@@ -2991,11 +2835,11 @@
     email: mailed(`${pet} is booked`, `Hi ${first}, we’ll see ${pet} ${at}. Need to change it? Just reply to this email.`) });
   const STEP_MSGS = {
     lead: {
-      1: o => (o.first === 'call' ? [['Text, if they don’t pick up', `Hi Maddie, it’s the AI assistant at ${BIZ.name}. Sorry I missed you. ${o.with === 'room' ? 'We have an opening Thursday at 10:30 AM for Waffles.' : 'Which day suits you and Waffles best?'}${offerSay(o, 1, ' your first full groom')} ${leadClose(o, ', or STOP to opt out')}`]] : []),
+      1: o => (o.first === 'call' ? [['Text, if they don’t pick up', `Hi Maddie, it’s ${BIZ.name}. Sorry I missed you. ${o.with === 'room' ? 'We have an opening Thursday at 10:30 AM for Waffles.' : 'Which day suits you and Waffles best?'}${offerSay(o, 1, ' your first full groom')} ${leadClose(o, ', or STOP to opt out')}`]] : []),
     },
     review: {
       1: o => (o.c1by === 'text' ? [] : pickBy(o.c1by, askSay(o), {
-        call: `Hi Priya, it’s the AI assistant at ${BIZ.name}. How did we do with Nala ${askDay(o)}? Just give me a number, from 1, not good, to 5, great.`,
+        call: `Hi Priya, it’s ${BIZ.name}. How did we do with Nala ${askDay(o)}? Just give me a number, from 1, not good, to 5, great.`,
         email: mailed('How did we do with Nala?', `Hi Priya, hope Nala is loving her fresh groom. How did we do? Reply with a number from 1 (not good) to 5 (great).`) })),
       2: o => pickBy(o.c2by, 'after 4 or 5 stars', {
         text: `Thank you, Priya! Would you share that on ${o.site}? It really helps a small business like ours: ${LINK.replace('Booking', 'Review')}`,
@@ -3007,7 +2851,7 @@
     },
     rebook: {
       1: o => (o.c1by === 'text' ? [] : pickBy(o.c1by, dueSay(o), {
-        call: `Hi Paul, it’s the AI assistant at ${BIZ.name}. Otis is due for a groom. ${o.offer === 'usual' ? 'Vlad has openings Thursday at 3:00 PM and Monday at 4:30 PM' : 'We have openings Wednesday at 4:30 PM and Thursday at 3:00 PM'}.${offerSay(o, 1)} Does one of those work?`,
+        call: `Hi Paul, it’s ${BIZ.name}. Otis is due for a groom. ${o.offer === 'usual' ? 'Vlad has openings Thursday at 3:00 PM and Monday at 4:30 PM' : 'We have openings Wednesday at 4:30 PM and Thursday at 3:00 PM'}.${offerSay(o, 1)} Does one of those work?`,
         email: mailed('Otis is due for a groom', `Hi Paul, ${o.offer === 'usual' ? 'Vlad has openings Thursday at 3:00 PM and Monday at 4:30 PM' : 'we have openings Wednesday at 4:30 PM and Thursday at 3:00 PM'}.${offerSay(o, 1)} Pick a time here: ${LINK}`) }))
     },
     winback: {
@@ -3015,19 +2859,19 @@
         ...(o.noanswer === 'vm' ? [['Voicemail, if they don’t pick up', `Hi Alicia, this is ${BIZ.name}’s virtual assistant calling about Milo. Vlad has an opening this week. I’ll text you the details, no need to call back.`]] : []),
         [`Text, ${o.c2when === 'now' ? 'right after' : 'later that day'}${o.noanswer === 'vm' ? '' : ', if they don’t pick up'}`, `Hi Alicia, it’s ${BIZ.name}. ${o.noanswer === 'vm' ? 'I just left you a voicemail' : 'I just tried to call you'}. Vlad has an opening this week for Milo.${offerSay(o, 1)} Reply YES and I’ll book it, or STOP to opt out.`]
       ] : pickBy(o.c1by, '', {
-        text: `Hi Alicia, it’s the AI assistant at ${BIZ.name}. It’s been a little while, and Vlad has a few openings this week. Is Milo ready for a freshen-up?${offerSay(o, 1)} Reply YES and I’ll send times, or STOP to opt out.`,
+        text: `Hi Alicia, it’s ${BIZ.name}. It’s been a little while, and Vlad has a few openings this week. Is Milo ready for a freshen-up?${offerSay(o, 1)} Reply YES and I’ll send times, or STOP to opt out.`,
         email: mailed('Is Milo ready for a freshen-up?', `Hi Alicia, it’s been a little while, and Vlad has a few openings this week.${offerSay(o, 1)} Pick a time here: ${LINK}`) })),
       3: o => confirmMsg(o, 3, 'Alicia', 'Milo', 'Monday at 4:30 PM')
     },
     recurring: {
       1: o => (o.c1by === 'text' ? [] : pickBy(o.c1by, visitSay(o), {
-        call: `Hi Claudia, it’s the AI assistant at ${BIZ.name}. Would you like a standing spot for Remy every ${weeksOf(o)} weeks with Vlad?${offerSay(o, 1)} You can skip or cancel any time.`,
+        call: `Hi Claudia, it’s ${BIZ.name}. Would you like a standing spot for Remy every ${weeksOf(o)} weeks with Vlad?${offerSay(o, 1)} You can skip or cancel any time.`,
         email: mailed('A standing spot for Remy', `Hi Claudia, would you like a standing spot every ${weeksOf(o)} weeks with Vlad? Same groomer, same day of the week, and you can skip or cancel any time.${offerSay(o, 1)} Reply YES and I’ll set it up.`) }))
     },
     fill: {
       1: o => pickBy(o.c1by, '', {
         text: FILL.message.text(o),
-        call: `Hi Faye, it’s the AI assistant at ${BIZ.name}. We have openings this ${FILL_N.day.name}, and Olive is about due. Would 9:30 AM or 11:00 AM work?${offerSay(o, 1)}`,
+        call: `Hi Faye, it’s ${BIZ.name}. We have openings this ${FILL_N.day.name}, and Olive is about due. Would 9:30 AM or 11:00 AM work?${offerSay(o, 1)}`,
         email: mailed(`A spot for Olive this ${FILL_N.day.name}`, `Hi Faye, Vlad can see Olive at 9:30 AM or 11:00 AM.${offerSay(o, 1)} Reply with the time that works and it’s yours.`) }),
       3: o => confirmMsg(o, 3, 'Faye', 'Olive', `${FILL_N.day.name} at 9:30 AM`)
     },
@@ -3057,7 +2901,7 @@
   //             rule: the decision as Memory keeps it, log: what the history gets [label, the text that went out?] }
   const NEEDS = {
     price: {      // an exception: a regular is due and asks for Saturday. Real: Saturday, Dec 19 has 30 booked and a full Saturday is about 31. Made up: everything else
-      task: 'rebook', who: 'hannah', week: 0, chat: '<b>Hannah L.</b> needs you — she wants Saturday with Vlad, and Vlad is full.',
+      task: 'rebook', who: 'hannah', week: 0,
       q: 'Vlad is full on Saturday. Fit her in?',
       facts: ['A regular: 17 visits, <b>due yesterday</b>', 'Saturday has <b>one opening left</b>, with another groomer'],
       ask: 'It means one more visit on a full day. Whatever you decide, I’ll do the same for the next regular like her.',
@@ -3074,7 +2918,7 @@
       ]
     },
     offer: {      // money. Made up: that lapsed clients asked for a deal on the phone
-      task: 'winback', who: 'offer', week: 0, chat: '<b>A question about money</b> — two lapsed clients asked for a deal to come back.',
+      task: 'winback', who: 'offer', week: 0,
       q: 'Offer $10 off to lapsed clients who ask?',
       facts: ['Two lapsed clients <b>asked for a deal</b> on the phone', 'No offer goes out <b>unless you say so</b>'],
       ask: 'I told both of them I’d ask you. Whatever you decide, I’ll do the same for the next one who asks.',
@@ -3461,54 +3305,6 @@
   };
   const QUICK_RULES = ['Text first, then call', 'Keep it short and direct', 'Always offer the client’s usual groomer first'];
 
-  // Preset questions. show() = when the chip is offered; week 0 has no weekly report yet.
-  const ASKS = {
-    off: {
-      show: () => false, q: 'Can I turn this off anytime?',
-      a: '<span>Yes. Each task has its own switch, and you can change its settings anytime.</span>',
-      goto: ['autopilot', 'Open Autopilot']
-    },
-    setup: {
-      show: () => state.week === 0 && onCount() === 0,
-      q: 'What happens when I turn on Autopilot?',
-      a: '<span>Each task starts today and then runs every day. <strong>Nothing is sent for a task until you turn it on</strong>, and you can change or pause it anytime. A week from now you get your first weekly report.</span>',
-      goto: ['dashboard', 'Open the dashboard']
-    },
-    running: {
-      show: () => state.week === 0 && onCount() > 0,
-      q: 'What’s running right now?',
-      a: () => {
-        const on = DAILY.filter(f => state.tasks[f.id].on).length;
-        if (!on) return '<span>Nothing is running right now. Turn a task on and it starts today.</span>';
-        const last = state.sim.last;
-        const t = state.sim.totals;
-        return `<span><strong>${on} of ${DAILY.length} Autopilot tasks ${on === 1 ? 'is' : 'are'} running</strong>. ${last
-          ? `Latest: ${fmtHM(last.t)} · ${flowById(last.task).name} · ${last.person.owner} · ${last.what}.`
-          : 'The first contacts are about to go out.'} Since you turned on Autopilot: ${t.bookings} ${t.bookings === 1 ? 'booking' : 'bookings'}, ${money(t.revenue)} and ${t.ratings} ${t.ratings === 1 ? 'rating' : 'ratings'}.</span>`;
-      },
-      goto: ['dashboard', 'Open the dashboard']
-    },
-    week: {
-      show: () => state.week === 1,
-      q: 'What did Autopilot do this week?',
-      a: () => {
-        const t = weekTotals();
-        if (!t.count) return '<span>Autopilot wasn’t on this week, so there’s nothing to report yet. Turn a task on and it starts today.</span>';
-        const parts = [];
-        if (t.bookings) parts.push(`<strong>${t.bookings} ${t.bookings === 1 ? 'booking' : 'bookings'}</strong> and <strong>${money(t.revenue)}</strong> added to your calendar`);
-        if (t.ratings) parts.push(`${t.ratings} client ratings`);
-        return `<span>${cap(parts.join(', plus '))}.${state.tasks.rebook.ran ? ' The biggest share came from clients who were due.' : ''} The weekly report is at the top of your dashboard.</span>`;
-      },
-      goto: ['dashboard', 'Open the dashboard']
-    },
-    protect: {
-      show: () => true,
-      q: 'Who will you never contact?',
-      a: `<span><strong>Two groups</strong>: ${PROTECTED_REASONS.join(', and ')}. For everyone else, contacts are usually ${days(GAPS.other)} apart. You can set any time for each step. I stop after ${GAPS.most} with no reply.</span>`,
-      goto: ['autopilot', 'Open Autopilot']
-    }
-  };
-
   /* ═══════════════════════════════════════════════════
      TASK DATA — sample clients and event scripts for the task detail (see TASK DETAIL).
      One entry per task: TASK_DATA[id] = { fresh, running }, each a data set
@@ -3588,7 +3384,7 @@
   // A second contact, the way its step is set
   const second = (id, n, p, line, text) => () => ({
     text: say('text', 'Texted again', 'grey', out(text)),
-    call: say('call', 'Called again, no answer · left voicemail', 'grey', vm(`Hi ${p.first}, it’s the AI assistant at ${BIZ.name} again. ${line}`)),
+    call: say('call', 'Called again, no answer · left voicemail', 'grey', vm(`Hi ${p.first}, it’s ${BIZ.name} again. ${line}`)),
     email: say('email', 'Emailed', 'grey', mail(`About ${p.pet}`, `Hi ${p.first}, ${line[0].toLowerCase() + line.slice(1)}`)) })[wayOn(id, n)];
 
   /* A call as a transcript, in the client drawer (history body part ['rec', id]).
@@ -3657,8 +3453,8 @@
     const troy = c('Troy N.', 'Sunny', 'Golden Retriever', 'Alyssa', { ask: form, came: 'Monday 11:15 AM' });
     const marcus = c('Marcus T.', 'Bear', 'Bernese Mountain Dog · 115 lb', 'Alyssa', { ask: form, came: 'Monday 12:18 PM' });
 
-    const firstText = (p, slot, called) => `Hi ${p.first}, it’s the AI assistant at ${BIZ.name}. Thanks for reaching out about a groom for ${p.pet}. ${called ? 'I just tried calling. ' : ''}We have an opening ${slot}. Pick a time here: ${LINK}`;
-    const voicemail = p => vm(`Hi ${p.first}, this is the AI assistant at ${BIZ.name}, calling back about a groom for ${p.pet}. I’ll text you our next openings so you can pick a time.`);
+    const firstText = (p, slot, called) => `Hi ${p.first}, it’s ${BIZ.name}. Thanks for reaching out about a groom for ${p.pet}. ${called ? 'I just tried calling. ' : ''}We have an opening ${slot}. Pick a time here: ${LINK}`;
+    const voicemail = p => vm(`Hi ${p.first}, this is ${BIZ.name}, calling back about a groom for ${p.pet}. I’ll text you our next openings so you can pick a time.`);
     // First contact follows the task's "First contact" setting.
     const first = (p, slot) => o => (o.first === 'call'
       ? say('call', 'Called, no answer · left voicemail + text', 'grey', voicemail(p), out(firstText(p, slot, true)))
@@ -3669,7 +3465,7 @@
     const on7 = () => !!weekStep();
     const day7 = (p, day) => () => ({
       text: say('text', 'Texted again', 'grey', out(`Hi ${p.first}, it’s ${BIZ.name} again. Still looking for a groomer for ${p.pet}? ${p.groomer} has an opening ${day}. Pick a time here: ${LINK} Reply STOP to opt out.`)),
-      call: say('call', 'Called again, no answer · left voicemail', 'grey', vm(`Hi ${p.first}, it’s the AI assistant at ${BIZ.name} again. ${p.groomer} has an opening ${day}, if ${p.pet} still needs a groom.`)),
+      call: say('call', 'Called again, no answer · left voicemail', 'grey', vm(`Hi ${p.first}, it’s ${BIZ.name} again. ${p.groomer} has an opening ${day}, if ${p.pet} still needs a groom.`)),
       email: say('email', 'Emailed', 'grey', mail(`Does ${p.pet} still need a groom?`, `Hi ${p.first}, ${p.groomer} has an opening ${day}. Pick a time here: ${LINK}`))
     })[(weekStep() || { n: { o: { first: 'text' } } }).n.o.first];
     const day30 = p => say('email', 'Emailed', 'grey', mail(`A first groom for ${p.pet}?`, `Hi ${p.first}, you asked us about grooming for ${p.pet} a few weeks ago. We’re open seven days a week, and you can have the same groomer every visit. When you’re ready, pick a time here: ${LINK}`));
@@ -3700,10 +3496,10 @@
       : say('text', 'Replied · booked Thu 8:30 AM with Alyssa', 'green', out(firstText(ryan, 'Thursday at 8:30 AM with Alyssa', false)), inn('Thursday 8:30 works.'), out(ryanText)));
     // Right after the task is turned on, two leads pick up (CALL_REC.becca, .omar). With another first contact they get that instead.
     const beccaCall = o => (o.first === 'call'
-      ? say('call', 'Called · answered · likes Sun 1:00 PM, will confirm', 'green', notes('1 min 12 sec · picked up on the first call', 'Full groom for Archie · Sunday 1:00 PM with Zoe', 'Checking with her husband, confirms by tomorrow'), ['rec', 'becca'], out(`Hi Becca, it’s the AI assistant at ${BIZ.name}. Sunday at 1:00 PM with Zoe is open for Archie. Confirm it here: ${LINK}`))
+      ? say('call', 'Called · answered · likes Sun 1:00 PM, will confirm', 'green', notes('1 min 12 sec · picked up on the first call', 'Full groom for Archie · Sunday 1:00 PM with Zoe', 'Checking with her husband, confirms by tomorrow'), ['rec', 'becca'], out(`Hi Becca, it’s ${BIZ.name}. Sunday at 1:00 PM with Zoe is open for Archie. Confirm it here: ${LINK}`))
       : first(becca, 'Sunday at 1:00 PM')(o));
     const omarCall = o => (o.first === 'call'
-      ? say('call', 'Called · answered · wants to think about it', 'grey', notes('1 min 4 sec · picked up on the first call', 'Asked about the price of a full groom for Stella', 'Still comparing, asked for a text next week'), ['rec', 'omar'], out(`Hi Omar, it’s the AI assistant at ${BIZ.name}. Good talking to you about Stella. When you’re ready, pick a time here: ${LINK}`))
+      ? say('call', 'Called · answered · wants to think about it', 'grey', notes('1 min 4 sec · picked up on the first call', 'Asked about the price of a full groom for Stella', 'Still comparing, asked for a text next week'), ['rec', 'omar'], out(`Hi Omar, it’s ${BIZ.name}. Good talking to you about Stella. When you’re ready, pick a time here: ${LINK}`))
       : first(omar, 'Sunday at 3:30 PM')(o));
     const weekOn = p => ({ ...p, info: p.info.map(([k, v]) => [k, k === 'Came in' ? `Last ${v}` : v]) });
 
@@ -4219,7 +4015,7 @@
       taught: [], memToast: null,
       // The chat (see CHAT). replies = the quick replies on offer: [{ label, go, rec?, main?, quiet? }]
       //   convo = the set-up conversation in progress: { id, asked: { key: true }, at: key | 'rules' | 'sum', rules }
-      chat: { open: false, unread: 0, msgs: [], typing: false, replies: [], convo: null, talk: null },      // talk = the rule conversation in progress: { a: { step key: answer } }
+      build: null,              // the new Autopilot being set up: { id }
       anim: null,               // keys (space-separated) of the elements that animate on the next render only
     };
   }
@@ -4335,7 +4131,7 @@
   function openSetup(enter) {
     clearTimers();
     state.phase = 'ready'; state.nav = 'dashboard'; state.flowOpen = null;
-    chatNote(CHAT_NOTE.welcome, true); carryAdded(state, 2);
+    carryAdded(state, 2);
     if (enter) state.anim = 'setupin';
     render();
   }
@@ -4388,17 +4184,15 @@
   // The chat is reset to what it would say at that step, and is always folded.
   function jumpToStep(step) {
     clearTimers();
-    chatReset();
     const before = state, picked = state.decided;
     const mine = step >= 1 ? state.taught.filter(x => x.custom || x.mine) : [];      // the rule that was talked through stays until the demo is restarted (step 0)
     if (step <= 0) { fillReset(); ideaReset(); laterOnes = []; state = makeState('welcome'); }
     else if (step === 1) state = makeState('findings');
     else {
       state = makeState('ready');
-      chatNote(CHAT_NOTE.welcome, step === 2);
-      if (step >= 3) { presetTasks(step >= 4); chatNote(CHAT_NOTE.allOn); }
+      if (step >= 3) presetTasks(step >= 4);
       if (step === 3) { state.mid = true; skipTo(T_MID); midExtra(); }
-      if (step >= 4) { state.week = 1; state.sim = weekSim(); weekNeeds(picked); chatNote(weekNote(), step === 4); }
+      if (step >= 4) { state.week = 1; state.sim = weekSim(); weekNeeds(picked); }
       if (step === 4) { state.reportIntro = true; state.anim = 'week'; }
     }
     if (step >= 1) carryAdded(before, step);
@@ -4413,163 +4207,13 @@
     return state.mid ? 3 : 2;            // Midweek is reached by a jump, like Week 1; until then the Dashboard is still the Monday of set-up
   }
 
-  /* ═══════════════════════════════════════════════════
-     CHAT — the Growth Agent chat on the right of the main pages, and the set-up conversations that run in it.
-
-     The conversations are scripted, and one engine plays them all. Everything it says comes from the task's own data
-     (FLOWS[*].settings[*].ask and FLOWS[*].chat), so a task with settings needs no code of its own:
-       startConvo(id)   opens the chat and the settings panel and offers "Walk me through it" / defaults
-       convoNext()      asks the next setting that has an `ask` and was not answered yet (in the chat or on the panel),
-                        then "Anything else I should know?", then the summary
-       convoSum()       the summary (planOf) with the button that turns the task on
-     The settings panel and the chat are two ways into the same settings: setOpt() is the only place that changes one.
-
-     WHO SPEAKS WHERE. What he clicks or types in a panel or on a page is confirmed there (the green line with Undo, the block that lights up, the
-     status tag) and never in the chat: no message, no unread count, and the chat does not open. The agent writes here only when he types
-     here or presses a button here, plus: the one opening message of a set-up or a new Autopilot, "That's all five", the weekly report, and a question only he can decide.
-
-     state.chat lives in the state; the messages are typed out by one queue (chatSay) with its own timers, so neither
-     the page's timers nor Speed up change the rhythm of the chat.
-     ═══════════════════════════════════════════════════ */
-  const TASK_CHAT = { go: 'Turn on', defaults: 'Set with defaults', no: 'Not now' };
-  const chatOf = f => ({ ...TASK_CHAT, ...f.chat });
-  // What the chat already says when a step is reached without the conversation (the demo dock, the first visit).
-  const CHAT_NOTE = {
-    welcome: 'Pick a task and I’ll walk you through setting it up.',
-    allOn: 'Autopilot is on — New lead follow-up is running. Your first weekly report comes in a week.',
-    week: 'Your weekly report is ready.'
-  };
-  // Week 1 arrives: the report and whatever is waiting for the owner.
-  const weekNote = () => CHAT_NOTE.week;
-  const CHAT_TYPE_MS = [400, 700];      // an agent message is "typed" for this long, by its length
-
-  let chatTimer = null;         // the message being typed
-  let chatQueue = [];
-  function chatReset() { clearTimeout(chatTimer); chatTimer = null; chatQueue = []; }
-
-  // The agent says something: typing dots first, then the bubble. replies (optional) replace the quick replies on offer.
-  function chatSay(html, replies, then) { chatQueue.push({ html, replies, then }); chatPump(); }
-  // A message of the conversation in progress (a set-up, or a new Autopilot being built). It is dropped if that ends before it is typed.
-  // live = its text again: it keeps up with what he changes in the panel until the conversation is over
-  const talkNow = () => state.chat.convo || state.chat.build || null;
-  function talkSay(html, replies, live) { chatQueue.push({ html, replies, live, own: talkNow() }); chatPump(); }
-  function talkPrune() {      // call it when a conversation ends without a word
-    const dead = m => !!m.own && m.own !== talkNow();
-    if (!chatQueue.some(dead)) return;
-    if (dead(chatQueue[0])) { clearTimeout(chatTimer); chatTimer = null; }
-    chatQueue = chatQueue.filter(m => !dead(m)); state.chat.typing = chatQueue.length > 0;
-    chatPump();
-  }
-  /* What he settled in the panel while the conversation waits: the settings that differ from when it began. It skips those questions. One that was
-     already asked keeps its place, and its answers make room for Continue. */
-  const talkBase = f => JSON.parse(JSON.stringify({ o: apT(f).opts, w: apT(f).who || {}, n: silentLine(f).length }));
-  function settled(own, key) {
-    const f = own && flowById(own.id);
-    if (!f || !own.base) return false;
-    const a = own.base, b = talkBase(f), diff = k => JSON.stringify([a.o[k], a.w[k]]) !== JSON.stringify([b.o[k], b.w[k]]);
-    return key === 'tries' ? a.n !== b.n : key === 'offer' && baseOf(f) === 'holiday' ? HOLIDAYS.some(h => diff(h.key)) : diff(key);
-  }
-  function talkSync() {
-    const c = state.chat, own = talkNow();
-    c.msgs.forEach(m => { if (m.live && m.own === own) m.html = m.live(); });
-    if (own && c.replies.some(x => x.ask && settled(own, x.ask))) c.replies = [{ label: 'Continue', main: true, go: () => (c.convo ? convoNext() : buildNext()) }];
-  }
-  function chatPump() {
-    if (chatTimer !== null || !chatQueue.length) return;
-    state.chat.typing = true;
-    renderChat();
-    const length = chatQueue[0].html.replace(/<[^>]+>/g, '').length;
-    chatTimer = setTimeout(() => {
-      chatTimer = null;
-      const m = chatQueue.shift();
-      const c = state.chat;
-      c.msgs.push({ me: false, html: m.html, live: m.live, own: m.own });
-      c.typing = chatQueue.length > 0;
-      if (m.replies) c.replies = m.replies;
-      if (!c.open) c.unread++;
-      renderChat();
-      if (m.then) m.then();
-      chatPump();
-    }, Math.min(CHAT_TYPE_MS[1], CHAT_TYPE_MS[0] + length * 2));
-  }
-  // A message that is simply there (no typing): the chat's state at a step.
-  function chatNote(html, unread = false) { state.chat.msgs.push({ me: false, html }); state.chat.unread = unread ? 1 : 0; }
-  // The owner's bubble. Whatever they typed is escaped.
-  const chatMe = text => { state.chat.msgs.push({ me: true, html: esc(text) }); };
-  function openChat() { state.chat.open = true; state.chat.unread = 0; }
-
   /* What the owner taught: settings they chose and rules in their own words. */
   const rulesOf = id => state.taught.filter(x => x.text !== undefined && (x.task === id || (x.custom && x.custom.tasks.includes(id))));
   const addRule = (text, task, sum) => { state.taught.unshift({ task, text, sum, mine: true }); };
-  // Memory's own box (and a rule typed in the chat outside a set-up): two of them change the defaults for every call and text.
-  // Returns a safe HTML confirmation.
-  function applyRule(raw) {
-    const text = raw.trim();
-    if (!text) return '';
-    const lower = text.toLowerCase();
-    if (/text first|sms first/.test(lower)) { state.channel = 'text'; return 'Saved. I’ll text first, then call.'; }
-    if (/call first/.test(lower)) { state.channel = 'call'; return 'Saved. I’ll call first, then text.'; }
-    if (/short|direct/.test(lower)) { state.tone = 'direct'; return 'Saved. I’ll keep it short and direct.'; }
-    if (/warm|friendly/.test(lower)) { state.tone = 'warm'; return 'Saved. I’ll keep a warm tone.'; }
-    addRule(text, null);
-    return `Saved: “${esc(text)}”`;
-  }
-
   /* RULE TALK — a rule in the owner's own words that needs talking through before it can be saved (see RULE_TALK).
      The agent asks one question at a time, the owner answers with a quick reply, the agent says the rule back as
      When → Then, and Save rule puts it under the task (its detail on the Autopilot page, its Extra rules) and in Memory. */
   const customRule = () => state.taught.find(x => x.custom);
-  // The rule as the answers make it: its parts for the summary and the rule card, and one sentence for the lists.
-  function ruleFrom(a) {
-    const R = RULE_TALK;
-    const tasks = a.tasks === 'all' ? [R.task, ...R.also] : [R.task];
-    const names = a.tasks === 'all' ? 'Win back, Rebooking and Recurring invite' : 'Win back';
-    const when = `the next 7 days are ${a.full}% or more booked (a full week is ${K.week1.full} visits)`;
-    const then = a.scope === 'new' ? `stop starting new ${names} conversations — open ones get finished` : `pause ${names} completely`;
-    const resume = a.resume === 'auto' ? 'Resumes on its own when you drop back under.' : 'I’ll ask you before I start again.';
-    return {
-      tasks, when, then, resume,
-      get active() { return weekShare() >= a.full; },
-      get status() { return `${this.active ? 'Active' : 'Not active'} right now — the next 7 days are ${weekShare()}% booked`; },
-      text: `When ${when}, ${then}. ${resume}`,
-      sum: `pause when the next 7 days are ${a.full}%+ booked`
-    };
-  }
-  function ruleTalkStart(text) {
-    openChat();
-    chatMe(text);
-    state.chat.convo = null; state.panel = null; state.memToast = null;
-    state.chat.talk = { a: {} };
-    ruleTalkAsk(0);
-  }
-  function ruleTalkAsk(i, pre = '') {
-    const talk = state.chat.talk;
-    const step = RULE_TALK.steps[i];
-    if (!step) { ruleTalkSum(pre); return; }
-    chatSay(`${pre ? `${pre} ` : ''}${step.q()}`, step.options.map(([v, label, ack], k) => ({
-      label, rec: k === 0, go: () => { talk.a[step.key] = v; ruleTalkAsk(i + 1, ack); }
-    })));
-  }
-  function ruleTalkSum(pre) {
-    const r = ruleFrom(state.chat.talk.a);
-    chatSay(`${pre} Here’s the rule as I understand it:<br><br><b>When</b> ${r.when}<br><b>Then</b> I ${r.then}. ${r.resume}<br><br>Right now it’s ${weekShare()}%, so ${r.active ? 'it applies as soon as you save it' : 'nothing changes today'}.`, [
-      { label: 'Save rule', main: true, go: ruleTalkSave },
-      { label: 'Change something', go: () => { state.chat.talk = { a: {} }; ruleTalkAsk(0, 'Sure — let’s go through it again.'); } }
-    ]);
-  }
-  function ruleTalkSave() {
-    const r = ruleFrom(state.chat.talk.a);
-    const f = flowById(RULE_TALK.task);
-    const see = `<button class="btn btn-secondary btn-sm" data-openflow="${f.id}" type="button">See it on ${f.name} →</button>`;
-    state.chat.talk = null;
-    state.taught = state.taught.filter(x => !x.custom);
-    state.taught.unshift({ task: f.id, text: r.text, sum: r.sum, custom: r });
-    state.anim = 'rule';
-    state.memToast = `<span>Rule saved — it’s on <b>${f.name}</b>.</span><button class="link" data-openflow="${f.id}" type="button">See it on ${f.name} →</button>`;
-    chatSay(`<span><b>Saved.</b> ${r.status}. I’ll tell you in your weekly report whenever it kicks in.</span>${see}`, []);
-  }
-  // Something typed in Memory's box or in the chat: the rule that needs a conversation, or null.
-  const needsTalk = text => RULE_TALK.match(text.toLowerCase());
   // A task's rules as the Autopilot page shows them, right under its head: the talked-through rule as When → Then with
   // whether it applies right now; a rule typed during set-up as it was said.
   function renderTaskRules(f) {
@@ -4588,14 +4232,6 @@
         `;
       }).join('')}
     `;
-  }
-
-  // A setting in words: "Day 7 · How: Email", "Day 7 · Offer: $20 off, good for 14 days".
-  function settingSay(f, key) {
-    const o = optsOf(f), s = f.settings.find(x => x.key === key), card = s.step === undefined ? '' : `${['Who', 'First contact', cap((BLK[baseOf(f)].start || ' ').replace(/^An? /, '')), 'Once they’re booked', 'Every Autopilot', '4–5 stars', '1–3 stars'][s.step]} · `;
-    const offer = /^c\doff/.test(key) && o[key.slice(0, 5)] !== 'none' && `${card}Offer: ${offerOf(o, s.step)}, good for ${o[`${key.slice(0, 5)}good`]} days`;
-    const is = s.num ? paceSay(paceOf(f)) : s.options.find(x => x[0] === o[key])[1];
-    return offer || (`${is} · ` === card ? `Follow-up on ${is}` : `${card}${s.label}: ${is}`);
   }
 
   // Change one setting — from a quick reply, or straight on the panel. The panel row lights up either way; a change made
@@ -4622,109 +4258,15 @@
     state.panelHl = key;
   }
 
-  // The summary sentence, from the settings as they are now plus the task's rules.
-  function planOf(f, walked) {
-    const o = optsOf(f);
-    const all = settingsOf(f);
-    const parts = all.filter(s => s.ask).map(s => (s.num ? s.ask.sum(paceOf(f)) : val(s.ask.a[o[s.key]][2], f))).filter(Boolean);
-    rulesOf(f.id).slice().reverse().forEach(r => parts.push(r.sum || `“${esc(r.text)}”`));
-    const rest = all.filter(s => !s.ask);
-    const tail = !rest.length ? '' : rest.some(s => o[s.key] !== (s.def || s.options[0][0])) || Object.keys(state.tasks[f.id].words).length || state.taught.some(x => `${x.apk}`.startsWith(`${f.id}:`)) ? ' The rest is as you set it in the panel.'
-      : ' Everything else is on my defaults — you can see them all in the panel.';
-    return chatOf(f).plan(parts, walked) + tail;
-  }
-
-  // Turn on: the chat opens, the settings panel opens, and the agent speaks first.
-  function startConvo(id) {
-    if (soon(id)) return;
-    const f = flowById(id);
-    const ch = chatOf(f);
-    openChat();
-    state.flowOpen = null; state.drawer = null;
-    state.chat.replies = [];
-    state.chat.convo = { id, asked: {}, at: null, rules: false, base: talkBase(f) };
-    if (state.panel !== id) { state.panel = id; state.panelHl = null; state.panelStep = PHONE.matches ? -1 : 0; state.panelLim = false; state.panelEdit = null; }
-    const no = { label: ch.no, quiet: true, go: () => convoQuit() };
-    talkSay(ch.intro || `Let’s set up <b>${f.name}</b>. I have a few quick questions so I do this your way — or I can go with what I’d recommend.`, [
-      { label: 'Walk me through it', go: () => convoNext() },
-      { label: ch.defaults, go: () => convoSum(false) },
-      no
-    ]);
-  }
-
-  // The panel turns to the step a question is about.
-  function convoNext(pre = '') {
-    const c = state.chat.convo;
-    const f = flowById(c.id);
-    const lead = pre ? `${pre} ` : '';
-    const s = settingsOf(f).find(x => x.ask && !c.asked[x.key] && !settled(c, x.key));
-    if (s) {
-      c.at = s.key;
-      turnToSet(f, s.key);
-      talkSay(lead + s.ask.q, s.options.map(([v], i) => ({
-        label: s.ask.a[v][0], rec: i === 0, ask: s.key,
-        go: () => { if (s.num) setPace(f, Number(v)); else setOpt(c.id, s.key, v); c.asked[s.key] = true; convoNext(s.ask.a[v][1]); }
-      })));
-    } else if (!c.rules) {
-      const [example, sum] = chatOf(f).rule;
-      c.at = 'rules';
-      talkSay(`${lead}Anything else I should know?`, [
-        { label: example, go: () => { if (!skipSaid(f, example, sum)) addRule(example, c.id, sum); convoRule(); } },
-        { label: 'That’s it', go: () => { c.rules = true; convoSum(true); } }
-      ]);
-    } else convoSum(true, pre);
-  }
-  // A rule was given as the answer to "Anything else?": on to the summary.
-  function convoRule() { state.chat.convo.rules = true; convoSum(true, 'Got it — I’ll remember that.'); }
-
-  function convoSum(walked, pre = '') {
-    const c = state.chat.convo;
-    const f = flowById(c.id);
-    const ch = chatOf(f);
-    const on = state.tasks[f.id].on;
-    const go = on ? { label: 'Done', main: true, go: () => closePanel(true) } : { label: ch.go, main: true, go: () => convoGo(c.id, true) };
-    const no = on ? [] : [{ label: ch.no, quiet: true, go: () => convoQuit() }];
-    c.at = 'sum';
-    const sum = () => `${pre ? `${pre} ` : walked ? 'Got it. ' : ''}${planOf(f, walked)}`;
-    talkSay(sum(), [
-      go,
-      { label: 'Change something', go: () => talkSay('Sure — change anything in the panel, or tell me here. I can also walk you through the questions.', [
-        { label: 'Walk me through it', go: () => { c.asked = {}; c.rules = false; c.base = talkBase(f); convoNext(); } }, go, ...no
-      ]) },
-      ...no
-    ], sum);
-  }
-
-  // The button at the end — in the chat (chat = true) or at the foot of the panel: the task is turned on. Its card lights up; the
-  // agent only speaks after the last of the five, once. In the chat the next task is on offer as a quick reply.
-  function convoGo(id, chat) {
-    state.chat.convo = null; state.chat.replies = []; talkPrune();
-    turnOn([id]);
-    if (LIVE.every(f => state.tasks[f.id].on)) {
-      if (!state.allOn) { state.allOn = true; chatSay('Autopilot is on. Your first weekly report comes in a week.', []); }
-      return;
-    }
-    const next = LIVE.find(f => !started(f));
-    if (chat && next) state.chat.replies = [
-      { label: `Next: ${next.name}`, go: () => startConvo(next.id) },
-      { label: 'Later', quiet: true, go: () => chatSay('No problem. Pick any task when you’re ready.', []) }
-    ];
-  }
-  // Not now or Done: in the chat it gets an answer, on the panel it just closes.
-  function convoQuit(chat = true) {
-    const f = flowById(state.chat.convo.id);
-    state.chat.convo = null; state.chat.replies = []; state.panel = null; talkPrune();
-    if (chat) chatSay(state.tasks[f.id].on ? 'Saved. Changes apply from the next contact.' : `No problem — <b>${f.name}</b> stays off. Turn it on whenever you’re ready.`, []);
-  }
-
+  // Turn on, at the foot of the panel.
+  function turnOnTask(id) { turnOn([id]); if (LIVE.every(f => state.tasks[f.id].on)) state.allOn = true; }
   // The settings panel on its own (Edit, Settings).
   function openPanel(id) {
     state.panel = id; state.panelHl = null; state.panelStep = PHONE.matches ? -1 : startAt(flowById(id)); state.panelLim = false; state.panelEdit = null; state.flowOpen = null; state.gone = null;
   }
-  function closePanel(chat = false) {
-    if (state.panel === 'pick' || (flowById(state.panel) && flowById(state.panel).draft)) { buildDrop(!chat); return; } /* BLOCKS */
-    const c = state.chat.convo;
-    if (c && c.id === state.panel) convoQuit(chat); else state.panel = null;
+  function closePanel() {
+    if (state.panel === 'pick' || (flowById(state.panel) && flowById(state.panel).draft)) { buildDrop(); return; } /* BLOCKS */
+    state.panel = null;
   }
 
   /* NEEDS YOU and HANDED TO YOUR TEAM — both come from the script. An event with `need` is something only the owner can
@@ -4753,7 +4295,6 @@
     if (state.decided[id] || state.needs.some(n => n.id === id)) return;
     state.needs.push({ id, did: null });
     state.needsClear = false;
-    if (skipping) chatNote(NEEDS[id].chat); else chatSay(NEEDS[id].chat);
   }
   // Week 1 (reached by a jump): both questions were decided in week 0, so nothing is waiting for the owner.
   // What the front desk taught during the week is in Memory.
@@ -4780,56 +4321,6 @@
       if (!state.needs.length) { state.needsClear = true; schedule(() => { state.needsClear = false; render(); }, NEED_CLEAR_MS); }
       render();
     }, NEED_GONE_MS);
-  }
-
-  // Something typed in the chat. During a set-up (a conversation, or just the panel) it is a rule for that task.
-  // Otherwise: a question gets its answer; anything else is a rule to remember.
-  function chatSubmit(text) {
-    const c = state.chat;
-    if (buildHear.wants(text)) { chatMe(text); buildHear(text); return; } /* BLOCKS */
-    const id = c.convo ? c.convo.id : state.panel;
-    if (c.talk) { chatMe(text); chatSay('Pick whichever option is closest — you can still change it before I save anything.'); return; }
-    const paced = id || c.replies.some(r => r.prop) ? null : paceTask(text);
-    if (!id && !paced && !leadMeant(text) && needsTalk(text)) { ruleTalkStart(text); return; }
-    chatMe(text);
-    /* BLOCKS */
-    if (paced === 'which') { chatSay('Which Autopilot is that for?', blkFlows().filter(started).map(f => ({ label: f.name, go: () => blkHear(f, text, 'steps') }))); return; }
-    const blk = id ? flowById(id) : paced || c.replies.some(r => r.prop) || leadMeant(text) ? flowById(state.apFlow) : null;
-    if (blk && blkHear(blk, text, 'steps')) return;
-    if (id && skipHear(flowById(id), text)) return;
-    if (id && blk) { blkHear(blk, text, 'rest'); return; }
-    if (id && settingsOf(flowById(id)).length) {
-      addRule(text, id);
-      if (c.convo && c.convo.at === 'rules') { c.replies = []; convoRule(); }
-      else chatSay('Got it — I’ll remember that.');
-    } else chatAsk(null, text);
-  }
-
-  // A preset question (kind) or a typed message (raw).
-  function chatAsk(kind, raw = '') {
-    const lower = raw.toLowerCase();
-    let key = kind;
-    if (!key && /\?\s*$|^(what|why|who|how|which|when|did|does|do|is|are|can|show|tell)\b/.test(lower.trim())) {
-      if (/turn .*off|switch .*off|stop it|pause/.test(lower)) key = 'off';
-      else if (/protect|never|skip|who/.test(lower)) key = 'protect';
-      else if (onCount() > 0 && /running|right now|doing now|going on/.test(lower)) key = 'running';
-      else if (state.week === 0 && /turn on|set ?up|happens|how (does|do|will) (it|this|autopilot)/.test(lower)) key = 'setup';
-      else if (/week|result|report|booking|booked|how much|how many|made|earn/.test(lower)) key = state.mid ? 'running' : 'week';
-      else { chatSay('I can’t answer that one here. Ask your MoeGo contact.', []); return; }
-    }
-    const ask = ASKS[key];
-    const open = (nav, label) => `<button class="btn btn-secondary btn-sm" data-goto="${nav}" type="button">${label}</button>`;
-    if (ask && key === 'week' && state.week === 0) {
-      // Nothing has run in week 0, so there are no results to give.
-      chatSay(onCount()
-        ? '<span>Autopilot started today, so there are no results yet. Your first weekly report comes in a week.</span>'
-        : '<span>Nothing has run yet. Turn on Autopilot and I’ll report back in a week.</span>', []);
-    } else if (ask) {
-      chatSay(`${typeof ask.a === 'function' ? ask.a() : ask.a}${state.nav === ask.goto[0] ? '' : open(...ask.goto)}`, []);
-    } else {
-      const saved = applyRule(raw);
-      chatSay(`<span>${saved.startsWith('Saved:') ? 'Got it, I’ll remember that.' : saved}</span>`, []);
-    }
   }
 
   /* ═══════════════════════════════════════════════════
@@ -5572,7 +5063,6 @@
     // The settings panel and the chat have their own containers and update part by part: a redraw of the page
     // (a live event, a timer) never rebuilds them.
     renderPanel();
-    renderChat();
 
     if (state.phase === 'welcome') renderWelcome(stage);
     else if (state.phase === 'scanning') renderScan(stage);
@@ -5786,25 +5276,6 @@
   });
   const skipOne = (f, owner, on) => skipChange(f, on ? `Got it. I skip ${owner}` : `OK. I stopped skipping ${owner}`, s => { s.picked = on ? [...s.picked, owner] : s.picked.filter(x => x !== owner); });
 
-  // In the chat, during a set-up or with the panel open: "skip…" and "don't contact…" end up in the same block.
-  const skipTalks = (f, text) => {
-    const t = text.toLowerCase().replace(/[’‘]/g, "'"), r = f && f.skip && (SKIP_VERB.test(t) || /\b(?:don'?t|do not|stop|never)\s+skip/.test(t)) ? skipRead(f, text) : null;
-    return r && r.kind !== 'how' && (r.kind !== 'unknown' || /^\W*(?:please\s+)?(?:skip|leave out|exclude)/.test(t)) ? r : null;
-  };
-  // A ready-made answer ("Don’t ask after a nail trim") is clear as it is: no question back.
-  function skipSaid(f, text, sum) { const r = skipTalks(f, text); if (r && r.kind === 'one') skipAdd(f, r.cond, sum); return !!r && ['one', 'have'].includes(r.kind); }
-  function skipHear(f, text) {
-    const r = skipTalks(f, text);
-    if (!r) return false;
-    const c = state.chat, back = c.replies, a = skipAnswer(f, r), last = c.convo && c.convo.at === 'rules';
-    const put = cond => { const ok = skipAdd(f, cond); if (last && state.chat.convo) { state.chat.convo.rules = true; convoSum(true, esc(ok)); } else chatSay(esc(ok), back); };
-    const no = { label: 'No, leave it', quiet: true, go: () => chatSay('OK, I added nothing.', back) };
-    if (r.kind === 'one') chatSay(a.html, [{ label: SKIP_SAY.go, main: true, go: () => put(r.cond) }, no]);
-    else if (a.opts && a.opts.length) chatSay(a.html, [...a.opts.map(o => ({ label: o.label, go: () => put(o) })), no]);
-    else chatSay(a.html);
-    return true;
-  }
-
   // The block on the panel. Parts, so typing in the form survives a redraw.
   function panelSkip(f, s) {
     const K = f.skip, S = SKIP_SAY, all = skipPeople(f), on = skipOn(f), gone = skipGone(f, all), picked = all.filter(x => s.picked.includes(x.owner));
@@ -5880,7 +5351,8 @@
   const BLK = {
     blank: { type: 'People', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [] },      // Start from scratch, before he says who it is for
     lead: { type: 'Leads', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
-      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Just came in']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)]] },      // one at a time, widest first. 'all' = the whole pool, three months
+      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Just came in']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, widest first. 'all' = the whole pool, three months
+      ['skip', 'Skip', [['mass', 'Got your mass text'], ['quiet', 'Texted by your team, no reply']], (x, v) => (v === 'mass' ? x.flag === 'wf' : x.note === 'Texted by your team, no reply')]] },      // SKIP FILTER: the only group that leaves people out; either one, or both
     winback: { type: 'Lapsed clients', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
       ['away', 'Last visit', [['3', 'Up to 3 months ago'], ['6', '4 to 6 months ago'], ['12', 'Longer ago']], (x, v) => x.away === v], G_REACH, G_GROOM, G_BREED, G_TAG] },
     rebook: { type: 'Clients due, nothing booked', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [G_GROOM, G_BREED, G_TAG] },
@@ -5906,16 +5378,14 @@
       quiet.length ? (quiet.length === 1 && !quiet[0].side ? 'your message' : `your message in ${quiet.length === 1 ? 'one step' : `${quiet.length} steps`}`) : ''].filter(Boolean);
   }
   function startBlank() {
-    if (isBuild()) buildDrop(true);
+    if (isBuild()) buildDrop();
     dropBlank();
     const n = state.nid = (state.nid || 0) + 1;
-    const f = { id: `new${n}`, no: n, base: 'blank', blk: true, scratch: true, draft: true, name: '', nameAt: '', aim: 'Built from scratch', find: { icon: 'plus', tone: 'slate' }, settings: [], cards: [], chat: { rule: ['Don’t quote prices by text'] }, message: { get who() { return egSay(f); } } };
+    const f = { id: `new${n}`, no: n, base: 'blank', blk: true, scratch: true, draft: true, name: '', nameAt: '', aim: 'Built from scratch', find: { icon: 'plus', tone: 'slate' }, settings: [], cards: [], message: { get who() { return egSay(f); } } };
     f.skip = { ...blkSkip('lead', () => f), on: [] };
     state.made = [...made(), f]; state.tasks[f.id] = blkTask({}, null);
     Object.assign(state, { panel: f.id, panelStep: PHONE.matches ? -1 : 0, panelHl: null, panelEdit: null, panelLim: false });
-    Object.assign(state.chat, { convo: null, talk: null, replies: [], build: null }); talkPrune();
-    if (!PHONE.matches) openChat();
-    chatSay('Nothing is filled in. Give it a name, choose who it’s for, then the first action. Nothing goes out until you turn it on.');
+    state.build = null;
   }
   function blankWho(f, b) {
     const t = apT(f), src = flowById(b);
@@ -5940,7 +5410,7 @@
     return { on: ['fill', 'holiday'].includes(base) ? ['blast'] : [], more: K[4], know: K[4].includes('upset') ? [] : ['upset'], ppl: K[0], eg: K[3], off: `I don’t contact these ${K[2]}.`, do: 'On the list', count: () => skipPeople(self()).length, unit: [K[1], K[2]], tail: ' on this list', rows: [] };
   }
   function blkTask(who, f) { return { on: false, since: null, ran: false, opts: f ? sugDefaults(baseF(f)) : {}, ...panelExtras(f || {}), who, root: null }; }
-  [FILL, HOLI].forEach(f => { f.skip = blkSkip(f.id, () => f); Object.defineProperty(f, 'draft', { get: () => !!state.chat.build && state.chat.build.id === f.id, set() {} }); });      // a draft while the chat builds it
+  [FILL, HOLI].forEach(f => { f.skip = blkSkip(f.id, () => f); Object.defineProperty(f, 'draft', { get: () => !!state.build && state.build.id === f.id, set() {} }); });      // a draft while it is being set up
   fillReset();      // now that they have a Skip list
   /* ── The people. Names, pets and which tag each one has are MADE UP. The totals are the page's own: N.week.leads this week, LEAD_AGO before that, and each task's count ── */
   const MADE_FIRST = 'Abby Adam Alan Alex Amber Andrea Angie Anna April Ashley Beth Bill Blake Brad Brandi Bruce Carla Carol Casey Chad Cindy Cody Connie Craig Dan Darla David Dawn Debbie Diane Doug Drew Ed Ellen Emily Eric Evan Faith Frank Gail Gary Gina Gloria Greg Heidi Ian Iris Jack Jamie Jan Jason Jen Jeff Jill Joe Judy Julie Karen Kate Keith Kelly Ken Kim Kyle Lance Leah Linda Lisa Lori Mark Marie Matt Megan Melissa Mike Monica Morgan Nancy Natalie Nina Norma Oscar Pam Patrick Paula Peggy Pete Phyllis Ralph Randy Renee Rita Roger Ron Rose Roy Russ Ruth Sally Scott Sean Sheila Sherry Stacy Steve Sue Susan Tammy Ted Teresa Terry Tim Todd Tony Tracy Valerie Vicki Walt Wanda Wendy Yvonne'.split(' ');
@@ -6076,7 +5546,7 @@
     if (f.blk && out.length && !isSug(flowById(b))) { const n = out.filter(x => x.st !== 'left').length, total = Number(String(flowById(b).skip.count(optsOf(f))).replace('~', '')); for (let i = n; i < total; i++) out.push({ ...madePerson(TASK_FROM[b] + 200 + i, TASK_INFO(b, i)), st: 'wait', at: null, note: 'Waiting' }); }
     return out.map((x, i) => { const m = Number((x.info.match(/(\d+) months?/) || [])[1]) || 2; return { ...x, ...(b === 'winback' ? { reach: evenly(i, K.lapsedReach[1], K.lapsedReach[0] + K.lapsedReach[1]) ? 'email' : 'text' } : {}), at: f.blk && x.st === 'wait' && x.at === b && skipWhy(flowById(b), x) ? null : x.at, away: m <= 3 ? '3' : m <= 6 ? '6' : '12', visits: x.visits || Number((x.info.match(/(\d+) visits/) || [])[1]) || 0 }; });
   }
-  const fitsWho = (b, x, who) => BLK[b].groups.every(([k, , , test]) => !(who[k] || []).length || who[k].some(v => test(x, v)));
+  const fitsWho = (b, x, who) => BLK[b].groups.every(([k, , , test]) => !(who[k] || []).length || (k === 'skip' ? !who[k].some(v => test(x, v)) : who[k].some(v => test(x, v))));
   const takenFrom = id => new Set(blkFlows().filter(f => f.id !== id && state.tasks[f.id].took && state.tasks[f.id].on).flatMap(f => state.tasks[f.id].took[id] || []));
   const skipWhy = (f, x) => { if (x.noYes) return 'can’t get messages'; const c = skipOn(f).find(y => skipFits(y, x)); return c ? c.why || lowFirst(c.label) : apT(f).skip.picked.includes(x.owner) ? 'you picked' : ''; };
   // Everyone on the list of one Autopilot, by where they are. later = partway through another one: they finish there first. theirs = another one's, and it keeps them
@@ -6122,9 +5592,9 @@
     t.fork = null; t.last = t.whoDraft = null;
     if (!t.who) t.who = {};
     if (isLead(f)) {
-      t.who = { age: ['all'] };
-      const after = step(t, b, 'text', 2), email = step(t, b, 'email', 23, { r: { same: after.id } }), text = step(t, b, 'text', 7, { r: { same: after.id }, s: email });
-      t.root = { id: 1, o, d: 0, h: 0, m: 5, r: after, s: text };
+      t.who = { age: ['all'], skip: ['mass'] };
+      const email = step(t, b, 'email', 23), text = step(t, b, 'text', 7, { s: email });      // no "Replied, not booked" line: each Text step says what a reply leads to
+      t.root = { id: 1, o, d: 0, h: 0, m: 5, r: null, s: text };
     } else if (ownOpts(f)) {
       // `first` = how the first contact goes out, under the name every step uses · `of` = the Autopilot these settings belong to
       Object.defineProperties(o, { first: { get() { return this.c1by; }, set(v) { this.c1by = v; }, configurable: true }, of: { value: f.id, configurable: true } });
@@ -6331,7 +5801,7 @@
     const by = x.n.o.first, deal = offerSay(x.n.o, 1, b === 'lead' ? ' your first full groom' : '');
     if (by === 'team') return ['Note to your team', `${p.owner} · ${pet}. ${!x.side ? 'On this list, not contacted by me yet.' : x.side === 'r' ? 'Replied, then went quiet without booking.' : 'No reply to my messages.'} Please get back to them. The history is in their file.`];
     if (by === 'email') return ['Email', mailed(T[0], `Hi ${first},\n${T[1]}${deal}${b === 'review' ? '' : ` Pick a time here: ${LINK}`}`)];
-    return by === 'call' ? ['Call opening', `Hi ${first}, it’s the AI assistant at ${BIZ.name}. ${T[1]}${deal}`] : ['Text', `Hi ${first}, it’s the AI assistant at ${BIZ.name}. ${T[1]}${deal} ${STOP_SAY}`];
+    return by === 'call' ? ['Call opening', `Hi ${first}, it’s ${BIZ.name}. ${T[1]}${deal}`] : ['Text', `Hi ${first}, it’s ${BIZ.name}. ${T[1]}${deal} ${STOP_SAY}`];
   }
 
   /* ── The flow on the left ── */
@@ -6343,7 +5813,7 @@
     return { winback: () => (o.lapsed === 'year' ? 'Away twice their usual gap, under a year' : 'Away twice their usual gap'), recurring: () => (f.blk ? '' : o.after === 'reg' ? 'Every regular' : 'Comes like clockwork'), fill: () => (o.who === 'due' ? 'Due this week' : 'Due or overdue'), holiday: () => (o.who === 'regulars' ? 'Regulars I can contact' : 'Clients on a recurring schedule') }[baseOf(f)];
   }
   function whoSay(f, who = apT(f).who || {}, pane = 0) {
-    const pick = groupsOf(baseOf(f), pane).map(g => [g, who[g[0]] || []]).filter(x => x[1].length).map(([g, v]) => (g[2] ? g[2].filter(y => v.includes(y[0])).map(y => (g[0] === 'talked' ? (y[0] === 'yes' ? 'Talked, didn’t book' : 'No conversation yet') : y[1])) : g[0] === 'breed' && v.length > 2 ? [`${v.length} breeds`] : v).join(' or '));
+    const pick = groupsOf(baseOf(f), pane).filter(g => g[0] !== 'skip').map(g => [g, who[g[0]] || []]).filter(x => x[1].length).map(([g, v]) => (g[2] ? g[2].filter(y => v.includes(y[0])).map(y => (g[0] === 'talked' ? (y[0] === 'yes' ? 'Talked, didn’t book' : 'No conversation yet') : y[1])) : g[0] === 'breed' && v.length > 2 ? [`${v.length} breeds`] : v).join(' or '));
     if (!pane && whoBase(f) && whoBase(f)()) pick.unshift(whoBase(f)());
     return pick.length ? pick.join(' · ') : pane ? (baseOf(f) === 'holiday' ? 'Every holiday' : 'Any day with room') : 'Everyone';
   }
@@ -6369,27 +5839,28 @@
     }
     // From here there are two roads, next to each other. Booked just ends, so it isn't written; Review's two results do something, so they are
     const good = b === 'review' ? [[5, '4–5 stars', 'review link'], [6, '1–3 stars', 'your team']] : b === 'fill' ? [[0, 'Day full', 'ends for everyone']] : [];
-    out.push(['q', `${good.map(([i, x, y]) => (i ? `<button class="bk-good ${i === sel ? 'sel' : ''}" data-pstep="${i}" type="button" aria-pressed="${i === sel}"><b>${x}</b> → ${y}</button>` : `<span class="bk-good"><b>${x}</b> → ${y}</span>`)).join('')}`, `bk-fork${good.length ? '' : ' bare'}`]);
+    const one = !laneOf(f, top, 'r').length;      // no "Replied, not booked" line: one road, no headings, no gap where the roads would part
+    if (!one || good.length) out.push(['q', `${good.map(([i, x, y]) => (i ? `<button class="bk-good ${i === sel ? 'sel' : ''}" data-pstep="${i}" type="button" aria-pressed="${i === sel}"><b>${x}</b> → ${y}</button>` : `<span class="bk-good"><b>${x}</b> → ${y}</span>`)).join('')}`, `bk-fork${good.length ? '' : ' bare'}`]);
     if (PHONE.matches && (sel === 5 || sel === 6)) out.push(['in5', pane(sel), 'bk-in']);
-    const sides = [['s', B.s], ['r', B.r]], lanes = sides.map(x => laneOf(f, top, x[0])), rows = Math.max(...lanes.map(x => x.length)) + 1;
-    const road = sides.map(([k, label]) => [`h${k}`, `<b>${label}</b>`, 'bk-lh']);
+    const sides = one ? [['s', B.s]] : [['s', B.s], ['r', B.r]], lanes = sides.map(x => laneOf(f, top, x[0])), rows = Math.max(...lanes.map(x => x.length)) + 1;
+    const road = one ? [] : sides.map(([k, label]) => [`h${k}`, `<b>${label}</b>`, 'bk-lh']);
     for (let i = 0; i < rows; i++) {
       let open = null;
       sides.forEach(([k, label], j) => {
         const lane = lanes[j], n = lane[i], prev = i ? lane[i - 1] : top;
         if (n) {
           const own = k === 's' && ownReply(n), stop = k === 's' && n.o.first !== 'team' && !n.r && firstReply(f), also = k === 'r' && ownReply(n);
-          road.push([`s${n.id}`, [wait(i ? `${k === 's' ? 'Still no reply' : 'No reply'}, ${afterSay(n)}` : cap(afterSay(n))), act(n, n.o.first === 'team' ? 'Then I stay quiet' : ''),
+          road.push([`s${n.id}`, [wait(i ? `${k === 's' ? 'Still no reply' : 'No reply'}, ${afterSay(n)}` : one ? `No reply, ${afterSay(n)}` : cap(afterSay(n))), act(n, n.o.first === 'team' ? 'Then I stay quiet' : ''),
             ...(own || also ? [['own', `<button class="link" data-bkfork="${n.id}" type="button">${k === 's' ? 'If they reply' : 'If they reply again'}: ${lowFirst(DO_WAY[n.r.o.first])} →</button>`, 'bk-own']] : stop ? [['own', 'If they reply, then go quiet: I stop', 'bk-own']] : [])], 'bk-lc']);
           if (n.id === sel) open = n.id;
         } else if (i === lane.length) {
-          const done = prev !== top && prev.o.first === 'team', full = !done && silentRun(f, prev) >= GAPS.most && (k === 's' || i > 0);
+          const done = prev !== top && prev.o.first === 'team', full = false;      // no limit on the number of steps
           road.push([`e${k}`, `${done ? '' : full ? `<span class="set-none">${GAPS.most} contacts with no reply is the most I send.</span>` : `<button class="bk-plus" data-bkadd="${prev.id}:${prev === top ? k : 's'}" type="button" aria-label="${label}: next step">+ Next step</button>`}<span class="bk-fin">End</span>`, 'bk-lc fin']);
         } else road.push([`v${k}${i}`, '', 'bk-lc void']);
       });
       if (open !== null && PHONE.matches) road.push(['in', pane(open), 'bk-in']);
     }
-    out.push(['road', road, 'bk-road']);
+    out.push(['road', road, `bk-road${one ? ' one' : ''}`]);
     return out;
   }
 
@@ -6399,7 +5870,7 @@
   function whoList(f, m, full, few, each = Infinity) {
     let left = few || Infinity;
     const mixed = m.all.some(x => x.real);      // real clients are waiting on this list: everyone else on it is an example
-    const row = (x, st, usual, label) => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b>${mixed && !x.real ? '<span class="eg-tag">Example</span>' : ''}<span class="sk-info">${breedSay(x)}</span>${x.note && x.note !== usual && x.note !== label ? `<span class="bk-st">${esc(x.note)}</span>` : ''}${full && st && state.panel === f.id ? `<button class="link" data-skpick="${x.owner}" type="button" aria-label="Skip ${x.owner}">Skip</button>` : ''}</div>`;
+    const row = (x, st, usual, label) => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b>${mixed && !x.real ? '<span class="eg-tag">Example</span>' : ''}<span class="sk-info">${breedSay(x)}</span>${x.note && x.note !== usual && x.note !== label && x.note !== 'Came in this week' ? `<span class="bk-st">${esc(x.note)}</span>` : ''}${full && st && state.panel === f.id ? `<button class="link" data-skpick="${x.owner}" type="button" aria-label="Skip ${x.owner}">Skip</button>` : ''}</div>`;
     // What most of a group has in common isn't repeated on every row
     const usualOf = list => { const by = {}; list.forEach(x => { by[x.note || ''] = (by[x.note || ''] || 0) + 1; }); const top = Object.keys(by).sort((p, q) => by[q] - by[p])[0]; return by[top] > 2 && by[top] > list.length / 2 ? top : null; };
     const now = [m.wait, m.in, m.team, ...(m.later.length ? [m.later] : [])].filter(l => l.length).length;
@@ -6431,7 +5902,7 @@
     return [
       ...top,
       ...(f.draft && overlap(f).list.length ? [['over', `<span>${overSayText(overlap(f))}</span>`, 'bk-bar']] : []),
-      ['list', `<b class="bk-h2">${t.whoDraft ? 'The list after this change' : 'On the list'}</b>${t.skip.last ? `<div class="bk-last bk-stick"><span>${esc(t.skip.last.text)}</span>${t.skip.last.undo ? '<button class="link" data-skundo="1" type="button">Undo</button>' : ''}</div>` : ''}${whoList(f, m, !t.whoDraft, few && 5, long ? WHO_MAX : Infinity)}${few || long ? `<button class="bk-toggle" data-bknames="1" type="button">See everyone ▾</button>` : ''}`, 'bk-list bk-part']
+      ['list', `<b class="bk-h2">On the list</b>${t.skip.last ? `<div class="bk-last bk-stick"><span>${esc(t.skip.last.text)}</span>${t.skip.last.undo ? '<button class="link" data-skundo="1" type="button">Undo</button>' : ''}</div>` : ''}${whoList(f, m, true, few && 5, long ? WHO_MAX : Infinity)}${few || long ? `<button class="bk-toggle" data-bknames="1" type="button">See everyone ▾</button>` : ''}`, 'bk-list bk-part']
     ];
   }
   const ALWAYS_DO = [
@@ -6483,6 +5954,11 @@
     }
     if (first && b === 'winback') rows.push(own('order'));
     rows.unshift(row(share ? 'first' : 'how', 'How', seg(ways, by, v => (share ? `data-setopt="first:${v}"` : `data-bkhow="${i}:${v}"`))));
+    if (by === 'text') {      // TEXT REPLIES: who answers a reply, and what happens when they reply but don't book. Kept on the step; the made-up week does not follow it.
+      rows.splice(1, 0,
+        row('replyby', 'Replies answered by', seg([['ai', 'AI Receptionist'], ['team', 'Your team']], o.replyby || 'ai', v => `data-bkset="${i}:replyby:${v}"`), 'Who writes back when they reply to this text'),
+        row('nobook', 'Replied, didn’t book', seg([['next', 'Go to the next step'], ['team', 'Pass to the team']], o.nobook || 'next', v => `data-bkset="${i}:nobook:${v}"`), 'What happens after they reply without booking'));
+    }
     if (first && b === 'winback' && by === 'call') rows.push(own('noanswer', '', 'If they don’t pick up'), own('c2when', '', 'That text goes out'));
     if (first) ['offer', 'full'].filter(k => STEP_SETS[b][1].includes(k)).forEach(k => rows.push(own(k)));
     if (by !== 'team') {
@@ -6497,14 +5973,16 @@
         }
       }
     }
-    if (x.side && by !== 'team') {
+    if (false && x.side && by !== 'team') {      // replaced by "Replied, didn’t book" on each Text step
       const v = replyOf(n), opts = [...(canShare(f, n) ? [['same', 'Same as the first time']] : []), ['own', 'Its own step'], ['end', 'Stop there']];
       rows.push(row('reply', `If they reply${x.side === 'r' ? ' again' : ''}, then go quiet`, seg(opts, v, k => `data-bkr="${i}:${k}"`)));
     }
-    const cap = `${val(f.message.label || '', f)} · example for ${f.message.who}`, usual = by !== 'team' && (share || (first && ownMessage(baseF(f), 1, o))), msgs = (share && by !== 'team') || (first && by !== 'team') ? STEP_MSGS[b][1](o).map(([l, text], k) => [`1:${k}:${by}`, l, text]) : [[`n${i}:${by}`, ...stepText(f, x)]];
+    const cap = `${by === 'email' ? 'Email content' : 'Text content'} · example for ${f.message.who}`, usual = by !== 'team' && (share || (first && ownMessage(baseF(f), 1, o))), msgs = (share && by !== 'team') || (first && by !== 'team') ? STEP_MSGS[b][1](o).map(([l, text], k) => [`1:${k}:${by}`, l, text]) : [[`n${i}:${by}`, ...stepText(f, x)]];
     return [...last, head(WAY_NAME[by]), ['set', rows.filter(Boolean), 'set-sec'],
       ...(usual ? [['say', panelSay(f, t.say, o, cap), 'set-sec sp-msg']] : []),
       ...(f.scratch && by !== 'team' ? [['msg0', blankMsg(f, `n${i}:${by}`, by === 'call' ? 'What I say on the call' : by === 'email' ? 'Email' : 'Text'), 'set-sec sp-msg']] : msgs.map(([key, l, text], k) => [`msg${k}`, panelMsg(f, key, l, text), 'set-sec sp-msg'])),
+      ...(by === 'text' ? [['optout', '<span class="set-none">‘Reply STOPM to opt out’ (22 chars) will be automatically added to comply with SMS regulations (e.g., CAN-SPAM &amp; TCPA). To configure opt-out prompt, please navigate to Settings &gt; Communication &gt; Preference.</span>', 'sp-noai']] : []),
+      ...(by === 'email' ? [['noai', '<span class="set-none">AI can’t reply to emails. If they write back, it isn’t answered automatically.</span>', 'sp-noai']] : []),
       ...(first && by !== 'team' && STEP_MSGS[b][3] ? [['bookh', foldBtn('data-bkbooked', 'Once they’re booked', t.booked), 'bk-part'], ...(t.booked ? [['bookset', [own('c3when'), own('c3by')].filter(Boolean), 'set-sec'], ...says(STEP_MSGS[b][3](t.opts), 4)] : [])] : []),
       ...(x.side ? [['cut', `<button class="btn btn-text btn-sm" data-bkcut="${i}" type="button">Remove this step</button>`]] : [])];
   }
@@ -6518,16 +5996,17 @@
     const t = apT(f), b = baseOf(f), on = t.on, list = PHONE.matches, has = i => (i === 2 ? !!BLK[b].start : i === 5 || i === 6 ? b === 'review' : !!findStep(f, i));
     if (state.panelStep > 0 && !has(state.panelStep)) state.panelStep = list ? -1 : 1;
     if (state.panelStep < 0 && !list) state.panelStep = BLK[b].start ? 2 : 0;
-    const needs = blankNeeds(f), sel = state.panelStep, pane = i => blkPane(f, i), rules = extraRules(f.id), conv = state.chat.convo && state.chat.convo.id === f.id;
-    const limits = [...(b === 'holiday' ? [] : [`Usually ${days(isFresh(f) ? GAPS.other : gapOf(f, 's'))} apart, ${days(GAPS.replied)} once they’ve replied. You can set any time for each step`, `At most ${GAPS.most} contacts with no reply`]), '9 AM–7 PM only', 'Calls and texts only to clients who can get marketing texts, emails to the email-only ones. The rest go on the front desk’s list', 'Every message has an opt-out', 'AI calls say they’re AI', ...(b === 'review' ? [] : ['No offer unless you set one', 'One offer per client, used once']), ...f.settings.filter(x => x.fixed).flatMap(x => x.fixed.split(' · ')).filter(x => !/^(one per client|skips anyone your (mass texts|text campaigns)|only clients who can get)/.test(x)).map(cap)];
+    const needs = blankNeeds(f), sel = state.panelStep, pane = i => blkPane(f, i), rules = extraRules(f.id), conv = false;
+    const limits = [...(b === 'holiday' ? [] : [`Usually ${days(isFresh(f) ? GAPS.other : gapOf(f, 's'))} apart, ${days(GAPS.replied)} once they’ve replied. You can set any time for each step`]), '9 AM–7 PM only', 'Calls and texts only to clients who can get marketing texts, emails to the email-only ones. The rest go on the front desk’s list', 'Every message has an opt-out', 'AI calls say they’re AI', ...(b === 'review' ? [] : ['No offer unless you set one', 'One offer per client, used once']), ...f.settings.filter(x => x.fixed).flatMap(x => x.fixed.split(' · ')).filter(x => !/^(one per client|skips anyone your (mass texts|text campaigns)|only clients who can get)/.test(x)).map(cap)];
     const body = k => back.querySelector(k), at = ['.bk-col', '.bk-pane', '.set-body', '.sp-pop'].map(k => [k, body(k) && body(k).scrollTop]), was = back.sel;
     const key = back.contains(document.activeElement) && ['pstep', 'setopt', 'setamt', 'bkhow', 'bkset', 'bkhr', 'bkday', 'bktod', 'bkbefore', 'bktag', 'bkr', 'bkwhen', 'bkpace', 'bkpacen'].map(k => [k, document.activeElement.dataset[k]]).find(x => x[1] !== undefined);
     const rulesPart = ['rules', `<span class="set-cap">Extra rules</span>${rules.length ? rules.map((r, i) => `<span class="set-rule"><span>${esc(r.text)}</span><button class="x-btn" data-delrule="${i}" type="button" aria-label="Remove this rule">✕</button></span>`).join('') : ''}`, 'set-sec sp-rules'];
     patch(back.firstElementChild, [
       ['head', `<span class="fd-ico ${f.find.tone}">${icon(f.find.icon)}</span><div class="set-id"><h2 class="panel-title">${esc(f.name || SCRATCH_NAME)}${on ? '<span class="tag success">On</span>' : f.draft ? '<span class="tag neutral">Not on yet</span>' : ''}</h2></div><button class="x-btn" data-panelclose="1" type="button" aria-label="Close">✕</button>`, 'set-head'],
       ['body', [['col', [...(list && t.last && t.last.at === -1 ? [['last', savedLine(t.last, 1), 'bk-last pin']] : [])/* a phone, with every block folded: no pane to say it in */, ...blkFlow(f, pane), ...(rules.length ? [rulesPart] : [])], 'bk-col'], ...(list ? [] : [[`pane${sel}`, pane(sel), 'bk-pane']])], 'set-body bk'],
-      ['foot', [['left', `<button class="sp-lim" data-plim="1" type="button" aria-expanded="${state.panelLim}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Always-on rules</button>${isAdded(f) && !f.draft && t.from != null ? `<button class="link" data-bkremove="${f.id}" type="button">Remove</button>` : ''}${on ? '' : needs.length ? `<span class="foot-note">Still needed: <b>${needs.join(', ')}</b></span>` : '<span class="foot-note">Nothing is sent until you turn it on.</span>'}`, 'sp-left'],
-        ...(state.panelLim ? [['pop', [
+      ['foot', [['left', `${isAdded(f) && !f.draft && t.from != null ? `<button class="link" data-bkremove="${f.id}" type="button">Remove</button>` : ''}${on ? '' : needs.length ? `<span class="foot-note">Still needed: <b>${needs.join(', ')}</b></span>` : '<span class="foot-note">Nothing is sent until you turn it on.</span>'}`, 'sp-left'],
+        ...(false && state.panelLim ? [['pop', [      // the Always-on rules popup is off the page
+
           ['share', '<b class="bk-h2">The same in every Autopilot</b>'],
           ...((apT(leadF()).last || {}).at === 'share' ? [['saved', savedLine(apT(leadF()).last, 'share'), 'bk-last']] : []),
           ['set', [ownRow(f, 'book'), ownRow(f, 'askto')].filter(Boolean), 'set-sec'],
@@ -6548,16 +6027,6 @@
     if (state.panelHl) { const hit = back.querySelector(`.set-row[data-part="${state.panelHl}"]`); if (hit) { replay(hit, 'hl'); hit.scrollIntoView({ block: 'nearest' }); } state.panelHl = null; }
     return conv;
   }
-  // Show where a setting is: its block, or Always-on rules for the ones every Autopilot shares
-  function turnToSet(f, key) {
-    const i = STEP_SETS[baseOf(f)].findIndex(x => x.includes(key));
-    state.panelLim = SHARED.includes(key);
-    if (state.panelLim) return;
-    if (i === 3) apT(f).booked = true;
-    state.panelStep = i === 3 ? 1 : Math.max(0, i);
-  }
-  // A new Autopilot starts with one of the seven tasks
-  const PICK_EG = 'Win back clients who see Vlad';
   function pickPanel(back) {
     if (back.dataset.id !== 'pick') { back.dataset.id = 'pick'; back.innerHTML = '<div class="set blocks pick" role="dialog" aria-modal="true" aria-label="New Autopilot"></div>'; }
     const count = id => blkFlows().filter(f => (f.scratch ? 'blank' : baseOf(f)) === id && !f.draft && apT(f).on).length, own = count('blank');
@@ -6632,8 +6101,7 @@
   }
   // The list of the seven tasks. Opened by "+ New Autopilot" on the Autopilot page and by the chat, at every step
   function openPick() {
-    dropBlank(); Object.assign(state, { panel: 'pick', drawer: null }); Object.assign(state.chat, { convo: null, talk: null, replies: [] }); talkPrune();
-    if (PHONE.matches) state.chat.open = false;      // on a phone the chat would cover the list
+    dropBlank(); Object.assign(state, { panel: 'pick', drawer: null });
   }
   /* The ones he added (made by chat, Fill light days, Holiday greetings) are only lists: nothing in the script books from them, so they never change
      a result. t.from = the step they were added at, t.at = when they start. The step dock rebuilds the state: what was added at an earlier step, or at
@@ -6674,7 +6142,6 @@
     if (d.bkpick) { pickTask(d.bkpick); render(); return; }
     if (d.bkblank) { startBlank(); render(); return; }
     if (d.bkbase) { blankWho(f, d.bkbase); render(); return; }
-    if (d.bksay) { openChat(); chatMe(PICK_EG); buildHear(PICK_EG); render(); return; }      // it says this in the chat for him
     if (d.bkundo === 'gone') { state.gone.undo(); render(); return; }
     if (d.bkundo) { const T = d.bkundo === 'share' ? apT(leadF()) : t; T.last.undo(); T.last = { text: PUT_BACK, at: d.bkundo === 'share' ? 'share' : state.panelStep }; }
     else if (d.bknames) t.allNames = true;
@@ -6736,126 +6203,37 @@
   });
 
   /* ── Building one by chat: understand → ask (three at most) → show the flow → check overlap → turn on ── */
-  const TASK_RE = [['holiday', /holiday|christmas|new year|valentine|easter|thanksgiving|greeting/], ['review', /\breviews?\b|\bratings?\b/], ['recurring', /\brecurring\b|\bstanding\b|\bregulars?\b|\bon a schedule\b/], ['winback', /\blapsed\b|\bwin(?:ning)?\b.{0,12}\bback\b|\bhaven'?t (?:been|come|booked|visited)\b|\bstopped coming\b|\b(?:old|past|former) clients?\b/], ['rebook', /\bdue\b|\brebook|\bremind/], ['fill', /\bopenings?\b|\b(?:light|quiet|empty|slow) days?\b|\bopen (?:spots?|slots?|times?|days?)\b|\bcancell?ations?\b/], ['lead', /\bleads?\b|\binquir|\bnew clients?\b|\bprospects?\b/]];
-  const taskIn = t => (TASK_RE.find(x => x[1].test(t)) || [])[0];
-  function whoIn(b, t) {      // the tags in his words
-    const w = {}, put = (k, v) => { w[k] = [...new Set([...(w[k] || []), v])]; };
-    if (b === 'lead') {
-      if (/\bolder\b|\bold leads?\b|\bmonths ago\b|\b(?:last|past) (?:3|three) months\b/.test(t)) put('age', 'all');
-      else if (/\b(?:last|past) (?:30 days|month|few weeks)\b/.test(t)) put('age', '30');
-      else if (/\bjust (?:came|come) in\b|\bnew leads?\b|\bthis week\b/.test(t)) put('age', 'now');
-      if (/\bnever (?:talked|heard|got|been)\b|\bnobody (?:answered|replied|called)\b|\bno one (?:answered|replied|called)\b/.test(t)) put('talked', 'no');
-      else if (/\btalked\b|\basked (?:for|about)\b|\b(?:didn'?t|did not|never) book/.test(t)) put('talked', 'yes');
-    }
-    if (b === 'winback') { if (/\b(?:six|6) months\b|\blonger\b|\bhalf a year\b/.test(t)) put('away', '12'); }
-    if (b === 'recurring' && /\b(?:four|4|many)\b.{0,10}\bvisits\b/.test(t)) put('n', '4');
-    if (b === 'review') { if (/\bfirst\b/.test(t)) put('visit', 'first'); }
-    if (b === 'holiday') HOLIDAYS.forEach((h, i) => { if ([/christmas|xmas/, /new year/, /valentine/, /easter/, /july|fourth|independence/, /thanksgiving/][i].test(t)) put('holi', h.key); });
-    if (b === 'fill') OPEN_DAYS.forEach(x => { if (new RegExp(`\\b${x.dow.toLowerCase()}[a-z]*\\b|${x.name.slice(5).toLowerCase()}\\b`).test(t)) put('day', x.name); });
-    const takes = k => BLK[b].groups.some(g => g[0] === k), breed = (t.match(SKIP_BREEDS) || [])[1];
-    if (takes('size')) { if (/\b(?:big|large|huge|giant)\b/.test(t)) put('size', 'l'); if (/\b(?:small|tiny|little)\b/.test(t)) put('size', 's'); }
-    if (takes('breed') && breed) [...new Set(poolOf(flowById(b)).map(breedSay))].filter(x => x.toLowerCase().includes(breed === 'huskies' ? 'husky' : breed)).forEach(x => put('breed', x));
-    if (takes('groomer') && groomerIn(t)) put('groomer', groomerIn(t));
-    return w;
-  }
-  function moneyIn(t) {
-    const usd = t.match(/\$\s?(\d{1,3})\b/) || t.match(/\b(\d{1,3})\s?(?:dollars|bucks)\b/), pct = t.match(/\b(\d{1,3})\s?(?:%|percent)/), add = t.match(/\bfree ([a-z][a-z ]{2,30})/);
-    return usd ? ['usd', Number(usd[1])] : pct ? ['pct', Number(pct[1])] : add ? ['add', add[1].trim()] : null;
-  }
-  const offerOk = m => !OFFER_MAX[m[0]] || (m[1] >= OFFER_MAX[m[0]][0] && m[1] <= OFFER_MAX[m[0]][1]);
-  const offerNo = m => `An offer can be ${m[0] === 'usd' ? `$${OFFER_MAX.usd.join(' to $')}` : `${OFFER_MAX.pct.join('% to ')}%`}, so I didn’t set that one.`;
   function nameIt(f) {
     if (isSug(f) || f.scratch) return;      // it has its name, or he names it
-    const w = apT(f).who, age = (w.age || []).map(v => ({ now: 'New leads', 30: 'Recent leads', all: 'Leads, last 3 months' }[v])), more = BLK[f.base].groups.filter(g => g[0] !== 'age').flatMap(g => (g[0] === 'breed' && (w.breed || []).length > 2 ? [`${w.breed.length} breeds`] : w[g[0]] || []).map(v => (g[0] === 'holi' ? HOLIDAYS.find(h => h.key === v).name : g[0] === 'talked' ? (v === 'yes' ? 'talked before' : '') : g[2] ? lowFirst(g[2].find(x => x[0] === v)[1]) : v))).filter(Boolean);
+    const w = apT(f).who, age = (w.age || []).map(v => ({ now: 'New leads', 30: 'Recent leads', all: 'Leads, last 3 months' }[v])), more = BLK[f.base].groups.filter(g => g[0] !== 'age' && g[0] !== 'skip').flatMap(g => (g[0] === 'breed' && (w.breed || []).length > 2 ? [`${w.breed.length} breeds`] : w[g[0]] || []).map(v => (g[0] === 'holi' ? HOLIDAYS.find(h => h.key === v).name : g[0] === 'talked' ? (v === 'yes' ? 'talked before' : '') : g[2] ? lowFirst(g[2].find(x => x[0] === v)[1]) : v))).filter(Boolean);
     const name = `${f.base === 'lead' ? (age.length === 1 ? age[0] : 'Leads') : { winback: 'Win back', rebook: 'Due reminder', recurring: 'Recurring invite', review: 'Review', fill: 'Fill openings', holiday: 'Holiday greetings' }[f.base]}${more.length ? ` · ${more.join(', ')}` : ''}`;
     const twin = n => blkFlows().concat(FLOWS).some(x => x !== f && x.name === n); let k = 2;
     f.name = twin(name) ? (() => { while (twin(`${name} ${k}`)) k++; return `${name} ${k}`; })() : name;
   }
-  const isBuild = () => state.chat.build && flowById(state.chat.build.id);
-  function pickTask(id, said = '') {
-    if (soon(id)) { chatSay('That one is coming soon. For now I can set up <b>New lead follow-up</b>.', []); return; }
-    if (isBuild()) buildDrop(true);      // one draft at a time
+  const isBuild = () => state.build && flowById(state.build.id);
+  function pickTask(id) {
+    if (soon(id)) return;
+    if (isBuild()) buildDrop();      // one draft at a time
     dropBlank();
-    const t = said, who = whoIn(id, t), src = flowById(id), sug = isSug(src) && !state.tasks[id].on;
+    const who = {}, src = flowById(id), sug = isSug(src) && !state.tasks[id].on;
     let f = src;
-    if (sug) { Object.assign(state.tasks[id], sugFresh(src), { who }); state.chat.build = { id }; }      // the one the weekly report proposes is set up here: no second one next to it
+    if (sug) { Object.assign(state.tasks[id], sugFresh(src), { who }); state.build = { id }; }      // the one the weekly report proposes is set up here: no second one next to it
     else {
       const n = state.nid = (state.nid || 0) + 1, own = id !== 'lead';
-      f = { id: `new${n}`, no: n, base: id, blk: true, draft: true, name: '', aim: TASKS7.find(x => x[0] === id)[1], find: src.find, settings: own ? src.settings : [], cards: [], chat: { rule: chatOf(src).rule }, skip: blkSkip(id, () => f) };
+      f = { id: `new${n}`, no: n, base: id, blk: true, draft: true, name: '', aim: TASKS7.find(x => x[0] === id)[1], find: src.find, settings: own ? src.settings : [], cards: [], skip: blkSkip(id, () => f) };
       f.message = own ? src.message : { get who() { return egSay(f); } };
       f.skip.on = id === 'holiday' || id === 'fill' ? f.skip.on : [...state.tasks[id].skip.rules.filter(x => x !== 'first')];      // whoever the task leaves out, this one does too
       state.made = [...made(), f]; state.tasks[f.id] = blkTask(who, own ? f : null);
       state.tasks[f.id].skip.rules = [...f.skip.on]; state.tasks[f.id].skip.picked = [...((state.tasks[id].skip || {}).picked || [])];
     }
-    const T = apT(f), root = rootOf(f), way = said && wayIn(mainPart(t)), deal = said && moneyIn(t);
-    if (way && !(id === 'holiday' && way === 'call')) root.o.first = way;
-    if (deal && offerOk(deal) && !['review', 'holiday'].includes(id)) { root.o.c1off = deal[0]; root.o[`c1off${deal[0]}`] = String(deal[1]); }
-    if (id === 'holiday' && deal && HOLI_OFFERS.some(x => x[0] === String(deal[1]))) holiPicks(root.o).forEach(h => { root.o[h.key] = String(deal[1]); });
-    if (id !== 'holiday') root.r = step(T, id, root.o.first === 'email' ? 'email' : 'text', GAPS.replied);
+    rootOf(f);
     nameIt(f);
     Object.assign(state, { panel: f.id, panelStep: PHONE.matches ? -1 : startAt(f), panelHl: null, panelEdit: null, panelLim: false });
-    Object.assign(state.chat, { convo: null, talk: null, replies: [], build: { id: f.id, asked: {}, n: 0, base: talkBase(f) } }); openChat(); talkPrune();
-    buildNext(`${said ? `I read that as: <b>${aimSay(f)}</b>. ` : `Let’s set up a new Autopilot: <b>${lowFirst(TASKS7.find(x => x[0] === id)[1])}</b>. `}I filled in the flow. Nothing goes out until you turn it on.${deal && !offerOk(deal) && id !== 'holiday' ? ` ${offerNo(deal)}` : ''} `);
+    state.build = { id: f.id };
   }
   const startAt = f => (BLK[baseOf(f)].start ? 2 : 0);
   const lowWho = s => (/^(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat),/.test(s) || SALON_TEAM.some(g => s.startsWith(g)) ? s : lowFirst(s));      // names keep their capital
-  const aimSay = f => `${lowFirst(TASKS7.find(x => x[0] === baseOf(f))[1])}, ${BLK[baseOf(f)].start ? `${esc(whoSay(f, apT(f).who, 2))}, ` : ''}${lowWho(esc(whoSay(f)))}`;
-  function buildAsks(f) {
-    const b = baseOf(f), t = apT(f), w = t.who, root = rootOf(f), has = k => (w[k] || []).length > 0, turn = i => { state.panelStep = PHONE.matches ? -1 : i; }, set = (k, v) => () => { t.who = { ...t.who, [k]: v }; nameIt(f); turn(['holi', 'day'].includes(k) ? 2 : 0); }, put = (k, v, i) => () => { t.opts[k] = v; fromOpts(f); turn(i); };
-    const count = who => { const m = members(f, { ...w, ...who }); return m.wait.length + m.later.length + m.theirs.length; };
-    const pace = v => { t.opts.pace = v; turn(1); };
-    const tries = k => () => { root.s = null; let p = root; for (let i = 0; i < k; i++) { const n = step(t, b, { text: 'email', email: 'text' }[p.o.first] || 'text', isFresh(f) ? GAPS.other : gapOf(f, 's'), { r: root.r ? { same: root.r.id } : null }); p.s = n; p = n; } t.fork = null; state.panelStep = PHONE.matches ? -1 : (root.s || root).id; };
-    if (b === 'holiday') return [
-      ...(!has('holi') ? [{ key: 'holi', at: 2, q: 'Which holiday?', opts: [['Christmas', set('holi', ['xmas']), 'Good.'], ['New Year’s', set('holi', ['newyear']), 'OK.'], ['Every holiday', () => {}, 'OK, all of them.']] }] : []),
-      { key: 'who', at: 0, q: 'Who gets it?', opts: [['Regulars not on a schedule', put('who', 'regulars', 0), 'Good.'], ['Clients on a recurring schedule', put('who', 'recurring', 0), 'OK.']] },
-      ...(holiPicks(root.o).some(h => root.o[h.key] !== '0') ? [] : [{ key: 'offer', at: 1, q: 'Just a greeting, or an offer with it?', opts: [['Just a greeting', () => turn(1), 'Good.'], ...HOLI_OFFERS.slice(1, 3).map(([v, l]) => [l, () => { holiPicks(root.o).forEach(h => { root.o[h.key] = v; }); turn(1); }, 'OK.'])] }])
-    ];
-    if (b === 'fill') return [
-      ...(!has('day') ? [{ key: 'day', at: 2, q: 'Which days?', opts: [['Every day with room', () => {}, 'Good. I check every morning.'], ...openDays(f).slice(0, 2).map(x => [`Only ${x.name}`, set('day', [x.name]), 'OK, just that day.'])] }] : []),
-      { key: 'who', at: 0, q: 'Who should I ask?', opts: [['Due or overdue', put('who', 'overdue', 0), 'Good.'], ['Only due this week', put('who', 'due', 0), 'OK.']] },
-      { key: 'full', at: 1, q: 'If their usual groomer is full that day?', opts: [['Offer another light day', put('full', 'day', 1), 'Good.'], ['Offer another groomer', put('full', 'groomer', 1), 'OK.']] }
-    ];
-    return [
-      ...(b === 'lead' && !has('age') ? [{ key: 'age', q: 'Which leads?', opts: [['Last 30 days', set('age', ['30']), 'Good.'], ['Last 3 months', set('age', ['all']), 'OK.'], ['Just came in', set('age', ['now']), 'OK.']] }] : []),
-      ...(false && b === 'lead' && !has('talked') && !(w.age || []).includes('now') && count({ talked: ['no'] }) && count({ talked: ['yes'] }) ? [{ key: 'talked', q: `There are two kinds here, and they need different words: ${count({ talked: ['no'] })} with no conversation yet, and ${count({ talked: ['yes'] })} who talked with you but didn’t book. Which ones?`, opts: [['No conversation yet', set('talked', ['no']), 'OK. I start by asking if they still need a groom.'], ['Talked, didn’t book', set('talked', ['yes']), 'Good. I pick up where you left off.']] }] : []),
-      ...(b === 'winback' && !has('away') ? [{ key: 'away', q: 'How long since their last visit?', opts: [['4 to 6 months', set('away', ['6']), 'Good.'], ['Up to 3 months', set('away', ['3']), 'OK.'], ['Everyone', () => {}, 'OK, everyone.']] }] : []),
-      ...(b === 'review' && !has('visit') ? [{ key: 'visit', q: 'After which visits?', opts: [['First visits', set('visit', ['first']), 'Good. Post-visit review leaves those out.'], ['Regular visits', set('visit', ['reg']), 'OK.']] }] : []),
-      ...(b === 'recurring' && !has('n') ? [{ key: 'n', q: 'Which regulars?', opts: [['10 visits or more', set('n', ['10']), 'Good. They know you best.'], ['Under 10 visits', set('n', ['9']), 'OK.']] }] : []),
-      ...(b === 'rebook' && !has('groomer') ? [{ key: 'groomer', q: 'Everyone who is due, or one groomer’s clients?', opts: [...['Jenna', 'Vlad', 'Alyssa'].map(g => [`${g}’s clients`, set('groomer', [g]), 'OK.']), ['Everyone', () => {}, 'OK, everyone.']] }] : []),
-      { key: 'tries', q: 'If there’s no reply, should I try again?', opts: [['Once more', tries(1), b === 'review' ? 'Good. Once more, a few days later.' : 'Good. Once more, a week later, another way.'], ['No, once is enough', tries(0), 'OK. One contact each.'], ['Twice more', tries(2), b === 'review' ? 'OK. Twice more.' : 'OK. Twice more, a week apart.']] },
-      ...(queued(f) && members(f).wait.length > 10 ? [{ key: 'pace', q: `${members(f).wait.length} people are waiting already. How many new people a weekday? Pick one, or type any number.`, opts: (b === 'winback' ? ['8', '15', '0'] : ['10', '20', '0']).map((v, i) => [paceSay(Number(v)), () => pace(v), i ? 'OK.' : 'Good.']) }] : [])
-    ];
-  }
-  function buildNext(pre = '') {
-    const f = isBuild(), c = state.chat.build;
-    if (!f) return;
-    const m = members(f);
-    if (!m.wait.length && !m.later.length && !m.theirs.length) {      // an idea that can't work: say so, and offer the closest that does
-      const last = Object.keys(apT(f).who).filter(k => apT(f).who[k].length).pop();
-      talkSay(`${pre}Nobody matches <b>${esc(whoSay(f))}</b> right now.`, [...(last ? [{ label: 'Widen the list', main: true, go: () => { apT(f).who = { ...apT(f).who, [last]: [] }; nameIt(f); buildNext('OK. '); } }] : []), buildNo]); return;
-    }
-    const q = c.n < 3 && buildAsks(f).find(x => !c.asked[x.key] && !settled(c, x.key));
-    if (!q) { buildCheck(pre); return; }
-    c.n++; c.asked[q.key] = true;
-    if (q.at !== undefined && !PHONE.matches) state.panelStep = q.at;
-    talkSay(pre + q.q, q.opts.map(([label, go, ack], i) => ({ label, rec: i === 0, ask: q.key, go: () => { go(); buildNext(`${ack} `); } })));
-  }
-  const buildNo = { label: 'Not now', quiet: true, go: () => buildDrop() };
-  function buildCheck(pre = '', anyway) {
-    const f = isBuild(), ov = overlap(f), m = members(f);
-    state.chat.build.done = true;
-    if (!PHONE.matches) state.panelStep = startAt(f);
-    if (ov.same && !anyway) {
-      const x = ov.same;
-      talkSay(`${pre}I checked your other Autopilots. <b>${x.name}</b> already reaches nearly the same people for the same reason. I’d change that one instead of adding a second.`, [{ label: `Open ${x.name}`, main: true, go: () => { buildDrop(true); openPanel(x.id); } }, { label: 'Build it anyway', go: () => buildCheck('OK. ', true) }, buildNo]); return;
-    }
-    const over = ov.list.length ? `I checked your other Autopilots. ${overSayText(ov)}` : 'I checked your other Autopilots: no overlap.';
-    const plan = () => { const now = members(f); return `Here’s the plan for <b>${esc(f.name)}</b>: ${leadLine(f)}<br>${now.wait.length + now.later.length} on the list${now.later.length ? `, ${now.later.length} of them once they finish elsewhere` : ''}. Turn it on?`; };
-    talkSay(`${pre}${over}`);
-    talkSay(plan(), [
-      { label: 'Turn on', main: true, go: () => buildOn(f, true) }, { label: 'Change something', go: () => talkSay(PHONE.matches ? 'Sure. Tap any block, or tell me here.' : 'Sure. Click any block on the left, or tell me here.', [{ label: 'Turn on', main: true, go: () => buildOn(f, true) }, buildNo]) }, buildNo], plan);
-  }
-  function buildOn(f, chat) {
+  function buildOn(f) {
     if (blankNeeds(f).length) return;
     const t = apT(f), ov = overlap(f), m = members(f), n = m.wait.length + m.later.length;
     t.took = tookOf(ov); t.on = true; f.draft = false; addedAt(t);
@@ -6863,43 +6241,20 @@
     allSteps(rootOf(f)).slice().reverse().forEach(x => stepNote(f, x.n.id));
     if (f.blk) blkNote(f, 'who', whoNote(f));
     Object.assign(state, { panel: null, nav: 'autopilot', apFlow: f.id, drawer: null, anim: 'apdetail' });
-    state.chat.build = null; state.chat.replies = []; state.gone = null; talkPrune();
-    if (chat) chatSay(`<b>${esc(f.name)}</b> is on. ${n} ${n === 1 ? 'person is' : 'people are'} on the list. ${startSay(f)}`, []);
+    state.build = null; state.gone = null;
   }
   const startSay = f => { const b = baseOf(f), o = apT(f).opts; const p = paceOf(f); return queued(f) ? `I contact ${p ? `${p} new people a weekday` : 'everyone on it, 9 AM to 7 PM'}.` : b === 'holiday' ? `The first greeting goes out ${holiGo(holiPicks(o)[0], o)}.` : b === 'fill' ? 'I check the days ahead every morning.' : b === 'rebook' ? `Each one hears from me ${dueSay(o)}.` : b === 'review' ? `Each one hears from me ${askSay(o)}.` : 'I start right away, 9 AM to 7 PM.'; };
   const sugFresh = f => ({ on: false, later: false, opts: sugDefaults(f), ...panelExtras(f), who: {}, root: null, took: null, last: null, whoDraft: null, from: null, at: null, hid: null });
-  function buildDrop(quiet) {
+  function buildDrop() {
     const f = isBuild() || (flowById(state.panel) && flowById(state.panel).draft ? flowById(state.panel) : null);
-    state.chat.build = null; state.chat.replies = []; talkPrune();
+    state.build = null;
     if (state.panel === 'pick') { state.panel = null; return; }
     if (!f) return;
     const sug = isSug(f), t = sug ? { ...state.tasks[f.id] } : state.tasks[f.id];
     if (sug) Object.assign(state.tasks[f.id], sugFresh(f));
     state.panel = null; state.made = made().filter(x => x !== f); state.taught = state.taught.filter(x => x.task !== f.id);
-    if (f.scratch) { if (!quiet) chatSay('OK. I didn’t save it, so nothing is sent.'); return; }
-    if (!quiet) chatSay('OK. I didn’t turn it on, so nothing is sent.', [{ label: 'Bring it back', go: () => { if (sug) Object.assign(state.tasks[f.id], t); else { state.made = [...made(), f]; state.tasks[f.id] = t; } state.panel = f.id; state.panelStep = PHONE.matches ? -1 : startAt(f); state.chat.build = { id: f.id, asked: {}, n: 3, base: talkBase(f) }; buildCheck('Here it is again. '); } }]);
   }
-  // A sentence that asks for a new Autopilot. true = it was one, and it's handled
-  function buildHear(raw, dry) {
-    const t = plainSay(raw), id = taskIn(t), picking = state.panel === 'pick';
-    if (!picking && state.phase !== 'ready') return false;
-    // "Set up autopilot" without "an" is the question about the set-up, and "add a text to this autopilot" is a change: neither asks for a new one
-    const asks = /\b(?:new|another|separate|second|more)\s+autopilots?\b|\b(?:(?:build|make|create|add)\s+(?:me\s+)?(?:an?\s+|one more\s+|my own\s+)?|(?:set ?up|start)\s+an?\s+)(?:(?!(?:to|for|in|on|this|that|the|my)\b)[\w'-]+\s+){0,2}autopilots?\b/.test(t);
-    if (!picking && asks && (state.chat.convo || isBuild())) { if (!dry) chatSay('Sure. Let’s finish this one first. Then click <b>+ New Autopilot</b> at the top of the Autopilot page.'); return true; }
-    if (!picking && !asks && (state.panel || state.chat.convo || state.week !== 1)) return false;
-    const wish = /^(?:i(?:'d like| want| need)(?: you)? to )?(?:write|reach out|contact|text|call|email|invite|win|remind|ask|send|follow up|greet|fill)\b/.test(t) && !!id && !NOT.test(t) && !/\b(?:always|every|first,? then|instead|again)\b/.test(t);
-    if (!picking && !asks && !(wish && (['holiday', 'fill'].includes(id) || Object.keys(whoIn(id, t)).length))) return false;
-    if (dry) return true;
-    if (picking && /\bfrom scratch\b|\bblank\b|\bcustom\b/.test(t)) startBlank();
-    else if (id) pickTask(id, t);
-    else if (picking) chatSay('Which one is closest? Pick one, say who you want to reach and why, or start from scratch.');
-    else { openPick(); chatSay('Sure. What do you want to get done?'); }
-    return true;
-  }
-  buildHear.wants = raw => buildHear(raw, true);
 
-  /* ── What he types while one of these Settings is open. Every sentence becomes a change he can confirm, or an honest no: nothing is
-     saved that I can't act on. Skip sentences are read by skipHear, between the two passes ('steps', then 'rest') ── */
   const COUNT = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, ten: 10, twelve: 12, fourteen: 14, fifteen: 15, twenty: 20, thirty: 30, couple: 2 };
   function daysIn(t) {
     let m = t.match(/\bday\s*(\d{1,4})\b/);
@@ -6916,252 +6271,12 @@
   }
   const SOON = /\bright away\b|\bimmediately\b|\bat once\b|\bstraight away\b/;
   const minsIn = t => { const d = daysIn(t), hm = hmIn(t); return d !== null || hm !== null ? Math.round((d || 0) * DAYM) + (hm || 0) : SOON.test(t) ? 0 : null; };
-  const mainPart = t => t.replace(/\b(?:if|when|in case|unless|once they)\b[^,]*(?:,|$)/g, ' ');      // "if they haven't booked…" is the condition, not the wish
   const NOT = /\b(?:don'?t|do not|stop|never|no more|no|without|turn off|remove|delete|drop|cancel|quit|less|fewer)\b/;
-  function wayIn(t) {      // the channel he wants: the first one named that he isn't replacing
-    const x = t.replace(/\b(?:instead of|rather than|not|don'?t|stop|no)\s+(?:an?\s+|the\s+|just\s+)?\w+/g, ' ');
-    return [['call', /\b(?:call|calls|calling|phone|ring|voicemail)\b/], ['text', /\b(?:text|texts|texting|sms|message)\b/], ['email', /\b(?:e-?mail|e-?mails|e-?mailing)\b/]].map(([w, re]) => [w, x.search(re)]).filter(y => y[1] > -1).sort((a, b) => a[1] - b[1]).map(y => y[0])[0] || null;
-  }
-  const MORE = /\b(?:once more|one more|again|another|extra|second (?:call|text|e-?mail|time|try)|third (?:call|text|e-?mail|time|try)|follow(?:ing)?[ -]?up|keep trying|try (?:them|harder)|add an? (?:step|call|text|e-?mail)|also (?:call|text|e-?mail))\b/;
-  const ASKING = /\?\s*$|^(?:what|why|who|how|which|when (?:do|does|will|is|are)|did|does|do (?:i|we|you|they)|is|are|will)\b/;
-  const plainSay = raw => (/^\W*(?:please\s+)?(?:can|could|would) you\b/i.test(raw) ? raw.replace(/\?\s*$/, '') : raw).toLowerCase().replace(/[’‘]/g, "'").replace(/^\W*(?:(?:please|can you|could you|would you|i want you to|i'd like you to|also|and)\s+)+/, '').trim();
-  const wantsStep = t => { const m = mainPart(t); return !NOT.test(m) && !/\binstead\b|\bmove\b|\bchange\b/.test(m) && (MORE.test(m) || (!!wayIn(m) && /\b(?:on|after|in|later)\b/.test(t) && (daysIn(t) !== null || (hmIn(t) !== null && !/\bfirst\b|\bnew leads?\b|\bcomes? in\b|\bwithin\b/.test(m))))); };
   // "replied but didn't book": the conversation is open, so that is a check-back and never a new step. "If they don't reply…" is not.
   const REPLY = "(?:repl(?:y|ies|ied|ying)|answer(?:s|ed|ing)?|respond(?:s|ed|ing)?|(?:gets?|got|texts?|texted|writes?|wrote|calls?|called) back)";
   const REPLIED = new RegExp(`\\b(?:some(?:one|body)|any(?:one|body)|they|who|leads?|people|persons?|clients?|customers?|he|she)\\s+(?:(?:has|have|had|already|just|did|do|does)\\s+)*${REPLY}\\b|^(?:(?:if|when|once|after)\\s+)?(?:replied|answered|responded)\\b|\\bafter (?:replying|answering|responding)\\b`);
   const NO_REPLY = new RegExp(`(?:n't|\\bnot|\\bnever|\\bno|\\bno one|\\bnobody|\\bwithout)\\s+(?:(?:an?|yet|even|ever|one)\\s+|\\w+\\s+(?:or|and|nor)\\s+)?${REPLY}\\b`);
   const replied = t => REPLIED.test(t) && !NO_REPLY.test(t);
-  // A time of day in his words → the span of hours he means. until/before = the hours up to then.
-  function hoursIn(t) {
-    const c = t.match(/\b(before|after|until|till|past|from|by|at|around)\s+(\d{1,2})(?::\d\d)?\s*(am|pm|o'?clock)?\b(?!\s*(?:days?|weeks?|months?|hours?|hrs?|min|%|\d))/);
-    if (c && Number(c[2]) >= 1 && Number(c[2]) <= 12) {
-      const n = Number(c[2]), h = c[3] === 'pm' ? n % 12 + 12 : c[3] === 'am' ? n % 12 : n < 8 ? n + 12 : n;
-      return /before|until|till|by/.test(c[1]) ? [0, h, /until|till/.test(c[1])] : /after|past|from/.test(c[1]) ? [h, 24] : [h, h + 1];
-    }
-    return /\blunch|\bnoon\b|\bmid-?day\b/.test(t) ? [12, 13] : /\bdinner|\bsupper/.test(t) ? [17, 19] : /\bmornings?\b/.test(t) && !/\bnext morning\b/.test(t) ? [9, 12] : /\bafternoons?\b/.test(t) ? [12, 16] : /\bevenings?\b/.test(t) ? [16, 19] : null;
-  }
-  // "Don't call them" is about the channel. With anything left over ("…during lunch", "…while they're at work") it is about something else.
-  const bareWay = t => !t.replace(/[^a-z' ]/g, ' ').replace(/\b(?:don'?t|do|not|stop|never|no|more|any|anymore|please|just|always|only|ever|at all|all|the|an?|to|of|and|or|but|with|by|for|via|use|using|make|send|sending|do|it|them|they|their|people|leads?|clients?|customers?|anyone|everyone|new|first|contact|step|steps|follow|ups?|right away|immediately|as soon as|they come in|comes? in|a lead|instead|rather|than|prefer|i'?d?|we|would|like|want|you|your|me|should|calls?|calling|phone|voicemails?|texts?|texting|sms|messages?|messaging|e|mails?|mailing|emails?|emailing)\b/g, ' ').trim();
-
-  const leadMeant = text => {
-    const t = plainSay(text), f = flowById(state.apFlow);
-    return state.nav === 'autopilot' && isBlk(f) && started(f) && !ASKING.test(t) && (paceIn(t) !== null || ((wantsStep(t) || replied(t)) && /\b(?:call|text|e-?mail|try|contact|message)\s+(?:them|him|her|leads?|new leads?|every (?:new )?lead)\b/.test(t)));
-  };
-  // A number of new people a day in his words: "contact 12 a day", "call twenty-five people a day", "no limit" (0). None of these: null
-  const NUM1 = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], NUM10 = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-  const NUMS = `(\\d[\\d,]*|(?:${NUM10.slice(2).join('|')})(?:[ -](?:${NUM1.slice(1, 10).join('|')}))?|${NUM1.slice(2).reverse().join('|')}|(?:a|one) hundred)`;
-  const numOfWord = w => (/^\d/.test(w) ? Number(w.replace(/,/g, '')) : /hundred/.test(w) ? 100 : w.split(/[ -]/).reduce((n, x) => n + (NUM10.indexOf(x) > 1 ? NUM10.indexOf(x) * 10 : NUM1.indexOf(x)), 0));
-  const PACE_RE = [`(?<![$\\d.])\\b${NUMS}(?:\\s+(?!times?\\b|days?\\b|hours?\\b|min\\w*\\b|weeks?\\b|months?\\b|steps?\\b)[a-z'-]+){0,3}\\s+(?:a|per|each|every)\\s+(?:week|working )?day\\b`,
-    `\\b(?:contact|call|text|e-?mail|ask|invite|reach)\\s+(?:only |just |up to |at most |no more than )?${NUMS}\\s+(?:new )?(?:people|clients|leads|regulars)\\b`, `\\b(?:limit|cap|max(?:imum)?)\\b[a-z ]*\\b${NUMS}(?:\\s+(?:new |people|clients|leads)+)?[.! ]*$`, `^(?:just |only |about |up to |maybe |make it )*${NUMS}[.! ]*$`].map(x => new RegExp(x));
-  function paceIn(t) {
-    if (/\bno (?:daily |day )?limits?\b|\bunlimited\b|\bas many as (?:you can|possible)\b|\b(?:remove|drop|without|lift|turn off)\b[^.]*\blimit\b/.test(t)) return 0;
-    if (/\b(?:discounts?|offers?|off)\b/.test(t)) return null;
-    const m = PACE_RE.map(re => re.exec(t)).find(Boolean);
-    return m ? numOfWord(m[1]) : null;
-  }
-  // The Autopilot a number of people a day is for: the one he names, else the one on screen. Neither: 'which'. Not about that at all: null
-  const PACE_NAMES = [['winback', /\bwin[ -]?backs?\b|\blapsed\b/], ['rebook', /\brebook|\boverdue\b|\bdue\b/], ['recurring', /\brecurring\b|\binvites\b/], ['lead', /\bleads?\b/], ['review', /\breviews?\b/], ['fill', /\blight days?\b/], ['holiday', /\bholidays?\b|\bgreetings?\b/]];
-  function paceTask(text) {
-    const t = plainSay(text);
-    if (state.phase !== 'ready' || ASKING.test(t) || paceIn(t) === null) return null;
-    const own = made().find(f => !f.draft && t.includes(f.name.toLowerCase())), named = own || PACE_NAMES.filter(x => x[1].test(t)).map(x => flowById(x[0]))[0];
-    if (named && started(named)) return named;
-    return state.nav === 'autopilot' ? null : /\b(?:contact|call|text|e-?mail|invite|reach|limit)\b/.test(t) && onCount() ? 'which' : null;
-  }
-  // What belongs to one task: its days, its list, its own settings. true = it was one of them
-  function taskHear(f, t, m, { raw, d, ask, opt, tell, turnTo }) {
-    const pace = paceIn(t);
-    if (pace !== null) {
-      const c = state.chat.convo, say = p => (p ? `up to <b>${p.toLocaleString('en-US')} new ${p === 1 ? 'person' : 'people'} a weekday</b>` : 'new people with <b>no daily limit</b>');
-      if (!pace && !/limit|as many as/.test(t)) return tell('To contact nobody, use the On switch on its page. I didn’t change that.');
-      if (c && c.id === f.id && c.at === 'pace') { setPace(f, pace); c.asked.pace = true; convoNext(`OK — ${lowFirst(paceSay(pace))}.`); return true; }
-      if (isBuild() === f && state.chat.replies.some(r => r.label === paceSay(0))) { setPace(f, pace); buildNext(`OK — ${lowFirst(paceSay(pace))}. `); return true; }      // the question of a new Autopilot
-      if (pace === paceOf(f)) return tell('That’s already how it works. Nothing to change.');
-      return ask(`${state.nav === 'autopilot' && state.apFlow === f.id ? '' : `<b>${esc(f.name)}</b>: `}I contact ${say(pace)}. Follow-ups don’t count.`, 'Change it', () => { setPace(f, pace); turnTo(1); return `Done. New people a day: ${lowFirst(paceSay(pace))}.`; });
-    }
-    const b = baseOf(f), not = NOT.test(m), o = apT(f).opts, two = /\b(?:60|90)\b/.exec(t);
-    const start = (n, before, w = n * DAYM) => {      // n = days · w = the same in minutes, where he can say hours
-      const was = firstWhen(f), next = b === 'rebook' ? dueSay({ when: !n ? 'due' : before ? 'early' : 'late', whenN: n }) : b === 'holiday' ? (n ? `${days(n)} before the holiday` : 'on the day') : w === DAYM && b === 'review' ? 'the next morning' : w ? `${waitSay(dhm(w))} after the visit` : 'right after the visit';
-      if (lowFirst(was) === next || (b === 'holiday' && n === rootOf(f).d)) return tell('That’s already how it works. Nothing to change.');
-      return ask(`The first contact goes out <b>${next}</b>.`, 'Change it', () => { setWhen(f, 1, 0, 0, w, 'Saved.', before); turnTo(1); return `Done. First contact: ${next}.`; });
-    };
-    if ((b !== 'fill' || not || /\bnever\b/.test(t)) && /\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bweekends?\b/.test(t) && !/\b(?:say|mention|tag)/.test(t)) return tell(`I can’t ${b === 'fill' ? 'block' : 'set'} days of the week here, so I didn’t save that.`);
-    const tod = /\bevery morning|\bnext morning/.test(t) ? null : hoursIn(t), band = tod && tod[0] === 9 && tod[1] === 12 ? 'am' : tod && tod[0] === 12 && tod[1] > 13 ? 'pm' : tod && tod[0] === 16 ? 'eve' : null;
-    if (b !== 'lead' && band && !not) return ask(`The first contact goes out <b>${TOD[band]}</b>.`, 'Change it', () => { blkChange(f, 1, 'Saved.', () => { rootOf(f).o.c1tod = band; }); stepNote(f, 1); turnTo(1); return `Done. First contact: ${TOD[band]}.`; });
-    if (b === 'rebook') {
-      if (/\bdue\b/.test(t) && !not && (d !== null || /\bon the (?:due )?da(?:y|te)\b|\bon (?:their|the|his|her) due\b/.test(t))) return start(d === null ? 0 : d, !/\bafter\b|\bpast\b|\blate\b/.test(t));
-      if (/\bany (?:open(?:ing| )|groomer|slot|time)/.test(t) && !not) return opt('offer', 'any', 'I offer <b>any opening</b>.');
-      if (/\b(?:usual|same|their own) groomer\b/.test(t) && !not) return opt('offer', 'usual', 'I offer <b>their usual groomer first</b>.');
-    }
-    if (b === 'review' || (b === 'recurring' && !f.blk)) {
-      if (/\bnext morning\b|\bmorning after\b/.test(t) && !not) return start(1);
-      const w = /\b(?:right|straight|soon) after\b/.test(t) ? 0 : minsIn(t);
-      if (w !== null && !not && /\b(?:after|from) (?:the|their|a|each|every|his|her)?\s*(?:\w+ )?(?:visit|groom|appointment)\b/.test(t)) return start(0, undefined, w);
-    }
-    if (b === 'winback') {
-      if (two && /\bdays?\b/.test(t) && !not) return opt('lapsed', two[0], `Lapsed means <b>${two[0]} days</b> without a visit.`);
-      if (/\blongest\b|\boldest\b/.test(t) && !not) return opt('order', 'longest', 'I start with <b>the longest since their last visit</b>.');
-      if (/\bregulars?\b|\bmost visits\b|\b(?:came|come) (?:most |more )?often\b/.test(t) && !not) return opt('order', 'often', 'I start with <b>the ones who came most often</b>.');
-      if (/\bvoicemails?\b/.test(t)) return opt('noanswer', not ? 'text' : 'vm', not ? 'If they don’t pick up, I <b>only text</b>.' : 'If they don’t pick up, I <b>leave a voicemail, then text</b>.');
-    }
-    if (b === 'recurring') {
-      const v = /\b(2nd|second|3rd|third)\b.*\bvisit/.exec(t), w = /\bevery (four|six|4|6) weeks\b|\b(four|six|4|6)[- ]week\b/.exec(t);
-      if (v && !f.blk && !not) { const k = /2|sec/.test(v[1]) ? '2nd' : '3rd'; return opt('after', k, `I invite them <b>after their ${k} visit</b>.`); }
-      if (w && !not) { const k = /4|four/.test(w[1] || w[2]) ? '4' : '6'; return opt('offer', k, `I offer a <b>standing ${k}-week slot</b>.`); }
-      if (/\b(?:same|usual|their own) groomer\b/.test(t) && !not) return tell('I already do: the standing spot is with their own groomer. Nothing to change.');
-    }
-    if (b === 'review') {
-      const site = /\bgoogle\b/.test(t) ? 'Google' : /\bfacebook\b/.test(t) ? 'Facebook' : null;
-      if (site && !not) return opt('site', site, `Happy clients go to <b>${site}</b>.`);
-      if (/\byelp\b|\bnextdoor\b/.test(t)) return tell('I can send happy clients to Google or Facebook. I didn’t change that.');
-      if (/\b(?:low|bad|poor|1|one|two|three|unhappy)\b.*\b(?:scores?|ratings?|reviews?|stars?|clients?)\b/.test(t) && /\b(?:me|office|desk|team|nick)\b/.test(t) && !not) { const k = /\bme\b|\bnick\b/.test(t) ? 'owner' : 'office'; return opt('low', k, `1–3 stars go to <b>${k === 'owner' ? 'you' : BIZ.office}</b>.`); }
-    }
-    if (b === 'fill') {
-      const ahead = !not && (/\bday before\b/.test(t) || (d === 1 && /\b(?:ahead|before|early)\b/.test(t)) ? '1' : d === 2 && /\b(?:ahead|before|early)\b/.test(t) ? '2' : /\bright away\b|\bas soon as\b/.test(t) ? 'now' : d !== null && /\b(?:ahead|before|early)\b/.test(t) ? 'no' : '');
-      if (ahead === 'no') return tell('I can ask as soon as I see the opening, 2 days ahead, or the day before. I didn’t change that.');
-      if (ahead) return opt('c1when', ahead, `I ask <b>${lowFirst(asWhen[ahead])}</b>.`);
-      if (/\b(?:stop|end)\b.*\b(?:taken|filled|full|booked)\b/.test(t)) return tell('I already do: once the day is full, it ends for everyone. Nothing to change.');
-      if (/\boverdue\b/.test(t)) return opt('who', not ? 'due' : 'overdue', `I ask <b>clients ${not ? 'due this week' : 'due or overdue'}</b>.`);
-      if (/\bonly\b.*\bdue\b/.test(t)) return opt('who', 'due', 'I ask <b>clients due this week</b>.');
-      if (/\b(?:another|different|any) groomer\b/.test(t) && !not) return opt('full', 'groomer', 'If their usual groomer is full, I offer <b>another groomer</b>.');
-    }
-    if (b === 'holiday') {
-      const picks = (whoIn(b, t).holi || []), deal = moneyIn(t);
-      if (deal || (not && /\boffer|\bdiscount/.test(t))) {
-        const v = deal ? String(deal[1]) : '0', on = HOLIDAYS.filter(h => (picks.length ? picks.includes(h.key) : holiPicks(o).includes(h)));
-        if (deal && (deal[0] !== 'usd' || !HOLI_OFFERS.some(x => x[0] === v))) return tell('A holiday offer can be $10, $15 or $25 off. I didn’t set that one.');
-        return ask(`${on.length > 2 ? 'Every holiday' : on.map(h => h.name).join(' and ')}: <b>${v === '0' ? 'a greeting only' : `$${v} off`}</b>.`, 'Change it', () => { blkChange(f, 1, 'Saved.', () => on.forEach(h => { o[h.key] = v; })); turnTo(1); return 'Done.'; });
-      }
-      if (d !== null && /\bbefore\b|\bearl/.test(t) && !not) return start(d);
-      if (/\bon the day\b/.test(t) && !not) return start(0);
-      if (picks.length) { const now = holiPicks(o).map(h => h.key), keep = not ? now.filter(k => !picks.includes(k)) : /\balso\b|\badd\b|\btoo\b/i.test(raw) ? [...now, ...picks] : picks, next = HOLIDAYS.filter(h => keep.includes(h.key)); if (!next.length) return tell('That would leave no holiday. To stop it, use the On switch on its page.'); return ask(`I greet them for <b>${next.map(h => h.name).join(', ')}</b>.`, 'Change it', () => { blkChange(f, 2, 'Saved.', T => { T.who = { ...T.who, holi: next.map(h => h.key) }; }); if (f.draft) nameIt(f); else blkNote(f, 'who', whoNote(f)); turnTo(2); return 'Done.'; }); }
-      if (/\bon a (?:recurring )?schedule\b|\brecurring\b/.test(t)) return opt('who', not ? 'regulars' : 'recurring', `It goes to <b>${not ? 'regulars not on a schedule' : 'clients on a recurring schedule'}</b>.`);
-      if (MORE.test(m) || /\bno reply\b|\bdon'?t (?:reply|answer)/.test(t)) return tell('A greeting goes out once. I send nothing more when nobody replies, so I didn’t add a step.');
-    }
-    return false;
-  }
-  function blkHear(f, raw, pass) {
-    const c = state.chat, T = apT(f), b = baseOf(f), B = BLK[b], t = plainSay(raw), m = mainPart(t), d = daysIn(t), way = wayIn(m), conv = c.convo && c.convo.id === f.id ? c.convo : null, root = rootOf(f);
-    const asked = r => r.prop || r.label === 'No, leave it', back = c.replies.some(asked) ? c.back || [] : c.replies;      // what was on offer before my last question
-    const offer = (html, list) => { c.back = back; chatSay(html, list.map(r => ({ ...r, prop: true }))); return true; };
-    const tell = html => { chatSay(html, back); return true; };
-    const no = { label: 'No, leave it', quiet: true, go: () => tell('OK, nothing changed.') };
-    const ended = ok => { if (conv && c.convo === conv && conv.at === 'rules') { conv.rules = true; convoSum(true, ok); } else chatSay(ok, back); };
-    const turnTo = i => { if (state.panel === f.id) { state.panelStep = i; state.panelLim = false; } };
-    const ask = (html, label, fn) => offer(html, [{ label, main: true, go: () => ended(fn()) }, no]);
-    const opt = (key, value, html) => {      // one of the task's own settings, or one that every Autopilot shares
-      const L = SHARED.includes(key) ? leadF() : f, o = optsOf(L);
-      if (o[key] === value) return tell('That’s already how it works. Nothing to change.');
-      const doIt = () => { setOpt(L.id, key, value); if (state.panel === f.id) turnToSet(f, key); if (conv && conv.at === key) { conv.asked[key] = true; convoNext('Got it.'); return null; } return `Done. ${settingSay(L, key)}.`; };
-      if (conv && conv.at === key) { doIt(); return true; }
-      return ask(html, 'Change it', doIt);
-    };
-    const sure = /^(?:yes|yeah|yep|sure|ok|okay|do it|add it|go ahead|please do|yes please|turn it on)[.! ]*$/.test(t), nope = /^(?:no|nope|no thanks|never ?mind|leave it|cancel|nothing|nothing else|that'?s (?:it|all)|all good)[.! ]*$/.test(t);
-    const line = silentLine(f), w = minsIn(t), thing = x => (x.n.o.first === 'team' ? 'note' : DO_WAY[x.n.o.first]), firstSay = x => (x.n === root ? `the first ${DO_WAY[x.n.o.first]}` : x.at === line[0].at ? `the ${thing(x)} right after the first` : x.at % DAYM ? `the ${thing(x)} ${lowFirst(sinceSay(x.at))}` : `the Day ${x.day} ${thing(x)}`);
-
-    if (pass === 'steps') {
-      const mainR = c.replies.find(r => r.main), quietR = c.replies.find(r => r.quiet);
-      if ((sure && mainR) || (nope && quietR && c.replies.some(r => r.prop))) { c.replies = []; (sure ? mainR : quietR).go(); return true; }
-      c.back = back; c.replies = back;
-      if (conv && conv.at === 'rules' && nope) { conv.rules = true; c.replies = []; convoSum(true); return true; }
-      if (ASKING.test(t)) return false;
-      if (taskHear(f, t, m, { raw, d, ask, opt, tell, turnTo })) return true;
-      // They answered, then nothing: the "Replied, not booked" side
-      if (replied(t) || /\bgo(?:es)? quiet\b|\bcheck(?:ing)?\s+(?:back|in)\b/.test(t)) {
-        const rest = t.replace(/\b(?:do|does|did|has|have)(?:n't| not)\s+(?:\w+\s+)?book\w*/g, ' '), r = nextStep(f, root, 'r'), by = way || wayIn(t.replace(/\b(?:calls?|called|texts?|texted) back\b/g, ' ')), side = `the <b>${B.r}</b> side`;
-        if (NOT.test(mainPart(rest))) return r ? ask(`If they reply but don’t book, I <b>stop there</b>: no ${lowFirst(WAY_NAME[r.o.first])} ${afterSay(r)}.`, 'Stop there', () => { cutStep(f, r.id); return 'Done. Nothing more goes out after a reply.'; }) : tell('I already stop there after a reply. Nothing to change.');
-        if (w === null && !by && !MORE.test(t) && !/\bcheck|\b(?:contact|write|try|remind)\b/.test(t)) return false;
-        const use = w === null ? (r ? waitOf(r) : GAPS.replied * DAYM) : w, how = by || (r ? r.o.first : 'text'), when = v => (v ? `${waitSay(dhm(v))} after` : 'right after');
-        if (r && use === waitOf(r) && how === r.o.first) return tell(`I already do this: ${A_WAY[how]}, ${when(use)} their last message. It’s on ${side}.`);
-        const doIt = () => {
-          if (!r) { addStep(f, root, 'r'); const n = nextStep(f, findStep(f, 1).n, 'r'); Object.assign(n, dhm(use)); n.o.first = how; stepNote(f, n.id); }
-          else { blkChange(f, r.id, 'Saved.', () => { Object.assign(findStep(f, r.id).n, dhm(use)); findStep(f, r.id).n.o.first = how; }); stepNote(f, r.id); turnTo(r.id); }
-          return `Done. It’s on ${side}.`;
-        };
-        return ask(`That goes on ${side}: <b>${A_WAY[how]}, ${when(use)} their last message</b>${r ? `, instead of ${A_WAY[r.o.first]} ${afterSay(r)}` : ''}.`, r ? 'Change it' : 'Add it', doIt);
-      }
-      // The steps in their new order, each at its own time: he can move one past another
-      const inOrder = list => { let p = findStep(f, root.id).n; list.sort((x, y) => x.at - y.at).forEach((x, i) => { Object.assign(x.n, dhm(x.at - (i ? list[i - 1].at : line[0].at))); p.s = x.n; p = x.n; }); p.s = null; };
-      const early = at => at < line[0].at && tell(`The first contact goes out ${lowFirst(firstWhen(f))}, so nothing can follow it on Day ${at / DAYM}. I didn’t change that.`);
-      // One step, named by its day ("day 7"), or by its time when it isn't on a whole day ("the 2-hour text")
-      const day = (t.match(/\bday\s*(\d{1,4})/) || [])[1], timed = t.match(/\bthe\s+(\d{1,5})[\s-]*(min|minute|hour|hr)s?\s+(?:text|call|e-?mail|step|one|note)\b/), at0 = timed && line[0].at + Number(timed[1]) * (/^h/.test(timed[2]) ? 60 : 1);
-      const named = day ? line.find(x => x.n !== root && x.at === Number(day) * DAYM) || line.find(x => x.n !== root && x.day === Number(day)) : timed && line.find(x => x.n !== root && x.at === at0);
-      if (named) {
-        const n = named.n, tail = (t.match(/\b(?:to|after)\s+(?!day\b.*\bday\b)(.*)$/) || [])[1] || '', toDay = (t.match(/\bto\s+day\s*(\d{1,4})/) || [])[1], span = !NOT.test(m) && /\b(?:to|after)\b/.test(t) && !/\bday\s*\d/.test(tail) ? minsIn(tail) : null;
-        if (toDay || span !== null) {      // "to day 5" is a day of the flow · "to 2 hours" is how long after the contact before it
-          const before = line[line.indexOf(named) - 1], at = toDay ? Number(toDay) * DAYM : before.at + span;
-          if (early(at)) return true;
-          const last = line[line.length - 1];
-          if (last.n.o.first === 'team' && (n === last.n ? line.some(x => x !== last && x.at > at) : at > last.at)) return tell('Nothing goes out after the step for your team, so it has to stay last. I didn’t change that.');
-          if (at === named.at) return tell('That’s already how it works. Nothing to change.');
-          return ask(`Move ${firstSay(named)} to <b>${toDay ? `Day ${Number(toDay)}` : span ? `${waitSay(dhm(span))} after ${firstSay(before)}` : `right after ${firstSay(before)}`}</b>?`, 'Move it', () => { blkChange(f, n.id, 'Saved.', () => inOrder(silentLine(f).slice(1).map(x => (x.n.id === n.id ? { ...x, at } : x)))); stepNote(f, n.id); turnTo(n.id); return `Done. It goes out ${lowFirst(sinceSay(at)).replace(/^day /, 'on Day ')} now.`; });
-        }
-        if ((NOT.test(m) && !/\binstead\b/.test(m)) || /^skip\b/.test(t)) return ask(`Remove ${firstSay(named)}? The other steps stay on their days.`, 'Remove it', () => { const it = firstSay(named); cutStep(f, n.id); return `Done. I removed ${it}.`; });
-        if (way && way !== n.o.first && !/\bagain\b|once more|one more/.test(t)) return ask(`Make ${firstSay(named)} ${A_WAY[way]} instead?`, 'Change it', () => { blkChange(f, n.id, 'Saved.', () => { findStep(f, n.id).n.o.first = way; }); stepNote(f, n.id); turnTo(n.id); return `Done. It’s ${A_WAY[way]} now.`; });
-      }
-      if (!wantsStep(t)) return false;
-      if (/\b(?:say|mention|quote|discount)\b|\boffer\b|\bvips?\b|\btag(?:ged)?\b/.test(m) || SKIP_BREEDS.test(m)) return false;
-      // A new step on the "No reply" side
-      if (line.some(x => x.n.o.first === 'team')) return tell('The No reply side ends with your team, so I don’t contact them after that. Remove that step first.');
-      if (line.length >= GAPS.most) return tell(`That side already has ${GAPS.most} contacts with no reply. That’s the most I send. Remove one first.`);
-      const end = line[line.length - 1].at, at = w === null ? end + GAPS.other * DAYM : /\bafter (?:the )?last\b|\blater\b/.test(t) ? end + w : /\bday\s*\d/.test(t) ? w : line[0].at + w;      // "on day 7" is a day of the flow, "after 2 hours" counts from the first contact
-      if (early(at)) return true;
-      const prev = line.filter(x => x.at <= at).pop(), next = line.find(x => x.at > at), by = way || { call: 'text', text: 'email', email: 'call' }[prev.n.o.first];
-      const add = () => {
-        const keep = firstReply(f); let id = 0;
-        const text = blkChange(f, undefined, `Added.${liveSay(f)}`, () => { const n = step(T, b, by, 0, { r: keep ? { same: keep.id } : null }), list = silentLine(f).slice(1); list.splice(list.filter(x => x.at <= at).length, 0, { n, at }); inOrder(list); id = n.id; });
-        stepNote(f, id); T.last.at = id; turnTo(id);
-        return text;
-      };
-      return offer(`I’ll add <b>${sinceSay(at)} · ${WAY_NAME[by]}</b>${state.panel === f.id ? '' : ` to <b>${esc(f.name)}</b>`}, if there’s no reply. That’s ${at > prev.at ? `${waitSay(dhm(at - prev.at))} after` : 'right after'} ${firstSay(prev)}${next ? ` and ${waitSay(dhm(next.at - at))} before ${firstSay(next)}` : ''}.`, [{ label: 'Add step', main: true, go: () => { const text = add(); if (conv && conv.at === 'rules') ended(text); else chatSay(text, [...(state.panel === f.id ? [] : [{ label: 'See it', go: () => { const i = T.last.at; T.keep = T.last; openPanel(f.id); state.panelStep = i; } }]), { label: 'Undo', quiet: true, go: () => { if (T.last) T.last.undo(); chatSay('OK. I took that step out again.', back); } }]); } }, { ...no, label: 'Never mind' }]);
-    }
-
-    /* pass 'rest' */
-    if (ASKING.test(t)) return tell(/\bhow (?:many|often)|\bsteps?\b|\bcontact|\bcall|\btext|\be-?mail|\bhappens|\bwork/.test(t) ? `${leadLine(f)} Nothing was changed.` : 'I can’t answer that one here. Ask your MoeGo contact. Nothing was changed.');
-    if (/\b(?:say|saying|mention|quote|quoting|promise|introduce|sign off|tone|friendl(?:y|ier)|formal|shorter|emojis?|spanish|use (?:the|their|my|our) (?:name|word|words)|call (?:me|him|her|us)\b|(?:don'?t|do not|never|always) (?:ask|tell|offer|use|talk))/.test(m)) return ask(`I’ll keep this in mind in every message here: “${esc(raw.trim())}”. It goes under Extra rules.`, 'Keep it', () => { addRule(raw.trim(), f.id); return 'Got it. It’s under Extra rules.'; });
-    if (/\b(?:pay|wages?|commission|hire|hiring|fire|payroll|shifts?|days? off|vaccin\w*|rabies|deposits?|late fees?|no-?show fees?|cancell?ation|(?:raise|lower|change|increase) (?:the |our |my )?prices?)\b/.test(t)) return tell('Shop policy, prices and your team’s schedule or pay aren’t set here, so I didn’t save that.');
-    if (/\bquestions?\b|\bcan'?t answer\b|\bdon'?t know\b/.test(t) && /\b(?:me|office|desk|team)\b/.test(t)) { const me = /\bme\b/.test(t); return opt('askto', me ? 'me' : 'office', `Questions I can’t answer go to <b>${me ? 'you' : BIZ.office}</b>, in every Autopilot.`); }
-    if (/\bbook(?:ing|s)?\b/.test(m) && /\b(?:check|ask|confirm|approve|run it by|before)\b/.test(m)) return opt('book', 'team', 'When they’re ready to book, I <b>check with your team</b> first, in every Autopilot.');
-    if (/\b(?:just|straight|directly|go ahead and|right away)\b.*\bbook|\bbook (?:it|them|him|her)\b/.test(m) && !NOT.test(m)) return opt('book', 'book', 'When they’re ready, I <b>book them straight in</b>, in every Autopilot.');
-    // Who
-    const who = whoIn(b, t.replace(/\bnew leads?\b/g, ' '));
-    if (who.visit && T.skip.rules.includes('first')) return tell('This list skips first visits. Stop skipping them in <b>Who</b>, or make a second Autopilot for them.');
-    if (Object.keys(who).length && !way && !moneyIn(t) && !NOT.test(m) && (/\bonly\b|\bjust\b|\bfilter\b|\blimit\b|\bleads?\b|\bclients?\b/.test(t) || f.draft)) {
-      const next = { ...T.who, ...who }, was = members(f), now = members(f, next), go = [...was.wait, ...was.later].filter(x => ![...now.wait, ...now.later, ...now.theirs].some(y => y.owner === x.owner)).length, n = now.wait.length + now.later.length, ov = overlap(f, next);
-      const save = () => { if (f.draft) { T.who = next; nameIt(f); return 'Done.'; } return saveWho(f, next); };
-      if (who.day && Object.keys(who).length === 1) { turnTo(2); return ask(`I only fill <b>${esc(whoSay(f, next, 2))}</b>. ${go ? `That leaves ${n} clients on the list.` : 'The list stays the same.'}`, 'Change it', save); }
-      turnTo(0);
-      return ask(`The list would be <b>${esc(whoSay(f, next))}</b>: ${n} on it${go ? `, ${go} would leave` : ''}.${was.in.length ? ` The ${was.in.length} in progress finish their steps.` : ''} ${overSayText(ov)}`, 'Change the list', save);
-    }
-    if (/\bolder than\b|\bmonths?\b|\bweeks? old\b/.test(t) && b === 'lead' && d !== null) return tell('I can filter leads by Just came in, Last 30 days or Last 3 months. I can’t use another number of days, so I didn’t change the list.');
-    if (/\btoo (?:many|much|often)\b|\b(?:fewer|less) (?:messages|texts|calls|e-?mails|contact)/.test(t)) {
-      const off = line.slice(1);
-      if (!off.length) return tell('There’s only the first contact left. To stop that too, use the On switch on its page.');
-      return offer('Which one should I remove?', [...off.map(x => ({ label: `${sinceSay(x.at)} · ${WAY_NAME[x.n.o.first]}`, go: () => { const it = firstSay(x); cutStep(f, x.n.id); ended(`Done. I removed ${it}.`); } })), no]);
-    }
-    if (/\b(?:every|each|twice|times|once) (?:a )?(?:day|week)\b|\bdaily\b|\bevery other day\b/.test(t)) return tell(`I can’t repeat a step by itself, so I didn’t save that. You can add one step at a time, at any time you like. I stop after ${GAPS.most} with no reply.`);
-    if (/\b(?:pause|turn (?:it |this )?off|shut off|stop (?:it|this|everything|the task|for))\b|\buntil\b/.test(t) && !hoursIn(t)) return tell('I can’t set a pause from here. The On switch on its page stops it, and starts it again when you want.');
-    const deal = moneyIn(t);
-    if (deal && (deal[0] !== 'add' || /\boffer|\bgive|\badd/.test(t))) {
-      if (b === 'review') return tell('Review sites don’t allow rewards for reviews, so I didn’t add an offer.');
-      if (!offerOk(deal)) return tell(offerNo(deal));
-      const put = x => () => { const o = x.n.o; if (isLead(f) && o === T.opts) { o[`c1off${deal[0]}`] = String(deal[1]); setOpt('lead', 'c1off', deal[0]); } else { blkChange(f, x.n.id, 'Saved.', () => { const y = findStep(f, x.n.id).n.o; y.c1off = deal[0]; y[`c1off${deal[0]}`] = String(deal[1]); }); stepNote(f, x.n.id); } turnTo(x.n.id); ended(`Done. ${cap(offerOf(findStep(f, x.n.id).n.o, 1))} in that step.`); };
-      return offer(`${deal[0] === 'usd' ? `$${deal[1]} off` : deal[0] === 'pct' ? `${deal[1]}% off` : `A free ${esc(deal[1])}`}: in which step?`, [...line.filter(x => x.n.o.first !== 'team').map(x => ({ label: x.n === root ? 'First contact' : sinceSay(x.at), go: put(x) })), no]);
-    }
-    if (/\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bweekends?\b|\bweekdays?\b|\bat night\b|\bovernight\b/.test(t) || hoursIn(t)) return tell('I contact people from 9 AM to 7 PM. I can’t set other hours or days of the week here, so I didn’t save that.');
-    // When the first contact goes out
-    const hm = hmIn(t), soonest = (SOON.test(t) || /\bas soon as\b/.test(t)) && !way;
-    if ((hm !== null || soonest) && b === 'lead' && !queued(f)) { const v = soonest ? 0 : w; return ask(`The first contact goes out <b>${!v ? 'right away' : `${v < DAYM ? 'within' : 'after'} ${waitSay(dhm(v))}`}</b>.`, 'Change it', () => { setWhen(f, 1, 0, 0, v); turnTo(1); return `Done. ${firstWhen(f)}.`; }); }
-    if (/\bvips?\b|\btag(?:ged)?\b|\b(?:big|small|large) dogs?\b|\bcats?\b|\bpupp/.test(t) || SKIP_BREEDS.test(t)) return tell('That’s about which clients, so it belongs in <b>Who</b>, not in a step. To treat some clients differently, make a second Autopilot for them. To leave them out, start with “Skip”.');
-    const first = /\bfirst\b|\bnew leads?\b/.test(t), when = /\b(?:on|during|while|before|after|at|until|when|if|unless|around|between)\b/.test(t), bare = bareWay(t);
-    if (way && (bare || (!when && /\binstead\b|\bprefer\b|\brather\b/.test(t))) && (first || /\binstead\b|\bprefer\b|\brather\b/.test(t) || NOT.test(m) || f.draft)) {
-      if (isLead(f)) return opt('first', way, `For the first contact, I <b>${DO_WAY[way]}</b>.`);
-      if (b === 'holiday' && way === 'call') return tell('A greeting goes out by text or email. I didn’t change that.');
-      if (root.o.first === way) return tell('That’s already how it works. Nothing to change.');
-      return ask(`For the first contact, I <b>${DO_WAY[way]}</b>.`, 'Change it', () => { blkChange(f, 1, 'Saved.', () => { rootOf(f).o.first = way; }); stepNote(f, 1); turnTo(1); return `Done. First contact: ${lowFirst(WAY_NAME[way])}.`; });
-    }
-    return tell('I don’t know how to do that here, so I didn’t save it. I can change who is on the list, when, how or what I send, add a step, or skip someone.');
-  }
   /* ═══ BLOCKS · end ═══ */
 
   // One message a step sends, and its Edit: the whole text in a box, kept as he leaves it.
@@ -7172,7 +6287,7 @@
   const staleNote = w => (w.stale ? '<span class="set-none sp-stale">You changed a setting after writing this. Check that the times and the offer still match.</span>' : '');
   function panelMsg(f, key, label, html) {
     const w = wording(f, key, html), editing = state.panelEdit === key;
-    return `<span class="set-cap split"><span>${label} · example for ${f.message.who}</span><em>${editing ? '' : editBtn(key, w)}</em></span>${editing ? editForm(key, w) : `<div class="sp-quote">${w.html}</div>${staleNote(w)}`}`;
+    return `<span class="set-cap split"><span>${key.endsWith(':email') ? 'Email content' : 'Text content'} · example for ${f.message.who}</span><em>${editing ? '' : editBtn(key, w)}</em></span>${editing ? editForm(key, w) : `<div class="sp-quote">${w.html}</div>${staleNote(w)}`}`;
   }
 
   // The panel's wording block: the message in his words. One quote to begin with; "+ Add your own" → he writes how he
@@ -7184,13 +6299,13 @@
     const key = i => `say${i}:${o.first || ''}`, w = i => wording(f, key(i), text(i)), editing = state.panelEdit === key(sel);
     const card = i => `<div class="sy${i === sel ? ' on' : ''}"><button class="sy-pick" data-sypick="${i}" role="radio" aria-checked="${i === sel}" type="button"><i class="sy-dot"></i><span class="sy-body"><span>${w(i).html}</span><span class="sy-from">${i ? SAY_COPY.own : SAY_COPY.past}${i === sel ? `<b>${SAY_COPY.use}</b>` : ''}</span></span></button>${i ? '<button class="x-btn" data-sydel="' + i + '" type="button" aria-label="Remove this one you added">✕</button>' : ''}</div>`;
     return [
-      ['cap', `<span class="set-cap split"><span>${cap}</span><em>${s.added.length || w(sel).mine ? '' : SAY_COPY.single}${editing ? '' : editBtn(key(sel), w(sel))}</em></span>`],
+      ['cap', `<span class="set-cap split"><span>${cap}</span><em>${editing ? '' : editBtn(key(sel), w(sel))}</em></span>`],
       ['says', editing ? editForm(key(sel), w(sel)) : s.added.length ? `<div class="sy-list" role="radiogroup" aria-label="Which wording to use">${[0, ...s.added].map(card).join('')}</div>` : `<div class="sp-quote">${w(0).html}</div>`],
       ['stale', editing ? '' : staleNote(w(sel))],
       ['more', editing ? '' : s.busy ? `<span class="set-none">${SAY_COPY.busy}</span>` : s.open ? `<form class="sy-learn" data-form="learn">
           <textarea placeholder="${SAY_COPY.hint}" aria-label="How you’d say it"></textarea>
           <div class="btn-row"><button class="btn btn-secondary btn-sm" type="submit">Learn</button><button class="btn btn-text btn-sm" data-sycancel="1" type="button">Cancel</button><button class="btn btn-text btn-sm" data-syex="1" type="button">Use an example</button></div>
-        </form>` : s.added.length + 1 >= SAY_MAX ? '' : `<button class="btn btn-text btn-sm" data-syadd="1" type="button">${SAY_COPY.add}</button>`, 'sy-more']
+        </form>` : '', 'sy-more']
     ];
   }
 
@@ -7205,57 +6320,6 @@
     blkPanel(back, f);
   }
   PHONE.addEventListener('change', () => { if (state.panel) render(); });
-
-  // The chat. Its skeleton (head, log, quick replies, input) is built once; after that only the log and the quick
-  // replies are patched, so the input keeps its text and focus and the log keeps its scroll position whatever else
-  // is redrawn. The log only jumps to the bottom when something was added to it (or the quick replies changed its height).
-  function renderChat() {
-    const c = state.chat;
-    const ready = state.phase === 'ready';
-    const shell = document.querySelector('.app-shell');
-    const box = document.getElementById('chat');
-    shell.classList.toggle('has-chat', ready);
-    shell.classList.toggle('chat-open', ready && c.open);
-    shell.classList.toggle('panel-open', ready && !!state.panel);
-    box.classList.toggle('hidden', !ready);
-    if (!ready) return;
-    if (!box.firstElementChild) {
-      box.innerHTML = `
-        <div class="chat-box">
-          <div class="chat-head">
-            <span class="chat-av">${MASCOT_SVG}</span>
-            <div class="chat-id"><b>Growth Agent</b><span><i aria-hidden="true"></i>Online</span></div>
-            <button class="x-btn" data-chat="close" type="button" aria-label="Collapse the chat" title="Collapse">${icon('chev', 2.2)}</button>
-          </div>
-          <div class="chat-log" id="chatLog" aria-live="polite"></div>
-          <div class="chat-foot">
-            <div class="chat-replies" id="chatReplies"></div>
-            <form class="chat-form" id="chatForm">
-              <input id="chatInput" type="text" autocomplete="off" aria-label="Message Growth Agent" />
-              <button type="submit" aria-label="Send">${icon('send', 2.2)}</button>
-            </form>
-          </div>
-        </div>
-      `;
-    }
-
-    talkSync();
-    const log = document.getElementById('chatLog');
-    const dots = '<span class="chat-av">' + MASCOT_SVG + '</span><span class="cm-b"><span class="cm-dots" aria-label="Typing"><i></i><i></i><i></i></span></span>';
-    patch(log, [
-      ...c.msgs.map((m, i) => [`m${i}`, m.me ? `<span class="cm-b">${m.html}</span>` : `<span class="chat-av">${MASCOT_SVG}</span><span class="cm-b">${m.html}</span>`, `cm ${m.me ? 'me' : 'ai'}`]),
-      ...(c.typing ? [['typing', dots, 'cm ai']] : [])
-    ]);
-
-    // Quick replies: the ones the conversation offers; with no conversation going, the preset questions for this moment.
-    const asks = c.replies.length || c.convo || c.typing ? [] : Object.keys(ASKS).filter(k => ASKS[k].show());
-    setHtml(document.getElementById('chatReplies'),
-      c.replies.map((r, i) => `<button class="cr ${r.main ? 'main' : ''} ${r.quiet ? 'quiet' : ''}" data-reply="${i}" type="button">${r.label}${r.rec ? '<span class="cr-rec">Recommended</span>' : ''}</button>`).join('') +
-      asks.map(k => `<button class="cr ask" data-ask="${k}" type="button">${ASKS[k].q}</button>`).join(''));
-    document.getElementById('chatInput').placeholder = c.convo || state.panel ? 'Type an answer, or tell me a rule…' : 'Ask a question, or tell me a rule…';
-    const sig = `${c.msgs.length}:${c.typing}:${c.open}:${c.replies.length}:${asks.length}`;
-    if (log.dataset.sig !== sig) { log.dataset.sig = sig; log.scrollTop = log.scrollHeight; }
-  }
 
   const TOUR = [
     ['Learns your business'],
@@ -8562,7 +7626,7 @@
     const el = y.at && document.getElementById('stage').querySelector(y.at.replace('.stage ', ''));
     if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - document.querySelector('.topnav').offsetHeight - 16));
   }
-  function canReturn() { const back = state.canBack; clearTimers(); chatReset(); state = back; render(); window.scrollTo(0, 0); syncSim(); }
+  function canReturn() { const back = state.canBack; clearTimers(); state = back; render(); window.scrollTo(0, 0); syncSim(); }
 
   /* ── Memory: ideas the owner answered, and what never changes ── */
   const overSay = s => (s.by === 'owner' ? 'Ended when you changed the setting' : `You ended this plan on ${planDate(s.day).replace('Dec', 'December').replace('Jan', 'January')}`);
@@ -8600,8 +7664,8 @@
   function goTo(nav) {
     if (state.phase !== 'ready') clearTimers();   // leave the scan early
     state.flowOpen = null; state.drawer = null; state.gone = null;
-    if (state.chat.build || state.panel === 'pick') buildDrop(true); /* BLOCKS */
-    state.panel = null; state.chat.convo = null; state.chat.talk = null; state.chat.replies = []; talkPrune();     // a set-up or a rule left half-way just ends
+    if (state.build || state.panel === 'pick') buildDrop(); /* BLOCKS */
+    state.panel = null;     // a set-up left half-way just ends
     state.reportIntro = false;                    // the weekly report only grows in on arrival
     state.phase = 'ready'; state.nav = nav;
     if (nav === 'reports') state.reportNew = false;
@@ -8659,22 +7723,6 @@
     if ((t = hit('[data-flow]'))) { state.flowOpen = t.dataset.flow; state.anim = 'flow'; render(); return; }
     if (hit('[data-closeflow]') || e.target.id === 'flowModal') { state.flowOpen = null; render(); return; }
 
-    // The chat: open and fold, quick replies, preset questions
-    if ((t = hit('[data-chat]'))) {
-      const open = t.dataset.chat === 'open';
-      if (open) openChat(); else state.chat.open = false;
-      render();
-      if (open) document.getElementById('chatInput').focus({ preventScroll: true });
-      return;
-    }
-    if ((t = hit('[data-reply]'))) {
-      const reply = state.chat.replies[Number(t.dataset.reply)];
-      chatMe(reply.label);
-      state.chat.replies = [];
-      reply.go();
-      render(); return;
-    }
-    if ((t = hit('[data-ask]'))) { chatMe(ASKS[t.dataset.ask].q); chatAsk(t.dataset.ask); render(); return; }
 
     // The settings panel: open it on its own, change a setting, remove a rule, its two buttons
     if ((t = hit('[data-settings]'))) { openPanel(t.dataset.settings); render(); return; }
@@ -8736,15 +7784,15 @@
     if ((t = hit('[data-switch]')) && (flowById(t.dataset.switch) || {}).blk) { blkSwitch(flowById(t.dataset.switch)); render(); return; } /* BLOCKS */
     if ((t = hit('[data-panelgo]')) && (flowById(t.dataset.panelgo) || {}).blk) { blkSwitch(flowById(t.dataset.panelgo)); state.panel = null; render(); return; } /* BLOCKS */
     if ((t = hit('[data-switch]')) && sugTasks[t.dataset.switch]) { const x = sugTasks[t.dataset.switch]; x.on = !x.on; if (x.on) addedAt(x); render(); return; }
-    if ((t = hit('[data-panelgo]'))) { convoGo(t.dataset.panelgo); render(); return; }
+    if ((t = hit('[data-panelgo]'))) { turnOnTask(t.dataset.panelgo); state.panel = null; render(); return; }
     if (hit('[data-panelclose]') || e.target.id === 'setPanel') { closePanel(); render(); return; }
 
     // Autopilot tasks. Turning one on for the first time is a conversation; after that the switch just switches.
-    if ((t = hit('[data-turnon]'))) { startConvo(t.dataset.turnon); render(); return; }
+    if ((t = hit('[data-turnon]'))) { if (!soon(t.dataset.turnon)) openPanel(t.dataset.turnon); render(); return; }
     if ((t = hit('[data-switch]'))) {
       const id = t.dataset.switch;
       const task = state.tasks[id];
-      if (task.on) task.on = false; else if (task.since === null) startConvo(id); else turnOn([id]);
+      if (task.on) task.on = false; else if (task.since === null) { if (!soon(id)) openPanel(id); } else turnOn([id]);
       render(); return;
     }
 
@@ -8774,8 +7822,6 @@
     if ((t = hit('[data-apflow]'))) { state.apFlow = t.dataset.apflow; state.drawer = null; state.gone = null; state.anim = 'apdetail'; render(); showDetail(); return; }
 
     // Memory
-    if ((t = hit('[data-quickrule]'))) { state.memToast = applyRule(t.dataset.quickrule); render(); return; }
-    if (hit('[data-fillrule]')) { const box = document.getElementById('memInput'); box.value = RULE_TALK.example; box.focus(); return; }
     if (hit('#clearMemToast')) { state.memToast = null; render(); return; }
 
     // Navigation
@@ -8807,7 +7853,6 @@
       render(); return;
     }
     if (e.target.id === 'memForm') { state.memToast = 'Thanks, we got it. We’ll set it up for you as soon as we can.'; render(); }
-    else if (e.target.id === 'chatForm') { chatSubmit(value); render(); }
   });
 
   // An offer's amount: typed, kept inside the limits. An empty box goes back to what it was.
@@ -8835,9 +7880,6 @@
       render();
     } else if (e.key === 'Escape' && (state.sortOpen || state.drawer)) {
       if (state.sortOpen) state.sortOpen = null; else state.drawer = null;
-      render();
-    } else if (e.key === 'Escape' && state.phase === 'ready' && state.chat.open) {
-      state.chat.open = false;
       render();
     } else if (e.key === 'Enter' && e.target.classList.contains('ds-card')) {
       e.target.click();         // a Dashboard card is a link to its task
