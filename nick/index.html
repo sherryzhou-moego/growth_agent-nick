@@ -4792,7 +4792,7 @@
     const get = k => (p.info.find(x => x[0] === k) || [])[1], n = hueOf(p), last = (p.owner.split(' ')[1] || '').replace('.', '').toLowerCase();
     const [asked, source] = (get('Asked for') || '').split(' · '), lb = lbOf(p.breed || '');
     const created = get('Came in') ? [['Created', get('Came in')], ...(source ? [['Source', source[0].toUpperCase() + source.slice(1)]] : [])] : [];
-    const contact = [['Mobile', `(847) 555-01${String(n % 100).padStart(2, '0')}`], ['Email', `${p.first.toLowerCase()}${last}${n % 90 + 10}@example.com`], ...(get('Prefers') ? [['Prefers', get('Prefers')]] : [])];
+    const contact = [['Mobile', `(847) 555-01${String(n % 100).padStart(2, '0')}`], ['Email', `${p.first.toLowerCase()}${last}${n % 90 + 10}@example.com`]];      // no Prefers row (the user's choice, December 26)
     const pet = [['Name', p.pet], ['Breed', p.breed], ...(lb ? [['Weight', `About ${lb} lb`]] : [])];
     const other = [...(asked ? [['Asked for', asked]] : []), ...p.info.filter(x => !['Pet', 'Asked for', 'Came in', 'Prefers'].includes(x[0])), ...(p.tags.length ? [['Tags', p.tags.map(tag => `<span class="tag neutral">${tag}</span>`).join(' ')]] : [])];
     return `<dl class="td-info">${block('Created', created)}${block('Contact', contact)}${block('Pet', pet)}${block('Other', other)}</dl>`;
