@@ -2212,7 +2212,6 @@
       <div class="mobile-nav" id="mobileNav">
         <button class="moe-tab" data-nav="dashboard" type="button">Dashboard <span class="pill-num tnum hidden" data-dashbadge></span></button>
         <button class="moe-tab" data-nav="autopilot" type="button">Autopilot</button>
-        <button class="moe-tab" data-nav="memory" type="button">Memory</button>
         <button class="moe-tab" data-nav="can" type="button">What it can do</button>
       </div>
 
@@ -2230,12 +2229,6 @@
             <span class="subnav-left">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
               Autopilot
-            </span>
-          </button>
-          <button class="subnav-btn" data-nav="memory" type="button">
-            <span class="subnav-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 0 2 2h13v-4"/></svg>
-              Memory
             </span>
           </button>
           <div class="subnav-foot">
@@ -4184,6 +4177,7 @@
 
   // The chat is reset to what it would say at that step, and is always folded.
   function jumpToStep(step) {
+    if (step === 1) step = 2;      // Findings is off the flow: its step opens set-up
     clearTimers();
     const before = state, picked = state.decided;
     const mine = step >= 1 ? state.taught.filter(x => x.custom || x.mine) : [];      // the rule that was talked through stays until the demo is restarted (step 0)
@@ -5032,8 +5026,8 @@
 
     const step = currentStep();
     setHtml(document.getElementById('demoDock'), (state.canBack ? '<button class="dock-back" data-canback="1" type="button">← What it can do</button>' : '') +
-      STEPS.map((name, i) => `<button class="dock-dot ${i === step ? 'active' : ''}" data-jump="${i}" type="button" title="${i} · ${name}" aria-label="Step ${i}: ${name}"></button>`).join('') +
-      `<span class="dock-label tnum">${step} · ${STEPS[step]}</span>` +
+      STEPS.map((name, i) => (i === 1 ? '' : `<button class="dock-dot ${i === step ? 'active' : ''}" data-jump="${i}" type="button" title="${i && i - 1} · ${name}" aria-label="Step ${i && i - 1}: ${name}"></button>`)).join('') +      // no dot for Findings; the numbers shown skip it
+      `<span class="dock-label tnum">${step && step - 1} · ${STEPS[step]}</span>` +
       // Presenter's tool: the only Speed up, shown while something is running.
       (ready && liveViews().length ? `<button class="dock-speed ${state.sim.fast ? 'on' : ''}" data-speed="1" type="button" aria-pressed="${state.sim.fast}" title="Speed"><span aria-hidden="true">⏩</span>${state.sim.fast ? 'Fast' : 'Speed up'}</button>` : ''));
 
@@ -5069,7 +5063,6 @@
     else if (state.phase === 'scanning') renderScan(stage);
     else if (state.phase === 'findings') renderFindings(stage);
     else if (state.nav === 'autopilot') renderAutopilot(stage);
-    else if (state.nav === 'memory') renderMemory(stage);
     else if (PLUS_PAGES[state.nav]) PLUS_PAGES[state.nav](stage);
     else renderDashboard(stage);
 
@@ -5352,7 +5345,7 @@
   const BLK = {
     blank: { type: 'People', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [] },      // Start from scratch, before he says who it is for
     lead: { type: 'Leads', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
-      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Just came in']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, widest first. 'all' = the whole pool, three months
+      ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Last 7 days']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, widest first. 'all' = the whole pool, three months
       ['skip', 'Skip', [['mass', 'Got your mass text'], ['quiet', 'Texted by your team, no reply']], (x, v) => (v === 'mass' ? x.flag === 'wf' : x.note === 'Texted by your team, no reply')]] },      // SKIP FILTER: the only group that leaves people out; either one, or both
     winback: { type: 'Lapsed clients', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
       ['away', 'Last visit', [['3', 'Up to 3 months ago'], ['6', '4 to 6 months ago'], ['12', 'Longer ago']], (x, v) => x.away === v], G_REACH, G_GROOM, G_BREED, G_TAG] },
@@ -5664,7 +5657,7 @@
   function setPace(f, v) {
     const n = Math.round(v), t = apT(f);
     if (n === paceOf(f)) return;
-    blkChange(f, 1, 'Saved.', () => { t.opts.pace = `${n}`; });
+    blkChange(f, 0, 'Saved.', () => { t.opts.pace = `${n}`; });      // 0: the row is in the first block
     blkNote(f, 'pace', `New people a day: ${lowFirst(paceSay(n))}`);
   }
   // How many are still to contact. Rebooking and the invites hold more clients than their lists name, so theirs come from the limits in the data
@@ -5884,6 +5877,8 @@
   const optLabels = (b, g, pool) => g[2] || [...new Set(pool.flatMap(x => (g[0] === 'breed' ? [breedSay(x)] : g[0] === 'groomer' ? [x.groomer] : g[0] === 'day' ? [x.day] : x.tags)))].filter(v => v && !/record/.test(v)).sort((p, q) => (g[0] === 'day' ? OPEN_DAYS.findIndex(d => d.name === p) - OPEN_DAYS.findIndex(d => d.name === q) : p < q ? -1 : 1)).map(v => [v, v]);
   const dayRows = f => `<div class="bk-rows">${openDays(f).map(x => `<div class="sk-row"><b>${x.name}</b><span class="sk-info">${bookedOn(x)} of ${x.full} booked</span><span class="bk-st">${openOn(x)} opening${openOn(x) === 1 ? '' : 's'}</span></div>`).join('') || '<div class="sk-foot set-none">No light day right now.</div>'}</div>`;
   const WHO_MAX = 30;
+  // DAILY LIMIT: new people a weekday. In the first block (Who), after its filters (the user's choice, December 26)
+  const paceRow = f => { const p = paceOf(f); return setRow('pace', 'Daily limit', `<span class="bk-pace">${setSeg([['0', 'No limit'], ['n', 'Set a limit']], p ? 'n' : '0', v => `data-bkpace="${v}"`)}${p ? `<label class="bk-pace-n">Up to<input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p}" aria-label="Most new people a weekday">a weekday</label>` : ''}</span>`, p ? '' : `I contact every new ${isLead(f) ? 'lead' : 'person'}, however many come in.`); };
   function whoPane(f, rows = [], pane = 0) {
     const t = apT(f), b = baseOf(f), who = t.whoDraft || t.who, m = members(f, who), names = onList(m) + m.skipped.length + m.left.length, real = m.wait.some(x => x.real), few = PHONE.matches && !t.allNames && !real && names > 5, long = !PHONE.matches && !t.allNames && !real && names > WHO_MAX * 2;      // with real clients waiting, only they are named
     const groups = groupsOf(b, pane).map(g => {
@@ -5903,9 +5898,9 @@
       : `<b class="bk-h2">Open now</b>${dayRows(f)}`, 'bk-list bk-part']];
     return [
       ...top,
+      ['pace', [paceRow(f)], 'set-sec'],
       ...(f.draft && overlap(f).list.length ? [['over', `<span>${overSayText(overlap(f))}</span>`, 'bk-bar']] : []),
-      // "On the list" is not shown (the user's choice, December 25). To put it back, remove the two slashes:
-      // ['list', `<b class="bk-h2">On the list</b>${t.skip.last ? `<div class="bk-last bk-stick"><span>${esc(t.skip.last.text)}</span>${t.skip.last.undo ? '<button class="link" data-skundo="1" type="button">Undo</button>' : ''}</div>` : ''}${whoList(f, m, true, few && 5, long ? WHO_MAX : Infinity)}${few || long ? `<button class="bk-toggle" data-bknames="1" type="button">See everyone ▾</button>` : ''}`, 'bk-list bk-part']
+      ['list', `<b class="bk-h2">On the list</b>${t.skip.last ? `<div class="bk-last bk-stick"><span>${esc(t.skip.last.text)}</span>${t.skip.last.undo ? '<button class="link" data-skundo="1" type="button">Undo</button>' : ''}</div>` : ''}${whoList(f, m, true, few && 5, long ? WHO_MAX : Infinity)}${few || long ? `<button class="bk-toggle" data-bknames="1" type="button">See everyone ▾</button>` : ''}`, 'bk-list bk-part']
     ];
   }
   const ALWAYS_DO = [
@@ -5949,7 +5944,6 @@
     const plan = first && f.id === 'rebook' && planPhase('xmas') === 'on' ? 'Your Christmas plan: 3 days before, until Jan 3. A change here ends it' : '';
     const rows = first && b === 'winback' ? [row('tod', 'Time of day', `<span class="bk-when">${tod}</span>`)]      // it works down its list a few a day: there is no wait to set
       : [row('when', 'When', first && b === 'fill' ? `<span class="seg-group">${when}</span>${tod}` : `<span class="bk-when" data-step="${i}">${when}${tod}</span>`, plan || (first && ['rebook', 'holiday'].includes(b) ? (n.d ? '' : '0 = on the day') : !x.side && queued(f) && !waitOf(n) ? '0 = when it’s their turn' : by !== 'team' && waitOf(n) < DAYM ? `Outside ${HR_SAY(hoursOf(f)[0])}–${HR_SAY(hoursOf(f)[1])}, it waits until ${HR_SAY(hoursOf(f)[0])}` : ''))];
-    if (!x.side) { const p = paceOf(f); rows.push(row('pace', 'Daily limit', `<span class="bk-pace">${setSeg([['0', 'No limit'], ['n', 'Set a limit']], p ? 'n' : '0', v => `data-bkpace="${v}"`)}${p ? `<label class="bk-pace-n">Up to<input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p}" aria-label="Most new people a weekday">a weekday</label>` : ''}</span>`, p ? '' : `I contact every new ${isLead(f) ? 'lead' : 'person'} right away, however many come in.`)); }
     if (!x.side) {
       const [h0, h1] = hoursOf(f), on = daysOf(f), pick = (k, now, lo, hi) => `<select data-bkhr="${k}" aria-label="${k === 'from' ? 'Earliest time' : 'Latest time'}">${Array.from({ length: hi - lo + 1 }, (_, j) => lo + j).map(h => `<option value="${h}"${h === now ? ' selected' : ''}>${HR_SAY(h)}</option>`).join('')}</select>`;
     }
@@ -6334,7 +6328,7 @@
     eyebrow: 'Grow your business',
     title: ['From first hello', 'to a standing spot.'],
     sub: 'Growth Agent reads your MoeGo data, then calls and texts your clients for you. It books them into your calendar, and asks you before it does anything new.',
-    cta: 'Learn my business',
+    cta: 'Set up Autopilot',
     ends: ['A stranger', 'Yours for good'],
     rows: ['One client', 'Today', 'With Growth Agent'],
     // [when, stage, what happens, today, with Growth Agent]
@@ -6606,7 +6600,7 @@
           ${top}</span>
           <span class="wc-off">${t.on ? 'On since today' : soon(f) ? 'Coming soon' : 'Not on'}</span>
           <span class="wc-note">${t.on ? 'First results in next week’s report' : 'Nothing was sent this week'}</span>
-          ${t.on || soon(f) ? '' : `<button class="btn btn-tonal btn-sm" data-turnon="${f.id}" type="button">Turn on</button>`}
+          ${t.on || soon(f) ? '' : `<button class="btn btn-tonal btn-sm" data-turnon="${f.id}" type="button">Set up</button>`}
         </div>
       `;
     }
@@ -6820,7 +6814,7 @@
       return `
         <div class="ds-card off${next ? ' next' : ''}" ${open}>
           ${top('')}
-          <div class="ds-body">${found}<button class="btn ${next ? 'btn-primary' : 'btn-secondary'}" data-turnon="${f.id}" type="button">Turn on</button></div></div>
+          <div class="ds-body">${found}<button class="btn ${next ? 'btn-primary' : 'btn-secondary'}" data-turnon="${f.id}" type="button">Set up</button></div></div>
         </div>
       `;
     }
@@ -7413,7 +7407,7 @@
     if (x.mode === 'sug') { const [label, cls, go] = taskLink(x.task); return `<span>A new Autopilot task <span class="tag st ${cls}" style="margin-left:6px">${label}</span></span>${go}`; }
     const s = ideaState[x.id], btn = (act, label, cls = 'btn-secondary') => `<button class="btn ${cls} btn-sm" data-ideaact="${x.id}:${act}" type="button">${label}</button>`;
     if (x.mode === 'plan' && s.did === 'yes') return `<span>${{ over: 'You ended this plan in', done: `This plan ended ${planDate(x.to)} in` }[planPhase(x.id)] || '<span class="id-ok">Approved.</span> It’s in'} <b>${flowById(x.task).name}</b></span><button class="link" data-openflow="${x.task}" type="button">See it in Autopilot →</button>`; /* PLANS */
-    if (s.did) return `<span><span class="id-ok">${s.did === 'yes' ? x.yes : 'Okay, I won’t do this.'}</span> Saved to Memory${s.reason ? ` · ${s.reason}` : ''}</span><span class="btn-row">${btn('undo', 'Undo', 'btn-text')}</span>`;
+    if (s.did) return `<span><span class="id-ok">${s.did === 'yes' ? x.yes : 'Okay, I won’t do this.'}</span> Saved${s.reason ? ` · ${s.reason}` : ''}</span><span class="btn-row">${btn('undo', 'Undo', 'btn-text')}</span>`;
     if (s.ask === 'why') return `<span><b>Okay. Can I ask why?</b></span><span class="btn-row">${NO_REASONS.map((r, i) => btn(`why${i}`, r)).join('')}${btn('undo', 'Back', 'btn-text')}</span>`;
     if (s.ask === 'how') return `<span><b>Got it. Is that for now, or always?</b></span><span class="btn-row">${btn('now', 'For now')}${btn('always', 'Always')}</span>`;
     return `<span>${x.mode === 'plan' ? 'Nothing starts until you say yes. You can end it any day.' : 'Nothing starts until you say yes. You can undo it any day.'}</span><span class="btn-row">${btn('no', 'Not now', 'btn-text')}${btn('yes', 'Approve', 'btn-primary')}</span>`;
@@ -7587,8 +7581,8 @@
   const canPart = k => `[data-part="${k}"]`;
   const CAN_OPEN = { 0: true, 1: true, 2: true, 3: true };      // a client's history, with the messages open
   const CAN_SHOW = {
-    hold: { step: 1, page: 'Findings', at: '.fx-sec', cut: p => [canQ(p, '.find-hero h1'), canQ(p, '.gv-row')] },
-    rhythm: { step: 1, page: 'Findings', at: '.fx-sec + .fx-sec', cut: p => [canAll(p, '.gv-row')[1].firstElementChild] },
+    hold: { step: 1, page: 'your data', at: '.fx-sec', cut: p => [canQ(p, '.find-hero h1'), canQ(p, '.gv-row')] },
+    rhythm: { step: 1, page: 'your data', at: '.fx-sec + .fx-sec', cut: p => [canAll(p, '.gv-row')[1].firstElementChild] },
     tasks: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, at: '.ap-list', cut: p => { canDrop(p, '.ap-head-right'); return [canQ(p, '.ap-list'), canQ(p, '.ap-detail-head'), canQ(p, '.ln')]; } },
     own: { step: 4, nav: 'autopilot', page: 'Autopilot', pick: true, cut: p => { canDrop(p, '.x-btn, [data-part="say"]'); return [p.firstElementChild]; } },
     writes: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Janine R.', cut: p => { canDrop(p, '.x-btn, .td-now, .td-info, .td-todo'); return [p]; } },
@@ -7608,8 +7602,8 @@
       canMoment(x);
       if (x.who) { const view = apView(flowById(state.apFlow)); state.drawer = { key: view.key, who: view.data.people.find(p => p.owner === x.who).id, toggled: { ...CAN_OPEN } }; host.className = 'cap-td'; host.innerHTML = renderTaskDrawer(view, state.drawer.who); }
       else if (x.pick) pickPanel(host);
-      else ({ autopilot: renderAutopilot, memory: renderMemory, dashboard: renderDashboard, ...PLUS_PAGES }[state.phase === 'findings' ? '' : state.nav] || renderFindings)(host);
-      return x.cut(host).map(el => {
+      else ({ autopilot: renderAutopilot, dashboard: renderDashboard, ...PLUS_PAGES }[state.phase === 'findings' ? '' : state.nav] || renderFindings)(host);
+      return x.cut(host).filter(Boolean).map(el => {
         [el, ...el.querySelectorAll('*')].forEach(n => { if (!n.closest('svg')) n.removeAttribute('id'); n.classList.remove('fade-in', 'fd-rise', 'wr-in'); });
         return el.outerHTML;
       }).join('');
@@ -7621,7 +7615,7 @@
     el.innerHTML = `${pageHead('What it can do', 'Pick one to see it at work in your shop.')}
       <div class="cap"><div class="cap-list">${CAN.map(([title, items]) => `<h2>${title}</h2>${items.map(([k, n, line, kind]) => `<button class="cap-item ${k === id ? 'on' : ''}" data-cap="${k}" type="button" aria-pressed="${k === id}"><span class="r"><b>${n}</b><span class="cap-tag ${kind ? 'ai' : ''}">${kind ? `AI · ${kind}` : 'Product feature'}</span></span><span class="l">${line}</span></button>`).join('')}`).join('')}</div>
         <section class="cap-show" aria-label="${name}">
-          <div class="cap-hd"><div><b>${name}</b><span>Example from ${x.page}${x.also ? ` · <button class="link" data-capsee="${id}:also" type="button">${x.also[0]}</button>` : ''}</span></div><button class="btn btn-primary btn-sm" data-capsee="${id}" type="button">See it in the demo →</button></div>
+          <div class="cap-hd"><div><b>${name}</b><span>Example from ${x.page}${x.also ? ` · <button class="link" data-capsee="${id}:also" type="button">${x.also[0]}</button>` : ''}</span></div>${x.step === 1 ? '' : `<button class="btn btn-primary btn-sm" data-capsee="${id}" type="button">See it in the demo →</button>`}</div>
           <div class="cap-stage"><div class="cap-piece cap-${id}" inert>${canCut(x)}</div></div>
           <ul class="cap-notes">${notes.map(n => `<li>${n}</li>`).join('')}</ul></section></div>`;
   }
@@ -7689,7 +7683,7 @@
     if (state.phase === 'ready' && plusClick(hit)) return;
 
     // Welcome → scan → findings → dashboard
-    if (hit('#scanBtn')) { startScan(); return; }
+    if (hit('#scanBtn')) { openSetup(true); return; }      // the scan and Findings are off the flow (the user's choice, December 26): straight to set-up. To put them back: startScan()
     if (hit('#setupBtn')) { leaveFindings(); return; }
 
     // Generic show/hide toggles
@@ -7914,7 +7908,7 @@
   const startStep = qp === null ? NaN : Number(qp);
   // ?view= opens a page directly (with ?step=2 to 4; on its own it opens the page at Week 1).
   const viewAsked = new URLSearchParams(window.location.search).get('view'), startView = viewAsked;
-  const okView = ['dashboard', 'autopilot', 'memory', ...Object.keys(PLUS_PAGES)].includes(startView);
+  const okView = ['dashboard', 'autopilot', ...Object.keys(PLUS_PAGES)].includes(startView);
   if (Number.isInteger(startStep) && startStep >= 0 && startStep < STEPS.length) jumpToStep(startStep);
   else if (okView) jumpToStep(4);
   else render();
