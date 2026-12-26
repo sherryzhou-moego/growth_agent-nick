@@ -900,7 +900,6 @@
   .ap-top .btn { margin: -4px 0; white-space: nowrap; }
   .ap-top .panel-sub { grid-column: 1 / -1; }
   .ap-grid { display: flex; flex-direction: column; gap: 14px; }
-  .ap-pool-in { padding: 0 16px 10px; } .ap-pool-in .pl-head { margin: 0 -16px; } .ap-pool:empty { display: none; }
   /* Tasks are pills across the top. Orange = the task you are on. Icon and name only. */
   .ap-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
   .ap-tab { flex: 0 0 auto; height: 36px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 999px; background: var(--n-200); font-size: 13px; font-weight: 600; color: var(--n-700); white-space: nowrap; transition: color 140ms ease-out, background-color 140ms ease-out; }
@@ -1001,6 +1000,9 @@
   .cr-line.client { padding-left: 22px; }
   .pp-last { display: flex; align-items: flex-start; gap: 7px; min-width: 0; color: var(--n-800); }
   .pp-next { min-width: 0; font-weight: 600; color: var(--n-700); }
+  div.pp-row .pp-step { grid-column: 2 / -1; display: flex; align-items: center; gap: 12px; }      /* a plain row: its label, and Skip at the right end */
+  .pp-skip { margin-left: auto; flex: 0 0 auto; white-space: nowrap; }      /* Remove from the list: a real button (the user's choice, December 26) */
+  div.pp-row { cursor: default; } div.pp-row .pp-last:empty { display: none; }
   .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; margin-top: 5px; background: var(--n-400); }
   .dot.green { background: var(--success-500); }
   .dot.amber { background: var(--gold-500); }
@@ -1026,6 +1028,8 @@
   .td-task { font-size: 12px; color: var(--n-600); }
   .td-body { flex: 1; overflow-y: auto; padding: 14px 18px 64px; display: flex; flex-direction: column; gap: 14px; }
   .td-now { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--n-700); }
+  .td-info > div.td-g { display: block; margin: 0 -12px; padding: 6px 12px; background: var(--n-100, #F7F8FA); font-size: 11.5px; font-weight: 700; color: var(--n-700); }
+  .td-info:has(.td-g) { padding-top: 0; flex-shrink: 0; } .td-info > .td-g:first-child { border-radius: 9px 9px 0 0; } .td-info > .td-g + div { border-top: 0; }
   .td-info { margin: 0; padding: 4px 12px; background: var(--n-0); border: 1px solid var(--n-300); border-radius: 10px; }
   .td-info > div { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--n-200); font-size: 12.5px; }
   .td-info > div:first-child { border-top: 0; }
@@ -1729,6 +1733,15 @@
   .id-foot b { font-weight: 700; color: var(--n-900); }
   .id-ok { color: var(--success-600); font-weight: 700; }
 
+  /* Client states: the reference table for engineers */
+  .st-panel { overflow-x: auto; }
+  .st-tab { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 12.5px; line-height: 18px; color: var(--n-800); }
+  .st-tab th { padding: 10px 12px; text-align: left; font-size: 11.5px; font-weight: 700; color: var(--n-600); white-space: nowrap; }
+  .st-tab td { padding: 9px 12px; vertical-align: top; border-top: 1px solid var(--n-200); }
+  .st-tab td:first-child { width: 190px; } .st-tab td.st-eg { width: 150px; } .st-tab .tag { max-width: none; height: auto; white-space: normal; }
+  .st-tab small, .st-tab .st-eg span { display: block; margin-top: 4px; font-size: 11.5px; line-height: 16px; color: var(--n-600); }
+  .st-tab .st-g td { background: var(--n-100, #F7F8FA); } .st-tab .st-g b { font-size: 13px; } .st-tab .st-g span { margin-left: 8px; color: var(--n-600); }
+
   /* What it can do */
   .cn { border: 1px solid var(--n-300); border-radius: 12px; overflow: hidden; background: var(--n-0); }
   .cn-item { width: 100%; padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto 12px; gap: 2px 12px; align-items: center; text-align: left; font-size: 13px; line-height: 18px; color: var(--n-700); }
@@ -2212,6 +2225,7 @@
       <div class="mobile-nav" id="mobileNav">
         <button class="moe-tab" data-nav="dashboard" type="button">Dashboard <span class="pill-num tnum hidden" data-dashbadge></span></button>
         <button class="moe-tab" data-nav="autopilot" type="button">Autopilot</button>
+        <button class="moe-tab" data-nav="states" type="button">Client states</button>
         <button class="moe-tab" data-nav="can" type="button">What it can do</button>
       </div>
 
@@ -2232,6 +2246,12 @@
             </span>
           </button>
           <div class="subnav-foot">
+          <button class="subnav-btn" data-nav="states" type="button">
+            <span class="subnav-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+              Client states
+            </span>
+          </button>
           <button class="subnav-btn" data-nav="can" type="button">
             <span class="subnav-left">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
@@ -3537,7 +3557,7 @@
           { ...weekOn(becca), done: OUTCOME.booked, hist: [h(tm(ON, '10:06 AM'), beccaCall), h(tm(ON + 1, '10:48 AM'), online('Sun 1:00 PM', becca))] },
           { ...weekOn(marcus), done: OUTCOME.team, handled: true, hist: [h(tm(ON, '12:18 PM'), newLead('website form')), h(tm(ON, '12:19 PM'), first(marcus, 'Thursday at 1:00 PM')), h(tm(ON, '12:26 PM'), bigDog), h(tm(ON, '1:38 PM'), bigDogOk)] },
           { ...irene, done: OUTCOME.team, handled: true, hist: [h(tm(-3, '4:10 PM'), newLead('website form')), h(tm(-3, '4:11 PM'), askOffice('Asked about cat grooming', 'Do you groom cats? Pickles is a Persian and badly matted.')), h(tm(-3, '5:25 PM'), ireneOk)] },
-          { ...miguel, done: OUTCOME.later, hist: [h(tm(-3, '10:02 AM'), first(miguel, 'Monday at 9:00 AM')), h(tm(-3, '11:30 AM'), say('text', 'Replied · asked to wait until January', 'grey', inn('Thanks! We’re away for the holidays, can you check back in January?'), out('Of course, Miguel. I’ll check back in January. Happy holidays to you and Bruno.')))] },
+          { ...miguel, step: 1, talk: true, hist: [h(tm(-3, '10:02 AM'), first(miguel, 'Monday at 9:00 AM')), h(tm(-3, '11:30 AM'), say('text', 'Replied · asked to wait until January', 'grey', inn('Thanks! We’re away for the holidays, can you check back in January?'), out('Of course, Miguel. I’ll check back in January. Happy holidays to you and Bruno.')))], next: nx(tm(21, '10:00 AM'), 'Check back') },      // no "Not now" result (the user's choice, December 26): he asked to wait, so he stays in the flow, Talking, until January
           { ...weekOn(ryan), done: OUTCOME.booked, hist: [h(tm(-6, '6:37 PM'), newLead('looked for a time online, then left')), h(tm(-6, '6:39 PM'), ryanCall)] },
           paige, nate
         ],
@@ -4579,7 +4599,7 @@
     if (ps.done) return `<span class="tag ${TONE_TAG[ps.done.tone]}">${ps.done.label}</span>`;
     if (view.flow.cards[ps.step].pool) return '<span class="tag neutral">Waiting</span>';
     if (isAhead(view, p)) return '<span class="tag neutral">Up next</span>';
-    return isTalking(ps) ? '<span class="tag talking">Talking</span>' : '<span class="tag neutral">Reaching out</span>'; /* BLOCKS */
+    return isTalking(ps) ? '<span class="tag talking">Talking</span>' : `<span class="tag neutral">${goingName(view.flow)}</span>`; /* BLOCKS */
   }
   function nextText(view, ps, now) {
     const next = nextOf(view, ps);
@@ -4590,11 +4610,13 @@
 
   // Who is listed right now, in order, and how many more are not shown.
   // The tab on screen: Up next stands in for In progress while nobody has been contacted yet, and goes when it is empty
-  const tabOf = view => { const ui = taskUi(view.key), n = aheadCount(view); return ui.tab === 'next' && !n ? 'in' : ui.tab === 'in' && n && !ui.num && ui.filter === null && !goingCount(view) ? 'next' : ui.tab; };
+  // DONE IS TWO TABS (the user's choice, December 26): 'won' = the task's result (Booked), 'team' = everyone else who left the flow, and whoever is with the team now.
+  // Older code still sets 'done' and 'with': they land on the tab that has the client it opened.
+  const tabOf = view => { const ui = taskUi(view.key), d = state.drawer && state.drawer.key === view.key ? getSim(view).people[state.drawer.who] : null; return ui.tab === 'next' ? 'in' : ui.tab === 'with' ? 'team' : ui.tab === 'done' ? (d && d.done && d.done.label !== view.flow.score.done ? 'team' : 'won') : ui.tab; };      // no Up next tab: whoever waits their turn is under Waiting (the user's choice, December 26)
   function taskRows(view) {
     const s = getSim(view);
     const ui = taskUi(view.key);
-    if (ui.tab === 'with' && !withCount(view)) ui.tab = 'done';     // the last one was closed: it is under Done now
+    if (ui.tab === 'with' && !withCount(view)) ui.tab = 'team';     // the last one was closed: it is under Done now
     const at = tabOf(view), open = at === 'in' || at === 'next';
     const num = open === (ui.num !== 'won') ? ui.num : null;      // BLOCKS: one of the numbers on top is chosen
     const you = at === 'with' || num === 'with';
@@ -4614,9 +4636,9 @@
     const order = new Map(view.data.people.map((p, i) => [p.id, i]));
     const list = view.data.people.filter(p => {
       const ps = s.people[p.id];
-      if (needsYou(view, p) || withTeam(view, p)) return you;
+      if (needsYou(view, p) || withTeam(view, p)) return you || at === 'team';
       if (you) return false;
-      if (done) return !!ps.done && (num !== 'won' || ps.done.label === view.flow.score.done);
+      if (done) return !!ps.done && (at === 'out' ? ps.done === OUTCOME.out : ps.done !== OUTCOME.out && (at === 'team') !== (ps.done.label === view.flow.score.done));      // the result on its own tab, every other ending on the team's
       if (num && num !== 'won') return numOf(view, p) === num;
       if (ui.filter !== null) return ps.step === ui.filter;
       // Someone who just finished stays a while, then moves to Done. The pool is not listed: it has its own line and filter.
@@ -4626,7 +4648,7 @@
     // On the Done tab, by latest activity, a call with a transcript leads the list (it is the one worth opening).
     const hasRec = p => { const hist = s.people[p.id].hist; return hist.length && recOf(entryOf(view, hist[hist.length - 1])) ? 1 : 0; };
     if (done && !you && ui.sort === 'latest') list.sort((a, b) => hasRec(b) - hasRec(a));
-    const shown = view.data.listAll ? list : list.slice(0, PP_MAX);
+    const shown = list;      // every row: no "+N more" (the user's choice, December 26)
     const total = num ? (leadNums(view).find(x => x[0] === num) || [0, 0, 0])[2] : you ? withCount(view) : done ? doneByMe(view) : ui.filter !== null ? stepCount(view, ui.filter) : at === 'next' ? aheadCount(view) : goingCount(view);
     return { shown, more: Math.max(0, total - shown.filter(p => done || s.people[p.id].step !== null).length), waiting: !done && !num && ui.filter === null && q ? q.waiting + (at === 'next' ? 0 : q.toCall) : 0, at };
   }
@@ -4635,7 +4657,7 @@
   // a list that keeps the people who finished, and on the list of the ones with the front desk. Nobody on the Done tab
   // has a next step, so that column folds away.
   // With extra columns the name gets a little less room and the latest activity a little more, so rows stay short.
-  const ppCols = view => { const ui = taskUi(view.key), fin = !['in', 'next'].includes(ui.tab); return `minmax(0, 1.5fr) ${fin ? '176px' : view.data.linger || ui.num === 'with' ? '148px' : '106px'} minmax(0, 1.6fr) ${fin ? '0px' : 'minmax(0, 1fr)'}`; };
+  const ppCols = view => { const ui = taskUi(view.key), fin = !['in', 'next'].includes(ui.tab); if (ui.tab === 'pool') return 'minmax(0, 1fr) 290px 0px 170px'; return `minmax(0, 1.5fr) ${ui.tab === 'pool' ? '230px' : fin ? '176px' : view.data.linger || ui.num === 'with' ? '148px' : '106px'} minmax(0, 1.6fr) ${fin ? '0px' : 'minmax(0, 1fr)'}`; };
 
   function renderPersonLine(view, p) {
     const s = getSim(view);
@@ -4662,28 +4684,38 @@
     const live = [];      // no live bar: the clock is not shown, and Speed up lives in the demo dock
 
     const { shown, more, waiting, at } = taskRows(view);
+    // WAITING TAB: on this Autopilot's list, not contacted yet: the same people as "On the list" in its settings, less the ones in progress
+    rootOf(view.flow);      // its Who is set there
+    const pm = members(view.flow), pool = [...pm.wait, ...pm.later], inPool = at === 'pool', fid = view.flow.id, skipLast = apT(view.flow).skip.last;
+    const mine = new Set(view.data.people.map(p => p.owner));      // the people of the script have their own rows; the rest of the count are these plain ones
+    // WAITING, PLANNED DATE: the list goes out in order, as many a weekday as the Daily limit says (no limit: all today). Derived from the row's place on the list, so a Skip moves everyone up.
+    const pace = paceOf(view.flow), day0 = dayOf(state.sim.now), isWd = d => ((d % 7) + 7) % 7 < 5, firstWay = { text: 'Text', call: 'Call', email: 'Email' }[(rootOf(view.flow).o || {}).first] || 'First contact';
+    const sentToday = leadSentDays().includes(leadDay()); const planFor = x => { let d = day0 + (sentToday ? 1 : 0), k = pace ? Math.floor(pool.indexOf(x) / pace) : 0; while (!isWd(d)) d++; for (; k > 0; k--) { d++; while (!isWd(d)) d++; } return `${firstWay} · ${d === day0 ? 'Today' : d === day0 + 1 ? 'Tomorrow' : `${DOW[((d % 7) + 7) % 7]}, ${planDate(d - (state.week === 1 ? 0 : 7))}`}`; };
+    const plainRow = (x, skip) => `<div class="pp-row"><span class="pp-who">${avatar({ ...x, id: x.owner })}<span class="pp-name">${whoHtml(x)}</span></span><span class="pp-step"><span class="tag neutral">${esc(x.at && x.at !== fid && x.st !== 'wait' ? `In ${flowById(x.at).name}` : x.note || 'Waiting')}</span>${skip ? `<button class="btn btn-secondary btn-sm pp-skip" data-skpick="${x.owner}" data-skflow="${fid}" type="button" aria-label="Remove ${x.owner} from the list">Remove</button>` : ''}</span><span class="pp-last"></span><span class="pp-next tnum">${skip && !(x.at && x.at !== fid && x.st !== 'wait') ? planFor(x) : ''}</span></div>`;
+    const extra = (at === 'in' && !ui.num && ui.filter === null ? pm.in : at === 'team' ? pm.left : []).filter(x => !mine.has(x.owner));
     const sortOpen = state.sortOpen === key;
     const sorts = SORTS.map(x => (x[0] === 'step' ? ['step', 'Status'] : x));
     const sortLabel = sorts.find(x => x[0] === ui.sort)[1];
-    const withN = withCount(view);
+    const bkIn = pm.in.filter(x => x.bk).length, bkLeft = pm.left.filter(x => x.bk).length;      // the waiting leads the Daily limit has sent out so far
+    const withN = withCount(view), outN = view.data.people.filter(p => s.people[p.id].done === OUTCOME.out).length;      // opted out: a tab of its own
     // "With a person" is amber while one of them needs the owner, neutral when they are all with the team.
     const tab = (id, label, n) => `<button class="seg-btn ${id === 'with' ? `with ${needCount(view) ? 'amber' : ''}` : ''} ${at === id ? 'active' : ''}" data-pptab="${id}" data-task="${key}" type="button" aria-pressed="${at === id}">${label} (${n})</button>`;
     const fin = at !== 'in' && at !== 'next', ahead = aheadCount(view);        // the With a person and Done tabs: a result instead of a step, no next action
     // The header is split into parts so that a changing count never rewrites (and so never closes) the Sort menu.
     const head = [
-      ['tabs', `<span class="seg-group tnum">${tab('in', 'In progress', goingCount(view))}${ahead ? tab('next', 'Up next', ahead) : ''}${tab('done', 'Done', doneByMe(view))}</span>`],
+      ['tabs', `<span class="seg-group tnum">${tab('in', goingName(view.flow), goingCount(view) + bkIn)}${tab('pool', 'Waiting', pool.length)}${tab('won', view.flow.score.done, doneSoFar(view))}${tab('team', 'Passed to the team', Math.max(0, doneByMe(view) - doneSoFar(view) - outN) + withCount(view) + bkLeft)}${tab('out', 'Opted out', outN)}</span>`],
       ...(ui.num && (ui.tab === 'in') === (ui.num !== 'won') ? [['num', `<button class="pp-filter" data-num="${ui.num}" data-task="${key}" type="button" aria-label="Show everyone in progress">${numLabel(view, ui.num)}<span aria-hidden="true">✕</span></button>`]] : []),
       ...(ui.tab === 'in' && ui.filter !== null ? [['filter', `<button class="pp-filter" data-card="${ui.filter}" data-task="${key}" type="button" aria-label="Clear the step filter">${view.flow.cards[ui.filter].pool ? 'Waiting' : `At ${stepName(view, ui.filter)}`}<span aria-hidden="true">✕</span></button>`]] : []),
-      ['sort', `
+      ...(inPool ? [] : [['sort', `
         <button class="pp-sort-btn" data-sortmenu="${key}" type="button" aria-haspopup="listbox" aria-expanded="${sortOpen}">Sort: ${sortLabel} <span aria-hidden="true">▾</span></button>
         ${sortOpen ? `<span class="pp-menu" role="listbox">${sorts.map(([id, label]) => `<button class="${ui.sort === id ? 'on' : ''}" data-sort="${id}" data-task="${key}" type="button" role="option" aria-selected="${ui.sort === id}">${label}${ui.sort === id ? '<span aria-hidden="true">✓</span>' : ''}</button>`).join('')}</span>` : ''}
-      `, 'pp-sort']
+      `, 'pp-sort']])
     ];
-    const cols = `<span>Client</span><span>${fin ? 'Result' : 'Status'}</span><span>Latest</span><span>${fin ? '' : 'Next'}</span>`;
-    const empty = fin ? 'Nobody has finished yet.' : ({ wait: 'Nobody is waiting right now.', with: `Nobody is with ${teamName(view)} right now.` }[ui.num] || (ui.num ? 'Nobody is at this step right now.' : 'Nobody is in progress right now.'));
-    const foot = (shown.length === 0 && !more ? `<div class="pp-empty">${empty}</div>` : more ? `<div class="pp-more tnum">+${more.toLocaleString('en-US')} more</div>` : '')
+    const cols = inPool ? '<span>Client</span><span>Status</span><span></span><span>Next</span>' : `<span>Client</span><span>${fin ? 'Result' : 'Status'}</span><span>Latest</span><span>${fin ? '' : 'Next'}</span>`;
+    const empty = at === 'out' ? 'Nobody has opted out.' : at === 'team' ? 'Nobody has been passed to the team yet.' : fin ? `Nobody yet.` : ({ wait: 'Nobody is waiting right now.', with: `Nobody is with ${teamName(view)} right now.` }[ui.num] || (ui.num ? 'Nobody is at this step right now.' : 'Nobody here right now.'));
+    const foot = inPool ? (pool.length ? '' : '<div class="pp-empty">Nobody is waiting right now.</div>') : (shown.length === 0 && !extra.length ? `<div class="pp-empty">${empty}</div>` : '')
       + (waiting ? `<div class="pp-more tnum">${waiting.toLocaleString('en-US')} ${at === 'next' ? 'more waiting their turn' : 'not contacted yet'}</div>` : '')
-      + (at === 'done' && !ui.num && view.data.notMine ? `<div class="pp-more tnum">${view.data.notMine} more were due but can’t get my messages. They’re on ${BIZ.office}’s list.</div>` : '');
+      + (at === 'team' && view.data.notMine ? `<div class="pp-more tnum">${view.data.notMine} more were due but can’t get my messages. They’re on ${BIZ.office}’s list.</div>` : '');
 
     return [
       ['nums', renderNums(view)],
@@ -4691,7 +4723,8 @@
       ['people', [
         ['head', head, 'pp-head'],
         ['cols', cols, 'pp-cols'],
-        ['rows', shown.map(p => [p.id, renderPersonLine(view, p)]), 'pp-rows', true],
+        ...(inPool && skipLast ? [['skipped', `<span>${esc(skipLast.text)}</span>${skipLast.undo ? `<button class="link" data-skundo="1" data-skflow="${fid}" type="button">Undo</button>` : ''}`, 'bk-last']] : []),
+        ['rows', inPool ? pool.map(x => [`w${x.owner}`, plainRow(x, true)]) : [...shown.map(p => [p.id, renderPersonLine(view, p)]), ...extra.map(x => [`x${x.owner}`, plainRow(x)])], 'pp-rows', true],
         ['foot', foot]
       ], `pp-panel ${fin ? 'is-done' : ''}`]
     ];
@@ -4766,6 +4799,19 @@
   }
 
   // The client drawer: who this is, and everything that happened to them in this task (newest first).
+  // The drawer's client info, in four blocks: Created · Contact · Pet · Other (the same groups as the client record in the raw data).
+  // The rows come from p.info; the mobile number and the email are MADE UP from the sample name, like the name itself.
+  function infoBlocks(p) {
+    const row = ([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`, block = (title, rows) => (rows.length ? `<div class="td-g">${title}</div>${rows.map(row).join('')}` : '');      // one table: a heading row, then its rows
+    if (p.group) return `<dl class="td-info">${p.info.map(row).join('')}</dl>`;      // a group of clients has no record of its own
+    const get = k => (p.info.find(x => x[0] === k) || [])[1], n = hueOf(p), last = (p.owner.split(' ')[1] || '').replace('.', '').toLowerCase();
+    const [asked, source] = (get('Asked for') || '').split(' · '), lb = lbOf(p.breed || '');
+    const created = get('Came in') ? [['Created', get('Came in')], ...(source ? [['Source', source[0].toUpperCase() + source.slice(1)]] : [])] : [];
+    const contact = [['Mobile', `(847) 555-01${String(n % 100).padStart(2, '0')}`], ['Email', `${p.first.toLowerCase()}${last}${n % 90 + 10}@example.com`], ...(get('Prefers') ? [['Prefers', get('Prefers')]] : [])];
+    const pet = [['Name', p.pet], ['Breed', p.breed], ...(lb ? [['Weight', `About ${lb} lb`]] : [])];
+    const other = [...(asked ? [['Asked for', asked]] : []), ...p.info.filter(x => !['Pet', 'Asked for', 'Came in', 'Prefers'].includes(x[0])), ...(p.tags.length ? [['Tags', p.tags.map(tag => `<span class="tag neutral">${tag}</span>`).join(' ')]] : [])];
+    return `<dl class="td-info">${block('Created', created)}${block('Contact', contact)}${block('Pet', pet)}${block('Other', other)}</dl>`;
+  }
   function renderTaskDrawer(view, who) {
     const s = getSim(view);
     const p = view.data.people.find(x => x.id === who);
@@ -4820,10 +4866,7 @@
             <span class="tnum">${ps.handled ? `<b>Handled by ${teamOf(view, ps)}.</b> Nothing else to do.` : `<b>With ${teamOf(view, ps)}</b> since ${fmtPast(ps.since, state.sim.now)}`}</span>
           </div>
         ` : ''}
-        <dl class="td-info">
-          ${p.info.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
-          ${p.tags.length ? `<div><dt>Tags</dt><dd>${p.tags.map(tag => `<span class="tag neutral">${tag}</span>`).join(' ')}</dd></div>` : ''}
-        </dl>
+        ${infoBlocks(p)}
         <div class="td-sec">In this task</div>
         <ol class="tl">
           ${nx1 && !ps.done ? `
@@ -5268,7 +5311,7 @@
     if (id === 'who') s.picked = [];
     else { s.rules = s.rules.filter(x => x !== id); state.taught = state.taught.filter(x => !(x.skip && x.task === f.id && x.skip.id === id)); }
   });
-  const skipOne = (f, owner, on) => skipChange(f, on ? `Got it. I skip ${owner}` : `OK. I stopped skipping ${owner}`, s => { s.picked = on ? [...s.picked, owner] : s.picked.filter(x => x !== owner); });
+  const skipOne = (f, owner, on) => skipChange(f, on ? `Got it. I removed ${owner}` : `OK. I put back ${owner}`, s => { s.picked = on ? [...s.picked, owner] : s.picked.filter(x => x !== owner); });
 
   // The block on the panel. Parts, so typing in the form survives a redraw.
   function panelSkip(f, s) {
@@ -5281,7 +5324,7 @@
     };
     const chip = (c, i, from) => { const n = skipHits(f, c, all).length; return `<button class="sk-chip" data-skput="${from}:${i}" type="button">${esc(c.label)}<small>${c.who ? '' : n ? skipUnit(f, n) : 'no one now'}</small></button>`; };
     const ideas = skipIdeas(f), a = s.read && skipAnswer(f, s.read);
-    const rowHtml = x => `<div class="sk-row${x.off ? ' off' : ''}"><b>${x.owner} · ${x.pet}</b><span class="sk-info">${x.info}</span>${!x.off ? `<button class="btn btn-secondary btn-sm" data-skpick="${x.owner}" type="button" aria-label="Skip ${x.owner}">Skip</button>`
+    const rowHtml = x => `<div class="sk-row${x.off ? ' off' : ''}"><b>${x.owner} · ${x.pet}</b><span class="sk-info">${x.info}</span>${!x.off ? `<button class="btn btn-secondary btn-sm pp-skip" data-skpick="${x.owner}" type="button" aria-label="Remove ${x.owner} from the list">Remove</button>`
       : `<span class="sk-state">${x.picked ? `<button class="link" data-skback="${x.owner}" type="button" aria-label="${S.stop} ${x.owner}">${S.stop}</button>` : esc(x.why)}</span>`}</div>`;
     const open = all.filter(x => x.listed && !gone.some(y => y.owner === x.owner));
     return [
@@ -5302,7 +5345,7 @@
   }
   // The clicks in the block; returns true when it was one of them.
   function skipClick(t) {
-    const f = flowById(state.panel), s = state.tasks[f.id].skip, d = t.dataset;
+    const f = flowById(t.dataset.skflow || state.panel), s = state.tasks[f.id].skip, d = t.dataset;      // skflow: Skip in the Waiting tab of the task's page, where no panel is open
     if (d.skshow) s.show = s.show === d.skshow ? null : d.skshow;
     else if (d.skdel) skipDrop(f, d.skdel);
     else if (d.skpick) skipOne(f, d.skpick, true);
@@ -5346,7 +5389,7 @@
     blank: { type: 'People', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [] },      // Start from scratch, before he says who it is for
     lead: { type: 'Leads', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
       ['age', 'How long ago', [['all', 'Last 3 months'], ['30', 'Last 30 days'], ['now', 'Last 7 days']], (x, v) => v === 'all' || (v === '30' ? x.age !== 'old' : x.age === v)],      // one at a time, widest first. 'all' = the whole pool, three months
-      ['skip', 'Skip', [['mass', 'Got your mass text'], ['quiet', 'Texted by your team, no reply']], (x, v) => (v === 'mass' ? x.flag === 'wf' : x.note === 'Texted by your team, no reply')]] },      // SKIP FILTER: the only group that leaves people out; either one, or both
+      ['skip', 'Not included', [['mass', 'Got your mass text'], ['quiet', 'Texted by your team, no reply']], (x, v) => (v === 'mass' ? x.flag === 'wf' : x.note === 'Texted by your team, no reply')]] },      // SKIP FILTER: the only group that leaves people out; either one, or both
     winback: { type: 'Lapsed clients', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [
       ['away', 'Last visit', [['3', 'Up to 3 months ago'], ['6', '4 to 6 months ago'], ['12', 'Longer ago']], (x, v) => x.away === v], G_REACH, G_GROOM, G_BREED, G_TAG] },
     rebook: { type: 'Clients due, nothing booked', done: 'Booked', r: 'Replied, not booked', s: 'No reply', groups: [G_GROOM, G_BREED, G_TAG] },
@@ -5441,9 +5484,9 @@
       view.data.people.forEach(p => {
         const ps = s.people[p.id], x = person(p.owner), st = withTeam(view, p) || needsYou(view, p) ? 'team' : ps.done ? 'left' : ps.step === null ? null : isAhead(view, p) ? 'wait' : 'in';
         if (!x || !st) return;
-        n[st]--; add({ ...x, talked: ps.talk ? 'yes' : 'no' }, st, st === 'wait' ? 'No text yet' : st === 'in' ? (isTalking(ps) ? 'Talking' : 'Reaching out') : st === 'team' ? `With ${teamOf(view, ps)}` : ps.handled ? `Handled by ${teamOf(view, ps)}` : ps.done.label);
+        n[st]--; add({ ...x, talked: ps.talk ? 'yes' : 'no' }, st, st === 'wait' ? 'No text yet' : st === 'in' ? (isTalking(ps) ? 'Talking' : goingName(f)) : st === 'team' ? `With ${teamOf(view, ps)}` : ps.handled ? `Handled by ${teamOf(view, ps)}` : ps.done.label);
       });
-      for (let i = 0; i < n.in; i++) add(madePerson(i, 'New lead'), 'in', 'Reaching out');
+      for (let i = 0; i < n.in; i++) add(madePerson(i, 'New lead'), 'in', goingName(f));
       for (let i = 0; i < n.left; i++) add(madePerson(60 + i, 'New lead'), 'left', 'No reply');
     } else {
       rows.forEach(x => add(x, 'wait', 'No text yet'));
@@ -5544,6 +5587,41 @@
   const takenFrom = id => new Set(blkFlows().filter(f => f.id !== id && state.tasks[f.id].took && state.tasks[f.id].on).flatMap(f => state.tasks[f.id].took[id] || []));
   const skipWhy = (f, x) => { if (x.noYes) return 'can’t get messages'; const c = skipOn(f).find(y => skipFits(y, x)); return c ? c.why || lowFirst(c.label) : apT(f).skip.picked.includes(x.owner) ? 'you picked' : ''; };
   // Everyone on the list of one Autopilot, by where they are. later = partway through another one: they finish there first. theirs = another one's, and it keeps them
+  /* DAILY LIMIT, FOR REAL (the user's choice, December 26): the leads who were waiting when New lead follow-up was turned on go out in the order of
+     the list, as many a weekday as the Daily limit says (no limit: all on the first day), from 9 AM. Each one then walks the steps as they are set:
+     Texted until the last step's day, then passed to the team (last step = your team) or closed with no reply. Nobody on this list books or answers:
+     the bookings and the conversations are the script's (TASK_DATA.lead). Worked out from the clock, so it holds at Midweek, at Week 1 and while it plays. */
+  const leadDay = () => dayOf(state.sim.now) + (state.week === 1 ? 7 : 0);      // days since it was turned on (a Monday)
+  const leadSentDays = () => { const e = leadDay(), out = []; for (let k = 0; k <= e; k++) if (k % 7 < 5 && (k < e || !e || state.sim.now - dayOf(state.sim.now) * DAYM >= 540)) out.push(k); return out; };
+  // What has gone out stays as it was: state.leadLog remembers each day's batch (who, and how each one ended), so a new limit, filter or step only
+  // changes what comes after. The days before the page opened (Midweek, Week 1) are filled in once, with the settings of that moment.
+  function backlogRun(f, out, real) {
+    const log = state.leadLog || (state.leadLog = { days: {}, sent: {} }), pace = paceOf(f), e = leadDay(), l = silentLine(f);
+    if (real) leadSentDays().filter(k => !log.days[k]).forEach(k => {      // a day's batch is drawn once, from whoever is waiting then
+      const back = out.wait.filter(x => !x.at && !log.sent[x.owner]);
+      (pace ? back.slice(0, pace) : back).forEach(x => { log.sent[x.owner] = { day: k }; });
+      log.days[k] = true;
+    });
+    const gone = x => !x.at && !!log.sent[x.owner];
+    const mine = out.all.filter(gone);
+    out.wait = out.wait.filter(x => !gone(x)); out.skipped = out.skipped.filter(x => !gone(x));      // already contacted: a filter or a Skip set later doesn't take that back
+    // A STEP DONE IS NEVER REDONE (the user's choice, December 26): each one keeps how many steps they have had (r.i) and the day of the last one (r.at).
+    // The next step is the one after it in the flow as it is now, after that step's own wait. No step left: closed the day after.
+    mine.forEach(x => {
+      const r = log.sent[x.owner];
+      if (r.i === undefined) { r.i = 0; r.at = r.day; }
+      while (!r.end) {
+        const nextStep = l[r.i + 1];
+        if (!nextStep) { if (e > r.at + 1) r.end = 'No reply'; break; }
+        const due = r.at + Math.max(1, nextStep.day - l[r.i].day);
+        if (e < due) break;
+        r.i++; r.at = due;
+        if (nextStep.n.o.first === 'team') r.end = `With ${teamName(apView(f))}`;
+      }
+      if (r.end) out.left.push({ ...x, st: 'left', at: f.id, bk: true, note: r.end });
+      else out.in.push({ ...x, st: 'in', at: f.id, bk: true, bkStep: Math.min(r.i, l.length - 1), note: goingName(f) });
+    });
+  }
   function members(f, who = apT(f).who) {
     const b = baseOf(f), P = poolOf(f), gone = takenFrom(f.id), out = { in: [], team: [], wait: [], later: [], left: [], skipped: [], theirs: [], all: P };
     const size = P.filter(x => fitsWho(b, x, who)).length, narrower = {};
@@ -5557,6 +5635,7 @@
       else if (x.at && !mine && state.tasks[x.at].on && !wins(x.at)) out.theirs.push(x);
       else out.wait.push(x);
     });
+    if (f.id === 'lead' && apView(f)) backlogRun(f, out, who === apT(f).who);
     return out;
   }
   // What a list shares with the other Autopilots that are on
@@ -5649,7 +5728,7 @@
     return !w ? (queued(f) ? (paceOf(f) ? paceSay(paceOf(f)) : 'No daily limit') : 'Right away') : w < DAYM ? `Within ${waitSay(n)}` : `After ${waitSay(n)}`;
   }
   // New people a day: first contacts only, one number per Autopilot, 0 = no limit. These are the numbers it starts with: the made-up weeks follow them
-  const PACE0 = { winback: 8, rebook: 12, recurring: 8 };
+  const PACE0 = { winback: 8, rebook: 12, recurring: 8, lead: 10 };      // lead: the ones already waiting when it is turned on (see backlogRun); a lead who comes in now is answered right away
   const paceOf = f => { const v = apT(f).opts.pace; return v === undefined ? (f.id in PACE0 ? PACE0[f.id] : f.blk && queued(f) ? 10 : 0) : Number(v); };
   const flowWhen = f => { const p = paceOf(f), q = queued(f) && !waitOf(rootOf(f)); return [q ? '' : firstWhen(f), p ? paceSay(p) : ''].filter(Boolean).join(' · '); };      // on the line above the first step
   const paceSay = p => (p ? `${p.toLocaleString('en-US')} a weekday` : 'No limit');
@@ -5865,22 +5944,23 @@
   function whoList(f, m, full, few, each = Infinity) {
     let left = few || Infinity;
     const mixed = m.all.some(x => x.real);      // real clients are waiting on this list: everyone else on it is an example
-    const row = (x, st, usual, label) => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b>${mixed && !x.real ? '<span class="eg-tag">Example</span>' : ''}<span class="sk-info">${breedSay(x)}</span>${x.note && x.note !== usual && x.note !== label ?`<span class="bk-st">${esc(x.note)}</span>` : ''}${full && st && state.panel === f.id ? `<button class="link" data-skpick="${x.owner}" type="button" aria-label="Skip ${x.owner}">Skip</button>` : ''}</div>`;
+    const row = (x, st, usual, label) => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b>${mixed && !x.real ? '<span class="eg-tag">Example</span>' : ''}<span class="sk-info">${breedSay(x)}</span>${x.note && x.note !== usual && x.note !== label ?`<span class="bk-st"><span class="tag neutral">${esc(x.note)}</span></span>` : ''}${full && st && state.panel === f.id ? `<button class="btn btn-secondary btn-sm pp-skip" data-skpick="${x.owner}" type="button" aria-label="Remove ${x.owner} from the list">Remove</button>` : ''}</div>`;
     // What most of a group has in common isn't repeated on every row
     const usualOf = list => { const by = {}; list.forEach(x => { by[x.note || ''] = (by[x.note || ''] || 0) + 1; }); const top = Object.keys(by).sort((p, q) => by[q] - by[p])[0]; return by[top] > 2 && by[top] === list.length ? top : null; };      // only when every row says the same
     const now = [m.wait, m.in, m.team, ...(m.later.length ? [m.later] : [])].filter(l => l.length).length;
-    const part = (label, list, st) => { if (!list.length || left <= 0) return ''; const real = list.filter(x => x.real), show = (real.length ? real : list).slice(0, Math.min(left, each)), bare = full !== undefined && now < 2 && (list === m.wait || list === m.in); left -= show.length; return `${bare ? '' : `<div class="sk-g">${label} <i>${list.length}</i></div>`}${show.map(x => row(x, st, st ? usualOf(list) : null, label)).join('')}${(!few || real.length) && list.length > show.length ? `<div class="sk-foot set-none">and ${list.length - show.length} more</div>` : ''}`; };
+    // The waiting ones come first, with no heading (the user's choice, December 26)
+    const part = (label, list, st) => { if (!list.length || left <= 0) return ''; const real = list.filter(x => x.real), show = (real.length ? real : list).slice(0, Math.min(left, each)), bare = list === m.wait || (full !== undefined && now < 2 && list === m.in); left -= show.length; return `${bare ? '' : `<div class="sk-g">${label} <i>${list.length}</i></div>`}${show.map(x => row(x, st, st ? usualOf(list) : null, label)).join('')}${(!few || real.length) && list.length > show.length ? `<div class="sk-foot set-none">and ${list.length - show.length} more</div>` : ''}`; };
     const held = [...new Set(m.later.map(x => x.at))].map(id => [id, m.later.filter(x => x.at === id)]);
-    return `<div class="bk-rows">${part('Waiting', m.wait, 1)}${part('In progress', m.in, 1)}${part(`With ${apView(f) ? teamName(apView(f)) : 'your team'}`, m.team)}${held.map(([id, l]) => part(`Finishing in ${flowById(id).name} first`, l)).join('')}${part('Skipped', m.skipped)}${part('Left', m.left)}${m.wait.length + m.in.length + m.team.length + m.later.length + m.skipped.length + m.left.length ? '' : `<div class="sk-foot set-none">No one matches right now.</div>`}</div>`;
+    return `<div class="bk-rows">${part('Waiting', m.wait, 1)}${part(goingName(f), m.in, 1)}${held.map(([id, l]) => part(`Finishing in ${flowById(id).name} first`, l)).join('')}${part('Removed', m.skipped)}${m.wait.length + m.in.length + m.later.length + m.skipped.length ? '' : `<div class="sk-foot set-none">No one matches right now.</div>`}</div>`;
   }
-  const onList = m => m.wait.length + m.in.length + m.team.length + m.later.length;
+  const onList = m => m.wait.length + m.in.length + m.later.length;      // ON THE LIST = waiting or texted, always (the user's choice, December 26): whoever booked or was passed to the team is on the Autopilot page, not here
   const optLabels = (b, g, pool) => g[2] || [...new Set(pool.flatMap(x => (g[0] === 'breed' ? [breedSay(x)] : g[0] === 'groomer' ? [x.groomer] : g[0] === 'day' ? [x.day] : x.tags)))].filter(v => v && !/record/.test(v)).sort((p, q) => (g[0] === 'day' ? OPEN_DAYS.findIndex(d => d.name === p) - OPEN_DAYS.findIndex(d => d.name === q) : p < q ? -1 : 1)).map(v => [v, v]);
   const dayRows = f => `<div class="bk-rows">${openDays(f).map(x => `<div class="sk-row"><b>${x.name}</b><span class="sk-info">${bookedOn(x)} of ${x.full} booked</span><span class="bk-st">${openOn(x)} opening${openOn(x) === 1 ? '' : 's'}</span></div>`).join('') || '<div class="sk-foot set-none">No light day right now.</div>'}</div>`;
   const WHO_MAX = 30;
   // DAILY LIMIT: new people a weekday. In the first block (Who), after its filters (the user's choice, December 26)
   const paceRow = f => { const p = paceOf(f); return setRow('pace', 'Daily limit', `<span class="bk-pace">${setSeg([['0', 'No limit'], ['n', 'Set a limit']], p ? 'n' : '0', v => `data-bkpace="${v}"`)}${p ? `<label class="bk-pace-n">Up to<input class="sp-amt" data-bkpacen="${f.id}" type="number" min="1" step="1" value="${p}" aria-label="Most new people a weekday">a weekday</label>` : ''}</span>`, p ? '' : `I contact every new ${isLead(f) ? 'lead' : 'person'}, however many come in.`); };
   function whoPane(f, rows = [], pane = 0) {
-    const t = apT(f), b = baseOf(f), who = t.whoDraft || t.who, m = members(f, who), names = onList(m) + m.skipped.length + m.left.length, real = m.wait.some(x => x.real), few = PHONE.matches && !t.allNames && !real && names > 5, long = !PHONE.matches && !t.allNames && !real && names > WHO_MAX * 2;      // with real clients waiting, only they are named
+    const t = apT(f), b = baseOf(f), who = t.whoDraft || t.who, m = members(f, who), names = onList(m) + m.skipped.length, real = m.wait.some(x => x.real), few = PHONE.matches && !t.allNames && !real && names > 5, long = !PHONE.matches && !t.allNames && !real && names > WHO_MAX * 2;      // with real clients waiting, only they are named
     const groups = groupsOf(b, pane).map(g => {
       const one = g[0] === 'age', on = (who[g[0]] || []).length ? who[g[0]] : one ? ['all'] : [], opts = optLabels(b, g, m.all), fold = !g[2] && opts.length > 4 && !(t.openTag || {})[g[0]], shown = fold ? opts.filter(o => on.includes(o[0])) : opts;
       if (!opts.length) return '';
@@ -6033,6 +6113,8 @@
 
   /* ── The Autopilot page ── */
   const isTalking = ps => !!ps.talk && ps.step !== null;
+  // CONTACTED, NOT FINISHED is named after the first action: Texted, Called, Emailed (the user's choice, December 26: "In progress" was too vague)
+  const goingName = f => ({ text: 'Texted', call: 'Called', email: 'Emailed' }[(rootOf(f).o || {}).first] || 'Contacted');
   // The numbers on top, in the order of the flow: how many people are at each step now, and on its own at the end what it has brought in so far.
   // The script counts people per card of the old chart: CARD_AT says which day of the flow each card is. A step that was taken out gives its people to the one before it.
   const CARD_AT = { lead: { 2: 7, 3: 30 }, review: { 3: 3 }, rebook: { 2: 7, 3: 30 }, winback: { 3: 7 }, recurring: { 2: 11 } };
@@ -6052,6 +6134,7 @@
   function leadNums(view) {
     const f = view.flow, s = getSim(view), q = queueOf(view), need = needCount(view), n = withCount(view), at = {};
     f.cards.forEach((c, i) => { if (holdsPeople(view, i) && !c.pool) { const k = lineAt(f, i); at[k] = (at[k] || 0) + stepCount(view, i); } });
+    if (isLead(f)) members(f).in.filter(x => x.bk).forEach(x => { at[x.bkStep] = (at[x.bkStep] || 0) + 1; });      // the Daily limit's batches, at the step they have reached
     if (q) at[lineAt(f, q.batch)] -= q.toCall; else view.data.people.filter(p => isAhead(view, p) && s.people[p.id].step !== null).forEach(p => { at[lineAt(f, s.people[p.id].step)]--; });      // a step counts who was contacted
     return [...(q ? [['wait', 'Waiting', q.waiting + q.toCall, 'wait', `Not contacted yet${q.toCall ? ` · ${q.toCall} ${q.label}` : ''}`]] : []), ...stepNums(f, at), ...(n ? [['with', need === n ? 'Needs you' : need ? 'With a person' : `With ${teamName(view)}`, n, 'team', need ? 'Waiting for an answer' : 'Your team has them']] : []), ['won', f.score.done, doneSoFar(view), f.id === 'review' ? 'star' : 'booked', wonSay(f, doneSoFar(view))]];
   }
@@ -7008,19 +7091,6 @@
     `;
   }
 
-  // Everyone the Autopilots that are on have now, in one list under the tasks: the same people as each one's own list (members),
-  // grouped by Autopilot. Nothing is on: no list (the user's choice, December 25)
-  const POOL_MAX = 10;
-  function apPool() {
-    const groups = blkFlows().filter(f => apT(f) && apT(f).on && !soon(f)).map(f => { rootOf(f); const m = members(f); return [f, [...m.in, ...m.team, ...m.wait, ...m.later]]; })      // rootOf: its Who is set there.filter(g => g[1].length);
-    const total = groups.reduce((n, g) => n + g[1].length, 0), all = state.poolAll;
-    if (!total) return '';
-    let left = all ? Infinity : POOL_MAX;
-    const say = (f, x) => (x.at && x.at !== f.id && x.st !== 'wait' ? `In ${flowById(x.at).name}` : x.st === 'wait' ? (x.note && x.note !== 'Came in this week' ? x.note : 'Waiting') : x.note || 'Reaching out');
-    const rows = groups.map(([f, list]) => { const show = list.slice(0, Math.max(0, left)); left -= show.length; return show.length ? `<div class="sk-g">${esc(f.name)} <i>${list.length}</i></div>${show.map(x => `<div class="sk-row"><b>${x.owner} <i>${x.pet}</i></b><span class="sk-info">${breedSay(x)}</span><span class="bk-st">${esc(say(f, x))}</span></div>`).join('')}` : ''; }).join('');
-    return `<section class="panel ap-pool-in"><div class="pl-head"><h2>Clients in Autopilot</h2><span class="set-none tnum">${total.toLocaleString('en-US')}</span></div><div class="bk-rows">${rows}</div>${total > POOL_MAX ? `<button class="bk-toggle" data-poolall="1" type="button">${all ? 'Show fewer ▴' : 'Show all ▾'}</button>` : ''}</section>`;
-  }
-
   // The page keeps its skeleton and updates part by part, so live events never make the list flicker,
   // lose the scroll position or close the Sort menu.
   function renderAutopilot(el) {
@@ -7036,13 +7106,11 @@
         <div class="ap-grid" data-ap-shell="1">
           <div class="ap-list" role="tablist"></div>
           <div class="ap-detail"></div>
-          <div class="ap-pool"></div>
         </div>
       `;
     }
 
     setHtml(el.querySelector('.ap-list'), renderApList(f));
-    setHtml(el.querySelector('.ap-pool'), apPool());
 
     const detail = el.querySelector('.ap-detail');
     patch(detail, taskDetail(f, view));
@@ -7585,8 +7653,8 @@
     rhythm: { step: 1, page: 'your data', at: '.fx-sec + .fx-sec', cut: p => [canAll(p, '.gv-row')[1].firstElementChild] },
     tasks: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, at: '.ap-list', cut: p => { canDrop(p, '.ap-head-right'); return [canQ(p, '.ap-list'), canQ(p, '.ap-detail-head'), canQ(p, '.ln')]; } },
     own: { step: 4, nav: 'autopilot', page: 'Autopilot', pick: true, cut: p => { canDrop(p, '.x-btn, [data-part="say"]'); return [p.firstElementChild]; } },
-    writes: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Janine R.', cut: p => { canDrop(p, '.x-btn, .td-now, .td-info, .td-todo'); return [p]; } },
-    replies: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Marcus T.', cut: p => { canDrop(p, '.x-btn, .td-info'); return [p]; } },
+    writes: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Janine R.', cut: p => { canDrop(p, '.x-btn, .td-now, .td-g, .td-info, .td-todo'); return [p]; } },
+    replies: { step: 4, nav: 'autopilot', page: 'Autopilot', set: { apFlow: 'lead' }, who: 'Marcus T.', cut: p => { canDrop(p, '.x-btn, .td-g, .td-info'); return [p]; } },
     passes: { step: 4, nav: 'dashboard', page: 'Dashboard', at: canPart('signals'), cut: p => [canQ(p, canPart('signals'))] },
   };
   // The demo at one moment, as in jumpToStep, without the chat
@@ -7656,10 +7724,59 @@
     if ((t = hit('[data-ideamore]'))) { const id = t.dataset.ideamore; ideaMore[id] = !ideaMore[id]; render(); const again = document.querySelector(`[data-ideamore="${id}"]`); if (again) again.focus({ preventScroll: true }); return true; } /* INSIGHT VISUALS */
     if ((t = hit('[data-can]'))) { state.canOpen = state.canOpen === t.dataset.can ? null : t.dataset.can; render(); return true; }
     if ((t = hit('[data-cap]'))) { const id = t.dataset.cap; state.canOpen = id; render(); const again = document.querySelector(`[data-cap="${id}"]`); if (again) again.focus({ preventScroll: true }); return true; }
+    if ((t = hit('[data-stsee]'))) { const [step, tab] = t.dataset.stsee.split(':'); jumpToStep(Number(step)); goTo('autopilot'); state.apFlow = 'lead'; taskUi(apView(flowById('lead')).key).tab = tab; render(); return true; }      // Client states: open the example
     if ((t = hit('[data-capsee]'))) { canSee(t.dataset.capsee); return true; }
     return false;
   }
-  const PLUS_PAGES = { can: renderCan };      // Business numbers, Schedule, Clients and Growth Insight are off the page: their code below is unused
+  /* CLIENT STATES — a reference for engineers: every state a client can be in inside an Autopilot, as the code has it.
+     Rows: [tag class, label, what the agent does, where it shows, how a client gets here, what happens next, example].
+     Example = [client, 'step:tab' for the link (see data-stsee) or '', note]. Keep it in step with stepPill, leadPool, members and OUTCOME. */
+  const ST_GROUPS = () => [
+    ['New lead follow-up · Waiting tab', 'On the list, not contacted by the agent yet. Every row has a Remove button, and under Next the planned day of its first contact. The list goes out in order, as many a weekday as the Daily limit says; each batch moves to Texted, walks the steps, and ends under Passed to the team.', [
+      ['neutral', 'No text yet', 'Nothing yet. The first contact is planned.', 'Waiting tab, Status', 'A lead came in and nobody has texted them: a new lead whose first contact is still to go out, or an older lead inside the “How long ago” filter.', 'First contact goes out → Texted. Remove → Removed.', ['Erin G.', '4:pool', 'Week 1, before the first text of the day']],
+      ['neutral', 'Texted by your team, no reply', 'Nothing yet. They wait their turn.', 'Waiting tab, Status', 'An older lead. The team texted them before Autopilot was on, and they never answered.', 'First contact goes out → Texted. Remove, or the Not included filter with the same name → Removed.', ['Ian A.', '3:pool', 'Midweek and Week 1']],
+      ['neutral', 'Talked, didn’t book', 'Nothing yet. They wait their turn.', 'Waiting tab, Status', 'An older lead who texted back to the team but never booked.', 'First contact goes out → Texted. Remove → Removed.', ['Sofia M.', '3:pool', 'Midweek and Week 1']],
+      ['neutral', 'In <another Autopilot>', 'Waits until the other Autopilot is finished with them.', 'Waiting tab, Status · “Finishing in … first” in Settings', 'The client is on this list but partway through another Autopilot that is on.', 'The other one finishes → they wait here like anyone else.', ['', '', 'Not shown in the demo: only one Autopilot is live']]
+    ]],
+    ['New lead follow-up · Texted tab', 'Contacted, not finished. The tab and the status are named after the first action: Texted, Called or Emailed.', [
+      ['neutral', 'Texted', 'Follows the steps on schedule: the next text, email or hand-over.', 'Texted tab, Status · client drawer', 'The first contact went out and there is no reply yet.', 'They reply → Talking. They book → Booked. A question the agent can’t answer → With the team. STOP → Opted out. Every step done, no reply → With the team when the last step is Pass to the team, otherwise No reply.', ['Kayla D.', '3:in', 'Midweek and Week 1']],
+      ['talking', 'Talking', 'Answers, and follows the “Replied, not booked” side of the flow.', 'Texted tab, Status · client drawer, with the client’s words', 'The client replied, or picked up the call, and has not booked.', 'They book → Booked. They ask to wait → still Talking, and the agent checks back on that date. A question the agent can’t answer → With the team. They go quiet after the last step → No reply.', ['Janine R.', '4:in', 'Week 1, until she books later that morning. Miguel O. asked to wait until January']]
+    ]],
+    ['New lead follow-up · Booked tab', 'Left the flow with the result. The column is called Result. A client who just finished stays on Texted for a moment first.', [
+      ['success', 'Booked', 'Sends the confirmation. Nothing else.', 'Booked tab, Result · the Booked number above the table', 'The client booked: through the link, by reply or on the call.', 'End.', ['Ryan C.', '3:won', 'Midweek and Week 1']]
+    ]],
+    ['New lead follow-up · Passed to the team tab', 'With the team now, or left the flow without the result. The column is called Result.', [
+      ['office', `With ${BIZ.office}`, 'Stops. Tells the client the team will get back to them.', 'Passed to the team tab, Result · the “With …” number above the table · client drawer · Dashboard, handed to your team', 'The client asked something the agent can’t answer, so it passed them to the team. Or the last step, Pass to the team, came with no reply: the Daily limit’s batches end here. The name follows the setting “Questions I can’t answer go to”.', `The team answers → Handled by ${BIZ.office}.`, ['Paige K.', '4:team', 'Week 1, mid-afternoon: press Speed up and wait for her question']],
+      ['neutral', `Handled by ${BIZ.office}`, 'Nothing. A rule the team’s answer taught it goes to Memory.', 'Passed to the team tab, Result · client drawer', `The client was With ${BIZ.office} and the team closed it.`, 'End.', ['Marcus T.', '3:team', 'Midweek and Week 1']],
+      ['neutral', 'No reply', 'Stops after the last step.', 'Passed to the team tab, Result', 'Every step went out and the client never answered.', 'End.', ['Sample rows', '4:team', 'Week 1, bottom of the list']]
+    ]],
+    ['New lead follow-up · Opted out tab', 'Asked for no more messages.', [
+      ['neutral', 'Opted out', 'Confirms the unsubscribe. No more messages.', 'Opted out tab, Result', 'The client replied STOP.', 'End.', ['Omar H.', '', 'Week 1, only while a follow-up step is set to Day 7. Not shown with the demo’s own steps']]
+    ]],
+    ['New lead follow-up · off the list', 'Not on any tab.', [
+      ['neutral', 'Removed', 'Never contacts them.', 'The line with Undo on top of the Waiting tab · Settings, On the list: the Removed group', 'The owner pressed Remove on a Waiting row, or a Not included filter fits the client.', 'Undo, or stop the rule → back to Waiting.', ['Any Waiting row', '4:pool', 'Press Remove on a row']]
+    ]],
+    ['In the code, not shown for New lead follow-up', 'Labels the code defines for the Coming-soon Autopilots, or that no client in the demo data reaches. They can’t be opened in the demo.', [
+      ['neutral', 'Up next', 'First contact is planned.', 'Status pill in the code. The table now lists these clients on the Waiting tab instead', 'In the script, first contact not sent yet.', '→ Texted.', ['', '', 'Not shown in the demo']],
+      ['neutral', 'Waiting', 'Works through a long list a few a day.', 'Waiting tab of an Autopilot with a daily number', 'On the list, not in today’s batch.', '→ Texted.', ['', '', 'Win back lapsed clients · Coming soon']],
+      ['amber', 'Needs you', 'Stops and asks the owner.', 'Status · client drawer · Dashboard', 'The agent needs a decision from the owner.', 'The owner answers → Handled.', ['', '', 'No lead in the data · Coming soon']],
+      ['neutral', 'Handled', 'Carries on with the owner’s answer.', 'Passed to the team tab, Result · client drawer', 'The owner answered a Needs you.', 'End.', ['', '', 'No lead in the data · Coming soon']],
+      ['success', 'Rated', '', 'Result tab, named after the result', 'The client left a rating.', 'End.', ['', '', 'Post-visit review · Coming soon']],
+      ['success', 'Rebooked', '', 'Result tab, named after the result', 'The client booked the next groom.', 'End.', ['', '', 'Due-for-groom rebooking · Coming soon']],
+      ['success', 'Joined', '', 'Result tab, named after the result', 'The client joined a recurring schedule.', 'End.', ['', '', 'Recurring schedule invite · Coming soon']],
+      ['neutral', 'No response', '', 'Passed to the team tab, Result', 'Every step went out, no answer.', 'End.', ['', '', 'Coming-soon Autopilots. New lead follow-up says “No reply”']],
+      ['neutral', 'Not now', '', 'Passed to the team tab, Result', 'The client asked to wait.', 'End.', ['', '', 'Win back lapsed clients · Coming soon']],
+      ['neutral', 'Moved away', '', 'Passed to the team tab, Result', 'The client said they moved.', 'End.', ['', '', 'Win back lapsed clients · Coming soon']],
+      ['neutral', 'On the front desk’s list', 'Never contacts them.', 'Done list in Settings', 'Due, but can’t get the agent’s messages.', 'The front desk asks them.', ['', '', 'Coming-soon Autopilots']]
+    ]]
+  ];
+  function renderStates(el) {
+    const eg = ([who, see, note]) => `${who ? (see ? `<button class="link" data-stsee="${see}" type="button">${who}</button>` : `<b>${who}</b>`) : ''}<span>${note}</span>`;
+    el.innerHTML = `${pageHead('Client states', 'Every state a client can be in inside an Autopilot, read from this page’s code. For engineers: go down the list and open each example.')}
+      <div class="panel st-panel"><table class="st-tab"><thead><tr><th>State</th><th>Where it shows</th><th>How a client gets here</th><th>What happens next</th><th>Example in the demo</th></tr></thead>
+      ${ST_GROUPS().map(([title, sub, rows]) => `<tbody><tr class="st-g"><td colspan="5"><b>${title}</b><span>${sub}</span></td></tr>${rows.map(([cls, label, does, where, how, next, ex]) => `<tr><td class="pp-step"><span class="tag ${cls}">${esc(label)}</span>${does ? `<small>Agent: ${does}</small>` : ''}</td><td>${where}</td><td>${how}</td><td>${next}</td><td class="st-eg">${eg(ex)}</td></tr>`).join('')}</tbody>`).join('')}</table></div>`;
+  }
+  const PLUS_PAGES = { can: renderCan, states: renderStates };      // Business numbers, Schedule, Clients and Growth Insight are off the page: their code below is unused
 
   /* ═══════════════════════════════════════════════════
      EVENTS
@@ -7700,7 +7817,7 @@
     state.sortOpen = null;        // any other click closes the menu
     if ((t = hit('[data-sort]'))) { taskUi(t.dataset.task).sort = t.dataset.sort; render(); return; }
     if ((t = hit('[data-pptab]'))) { taskUi(t.dataset.task).tab = t.dataset.pptab; taskUi(t.dataset.task).num = null; render(); return; }
-    if ((t = hit('[data-num]'))) { const ui = taskUi(t.dataset.task); ui.num = ui.num === t.dataset.num ? null : t.dataset.num; ui.tab = ui.num === 'won' ? 'done' : 'in'; render(); return; } /* BLOCKS */
+    if ((t = hit('[data-num]'))) { const ui = taskUi(t.dataset.task); ui.num = ui.num === t.dataset.num ? null : t.dataset.num; ui.tab = ui.num === 'won' ? 'won' : 'in'; render(); return; } /* BLOCKS */
     if ((t = hit('[data-card]'))) {
       const ui = taskUi(t.dataset.task);
       const i = Number(t.dataset.card);
