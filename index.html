@@ -1000,7 +1000,7 @@
   .cr-line.client { padding-left: 22px; }
   .pp-last { display: flex; align-items: flex-start; gap: 7px; min-width: 0; color: var(--n-800); }
   .pp-next { min-width: 0; font-weight: 600; color: var(--n-700); }
-  div.pp-row .pp-step { grid-column: 2 / -1; display: flex; align-items: center; gap: 12px; }      /* a plain row: its label, and Skip at the right end */
+  div.pp-row .pp-next { display: flex; align-items: center; gap: 12px; }      /* a Waiting row: the planned contact, and Remove at the right end */
   .pp-skip { margin-left: auto; flex: 0 0 auto; white-space: nowrap; }      /* Remove from the list: a real button (the user's choice, December 26) */
   div.pp-row { cursor: default; } div.pp-row .pp-last:empty { display: none; }
   .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; margin-top: 5px; background: var(--n-400); }
@@ -4642,7 +4642,7 @@
   // a list that keeps the people who finished, and on the list of the ones with the front desk. Nobody on the Done tab
   // has a next step, so that column folds away.
   // With extra columns the name gets a little less room and the latest activity a little more, so rows stay short.
-  const ppCols = view => { const ui = taskUi(view.key), fin = !['in', 'next'].includes(ui.tab); if (ui.tab === 'pool') return 'minmax(0, 1fr) 290px 0px 170px'; return `minmax(0, 1.5fr) ${ui.tab === 'pool' ? '230px' : fin ? '176px' : view.data.linger || ui.num === 'with' ? '148px' : '106px'} minmax(0, 1.6fr) ${fin ? '0px' : 'minmax(0, 1fr)'}`; };
+  const ppCols = view => { const ui = taskUi(view.key), fin = !['in', 'next'].includes(ui.tab); if (ui.tab === 'pool') return 'minmax(0, 1.5fr) 230px minmax(0, 1fr) minmax(0, 1.5fr)'; return `minmax(0, 1.5fr) ${ui.tab === 'pool' ? '230px' : fin ? '176px' : view.data.linger || ui.num === 'with' ? '148px' : '106px'} minmax(0, 1.6fr) ${fin ? '0px' : 'minmax(0, 1fr)'}`; };
 
   function renderPersonLine(view, p) {
     const s = getSim(view);
@@ -4676,7 +4676,7 @@
     // WAITING, PLANNED DATE: the list goes out in order, as many a weekday as the Daily limit says (no limit: all today). Derived from the row's place on the list, so a Skip moves everyone up.
     const pace = paceOf(view.flow), day0 = dayOf(state.sim.now), isWd = d => ((d % 7) + 7) % 7 < 5, firstWay = { text: 'Text', call: 'Call', email: 'Email' }[(rootOf(view.flow).o || {}).first] || 'First contact';
     const sentToday = leadSentDays().includes(leadDay()); const planFor = x => { let d = day0 + (sentToday ? 1 : 0), k = pace ? Math.floor(pool.indexOf(x) / pace) : 0; while (!isWd(d)) d++; for (; k > 0; k--) { d++; while (!isWd(d)) d++; } return `${firstWay} · ${d === day0 ? 'Today' : d === day0 + 1 ? 'Tomorrow' : `${DOW[((d % 7) + 7) % 7]}, ${planDate(d - (state.week === 1 ? 0 : 7))}`}`; };
-    const plainRow = (x, skip) => `<div class="pp-row"><span class="pp-who">${avatar({ ...x, id: x.owner })}<span class="pp-name">${whoHtml(x)}</span></span><span class="pp-step"><span class="tag neutral">${esc(x.at && x.at !== fid && x.st !== 'wait' ? `In ${flowById(x.at).name}` : x.note || 'Waiting')}</span>${skip ? `<button class="btn btn-secondary btn-sm pp-skip" data-skpick="${x.owner}" data-skflow="${fid}" type="button" aria-label="Remove ${x.owner} from the list">Remove</button>` : ''}</span><span class="pp-last"></span><span class="pp-next tnum">${skip && !(x.at && x.at !== fid && x.st !== 'wait') ? planFor(x) : ''}</span></div>`;
+    const plainRow = (x, skip) => `<div class="pp-row"><span class="pp-who">${avatar({ ...x, id: x.owner })}<span class="pp-name">${whoHtml(x)}</span></span><span class="pp-step"><span class="tag neutral">${esc(x.at && x.at !== fid && x.st !== 'wait' ? `In ${flowById(x.at).name}` : x.note || 'Waiting')}</span></span><span class="pp-last tnum">${skip && x.info ? `<i class="dot none"></i><span>${esc(x.info)}</span>` : ''}</span><span class="pp-next tnum">${skip && !(x.at && x.at !== fid && x.st !== 'wait') ? `<span>${planFor(x)}</span>` : ''}${skip ? `<button class="btn btn-secondary btn-sm pp-skip" data-skpick="${x.owner}" data-skflow="${fid}" type="button" aria-label="Remove ${x.owner} from the list">Remove</button>` : ''}</span></div>`;      // WAITING ROWS: the same four columns as the other tabs (the user's choice, December 26): Latest = when they asked, Next = the planned first contact, then Remove
     const extra = (at === 'in' && !ui.num && ui.filter === null ? pm.in : at === 'team' ? pm.left : []).filter(x => !mine.has(x.owner));
     const sortOpen = state.sortOpen === key;
     const sorts = SORTS.map(x => (x[0] === 'step' ? ['step', 'Status'] : x));
@@ -4696,7 +4696,7 @@
         ${sortOpen ? `<span class="pp-menu" role="listbox">${sorts.map(([id, label]) => `<button class="${ui.sort === id ? 'on' : ''}" data-sort="${id}" data-task="${key}" type="button" role="option" aria-selected="${ui.sort === id}">${label}${ui.sort === id ? '<span aria-hidden="true">✓</span>' : ''}</button>`).join('')}</span>` : ''}
       `, 'pp-sort']])
     ];
-    const cols = inPool ? '<span>Client</span><span>Status</span><span></span><span>Next</span>' : `<span>Client</span><span>${fin ? 'Result' : 'Status'}</span><span>Latest</span><span>${fin ? '' : 'Next'}</span>`;
+    const cols = inPool ? '<span>Client</span><span>Status</span><span>Latest</span><span>Next</span>' : `<span>Client</span><span>${fin ? 'Result' : 'Status'}</span><span>Latest</span><span>${fin ? '' : 'Next'}</span>`;
     const empty = at === 'out' ? 'Nobody has opted out.' : at === 'team' ? 'Nobody has been passed to the team yet.' : fin ? `Nobody yet.` : ({ wait: 'Nobody is waiting right now.', with: `Nobody is with ${teamName(view)} right now.` }[ui.num] || (ui.num ? 'Nobody is at this step right now.' : 'Nobody here right now.'));
     const foot = inPool ? (pool.length ? '' : '<div class="pp-empty">Nobody is waiting right now.</div>') : (shown.length === 0 && !extra.length ? `<div class="pp-empty">${empty}</div>` : '')
       + (waiting ? `<div class="pp-more tnum">${waiting.toLocaleString('en-US')} ${at === 'next' ? 'more waiting their turn' : 'not contacted yet'}</div>` : '')
