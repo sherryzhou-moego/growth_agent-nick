@@ -4724,7 +4724,7 @@
         ['head', head, 'pp-head'],
         ['cols', cols, 'pp-cols'],
         ...(inPool && skipLast ? [['skipped', `<span>${esc(skipLast.text)}</span>${skipLast.undo ? `<button class="link" data-skundo="1" data-skflow="${fid}" type="button">Undo</button>` : ''}`, 'bk-last']] : []),
-        ['rows', inPool ? pool.map(x => [`w${x.owner}`, plainRow(x, true)]) : [...shown.map(p => [p.id, renderPersonLine(view, p)]), ...extra.map(x => [`x${x.owner}`, plainRow(x)])], 'pp-rows', true],
+        ['rows', inPool ? pool.map(x => [`w${x.owner}`, plainRow(x, true)]) : [...shown.map(p => [p.id, renderPersonLine(view, p)]), ...extra.map(x => (isLead(view.flow) ? (q => [q.id, renderPersonLine(view, q)])(bkPerson(view, x)) : [`x${x.owner}`, plainRow(x)]))], 'pp-rows', true],
         ['foot', foot]
       ], `pp-panel ${fin ? 'is-done' : ''}`]
     ];
@@ -4814,7 +4814,7 @@
   }
   function renderTaskDrawer(view, who) {
     const s = getSim(view);
-    const p = view.data.people.find(x => x.id === who);
+    const p = view.data.people.find(x => x.id === who) || (s.bk || {})[who];      // or one of the list's own clients (bkPerson)
     const ps = s.people[who];
     const next = nextText(view, ps, state.sim.now);
     const newest = ps.hist.length - 1;
@@ -5599,7 +5599,7 @@
     const log = state.leadLog || (state.leadLog = { days: {}, sent: {} }), pace = paceOf(f), e = leadDay(), l = silentLine(f);
     if (real) leadSentDays().filter(k => !log.days[k]).forEach(k => {      // a day's batch is drawn once, from whoever is waiting then
       const back = out.wait.filter(x => !x.at && !log.sent[x.owner]);
-      (pace ? back.slice(0, pace) : back).forEach(x => { log.sent[x.owner] = { day: k }; });
+      (pace ? back.slice(0, pace) : back).forEach((x, n) => { log.sent[x.owner] = { day: k, n }; });
       log.days[k] = true;
     });
     const gone = x => !x.at && !!log.sent[x.owner];
@@ -5609,18 +5609,48 @@
     // The next step is the one after it in the flow as it is now, after that step's own wait. No step left: closed the day after.
     mine.forEach(x => {
       const r = log.sent[x.owner];
-      if (r.i === undefined) { r.i = 0; r.at = r.day; }
+      if (r.i === undefined) { r.i = 0; r.at = r.day; r.steps = [{ day: r.day, way: l[0].n.o.first }]; }      // steps = what they really got, and when: their history (see bkPerson)
       while (!r.end) {
         const nextStep = l[r.i + 1];
         if (!nextStep) { if (e > r.at + 1) r.end = 'No reply'; break; }
         const due = r.at + Math.max(1, nextStep.day - l[r.i].day);
         if (e < due) break;
-        r.i++; r.at = due;
+        r.i++; r.at = due; r.steps.push({ day: due, way: nextStep.n.o.first });
         if (nextStep.n.o.first === 'team') r.end = `With ${teamName(apView(f))}`;
       }
-      if (r.end) out.left.push({ ...x, st: 'left', at: f.id, bk: true, note: r.end });
-      else out.in.push({ ...x, st: 'in', at: f.id, bk: true, bkStep: Math.min(r.i, l.length - 1), note: goingName(f) });
+      if (r.end) out.left.push({ ...x, st: 'left', at: f.id, bk: true, bkR: r, note: r.end });
+      else out.in.push({ ...x, st: 'in', at: f.id, bk: true, bkR: r, bkStep: Math.min(r.i, l.length - 1), note: goingName(f) });
     });
+  }
+  /* EVERY CLIENT ON THE TABLE HAS A RECORD (the user's choice, December 26): a lead from the list, not one of the script's own (TASK_DATA.lead), gets
+     the same kind of row and drawer. Their history is what backlogRun wrote down, step by step, each with its message; a lead who is only there to
+     make up the page's totals (no bkR) gets a walk through the flow as it is now, kept from then on. Built when the row is drawn. */
+  const BK_QUIET = { label: 'No reply', tone: 'grey' };
+  function bkPerson(view, x) {
+    const s = getSim(view), f = view.flow, l = silentLine(f), e = leadDay(), log = state.leadLog || (state.leadLog = { days: {}, sent: {} }), office = teamName(view);
+    const id = `bk-${x.owner.replace(/[^a-z]/gi, '').toLowerCase()}`, first = x.owner.split(' ')[0];
+    let r = x.bkR;
+    if (!r) {
+      const fill = log.fill || (log.fill = {});
+      if (!fill[x.owner]) {
+        const left = x.st === 'left', day0 = Math.max(0, left ? e - l[l.length - 1].day - 1 : e - (state.sim.now - dayOf(state.sim.now) * DAYM > 600 ? 0 : 1)), steps = (left ? l : l.slice(0, 1)).map(y => ({ day: Math.min(e, day0 + y.day), way: y.n.o.first })), last = steps[steps.length - 1];
+        fill[x.owner] = { day: day0, n: Object.keys(fill).length + 11, i: steps.length - 1, at: last.day, steps, end: left ? (last.way === 'team' && steps.length > 1 ? `With ${office}` : 'No reply') : undefined };
+      }
+      r = fill[x.owner];
+    }
+    const t = day => (day - (state.week === 1 ? 7 : 0)) * DAYM + (day ? 540 : T_FRESH + 2) + (r.n || 0);      // a day's batch goes out from 9 AM, one a minute; the first day's when it is turned on
+    const made = (way, i) => ({
+      text: say('text', i ? 'Texted again' : 'Texted the next opening', 'grey', out(i ? `Hi ${first}, it’s ${BIZ.name} again. Still looking for a groomer for ${x.pet}? Pick a time here: ${LINK} Reply STOP to opt out.` : `Hi ${first}, it’s ${BIZ.name}. You asked us about a groom for ${x.pet}. We have openings this week. Pick a time here: ${LINK} Reply STOP to opt out.`)),
+      call: say('call', 'Called, no answer · left voicemail', 'grey', vm(`Hi ${first}, it’s ${BIZ.name}. You asked us about a groom for ${x.pet}. We have openings this week.`)),
+      email: say('email', 'Emailed', 'grey', mail(`A groom for ${x.pet}?`, `Hi ${first}, you asked us about grooming for ${x.pet}. When you’re ready, pick a time here: ${LINK}`)),
+      team: say('lead', `No reply · passed to ${office}`, 'amber', notes(`${x.owner} · ${x.pet}`, `No reply after ${i} ${i === 1 ? 'contact' : 'contacts'}`))
+    }[way] || say('ok', 'Contacted', 'grey'));
+    const hist = r.steps.map((st, i) => h(t(st.day), made(st.way, i)));
+    if (r.end === 'No reply') hist.push(h(t(r.at + 1), say('ok', 'No reply · closed', 'grey')));
+    const nxt = !r.end && l[r.i + 1];
+    const q = (s.bk = s.bk || {})[id] = { id, first, owner: x.owner, pet: x.pet, breed: x.breed, groomer: x.groomer, tags: [], pref: 'Text', info: [['Pet', `${x.pet} · ${x.breed}`], ['Asked for', 'A groom · website form'], ['Came in', String(x.info || '').replace(/^Asked /, '') || 'This week'], ['Groomer', x.groomer]] };
+    s.people[id] = { step: 1, done: !r.end ? null : r.end === 'No reply' ? BK_QUIET : OUTCOME.team, hist, next: r.end ? null : nxt ? nx(t(r.at + Math.max(1, nxt.day - l[r.i].day)), WAY_NAME[nxt.n.o.first]) : nx(null, 'Done if no reply'), handled: false, talk: false, who: r.end && r.end !== 'No reply' ? r.end.replace(/^With /, '') : undefined, since: r.end ? t(r.at) : null };
+    return q;
   }
   function members(f, who = apT(f).who) {
     const b = baseOf(f), P = poolOf(f), gone = takenFrom(f.id), out = { in: [], team: [], wait: [], later: [], left: [], skipped: [], theirs: [], all: P };
